@@ -477,6 +477,7 @@ a{color:var(--tw-sky)}
             <div class="read dist"><span class="k">DISTANCE · SCALAR</span><div class="v" id="rDist"></div><p class="s">Every step added up.</p></div>
             <div class="read disp"><span class="k">DISPLACEMENT · VECTOR</span><div class="v" id="rDisp"></div><p class="s" id="rMoves"></p></div>
             <div id="walkSay" aria-live="polite"></div>
+            <div class="acts"><button class="btn primary" type="button" id="toPractice">Start practice ▶</button></div>
           </div>
         </div>
       </section>
@@ -1144,6 +1145,11 @@ $('#tripBtn').addEventListener('click', () => {
   W.start = W.pos; W.legs = [];
   W.say = { kind: 'hint', tag: 'NEW TRIP', msg: `Displacement now counts from ${sg(W.pos)} m.` };
   drawWalk();
+});
+$('#toPractice').addEventListener('click', () => {
+  setTab('steps');
+  const t = document.querySelector('.tab[data-tab="steps"]'); if (t) t.scrollIntoView({ block: 'start' });
+  focusInput();
 });
 $('#resetBtn').addEventListener('click', () => { W.pos = W.shown = W.start = 0; W.legs = []; W.say = null; drawWalk(); });
 
