@@ -710,8 +710,8 @@ window.LEARN = [
       { h: 'Spark plug and tools',
         body: ['A spark plug has a centre electrode, a side (ground) electrode, and a ceramic insulator. The <b>gap</b> is the space between the two electrodes, and it must match spec.',
           ['<b>Spark tester:</b> shows whether the coil makes a strong spark, without the risk of holding a plug lead.',
-           '<b>Gap gauge (wire type):</b> measures and sets plug gap.',
-           '<b>Feeler gauge:</b> sets the coil air gap.',
+           '<b>Feeler gauge:</b> a set of thin steel blades, each marked with its thickness. It measures the plug gap and sets the coil air gap. The right blade slides in with a slight drag.',
+           '<b>Gapping tool:</b> bends the side electrode to open or close the plug gap. Never pry against the centre electrode.',
            '<b>Spark plug socket:</b> has a rubber insert that protects the ceramic.'],
           'Reading a plug: light tan-grey is healthy. Dry black soot means running rich. Wet means fuel is arriving with no spark. Oily black means oil is getting into the cylinder.'] },
     ],
@@ -1355,7 +1355,7 @@ function home() {
   app().innerHTML = `<div class="grid">
     ${tile('Learn', 'learn', 'How each engine system works, with a 5-question check.', `${learnDone()}/${LEARN.length}`, 'Step 1')}
     ${tile('Teardown & Rebuild', 'teardown', 'Take each system apart in the right order with the right tool, then put it back together.', `${jobsDone()}/${JOBS.length}`, 'Step 2')}
-    ${tile('Measure', 'measure', 'Use a plug gauge, feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', 'Step 3')}
+    ${tile('Measure', 'measure', 'Use a feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', 'Step 3')}
     ${tile('Diagnose', 'diagnose', 'Real shop cases: read the complaint, run tests, find the fault, fix it.', `${casesDone()}/${E.CASES.length}`, 'Step 4')}
     ${tile('Certification', 'cert', `${CERT_CASES} random cases, one try each, no hints. This is marked.`, c.status === 'done' ? c.score + '%' : c.status === 'in_progress' ? '…' : '–', 'Final')}
     ${tile('My results', 'results', 'Everything you have done, on one screen. Show it to your teacher to get your mark.', c.status === 'done' ? c.score + '%' : '–', 'Show your teacher')}
@@ -1561,11 +1561,11 @@ function jobDone() {
 
 // ================= MEASURE =================
 const range = (a, b, s) => { const out = []; for (let v = a; v <= b + 1e-9; v += s) out.push(+v.toFixed(2)); return out; };
-const WIRES = range(0.5, 1.0, 0.05), BLADES = [0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.30];
+const PLUG_BLADES = range(0.5, 1.0, 0.05), BLADES = [0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.30];
 function measureStart() {
   app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto"><span class="label">Measure</span><h2>Four measuring jobs</h2>
     <p>Each round gives you new readings. For each one, take the measurement, write it down, then decide whether it is in spec.</p>
-    <div class="callout">1. Spark plug gap with a wire gauge<br>2. Valve clearance (intake and exhaust) with a feeler gauge<br>3. Two readings on a vernier caliper<br>4. A compression gauge reading</div>
+    <div class="callout">1. Spark plug gap with a feeler gauge<br>2. Valve clearance (intake and exhaust) with a feeler gauge<br>3. Two readings on a vernier caliper<br>4. A compression gauge reading</div>
     <div class="row"><span class="readout"><span class="k">Best</span><span class="v">${S.measure.best != null ? S.measure.best + '%' : '–'}</span></span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button><button class="btn primary" id="mgo">Start a round</button></div></div>`;
   $('#mgo').onclick = () => {
     busy = { kind: 'measure', i: 0, pts: 0, max: 0, res: [], tasks: [
@@ -1586,11 +1586,11 @@ function measureTask() {
   let html = '', tries = [];
   const head = `<div class="row"><span class="label" style="margin:0">Task ${B.i + 1} of ${B.tasks.length}</span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button></div>`;
   if (T.k === 'plug' || T.k === 'valve') {
-    const plug = T.k === 'plug', set = plug ? WIRES : BLADES;
+    const plug = T.k === 'plug', set = plug ? PLUG_BLADES : BLADES;
     const specTxt = plug ? E.SPEC.plugGap : (T.side === 'intake' ? E.SPEC.valveIntake : E.SPEC.valveExhaust);
     html = `${head}<h2>${plug ? 'Spark plug gap' : `Valve clearance: ${T.side}`}</h2>
-      <p class="muted">${plug ? 'Try wires from the wire gauge in the gap. The right one slides through with a slight drag. Too small slides through loose. Too big won\'t go in.' : 'Piston at TDC on compression. Slide blades between the rocker arm and the valve stem. The right blade slides with a slight drag.'}</p>
-      <div class="gaugebox"><div class="blades">${set.map(w => `<button class="btn" data-w="${w}">${w.toFixed(2)}</button>`).join('')}</div><div id="feel" class="callout">Pick a ${plug ? 'wire' : 'blade'} to try.</div></div>
+      <p class="muted">${plug ? 'Slide feeler gauge blades between the centre and side electrodes. The right blade slides through with a slight drag. Too thin slides through loose. Too thick won\'t go in.' : 'Piston at TDC on compression. Slide blades between the rocker arm and the valve stem. The right blade slides with a slight drag.'}</p>
+      <div class="gaugebox"><div class="blades">${set.map(w => `<button class="btn" data-w="${w}">${w.toFixed(2)}</button>`).join('')}</div><div id="feel" class="callout">Pick a blade to try.</div></div>
       <label class="f">Your reading (mm)</label><select id="rd"><option value="">Choose…</option>${set.map(w => `<option>${w.toFixed(2)}</option>`).join('')}</select>
       <label class="f">Spec: ${esc(specTxt)}. What should you do?</label>
       ${judgeBtns(plug ? ['In spec: leave it', 'Too narrow: open the gap', 'Too wide: close the gap'] : ['In spec: leave it', 'Too tight: loosen it', 'Too loose: tighten it'])}`;
