@@ -473,9 +473,9 @@ a{color:var(--tw-sky)}
             </div>
           </div>
           <div>
-            <div class="read pos"><span class="k">POSITION</span><div class="v" id="rPos"></div><p class="s">Measured from the reference point (0).</p></div>
-            <div class="read dist"><span class="k">DISTANCE · SCALAR</span><div class="v" id="rDist"></div><p class="s">Every step you took. Ignore direction, just add.</p></div>
-            <div class="read disp"><span class="k">DISPLACEMENT · VECTOR</span><div class="v" id="rDisp"></div><p class="moves" id="rMoves"></p></div>
+            <div class="read pos"><span class="k">POSITION</span><div class="v" id="rPos"></div><p class="s">From the reference point (0).</p></div>
+            <div class="read dist"><span class="k">DISTANCE · SCALAR</span><div class="v" id="rDist"></div><p class="s">Every step added up.</p></div>
+            <div class="read disp"><span class="k">DISPLACEMENT · VECTOR</span><div class="v" id="rDisp"></div><p class="s" id="rMoves"></p></div>
             <div id="walkSay" aria-live="polite"></div>
           </div>
         </div>
@@ -1067,11 +1067,11 @@ function drawReadouts() {
   const legs = W.legs.map(g => g.to - g.from);
   if (W.anim) legs.push(cur - W.anim.from);
   const dist = legs.reduce((a, b) => a + Math.abs(b), 0), disp = cur - W.start;
-  $('#rPos').innerHTML = `${V('d')} = ${sg(cur)} m${cur && !F.signs ? ` = ${vecW(cur)}` : ''}${cur ? '' : ' (at the reference point)'}`;
-  $('#rDist').innerHTML = `${SC('d')} = ${legs.length === 0 ? '0.0' : legs.length <= 5 ? legs.map(t => f1(t)).join(' + ') + ' = ' + f1(dist) : '… = ' + f1(dist)} m`;
-  $('#rDisp').innerHTML = `${DD} = ${V('d')}<sub>2</sub> − ${V('d')}<sub>1</sub> = (${sg(cur)}) − (${sg(W.start)}) = ${sg(disp)} m${disp && !F.signs ? ` = ${vecW(disp)}` : ''}`;
+  $('#rPos').innerHTML = `${V('d')} = ${vecW(cur)}`;
+  $('#rDist').innerHTML = `${SC('d')} = ${f1(dist)} m`;
+  $('#rDisp').innerHTML = `${DD} = ${vecW(disp)}`;
   $('#rMoves').innerHTML = legs.length
-    ? `Or add the moves with signs: ${legs.length <= 6 ? legs.map(t => `(${sg(t)})`).join(' + ') : '…'} = ${sg(disp)} m`
+    ? `Start to finish, in a straight line.`
     : 'Pick a direction and walk.';
 }
 function drawSay() {
@@ -1100,17 +1100,17 @@ function drawFmt() {
 function afterMove(before, t) {
   const after = W.pos - W.start, L = f1(t), dist = W.legs.reduce((a, g) => a + Math.abs(g.to - g.from), 0);
   const dirOf = x => W.fmt.signs ? (x > 0 ? 'the + way' : 'the − way') : `[${x > 0 ? W.fmt.pos : W.fmt.neg}]`;
-  if (after === 0) return { kind: 'good', tag: 'BACK AT THE START', msg: `Displacement = 0.0 m, but you walked ${f1(dist)} m. Distance counts every step. Displacement only cares where you started and where you ended.` };
-  if (before !== 0 && Math.sign(after) !== Math.sign(before)) return { kind: 'warm', tag: 'PAST THE START', msg: `You walked past your starting point, so the displacement now points ${dirOf(after)}. Distance just kept adding: +${L} m.` };
-  if (Math.abs(after) < Math.abs(before)) return { kind: 'warm', tag: 'THEY SPLIT APART', msg: `Distance went UP by ${L} m, but the size of the displacement went DOWN to ${f1(after)} m: you walked back toward where you started.` };
-  if (W.legs.length === 1) return { kind: 'hint', tag: 'ONE MOVE', msg: `One move in one direction: the distance and the size of the displacement are the same (${L} m). Now turn around and watch them split apart.` };
-  return { kind: 'hint', tag: 'SAME WAY AGAIN', msg: `You kept going the same way, so distance and the size of the displacement both grew by ${L} m.` };
+  if (after === 0) return { kind: 'good', tag: 'BACK AT THE START', msg: `Displacement 0.0 m, distance ${f1(dist)} m.` };
+  if (before !== 0 && Math.sign(after) !== Math.sign(before)) return { kind: 'warm', tag: 'PAST THE START', msg: `Displacement now points ${dirOf(after)}.` };
+  if (Math.abs(after) < Math.abs(before)) return { kind: 'warm', tag: 'THEY SPLIT APART', msg: `Distance went up. Displacement went down.` };
+  if (W.legs.length === 1) return { kind: 'hint', tag: 'ONE MOVE', msg: `Distance and displacement match. Now turn around.` };
+  return { kind: 'hint', tag: 'SAME WAY AGAIN', msg: `Both grew by ${L} m.` };
 }
 function move(t) {
   if (W.anim || !t) return;
   const to = W.pos + t;
   if (Math.abs(to) > 100) {
-    W.say = { kind: 'warm', tag: 'OFF THE LINE', msg: 'That move would take you off the number line (it stops at 10 m each way). Try a shorter move, or go the other way.' };
+    W.say = { kind: 'warm', tag: 'OFF THE LINE', msg: 'Off the number line. Try a shorter move.' };
     drawSay(); return;
   }
   const before = W.pos - W.start, from = W.pos;
@@ -1137,12 +1137,12 @@ $('#lenDown').addEventListener('click', () => setLen(W.len - 5));
 $('#len').addEventListener('change', () => { const v = parseFloat($('#len').value.replace(',', '.')); setLen(isFinite(v) ? Math.round(v * 10) : W.len); });
 $('#len').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#len').dispatchEvent(new Event('change')); } });
 $('#backBtn').addEventListener('click', () => {
-  if (W.pos === W.start) { W.say = { kind: 'hint', tag: 'ALREADY THERE', msg: 'You are at your starting point. Walk somewhere first.' }; drawSay(); return; }
+  if (W.pos === W.start) { W.say = { kind: 'hint', tag: 'ALREADY THERE', msg: 'Walk somewhere first.' }; drawSay(); return; }
   move(W.start - W.pos);
 });
 $('#tripBtn').addEventListener('click', () => {
   W.start = W.pos; W.legs = [];
-  W.say = { kind: 'hint', tag: 'NEW TRIP', msg: `Your trip now starts at ${sg(W.pos)} m. Position is still measured from the reference point (0), but displacement is measured from where the trip started.` };
+  W.say = { kind: 'hint', tag: 'NEW TRIP', msg: `Displacement now counts from ${sg(W.pos)} m.` };
   drawWalk();
 });
 $('#resetBtn').addEventListener('click', () => { W.pos = W.shown = W.start = 0; W.legs = []; W.say = null; drawWalk(); });
