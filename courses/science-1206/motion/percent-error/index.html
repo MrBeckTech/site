@@ -999,10 +999,12 @@ function renderQ() {
   if (S.stage >= 2) {
     const dis = S.solved ? 'disabled' : '';
     const lbl = S.tab === 'steps' ? `<p class="qtext"><b>3.</b> Divide by the theoretical value and × 100%. Round only at the end.</p>` : '';
+    // The × 10 box only appears when this answer is written in scientific notation (2.0 × 10¹ %)
+    const sci = q.r.best !== q.r.plain;
     h += `<div class="${S.tab === 'steps' ? 'stage' : ''}">${lbl}<div class="ans"><span class="albl">% error =</span><span class="sbox">
-      ${inputBox('ans', 'c', 'num', 'Percent error, front number').replace('>', ` ${dis}>`)}<span class="x10">× 10</span>${inputBox('ansE', 'e', 'exp', 'Exponent, leave empty for an ordinary number').replace('>', ` ${dis}>`)}<span class="ulbl">%</span></span>
+      ${inputBox('ans', 'c', 'num', sci ? 'Percent error, front number' : 'Percent error').replace('>', ` ${dis}>`)}${sci ? `<span class="x10">× 10</span>${inputBox('ansE', 'e', 'exp', 'Exponent').replace('>', ` ${dis}>`)}` : ''}<span class="ulbl">%</span></span>
       ${dis ? '' : '<button class="btn primary" type="button" id="check">Check ✓</button>'}</div>
-      <p class="typehelp">Type the number only (the % is already there). Leave the small raised box empty unless you need scientific notation.</p></div>`;
+      <p class="typehelp">Type the number only (the % is already there).${sci ? ' This answer needs scientific notation to show its sig figs: front number in the first box, the exponent in the small raised box.' : ''}</p></div>`;
   }
   box.innerHTML = h;
   box.querySelectorAll('.ans input').forEach(inp => {
