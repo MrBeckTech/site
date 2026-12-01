@@ -132,6 +132,9 @@ kbd.ee{background:var(--gold);color:#1b1030}
 .fr .bt{padding:2px 4px 0}
 .vt.wrap{white-space:normal}
 .learn .watch{border-left:6px solid var(--warm)}
+.learn.pe{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tablewrap{overflow-x:auto;max-width:100%}
+.tablewrap .rules td{white-space:nowrap}
 
 /* learn cards */
 .learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px}
@@ -404,7 +407,7 @@ a{color:var(--tw-sky)}
     </section>
   </div>
 
-  <div class="learn">
+  <div class="learn pe">
     <section class="card wide">
       <h2 class="wtitle">PERCENT ERROR</h2>
       <p><b>Percent error:</b> how far an empirical (measured) value is from the theoretical (accepted) value, as a percentage of the theoretical value.</p>
@@ -418,16 +421,16 @@ a{color:var(--tw-sky)}
       </ul>
       <div class="say warm watch"><span class="tag">WATCH OUT</span><p>Divide by the THEORETICAL value, not the empirical (measured) value. The formula picture in the booklet has empirical on the bottom. Cross it out and write theoretical.</p></div>
     </section>
-    <section class="card">
+    <section class="card wide">
       <h2 class="wtitle">WHY DIVIDE BY THEORETICAL?</h2>
       <p>Two students measure a 10.0 cm pencil (theoretical = 10.0 cm). Both are off by 2.0 cm:</p>
-      <table class="rules">
+      <div class="tablewrap"><table class="rules">
         <thead><tr><th scope="col">STUDENT</th><th scope="col">MEASURED</th><th scope="col">÷ THEORETICAL ✓</th><th scope="col">÷ EMPIRICAL ✗</th></tr></thead>
         <tbody>
           <tr><td>A</td><td>8.0 cm</td><td>2.0 ÷ 10.0 × 100 = 20%</td><td>2.0 ÷ 8.0 × 100 = 25%</td></tr>
           <tr><td>B</td><td>12.0 cm</td><td>2.0 ÷ 10.0 × 100 = 20%</td><td>2.0 ÷ 12.0 × 100 = 17%</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p>Both students made the same size mistake, so they should get the same percent error. Only dividing by the theoretical value does that. Dividing by the measured value would give the student who guessed high a better score, which makes no sense.</p>
     </section>
     <section class="card">
