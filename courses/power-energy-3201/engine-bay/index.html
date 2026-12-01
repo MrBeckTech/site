@@ -457,7 +457,9 @@ a{color:var(--tw-sky)}
     return 'downloaded';
   }
 
-  global.PengSave = { encode, decode, saveToFile };
+  // Teacher codes are stored as hashes, so the word itself is never in the page.
+  const codeHash = code => cyrb53('engine-code:' + String(code).trim().toUpperCase());
+  global.PengSave = { encode, decode, saveToFile, codeHash };
 })(window);
 
 </script>
@@ -1253,7 +1255,9 @@ window.EngineSVG = (function () {
 (function () {
 const E = window.ENGINE_GX;
 const SCORING = { wastedTest: 4, wrongFault: 20, wrongRepair: 15, teardownError: 3 };
-const CERT_CASES = 3, CERT_NEEDS = 3, REMIND_MIN = 10;
+const CERT_CASES = 3, CERT_NEEDS = 3, CASE_PASS = 70, REMIND_MIN = 10;
+// Certification also needs the teacher's code (the word is in docs/engine-bay-codes.md; only its hash is here).
+const CERT_CODE = 'br1spebdia';
 
 let S = null, dirty = false, busy = null; // busy = a case/teardown/measure run in progress
 let tab = 'home';
@@ -1347,7 +1351,8 @@ async function openFile(e) {
 // ================= home =================
 const learnDone = () => LEARN.filter(m => (S.learn[m.id] || {}).passed).length;
 const jobsDone = () => JOBS.filter(j => (S.teardown[j.id] || {}).best != null).length;
-const casesDone = () => Object.values(S.practice).filter(p => p.best != null).length;
+const casesDone = () => Object.values(S.practice).filter(p => p.best != null && p.best >= CASE_PASS).length;
+const tries = o => Object.values(o).reduce((n, r) => n + (r.attempts || 0), 0);
 function home() {
   const tile = (t, k, desc, prog, label) => `<div class="win" style="display:flex;flex-direction:column;gap:8px"><span class="label">${label}</span><h3 style="margin:0">${t}</h3><p class="muted" style="margin:0;flex:1">${desc}</p>
     <div class="row"><span class="readout"><span class="k">Done</span><span class="v">${prog}</span></span><div class="eb-spacer"></div><button class="btn primary" data-go="${k}">Open</button></div></div>`;
@@ -1356,7 +1361,7 @@ function home() {
     ${tile('Learn', 'learn', 'How each engine system works, with a 5-question check.', `${learnDone()}/${LEARN.length}`, 'Step 1')}
     ${tile('Teardown & Rebuild', 'teardown', 'Take each system apart in the right order with the right tool, then put it back together.', `${jobsDone()}/${JOBS.length}`, 'Step 2')}
     ${tile('Measure', 'measure', 'Use a feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', 'Step 3')}
-    ${tile('Diagnose', 'diagnose', 'Real shop cases: read the complaint, run tests, find the fault, fix it.', `${casesDone()}/${E.CASES.length}`, 'Step 4')}
+    ${tile('Diagnose', 'diagnose', `Real shop cases: read the complaint, run tests, find the fault, fix it. A case counts as solved at ${CASE_PASS}% or more.`, `${casesDone()}/${E.CASES.length}`, 'Step 4')}
     ${tile('Certification', 'cert', `${CERT_CASES} random cases, one try each, no hints. This is marked.`, c.status === 'done' ? c.score + '%' : c.status === 'in_progress' ? '…' : '–', 'Final')}
     ${tile('My results', 'results', 'Everything you have done, on one screen. Show it to your teacher to get your mark.', c.status === 'done' ? c.score + '%' : '–', 'Show your teacher')}
   </div>
@@ -1378,10 +1383,10 @@ function results() {
       ${c.status === 'done' ? `<p style="margin:6px 0 0;font-size:15px">${c.cases.map(id => `${esc(caseById(id).title)}: <b>${c.results[id].score}%</b>`).join('<br>')}</p>
       <p class="muted" style="margin:4px 0 0">Finished ${when(c.finishedAt)}</p>` : ''}</div>
     <div class="row" style="gap:8px;flex-wrap:wrap">
-      ${ro('Learn checks passed', `${learnDone()}/${LEARN.length}`)}
+      ${ro('Learn checks passed', `${learnDone()}/${LEARN.length} (${tries(S.learn)} tries)`)}
       ${ro('Teardown jobs done', `${jobsDone()}/${JOBS.length}`)}
       ${ro('Measure best', S.measure.best != null ? S.measure.best + '%' : '–')}
-      ${ro('Practice cases solved', `${casesDone()}/${E.CASES.length}`)}
+      ${ro(`Practice cases at ${CASE_PASS}%+`, `${casesDone()}/${E.CASES.length} (${tries(S.practice)} tries)`)}
     </div>
     <p class="muted" style="margin:10px 0 0;text-align:center">Screen shown <span id="resClock"></span></p></div>`;
   const tick = () => { const el = $('#resClock'); if (!el) return clearInterval(tick.id); el.textContent = when(now()); };
@@ -1416,21 +1421,31 @@ function learnPage(id, i) {
 function learnQuiz(id) {
   const m = LEARN.find(x => x.id === id);
   busy = { kind: 'quiz' };
+  // Questions and answers come in a new order every attempt, so a remembered "the second one" doesn't help.
+  // "None of them" / "All of the above" stay last, where they make sense.
+  const pinned = a => /^(none|all) of/i.test(a);
+  const optOrder = q => [...shuffle(q.a.map((_, i) => i).filter(i => !pinned(q.a[i]))), ...q.a.map((_, i) => i).filter(i => pinned(q.a[i]))];
+  const order = shuffle(m.quiz.map((_, qi) => qi));
   app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto"><span class="label">${esc(m.title)} · check</span><h2>5 questions</h2>
-    ${m.quiz.map((q, qi) => `<div class="screen" style="margin-bottom:12px"><p style="margin-top:0"><b>${qi + 1}. ${esc(q.q)}</b></p>
-      ${q.a.map((a, ai) => `<label style="display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer"><input type="radio" name="q${qi}" value="${ai}" style="width:auto;margin-top:4px"> <span>${esc(a)}</span></label>`).join('')}
-      <div class="why hidden" id="why${qi}"></div></div>`).join('')}
+    <p class="muted">You need 4 out of 5. If you don't pass, you re-read the pages and get the questions in a new order.</p>
+    ${order.map((qi, k) => { const q = m.quiz[qi]; return `<div class="screen" style="margin-bottom:12px"><p style="margin-top:0"><b>${k + 1}. ${esc(q.q)}</b></p>
+      ${optOrder(q).map(ai => `<label style="display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer"><input type="radio" name="q${qi}" value="${ai}" style="width:auto;margin-top:4px"> <span>${esc(q.a[ai])}</span></label>`).join('')}
+      <div class="why hidden" id="why${qi}"></div></div>`; }).join('')}
     <div class="row"><button class="btn" id="qback">← Re-read</button><div class="eb-spacer"></div><button class="btn primary" id="qsub">Check my answers</button></div></div>`;
   $('#qback').onclick = () => learnPage(id, 0);
   $('#qsub').onclick = () => {
     const ans = m.quiz.map((_, qi) => { const r = document.querySelector(`input[name=q${qi}]:checked`); return r ? +r.value : null; });
     if (ans.includes(null)) { alert('Answer every question first.'); return; }
-    let score = 0;
-    m.quiz.forEach((q, qi) => { const ok = ans[qi] === q.c; score += ok;
+    const score = m.quiz.filter((q, qi) => ans[qi] === q.c).length, pass = score >= 4;
+    app().querySelectorAll('input[type=radio]').forEach(x => (x.disabled = true));
+    // Answers and explanations only after a pass. After a fail the student sees which ones were wrong, not what is right,
+    // so guessing again and again can't harvest the answers: they have to re-read.
+    m.quiz.forEach((q, qi) => { const ok = ans[qi] === q.c;
       const w = $('#why' + qi); w.className = 'callout ' + (ok ? 'good' : 'bad');
-      w.innerHTML = (ok ? 'Correct. ' : `Not quite. The answer is: <b>${esc(q.a[q.c])}</b>. `) + esc(q.why); });
+      w.innerHTML = pass ? (ok ? 'Correct. ' : `Not quite. The answer is: <b>${esc(q.a[q.c])}</b>. `) + esc(q.why)
+        : ok ? 'Correct.' : 'Not right. The pages explain this one.'; });
     const r = S.learn[id] || (S.learn[id] = { attempts: 0, best: null });
-    r.attempts++; r.best = Math.max(r.best ?? 0, score); r.last = ans; if (score >= 4) r.passed = true;
+    r.attempts++; r.best = Math.max(r.best ?? 0, score); r.last = ans; if (pass) r.passed = true;
     logEvent(`learn ${id} ${score}/5`); markDirty(); busy = null;
     $('#qsub').outerHTML = `<span class="readout"><span class="k">Score</span><span class="v">${score}/5</span></span>`;
     $('#qback').insertAdjacentHTML('afterend', `<button class="btn ${score >= 4 ? 'primary' : ''}" id="qdone">${score >= 4 ? 'Passed! Back to Learn' : 'Re-read and try again'}</button>`);
@@ -1687,13 +1702,15 @@ const caseById = id => E.CASES.find(c => c.id === id);
 const nameOf = (list, id) => (list.find(x => x.id === id) || {}).name || id;
 function caseList() {
   app().innerHTML = `<div class="win"><div class="row"><span class="label" style="margin:0">Diagnose · practice</span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button></div>
-    <h2>${esc(E.name)}</h2><p class="muted">Solve at least ${CERT_NEEDS} cases before certification.</p>
+    <h2>${esc(E.name)}</h2><p class="muted">A case counts as solved at ${CASE_PASS}% or more. Solve at least ${CERT_NEEDS} before certification.</p>
     ${E.CASES.map(cs => { const p = S.practice[cs.id];
-      return `<div class="item"><div class="t"><b>${esc(cs.title)}</b><div class="muted" style="font-size:14px">${p ? `Attempts: ${p.attempts} · Best: ${p.best ?? '–'}%` : 'Not tried yet'}</div></div>${p && p.best != null ? '<span class="badge good">SOLVED</span>' : ''}<button class="btn" data-case="${cs.id}">${p ? 'Again' : 'Start'}</button></div>`; }).join('')}</div>`;
+      return `<div class="item"><div class="t"><b>${esc(cs.title)}</b><div class="muted" style="font-size:14px">${p ? `Attempts: ${p.attempts} · Best: ${p.best ?? '–'}%` : 'Not tried yet'}</div></div>${p && p.best >= CASE_PASS ? '<span class="badge good">SOLVED</span>' : ''}<button class="btn" data-case="${cs.id}">${p ? 'Again' : 'Start'}</button></div>`; }).join('')}</div>`;
   app().querySelectorAll('[data-case]').forEach(b => b.onclick = () => startCase(b.dataset.case, 'practice'));
 }
 function startCase(id, mode) {
-  busy = { kind: 'case', id, mode, stage: 'test', tests: [], wrongFaults: [], wrongRepairs: [], startedAt: now() };
+  busy = { kind: 'case', id, mode, stage: 'test', tests: [], wrongFaults: [], wrongRepairs: [], startedAt: now(),
+    // New order each case, so the right button isn't always in the same place.
+    faults: shuffle(E.FAULTS), repairs: shuffle(E.REPAIRS) };
   if (mode === 'cert') logEvent('cert-case-start ' + id);
   drawCase();
 }
@@ -1711,10 +1728,10 @@ function drawCase() {
       <span class="muted" style="margin-left:10px;font-size:15px">${R.tests.length < 2 ? 'Run at least 2 tests first.' : 'Only diagnose when your tests prove it.'}</span></div>`;
   else if (R.stage === 'fault') action = `<div class="win"><span class="label">Diagnosis</span><h3>What is the fault?</h3>
       ${R.wrongFaults.length ? '<div class="callout bad">Your test results don\'t support that. Look at the evidence again, or go back and run another test.</div>' : ''}
-      ${E.FAULTS.map(f => `<button class="btn block ${R.wrongFaults.includes(f.id) ? 'wrong' : ''}" data-fault="${f.id}" ${R.wrongFaults.includes(f.id) ? 'disabled' : ''}>${esc(f.name)}</button>`).join('')}
+      ${R.faults.map(f => `<button class="btn block ${R.wrongFaults.includes(f.id) ? 'wrong' : ''}" data-fault="${f.id}" ${R.wrongFaults.includes(f.id) ? 'disabled' : ''}>${esc(f.name)}</button>`).join('')}
       <button class="btn" id="backTest" style="margin-top:8px">← Run more tests</button></div>`;
   else if (R.stage === 'repair') action = `<div class="win"><span class="label">Repair</span><h3>Fault: ${esc(nameOf(E.FAULTS, cs.fault))}. Which repair fixes it?</h3>
-      ${E.REPAIRS.map(r => `<button class="btn block ${R.wrongRepairs.includes(r.id) ? 'wrong' : ''}" data-repair="${r.id}" ${R.wrongRepairs.includes(r.id) ? 'disabled' : ''}>${esc(r.name)}</button>`).join('')}</div>`;
+      ${R.repairs.map(r => `<button class="btn block ${R.wrongRepairs.includes(r.id) ? 'wrong' : ''}" data-repair="${r.id}" ${R.wrongRepairs.includes(r.id) ? 'disabled' : ''}>${esc(r.name)}</button>`).join('')}</div>`;
   else if (R.stage === 'explain') action = `<div class="win"><span class="label">Verify</span><p>${esc(cs.verify)}</p>
       <label class="f" for="why">Work order notes: in 1–3 sentences, which test results proved the fault, and why did it cause the customer's problem?</label>
       <textarea id="why"></textarea><button class="btn primary" id="finish" style="margin-top:12px">Close the work order</button></div>`;
@@ -1751,14 +1768,24 @@ function finishCase(why) {
 function certHome() {
   const c = S.cert;
   if (c.status === 'done') return certSummary(false);
-  const ready = casesDone() >= CERT_NEEDS;
+  // To start: every Learn check passed, enough practice cases at CASE_PASS% or more, and the teacher's code.
+  // A certification already in progress just continues (it was unlocked when it started).
+  const learnOk = learnDone() >= LEARN.length, casesOk = casesDone() >= CERT_NEEDS, started = c.status === 'in_progress';
+  const ready = started || (learnOk && casesOk);
+  const need = (ok, text) => `<div class="item"><div class="t">${text}</div><span class="badge ${ok ? 'good' : 'new'}">${ok ? 'DONE' : 'NOT YET'}</span></div>`;
   app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">Certification</span><h2>Small engine diagnosis</h2>
     <p>${CERT_CASES} random cases. One attempt each, and the tests show results without the explanations. Wasted tests and wrong answers cost points, just like in practice. Your teacher marks this.</p>
+    ${started ? '' : `<span class="label">Before you can start</span>
+      ${need(learnOk, `Pass all ${LEARN.length} Learn checks (${learnDone()} of ${LEARN.length})`)}
+      ${need(casesOk, `Score ${CASE_PASS}% or more on ${CERT_NEEDS} practice cases (${Math.min(casesDone(), CERT_NEEDS)} of ${CERT_NEEDS})`)}`}
     <div class="callout warm">Once you start a case you must finish it. When you finish, show your teacher the <b>My results</b> screen.</div>
-    ${ready ? '' : `<div class="callout bad">Solve at least ${CERT_NEEDS} practice cases first (you have ${casesDone()}).</div>`}
-    <button class="btn primary" id="cgo" ${ready ? '' : 'disabled'}>${c.status === 'in_progress' ? 'Continue certification' : 'Start certification'}</button></div>`;
+    ${ready && !started ? `<label class="f" for="ccode">Certification code (your teacher gives it out on certification day)</label>
+      <input id="ccode" autocomplete="off" maxlength="30" style="max-width:280px"><p class="muted" id="cmsg" style="margin:6px 0 0"></p>` : ''}
+    <button class="btn primary" id="cgo" style="margin-top:12px" ${ready ? '' : 'disabled'}>${started ? 'Continue certification' : 'Start certification'}</button></div>`;
   $('#cgo').onclick = () => {
     if (c.status === 'none') {
+      const code = $('#ccode') ? $('#ccode').value : '';
+      if (PengSave.codeHash(code) !== CERT_CODE) { $('#cmsg').textContent = code.trim() ? 'That code is not right. Check with your teacher.' : 'Type the code your teacher gives you.'; return; }
       if (!confirm('Start certification now?')) return;
       Object.assign(c, { status: 'in_progress', startedAt: now(), cases: shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES), results: {} });
       logEvent('cert-start'); markDirty();
@@ -1805,7 +1832,8 @@ function fillAll() {
 function testStudent(done) { S = blank('Test Student', 'Test'); if (done) fillAll(); logEvent('test student'); dirty = false; busy = null; }
 function jump(t, fn) {
   $('#dbg').close();
-  if (!S) testStudent(true);
+  // Test-menu jumps never touch a real student's file: they always work on the Test Student, whose name shows on My results.
+  if (!S || S.student.name !== 'Test Student') testStudent(true);
   busy = null; tab = t; header(); fn(); window.scrollTo(0, 0);
 }
 function debugMenu() {
@@ -1826,7 +1854,8 @@ function debugMenu() {
     ['Measure', [['Start a measuring round', () => jump('measure', () => { measureStart(); $('#mgo').click(); })]]],
     ['Diagnose: practice case', E.CASES.map(cs => [cs.title, () => jump('diagnose', () => startCase(cs.id, 'practice'))])],
     ['Certification', [
-      ['Start screen (3 practice cases already solved)', () => jump('cert', () => { fillAll(); S.cert = { status: 'none', cases: [], results: {} }; certHome(); })],
+      ['Start screen, ready (asks for the code)', () => jump('cert', () => { fillAll(); S.cert = { status: 'none', cases: [], results: {} }; certHome(); })],
+      ['Start screen, nothing done yet (shows what is still needed)', () => { testStudent(false); jump('cert', certHome); }],
       ['First certification case', () => jump('cert', () => { fillAll(); Object.assign(S.cert, { status: 'in_progress', startedAt: now(), cases: shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES), results: {} }); certContinue(); })],
       ['Finished: score screen and the "see you next class" card', () => jump('cert', () => { const rec = fillAll();
         const cases = shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES);
