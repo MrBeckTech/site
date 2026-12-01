@@ -729,22 +729,23 @@ const MEAS = (() => {
     return Object.assign(roundSF(r, p.sf), { exact: r, calc: calcStr(r), from, to });
   }
   // Percent error = |theoretical − empirical| ÷ theoretical × 100%. Subtraction rule, then division rule; round only at the end.
-  function pctError(theo, emp) {
-    const t = parse(theo), e = parse(emp);
+  // opts.theoExact: the theoretical value is exact (a label or nominal size, like a 12 inch record), so it limits nothing.
+  function pctError(theo, emp, opts) {
+    const t = parse(theo), e = parse(emp), tx = !!(opts && opts.theoExact);
     const diff = absD(sub(t.value, e.value));
-    const place = Math.max(t.lsd, e.lsd);
+    const place = tx ? e.lsd : Math.max(t.lsd, e.lsd);
     const dr = roundAt(diff, place);
     if (isZero(dr)) return Object.assign(result(D(0n, 0), 0, 1), { diff, diffPlace: place, diffSF: 0, steps: [] });
     const diffSF = msd(dr) - place + 1;
-    const sf = Math.min(diffSF, t.sf);
+    const sf = tx ? diffSF : Math.min(diffSF, t.sf);
     const q = mul(div(diff, t.value), D(100n, 0));
     const res = roundSF(q, sf);
     return Object.assign(res, {
-      diff, diffShown: plainStr(dr), diffPlace: place, diffSF, theoSF: t.sf, exact: q, calc: calcStr(q),
+      diff, diffShown: plainStr(dr), diffCalc: calcStr(diff), diffPlace: place, diffSF, theoSF: tx ? Infinity : t.sf, theoExact: tx, exact: q, calc: calcStr(q),
       steps: [
-        `|${theo} − ${emp}| = ${plainStr(dr)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
-        `${plainStr(dr)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
-        `Fewest SF: ${plainStr(dr)} has ${diffSF}, ${theo} has ${t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
+        `|${theo} − ${emp}| = ${calcStr(diff)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
+        `${calcStr(diff)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
+        `Fewest SF: the difference has ${diffSF}, ${theo} has ${tx ? 'no limit (exact)' : t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
       ]
     });
   }
@@ -1240,6 +1241,8 @@ function checkSci(q, raw) {
     if (q.n) return { ok: false, msg: `Right size, but ${num(p.mant)} has ${sfWord(p.sf)}. Round the front number to ${sfWord(q.n)}${q.n === 2 ? ': one digit before the decimal, one after' : ''}.` };
     return { ok: false, msg: `Right size, but ${num(p.mant)} has ${sfWord(p.sf)}. ${num(grp(q.s))} has ${sfWord(q.k)}, and scientific notation keeps exactly those, so the front number needs ${plural(q.k, 'digit')}.` };
   }
+  // Rounding carried into a new place (9.97 × 10^-5 → 1.0 × 10^-4) but the exponent wasn't raised.
+  if (q.n && p.exp === want.exp - 1 && +p.mant === +want.mant) return { ok: false, msg: `Close! Rounding made the front number 10, and 10 × 10<sup>${num(String(p.exp))}</sup> = ${num(want.mant)} × 10<sup>${num(String(want.exp))}</sup>. The exponent goes up by 1.` };
   if (p.exp !== want.exp) {
     if (p.exp === -want.exp) return { ok: false, msg: `Check the sign of the exponent. ${want.exp > 0 ? 'A number 10 or bigger has a positive exponent.' : 'A number smaller than 1 has a negative exponent.'}` };
     return { ok: false, msg: 'Count the places again. The decimal point goes right after the first non-zero digit, and the exponent is how many places it moved.' };
@@ -1393,7 +1396,9 @@ const STEPS = {
     if (q.n) {
       const cv = cutView(MEAS.parse(coefAll).value, -(q.n - 1));
       s3 = `<p>Round the front number to ${sfWord(q.n)}: <span class="vt">${cv.html}</span> → ${roundLine(cv, q.n)}</p>`;
-      if (expOf(q.r.sci) !== e) s3 += `<p>Rounding up made the front number 10, so the decimal moves one more place: ${num(q.r.sci)}.</p>`;
+      if (expOf(q.r.sci) !== e) s3 += `<p><b>Watch out:</b> ${num(coefAll.includes('.') ? coefAll.replace(/\.?0+$/, '') : coefAll)} rounded up to <b>10</b>. The front number must be less than 10, so move the decimal one more place and the exponent goes up by 1:</p>
+        <p class="vt">10 × 10<sup>${num(String(e))}</sup> = ${num(q.r.sci)}</p>
+        <p>Check: ${num(q.r.sci)} = ${num(grp(q.r.plain))}, which is ${num(grp(q.s))} rounded. ✔</p>`;
     } else {
       const trailing = !P.includes('.') && /0$/.test(P);
       s3 = `<p>${num(grp(q.s))} has ${sfWord(q.k)}, so the front number keeps ${plural(q.k, 'digit')}.${trailing ? ` The zeros at the end of ${num(grp(q.s))} are ${T('placeholders', 'placeholder')} (no decimal point), so they are not written in the front number.` : ''}</p>`;

@@ -720,22 +720,23 @@ const MEAS = (() => {
     return Object.assign(roundSF(r, p.sf), { exact: r, calc: calcStr(r), from, to });
   }
   // Percent error = |theoretical − empirical| ÷ theoretical × 100%. Subtraction rule, then division rule; round only at the end.
-  function pctError(theo, emp) {
-    const t = parse(theo), e = parse(emp);
+  // opts.theoExact: the theoretical value is exact (a label or nominal size, like a 12 inch record), so it limits nothing.
+  function pctError(theo, emp, opts) {
+    const t = parse(theo), e = parse(emp), tx = !!(opts && opts.theoExact);
     const diff = absD(sub(t.value, e.value));
-    const place = Math.max(t.lsd, e.lsd);
+    const place = tx ? e.lsd : Math.max(t.lsd, e.lsd);
     const dr = roundAt(diff, place);
     if (isZero(dr)) return Object.assign(result(D(0n, 0), 0, 1), { diff, diffPlace: place, diffSF: 0, steps: [] });
     const diffSF = msd(dr) - place + 1;
-    const sf = Math.min(diffSF, t.sf);
+    const sf = tx ? diffSF : Math.min(diffSF, t.sf);
     const q = mul(div(diff, t.value), D(100n, 0));
     const res = roundSF(q, sf);
     return Object.assign(res, {
-      diff, diffShown: plainStr(dr), diffPlace: place, diffSF, theoSF: t.sf, exact: q, calc: calcStr(q),
+      diff, diffShown: plainStr(dr), diffCalc: calcStr(diff), diffPlace: place, diffSF, theoSF: tx ? Infinity : t.sf, theoExact: tx, exact: q, calc: calcStr(q),
       steps: [
-        `|${theo} − ${emp}| = ${plainStr(dr)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
-        `${plainStr(dr)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
-        `Fewest SF: ${plainStr(dr)} has ${diffSF}, ${theo} has ${t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
+        `|${theo} − ${emp}| = ${calcStr(diff)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
+        `${calcStr(diff)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
+        `Fewest SF: the difference has ${diffSF}, ${theo} has ${tx ? 'no limit (exact)' : t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
       ]
     });
   }

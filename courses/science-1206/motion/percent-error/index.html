@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Percent Error Practice | Science 1206</title>
+<meta name="tw-titlecard" content="MOTION · SIM 05|PERCENT|ERROR.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --warm:#ff9a4d;
+  --radius:6px; --focus:#5df2a4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1180px;margin:0 auto;padding:8px 12px 26px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.lead{flex-basis:100%;margin:2px 0 0;font-size:.95rem}
+.card{padding:12px 14px;margin:0 0 10px}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:0 0 6px;font-weight:400}
+.wtitle.mint{color:var(--mint)}
+[hidden]{display:none!important}
+sup{font-size:.62em;line-height:0}
+
+/* plain words */
+.plain p{margin:4px 0;max-width:72ch}
+.plain summary{cursor:pointer;list-style:none;font-family:'Press Start 2P','Courier New',monospace;font-size:10px;color:var(--sky);padding:2px 0}
+.plain summary::-webkit-details-marker{display:none}
+.plain summary::before{content:'▶ '}
+.plain[open] summary::before{content:'▼ '}
+.plain .go{margin-top:8px}
+
+/* buttons */
+.btn,.tab,.segbtn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:4px 9px;min-height:32px;font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tab{padding:7px 10px}
+.modes{display:flex;gap:6px;align-items:center;margin-left:auto}
+.modes .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.toprow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
+.toprow .tabs{margin:0}
+
+/* tap-to-define words */
+.term{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:help;
+  text-decoration:underline dotted var(--sky);text-underline-offset:3px;text-decoration-thickness:2px}
+#tip{position:absolute;z-index:50;max-width:300px;background:var(--panel);color:var(--ink);border:3px solid #000;
+  border-left:6px solid var(--sky);border-radius:4px;padding:7px 10px;font-size:.92rem;box-shadow:4px 4px 0 #000}
+
+/* question bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}
+.bar .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.pick{display:flex;flex-wrap:wrap;gap:4px}
+.pick button{min-width:28px;min-height:30px;padding:2px 5px;font:700 .9rem 'Atkinson Hyperlegible',system-ui,sans-serif;
+  background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94;cursor:pointer}
+.pick button.on{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.pick button.done::after{content:'✓';margin-left:2px;color:var(--mint)}
+.pick button.on.done::after{color:#0b5a32}
+.score{font:400 24px/1 'VT323','Courier New',monospace;color:var(--gold)}
+
+/* the question */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.qbox{background:var(--panel);border:3px solid #000;border-radius:4px;padding:10px 12px}
+.src{margin:0 0 2px;font-size:.8rem;color:var(--ink2)}
+.qtext{margin:0 0 6px;font-size:1.05rem}
+.big{font:400 44px/1.05 'VT323','Courier New',monospace;color:var(--gold);letter-spacing:.02em}
+.big sup{font-size:.55em}
+.big .arrow{color:var(--ink2);padding:0 6px}
+.one{border-bottom:3px solid var(--sky);padding:0 2px}
+.calc{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px;padding:3px 10px;background:#0e0820;border:2px solid var(--rim);border-radius:4px}
+.calc .k{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--ink2)}
+.calc .v{font:400 30px/1 'VT323','Courier New',monospace;color:var(--mint)}
+.calc .v sup{font-size:.55em}
+.ans{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.ans label{font-weight:700}
+.ans input{width:250px;height:42px;padding:0 10px;font:400 30px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;
+  border:2px solid var(--rim);border-radius:3px}
+.ans input:disabled{opacity:.7}
+.ans .albl{font-weight:700}
+.sbox{display:inline-flex;align-items:flex-start;gap:6px;padding-top:12px}
+.ans input.num{width:150px}
+.ans input.num.wide{width:210px}
+.ans input.exp{width:62px;height:34px;margin-top:-12px;font-size:24px;text-align:center}
+.ans input.unit{width:92px}
+.x10,.ulbl{font:400 30px/42px 'VT323','Courier New',monospace;color:var(--ink);white-space:nowrap}
+.ulbl{color:var(--gold)}
+@media(max-width:620px){.ans input.num{width:110px}.ans input.num.wide{width:170px}}
+.typehelp{margin:6px 0 0;font-size:.85rem;color:var(--ink2)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choices .btn{font:400 28px/1 'VT323','Courier New',monospace;min-width:110px}
+.choices .btn.picked{background:var(--mint);color:#1b1030}
+
+.say{background:var(--panel);border:3px solid #000;border-left:6px solid var(--sky);border-radius:4px;padding:8px 11px;margin:8px 0 0;font-size:.98rem}
+.say p{margin:3px 0}
+.say.good{border-left-color:var(--mint);background:#0f2219}
+.say.bad{border-left-color:var(--coral);background:#2a0f18}
+.say.warm{border-left-color:var(--warm);background:#24130f}
+.say.hint{border-left-color:var(--gold)}
+.say .tag{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;display:block;margin-bottom:3px;color:var(--gold)}
+.say.good .tag{color:var(--mint)} .say.bad .tag{color:var(--coral)} .say.warm .tag{color:var(--warm)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* worked steps */
+.steps{list-style:none;margin:0;padding:0}
+.steps ul{margin:4px 0;padding-left:1.2rem}
+.steps>li{background:var(--panel);border:3px solid #000;border-radius:4px;padding:7px 10px;margin:0 0 6px}
+.steps>li>.n{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--gold);display:block;margin-bottom:3px}
+.steps p{margin:3px 0}
+.vt{font:400 26px/1.1 'VT323','Courier New',monospace;color:var(--ink);white-space:nowrap}
+.vt sup{font-size:.55em}
+.cut{color:var(--coral);font-weight:700;padding:0 1px}
+.nexts{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.helpwait{color:var(--ink2);font-size:.95rem;background:var(--panel);border:3px dashed #3a2463;border-radius:4px;padding:10px}
+kbd{font:700 .85rem 'Atkinson Hyperlegible',system-ui,sans-serif;background:#3a2463;color:var(--ink);border:2px solid #000;border-radius:3px;padding:0 5px;white-space:nowrap}
+kbd.ee{background:var(--gold);color:#1b1030}
+
+/* percent error: clue words, stages, the formula */
+.clue{border-radius:3px;padding:0 2px}
+.reveal .clue.t{background:#123a2a;color:var(--mint);box-shadow:inset 0 -2px 0 var(--mint)}
+.reveal .clue.e{background:#10283a;color:var(--sky);box-shadow:inset 0 -2px 0 var(--sky)}
+.cluekey{margin:6px 0 0;font-size:.85rem;color:var(--ink2)}
+.cluekey .clue{font-weight:700}
+.stage{margin-top:10px;padding-top:8px;border-top:2px dashed #3a2463}
+.stage .qtext{margin:0 0 4px}
+.choices .btn.right{background:var(--mint);color:#1b1030}
+.stage .note{margin:6px 0 0;font-size:.92rem;color:var(--mint)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0;padding:8px 12px;background:#0e0820;border:2px solid var(--rim);
+  border-radius:4px;font:400 26px/1.1 'VT323','Courier New',monospace}
+.formula.small{font-size:22px;padding:6px 10px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap}
+.fr .tp{padding:0 4px 2px;border-bottom:2px solid var(--ink)}
+.fr .bt{padding:2px 4px 0}
+.vt.wrap{white-space:normal}
+.learn .watch{border-left:6px solid var(--warm)}
+
+/* learn cards */
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px}
+.learn .card{margin:0}
+.learn ol,.learn ul{margin:4px 0 0;padding-left:1.2rem}
+.learn li{margin:4px 0}
+.learn p{margin:4px 0}
+.learn .wide{grid-column:1/-1}
+.rules{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000;font-size:.95rem}
+.rules th{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;font-weight:400;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:2px solid #3a2463}
+.rules td{padding:5px 8px;border-bottom:1px solid #2a1850;vertical-align:top}
+.rules td.ex{font:400 22px/1.15 'VT323','Courier New',monospace;white-space:nowrap}
+.learn .ex{background:var(--panel);border:3px solid #000;border-radius:4px;padding:6px 8px;margin-top:8px}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:400 26px/1 'VT323','Courier New',monospace;margin:6px 0}
+.ladder b{font-weight:400;background:#2a1850;border:2px solid #000;border-radius:4px;padding:3px 8px}
+.ladder span{font-size:18px;color:var(--gold)}
+.foot{margin:12px 4px 0;font-size:.82rem}
+@media(max-width:620px){.big{font-size:34px}.ans input{width:190px}}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div id="app" class="app">
+  <header class="hd">
+    <h1>Percent Error Practice</h1>
+    <span class="pill">SCIENCE 1206 · UNIT 3</span>
+    <p class="lead">Find the theoretical and empirical values, subtract, divide by the theoretical value, and keep the right number of sig figs.</p>
+  </header>
+
+  <details class="card plain" id="plain" open>
+    <summary>IN PLAIN WORDS</summary>
+    <p>Percent error is your mistake as a percent of the true value. Subtract to find how far off you were, divide by the true (theoretical) value, then multiply by 100%.</p>
+    <p>The true value is the one we trust, so it always goes on the bottom. Percent error is never negative: it tells you how far off you were, not which way. 9.72 and 9.90 are both 0.9% away from 9.81.</p>
+    <button class="btn primary go" id="goBtn" type="button">Start practising ▶</button>
+  </details>
+
+  <div id="lab" hidden>
+    <div class="toprow">
+      <div class="tabs" role="tablist" aria-label="How to practise">
+        <button class="tab" role="tab" data-tab="steps" type="button">Step by step</button>
+        <button class="tab" role="tab" data-tab="full" type="button">Full answer</button>
+        <button class="tab" role="tab" data-tab="challenge" type="button">Challenge (10)</button>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Practice">
+      <div class="bar" id="bar"></div>
+      <div class="grid">
+        <div>
+          <div class="qbox" id="qbox"></div>
+          <div id="coach" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="wtitle mint" id="helpTitle">STEP BY STEP</div>
+          <div id="help"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="learn">
+    <section class="card wide">
+      <h2 class="wtitle">PERCENT ERROR</h2>
+      <p><b>Percent error:</b> how far an empirical (measured) value is from the theoretical (accepted) value, as a percentage of the theoretical value.</p>
+      <div class="formula" aria-label="percent error equals the absolute value of theoretical minus empirical, divided by theoretical, times 100 percent">
+        <span>% error =</span><span class="fr"><span class="tp">| theoretical − empirical |</span><span class="bt">theoretical</span></span><span>× 100%</span>
+      </div>
+      <ul>
+        <li><b>Theoretical</b> = the accepted, true value (from a reference book).</li>
+        <li><b>Empirical</b> = the experimental value you measured.</li>
+        <li><b>| |</b> = absolute value: make the difference positive.</li>
+      </ul>
+      <div class="say warm watch"><span class="tag">WATCH OUT</span><p>Divide by the THEORETICAL value, not the empirical (measured) value. The formula picture in the booklet has empirical on the bottom. Cross it out and write theoretical.</p></div>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">WHY DIVIDE BY THEORETICAL?</h2>
+      <p>Two students measure a 10.0 cm pencil (theoretical = 10.0 cm). Both are off by 2.0 cm:</p>
+      <table class="rules">
+        <thead><tr><th scope="col">STUDENT</th><th scope="col">MEASURED</th><th scope="col">÷ THEORETICAL ✓</th><th scope="col">÷ EMPIRICAL ✗</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>8.0 cm</td><td>2.0 ÷ 10.0 × 100 = 20%</td><td>2.0 ÷ 8.0 × 100 = 25%</td></tr>
+          <tr><td>B</td><td>12.0 cm</td><td>2.0 ÷ 10.0 × 100 = 20%</td><td>2.0 ÷ 12.0 × 100 = 17%</td></tr>
+        </tbody>
+      </table>
+      <p>Both students made the same size mistake, so they should get the same percent error. Only dividing by the theoretical value does that. Dividing by the measured value would give the student who guessed high a better score, which makes no sense.</p>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">SIG FIGS IN PERCENT ERROR</h2>
+      <p>Two rules, in this order. Round only at the end.</p>
+      <ol>
+        <li><b>Subtract first.</b> The difference keeps the place of the least precise value (fewest decimal places).</li>
+        <li><b>Then divide.</b> The answer gets the fewest sig figs of the difference and the theoretical value. 100 is exact, so it never limits.</li>
+      </ol>
+      <div class="ex"><p><b>Example 1:</b> 9.81 − 9.72 = 0.09. Two decimal places, but 0.09 has only 1 sig fig. 0.09 ÷ 9.81 × 100% = 0.917…% → <b>0.9%</b></p></div>
+      <div class="ex"><p><b>Example 2:</b> 80.0 − 75.0 = 5.0 (2 sig figs). 5.0 ÷ 80.0 × 100% = 6.25% → <b>6.3%</b></p></div>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">WHICH VALUE IS WHICH?</h2>
+      <p><b>Theoretical</b> clue words: accepted, actual, true, reference book, textbook, theoretical, supposed to, the label or case says.</p>
+      <p><b>Empirical</b> clue words: measures, finds, gets, obtains, times, reads. It is the value someone got in an experiment.</p>
+      <p><b>Calculator tip:</b> always do the subtraction before dividing. Use brackets: <kbd>(</kbd> 80.0 − 75.0 <kbd>)</kbd> ÷ 80.0 × 100. Without brackets, the calculator divides first and gives a wrong answer.</p>
+      <p><b>Exact values:</b> a label size (a 12″ record, a 2 hour movie) is exact, so it never limits sig figs. Only the measurement does.</p>
+    </section>
+  </div>
+  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Percent Error examples and Worksheet #6. Your progress is saved on this device only.</p>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<!--meas:start-->
+<script id="meas-core">
+/* MEAS: measurement maths for the Motion pages. Pure functions, no DOM.
+   Canonical copy: shared/meas-core.js. tools/inline-meas.mjs copies it into each page between
+   the meas start and end comment markers, and tools/test-meas.mjs tests it in Node.
+   (Never write the markers themselves in this file: the inliner would stop at them.)
+   All arithmetic is exact decimal (BigInt digits × a power of ten), never floats, so 0.0305 to 2 SF is 0.031.
+   Conventions: NL Science 1206 Appendix A (see docs/motion-part1-plan.md §2.1). */
+const MEAS = (() => {
+  'use strict';
+  const B = BigInt, TEN = 10n;
+  const pow10 = k => TEN ** B(k);
+  const absB = n => n < 0n ? -n : n;
+
+  /* ---------- exact decimals: { n: BigInt, e: int } means n × 10^e ---------- */
+  const D = (n, e) => ({ n: B(n), e });
+  const isZero = d => d.n === 0n;
+  const digitsOf = d => absB(d.n).toString();
+  // exponent of the most significant digit (0.0072 -> -3, 1500 -> 3)
+  const msd = d => isZero(d) ? -Infinity : digitsOf(d).length - 1 + d.e;
+  function align(a, b) { const e = Math.min(a.e, b.e); return [a.n * pow10(a.e - e), b.n * pow10(b.e - e), e]; }
+  const add = (a, b) => { const [x, y, e] = align(a, b); return D(x + y, e); };
+  const sub = (a, b) => { const [x, y, e] = align(a, b); return D(x - y, e); };
+  const mul = (a, b) => D(a.n * b.n, a.e + b.e);
+  const neg = a => D(-a.n, a.e);
+  const absD = a => D(absB(a.n), a.e);
+  const cmp = (a, b) => { const [x, y] = align(a, b); return x < y ? -1 : x > y ? 1 : 0; };
+  const eq = (a, b) => cmp(a, b) === 0;
+  // Division to 40 significant digits (truncated). .inexact marks a quotient that did not end.
+  function div(a, b) {
+    if (b.n === 0n) throw new Error('divide by zero');
+    const k = Math.max(0, 40 - (digitsOf(a).length - digitsOf(b).length));
+    const num = a.n * pow10(k), q = num / b.n;
+    const out = D(q, a.e - b.e - k);
+    out.inexact = num % b.n !== 0n;
+    return out;
+  }
+  // Round to the place 10^p, half away from zero ("5 or more, let it soar")
+  function roundAt(d, p) {
+    if (d.e >= p) return D(d.n * pow10(d.e - p), p);
+    const k = pow10(p - d.e), a = absB(d.n);
+    let q = a / k; if ((a % k) * 2n >= k) q += 1n;
+    return D(d.n < 0n ? -q : q, p);
+  }
+  // Strip trailing zeros from n (same value, shortest form)
+  function trim(d) { let { n, e } = d; if (n === 0n) return D(0n, 0); while (n % TEN === 0n) { n /= TEN; e++; } return D(n, e); }
+
+  // Plain decimal string of n × 10^e, showing digits down to 10^e
+  function plainStr(d) {
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    if (d.e >= 0) return sign + (d.n === 0n ? '0' : s + '0'.repeat(d.e));
+    const k = -d.e, pad = s.padStart(k + 1, '0');
+    return sign + pad.slice(0, pad.length - k) + '.' + pad.slice(pad.length - k);
+  }
+  // Scientific-notation string with every digit of n shown: "3.20 × 10^3"
+  function sciStr(d) {
+    if (isZero(d)) return plainStr(d);
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    return `${sign}${s[0]}${s.length > 1 ? '.' + s.slice(1) : ''} × 10^${msd(d)}`;
+  }
+  // Calculator display: up to 9 significant digits, "…" when digits were cut off
+  function calcStr(d) {
+    const t = trim(d);
+    if (isZero(t)) return '0';
+    const s = digitsOf(t);
+    if (s.length <= 9 && !d.inexact) return plainStr(t);
+    return plainStr(trim(D(t.n / pow10(s.length - 9), t.e + s.length - 9))) + '…';
+  }
+
+  /* ---------- reading what a student typed ---------- */
+  const SUPS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
+  const DIRS = {
+    e: ['EW', 1, 'E'], east: ['EW', 1, 'E'], w: ['EW', -1, 'W'], west: ['EW', -1, 'W'],
+    n: ['NS', 1, 'N'], north: ['NS', 1, 'N'], s: ['NS', -1, 'S'], south: ['NS', -1, 'S'],
+    right: ['LR', 1, 'right'], left: ['LR', -1, 'left'], up: ['UD', 1, 'up'], down: ['UD', -1, 'down'],
+    forward: ['FB', 1, 'forward'], forwards: ['FB', 1, 'forward'], backward: ['FB', -1, 'backward'], backwards: ['FB', -1, 'backward']
+  };
+  const UNITS = {
+    mm: 'mm', millimetre: 'mm', millimetres: 'mm', millimeter: 'mm', millimeters: 'mm',
+    cm: 'cm', centimetre: 'cm', centimetres: 'cm', centimeter: 'cm', centimeters: 'cm',
+    m: 'm', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
+    km: 'km', kilometre: 'km', kilometres: 'km', kilometer: 'km', kilometers: 'km',
+    s: 's', sec: 's', secs: 's', second: 's', seconds: 's',
+    min: 'min', mins: 'min', minute: 'min', minutes: 'min',
+    h: 'h', hr: 'h', hrs: 'h', hour: 'h', hours: 'h',
+    'm/s': 'm/s', 'km/h': 'km/h', 'km/hr': 'km/h', kph: 'km/h',
+    g: 'g', kg: 'kg', '%': '%', step: 'steps', steps: 'steps', lap: 'laps', laps: 'laps'
+  };
+  const normUnit = u => { const k = u.replace(/\s+/g, ''); return UNITS[k] || UNITS[k.toLowerCase()] || k; };
+
+  // The number part of a string: mantissa text, exponent, and what is left over
+  const NUM = /^([+-]?)\s*(\d{1,3}(?:[   ,]\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)(?:\s*(?:[x×X*]\s*10\s*(?:\^|\*\*)?\s*\(?\s*([+-]?\d+)\s*\)?|[eE]([+-]?\d+)))?/;
+
+  function parse(str) {
+    let s = String(str == null ? '' : str).trim()
+      .replace(/[−–—]/g, '-')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUPS[c]).join(''))
+      .replace(/\^\^/g, '^');
+    const out = { raw: String(str == null ? '' : str), ok: false };
+    // direction: anything in [ ] wins; otherwise a trailing direction word
+    let dir = null;
+    const br = s.match(/\[\s*([^\]]*?)\s*\]/);
+    if (br) {
+      const w = br[1].toLowerCase();
+      if (!DIRS[w]) { out.error = 'dir'; out.dirText = br[1]; return out; }
+      dir = DIRS[w]; s = (s.slice(0, br.index) + ' ' + s.slice(br.index + br[0].length)).trim();
+    }
+    const m = s.match(NUM);
+    if (!m) { out.error = 'nan'; return out; }
+    let rest = s.slice(m[0].length).trim();
+    if (!dir) {
+      const words = rest.split(/\s+/);
+      const last = words[words.length - 1] || '', lw = last.toLowerCase();
+      // single letters N/E/S/W only count as a direction after a unit ("5.0 m S"), so "4.0 s" stays seconds
+      if (DIRS[lw] && (lw.length > 1 || (words.length > 1 && /^[NESW]$/.test(last)))) { dir = DIRS[lw]; words.pop(); rest = words.join(' '); }
+    }
+    if (/\d/.test(rest.replace(/[²³]|\^\s*-?\d/g, ''))) { out.error = 'nan'; return out; }
+    const mant = m[2].replace(/[   ,]/g, '');
+    const exp = m[3] != null ? +m[3] : m[4] != null ? +m[4] : 0;
+    const sci = m[3] != null || m[4] != null;
+    const hasPoint = mant.includes('.');
+    const digs = mant.replace('.', '').replace(/^0+(?=\d)/, '') || '0';
+    const decimals = hasPoint ? mant.length - mant.indexOf('.') - 1 : 0;
+    const sign = m[1] === '-' ? -1 : 1;
+    const val = D(B(digs) * B(sign), exp - decimals);
+    return Object.assign(out, {
+      ok: true, sign, explicitSign: !!m[1], mant, exp, sci, hasPoint, decimals,
+      value: val, sf: sigFigs(mant), lsd: lsdOf(mant) + exp,
+      unit: rest ? normUnit(rest) : '', dir: dir ? { axis: dir[0], sgn: dir[1], label: dir[2] } : null
+    });
+  }
+  // Exact value of a numeric string (no units)
+  const val = x => typeof x === 'object' ? x : parse(x).value;
+
+  /* ---------- counting sig figs (rule numbers from the slides: 1, 2A, 2B, 2C) ---------- */
+  function breakdown(input) {
+    const p = typeof input === 'string' ? parse(input) : input;
+    const mant = p.mant, hasPoint = mant.includes('.');
+    const chars = [...mant];
+    const isD = c => /\d/.test(c);
+    const firstNZ = chars.findIndex(c => /[1-9]/.test(c));
+    let lastNZ = -1; chars.forEach((c, i) => { if (/[1-9]/.test(c)) lastNZ = i; });
+    return chars.map((c, i) => {
+      if (!isD(c)) return { ch: c, counts: null, rule: '', why: 'decimal point' };
+      if (c !== '0') return { ch: c, counts: true, rule: '1', why: 'Non-zero digits always count.' };
+      if (firstNZ < 0) return hasPoint
+        ? { ch: c, counts: false, rule: '2B', why: 'A zero with no non-zero digit before it is a placeholder.' }
+        : { ch: c, counts: true, rule: '', why: 'The number zero.' };
+      if (i < firstNZ) return { ch: c, counts: false, rule: '2B', why: 'Leading zero: in front of the first non-zero digit, so it is only a placeholder.' };
+      if (i < lastNZ) return { ch: c, counts: true, rule: '2A', why: 'Middle zero: between non-zero digits, so it counts.' };
+      return hasPoint
+        ? { ch: c, counts: true, rule: '2C', why: 'Trailing zero with a decimal point, so it counts.' }
+        : { ch: c, counts: false, rule: '2C', why: 'Trailing zero with no decimal point, so it does not count.' };
+    });
+  }
+  // Count SF from the mantissa string (rule 2). "1500" -> 2, "1500." -> 4, "0.0072" -> 2.
+  function sigFigs(str) {
+    const p = /^[\d.]+$/.test(str) ? { mant: str } : parse(str);
+    if (!p.mant) return NaN;
+    const n = breakdown(p).filter(x => x.counts).length;
+    return n;
+  }
+  // Exponent of the last significant digit of a mantissa string (before any × 10^)
+  function lsdOf(mant) {
+    if (mant.includes('.')) return -(mant.length - mant.indexOf('.') - 1);
+    if (/^0+$/.test(mant)) return 0;
+    return mant.length - mant.replace(/0+$/, '').length;
+  }
+
+  /* ---------- rounding and formatting ---------- */
+  // A rounded result: shows the plain form when it shows the right number of SF, else scientific notation
+  function result(d, p, sf) {
+    const r = roundAt(d, p);
+    const plain = plainStr(r), sci = sciStr(r);
+    const sfShown = isZero(r) ? 0 : sigFigs(plain.replace('-', ''));
+    const best = isZero(r) || sfShown === sf ? plain : sci;
+    return { value: r, place: p, sf, plain, sci, best, plainOK: best === plain };
+  }
+  // Round to n sig figs. 3468 -> "3500"; 99.96 to 3 SF -> "1.00 × 10^2"; 0.0305 to 2 SF -> "0.031"
+  function roundSF(x, n) {
+    const d = val(x);
+    if (isZero(d)) return result(d, 0, 1);
+    let p = msd(d) - n + 1;
+    let r = roundAt(d, p);
+    if (msd(r) > msd(d)) p++; // 9.96 -> 10.0: the rounded number gained a digit
+    return result(d, p, n);
+  }
+  // Round to the place 10^p (p = -2 means hundredths)
+  function roundPlace(x, p) {
+    const d = val(x), r = roundAt(d, p);
+    return result(d, p, isZero(r) ? 0 : msd(r) - p + 1);
+  }
+
+  const PLACE = { 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths',
+    '-4': 'ten-thousandths', '-5': 'hundred-thousandths', '-6': 'millionths' };
+  const placeName = p => PLACE[p] || `10^${p} place`;
+
+  /* ---------- the two calculation rules ---------- */
+  // terms: [{ v: '25.5' }, { op: '+', v: '34.270' }, ...] or a string "25.5 + 34.270"
+  function terms(x, ops) {
+    if (Array.isArray(x)) return x.map((t, i) => typeof t === 'string' ? { op: i ? ops[0] : null, v: t } : t);
+    const s = String(x).replace(/[−–]/g, '-').replace(/[()]/g, ' ');
+    const out = []; const re = new RegExp(`\\s*([${ops.join('').replace('-', '\\-')}])?\\s*(-?[\\d.]+(?:\\s*×\\s*10\\^-?\\d+)?)`, 'g');
+    let m; while ((m = re.exec(s))) {
+      if (!m[2]) break;
+      // a minus in front of the first number is its sign, not an operation
+      out.push(out.length ? { op: m[1] || ops[0], v: m[2] } : { op: null, v: (m[1] === '-' ? '-' : '') + m[2] });
+    }
+    return out;
+  }
+  // Adding and subtracting: round to the least precise place (fewest decimal places)
+  function addSub(x) {
+    const ts = terms(x, ['+', '-']).map(t => Object.assign({}, t, { p: parse(t.v) }));
+    let sum = D(0n, 0);
+    ts.forEach((t, i) => { sum = i && t.op === '-' ? sub(sum, t.p.value) : add(sum, t.p.value); });
+    const place = Math.max(...ts.map(t => t.p.lsd));
+    const least = ts.findIndex(t => t.p.lsd === place);
+    return Object.assign(roundPlace(sum, place), {
+      exact: sum, calc: calcStr(sum), placeName: placeName(place), least,
+      terms: ts.map(t => ({ op: t.op, v: t.v, place: t.p.lsd, decimals: Math.max(0, -t.p.lsd), placeName: placeName(t.p.lsd) }))
+    });
+  }
+  // Multiplying and dividing: round to the fewest SF. Terms marked exact (counted numbers, 3.6, 1000 ...) don't count.
+  function mulDiv(x, exactFlags) {
+    const ts = terms(x, ['×', '÷', '*', '/', 'x']).map((t, i) => Object.assign({}, t, { p: parse(t.v), exact: t.exact || !!(exactFlags && exactFlags[i]) }));
+    let r = D(1n, 0), inexact = false;
+    ts.forEach((t, i) => {
+      if (i && /[÷/]/.test(t.op)) { r = div(r, t.p.value); inexact = inexact || r.inexact; r = trim(r); r.inexact = inexact; }
+      else { r = mul(r, t.p.value); r.inexact = inexact; }
+    });
+    const counted = ts.filter(t => !t.exact);
+    const sf = counted.length ? Math.min(...counted.map(t => t.p.sf)) : Infinity;
+    // every number exact: nothing limits the answer, so keep it as it is
+    const res = sf === Infinity ? result(trim(r), trim(r).e, digitsOf(trim(r)).length) : roundSF(r, sf);
+    return Object.assign(res, {
+      exact: r, calc: calcStr(r), least: ts.findIndex(t => !t.exact && t.p.sf === sf),
+      terms: ts.map(t => ({ op: t.op, v: t.v, sf: t.p.sf, exact: t.exact }))
+    });
+  }
+
+  /* ---------- scientific notation and units ---------- */
+  function toSci(x, n) { const r = roundSF(x, n); return Object.assign(r, { best: r.sci }); }
+  function fromSci(x) { const p = parse(x); return { plain: plainStr(p.value), sf: p.sf, value: p.value }; }
+  // Exact conversion factors to base units, as fractions [num, den]
+  const FACT = { mm: [1n, 1000n], cm: [1n, 100n], m: [1n, 1n], km: [1000n, 1n], s: [1n, 1n], min: [60n, 1n], h: [3600n, 1n],
+    'm/s': [1n, 1n], 'km/h': [1000n, 3600n] };
+  const KIND = { mm: 'L', cm: 'L', m: 'L', km: 'L', s: 'T', min: 'T', h: 'T', 'm/s': 'V', 'km/h': 'V' };
+  function convert(x, from, to) {
+    const p = parse(x);
+    if (!FACT[from] || !FACT[to] || KIND[from] !== KIND[to]) throw new Error(`can't convert ${from} to ${to}`);
+    const [a, b] = FACT[from], [c, d] = FACT[to];
+    const r = div(mul(p.value, D(a * d, 0)), D(b * c, 0));
+    return Object.assign(roundSF(r, p.sf), { exact: r, calc: calcStr(r), from, to });
+  }
+  // Percent error = |theoretical − empirical| ÷ theoretical × 100%. Subtraction rule, then division rule; round only at the end.
+  // opts.theoExact: the theoretical value is exact (a label or nominal size, like a 12 inch record), so it limits nothing.
+  function pctError(theo, emp, opts) {
+    const t = parse(theo), e = parse(emp), tx = !!(opts && opts.theoExact);
+    const diff = absD(sub(t.value, e.value));
+    const place = tx ? e.lsd : Math.max(t.lsd, e.lsd);
+    const dr = roundAt(diff, place);
+    if (isZero(dr)) return Object.assign(result(D(0n, 0), 0, 1), { diff, diffPlace: place, diffSF: 0, steps: [] });
+    const diffSF = msd(dr) - place + 1;
+    const sf = tx ? diffSF : Math.min(diffSF, t.sf);
+    const q = mul(div(diff, t.value), D(100n, 0));
+    const res = roundSF(q, sf);
+    return Object.assign(res, {
+      diff, diffShown: plainStr(dr), diffCalc: calcStr(diff), diffPlace: place, diffSF, theoSF: tx ? Infinity : t.sf, theoExact: tx, exact: q, calc: calcStr(q),
+      steps: [
+        `|${theo} − ${emp}| = ${calcStr(diff)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
+        `${calcStr(diff)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
+        `Fewest SF: the difference has ${diffSF}, ${theo} has ${tx ? 'no limit (exact)' : t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
+      ]
+    });
+  }
+
+  /* ---------- grading: the shared feedback ladder ---------- */
+  // expected: { answer: '330', exact?: '332.5', rule: 'addsub' | 'muldiv' | 'sf' (default), unit?: 'm',
+  //             vector?: true, scalar?: true }   For a vector, answer carries its direction: '8 m [W]' or '-8'.
+  function grade(student, expected) {
+    const s = parse(student);
+    const want = parse(expected.answer);
+    if (!s.ok) return { level: 'nan', ok: false, msg: s.error === 'dir' ? `"${s.dirText}" isn't a direction. Use [N], [S], [E], [W], left, right, up or down.` : `Type a number, like ${expected.example || '97.8 m'}.` };
+    if (expected.unit && s.unit !== expected.unit) {
+      return { level: 'unit', ok: false, hint: true, msg: s.unit
+        ? `Check the unit. This answer is in ${expected.unit}, not ${s.unit}.`
+        : `Add the unit (${expected.unit}). Every final answer needs one.` };
+    }
+    if (!expected.unit && s.unit && s.unit !== '%') return { level: 'unit', ok: false, hint: true, msg: `This answer has no unit. Leave "${s.unit}" off.` };
+    const mag = absD(s.value), wantMag = absD(want.value);
+    const precise = expected.rule === 'addsub' ? 'place' : 'sf';
+    const sameP = precise === 'place' ? s.lsd === want.lsd : s.sf === want.sf;
+    if (!eq(mag, wantMag)) {
+      // Right value, wrong rounding? (unrounded calculator value, or rounded to the wrong precision)
+      const ex = expected.exact != null ? absD(val(String(expected.exact))) : null;
+      if (ex && (eq(mag, ex) || eq(roundAt(ex, s.lsd), mag))) return sfMsg(s, want, expected, eq(mag, ex));
+      return { level: 'value', ok: false, msg: 'Not yet. Check your working one step at a time.' };
+    }
+    if (!sameP) return sfMsg(s, want, expected, false);
+    if (expected.scalar && s.dir) return { level: 'scalar', ok: false, msg: 'That is a scalar. Leave the direction off.' };
+    if (expected.vector) {
+      const wantSigned = want.dir ? want.sign * want.dir.sgn : want.sign;
+      if (!s.dir && !(want.dir == null && s.explicitSign)) return { level: 'nodir', ok: false, msg: "That's a speed or a distance. Velocity and displacement need a direction." };
+      if (s.dir && want.dir && s.dir.axis !== want.dir.axis) return { level: 'dir', ok: false, msg: `Use the same kind of direction as the question (${want.dir.label}).` };
+      const got = s.sign * (s.dir ? s.dir.sgn : 1);
+      if (!isZero(want.value) && got !== wantSigned) return { level: 'dir', ok: false, msg: 'Check the sign. A negative answer means the negative direction ([W], [S], left or down).' };
+    }
+    return { level: 'correct', ok: true, msg: '✓ Correct.' };
+  }
+  function sfMsg(s, want, expected, unrounded) {
+    if (expected.rule === 'addsub') {
+      const d = n => n <= 0 ? `${-n} decimal place${n === -1 ? '' : 's'}` : `the ${placeName(n)} place`;
+      return { level: 'sf', ok: false, msg: unrounded
+        ? `That's the calculator answer. Adding or subtracting: round to the least precise measurement (${d(want.lsd)}).`
+        : `Right idea, wrong rounding. Adding or subtracting: round to the least precise measurement, which is ${d(want.lsd)}. Yours shows ${d(s.lsd)}.` };
+    }
+    if (!s.sci && !s.hasPoint && s.sf < want.sf && eq(absD(s.value), absD(want.value))) {
+      // 45 → 45.0 can be shown with a decimal point; 900 → 9.0 × 10^2 needs scientific notation
+      const plainFix = !want.sci && want.hasPoint;
+      const fix = plainFix ? want.mant : sciStr(roundAt(want.value, want.lsd));
+      return { level: 'sf', ok: false, msg: `${s.mant} has only ${s.sf} sig fig${s.sf === 1 ? '' : 's'}. Write ${fix}${expected.unit ? ' ' + expected.unit : ''} to show ${want.sf}.`, sciNeeded: !plainFix };
+    }
+    const why = expected.rule === 'muldiv' ? 'Multiplying or dividing: the answer gets the fewest sig figs of the measurements.' : 'Count the sig figs again.';
+    return { level: 'sf', ok: false, msg: unrounded
+      ? `That's the calculator answer. ${why} That means ${want.sf} SF.`
+      : `Right idea, wrong rounding. ${why} The answer needs ${want.sf} SF; yours has ${s.sf}.` };
+  }
+
+  return { parse, sigFigs, breakdown, lsdOf, roundSF, roundPlace, addSub, mulDiv, toSci, fromSci, convert, pctError, grade,
+    placeName, plainStr, sciStr, calcStr, msd, D, add, sub, mul, div, roundAt, eq, trim };
+})();
+if (typeof module !== 'undefined') module.exports = MEAS;
+</script>
+<!--meas:end-->
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// A number string for the screen: minus signs, and "× 10^3" with a real superscript
+const num = s => esc(s).replace(/-/g, '−').replace(/×\s*10\^(−?\d+)/g, '× 10<sup>$1</sup>');
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const sfWord = n => plural(n, 'sig fig');
+const pn = p => MEAS.placeName(p);
+const DEBUG = /[?&]debug\b/.test(location.search);
+
+/* Progress: this device only */
+const KEY = 'percent-error:v1';
+let store = { seen: false, solved: {}, best: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* tap-to-define words */
+const DEF = {
+  theo: 'Theoretical value: the accepted, true value, usually from a reference book. It goes on the bottom of the percent error formula.',
+  emp: 'Empirical value: the experimental value, the one somebody measured.',
+  abs: 'Absolute value, written | |: ignore the sign, so the difference is always positive. |9.72 − 9.81| = 0.09.',
+  exact: 'An exact number has unlimited sig figs, so it never limits your answer: 100 in × 100%, counted numbers, and label sizes like a 12″ record.',
+  sf: 'Significant figures: the digits in a measurement that are known with certainty, plus one final estimated (uncertain) digit.'
+};
+const T = (word, key) => `<button type="button" class="term" data-def="${key}">${word}</button>`;
+const tip = $('#tip');
+let tipFor = null;
+function showTip(el) {
+  tipFor = el; tip.textContent = DEF[el.dataset.def]; tip.hidden = false;
+  const r = el.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 316)) + 'px';
+  tip.style.top = (window.scrollY + r.bottom + 6) + 'px';
+}
+const hideTip = () => { tip.hidden = true; tipFor = null; };
+document.addEventListener('click', e => {
+  const t = e.target.closest('.term[data-def]');
+  if (t) { tipFor === t ? hideTip() : showTip(t); } else if (!e.target.closest('#tip')) hideTip();
+});
+document.addEventListener('focusin', e => { const t = e.target.closest('.term[data-def]'); if (t) showTip(t); });
+document.addEventListener('focusout', e => { if (e.target.closest('.term[data-def]')) hideTip(); });
+document.addEventListener('mouseover', e => { const t = e.target.closest('.term[data-def]'); if (t && tipFor !== t) showTip(t); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+
+/* ---------- questions ---------- */
+// In q.text, {T:words} marks the clue for the theoretical value and {E:words} the clue for the empirical value.
+const withU = (v, u) => v + (u === '″' ? '' : ' ') + u;
+function mk(o) {
+  const q = Object.assign({ src: '', note: '' }, o);
+  q.r = MEAS.pctError(q.theo, q.emp, { theoExact: !!q.theoExact });
+  q.tShow = q.tShow || withU(q.theo, q.unit);
+  q.eShow = q.eShow || withU(q.emp, q.unit);
+  q.tClue = (/\{T:([^}]*)\}/.exec(q.text) || [])[1] || '';
+  q.eClue = (/\{E:([^}]*)\}/.exec(q.text) || [])[1] || '';
+  q.id = `p:${q.theo}:${q.emp}:${q.unit}`;
+  return q;
+}
+// Guided set: the slide examples and Worksheet #6, in booklet order, then two extras
+const BANK = [
+  mk({ src: 'Slide example 1', theo: '9.81', emp: '9.72', unit: 'm/s²',
+    text: 'A student {E:measures} the acceleration due to gravity and finds it to be 9.72 m/s². If the {T:accepted value} is 9.81 m/s², what is the percent error?' }),
+  mk({ src: 'Slide example 2', theo: '80.0', emp: '75.0', unit: '°C',
+    text: 'Joshua uses his thermometer and {E:finds} the boiling point of ethyl alcohol to be 75.0 °C. In a {T:reference book}, the actual boiling point of ethyl alcohol is 80.0 °C. What is his percent error?' }),
+  mk({ src: 'Slide: why divide by theoretical? (student A)', theo: '10.0', emp: '8.0', unit: 'cm', slideNote: true,
+    text: 'A pencil is {T:really} 10.0 cm long. Student A {E:measures} it as 8.0 cm. What is the percent error?' }),
+  mk({ src: 'Slide: why divide by theoretical? (student B)', theo: '10.0', emp: '12.0', unit: 'cm', slideNote: true,
+    text: 'Student B {E:measures} the same pencil as 12.0 cm. Its {T:true length} is 10.0 cm. What is the percent error?' }),
+  mk({ src: 'Worksheet #6 · 1', theo: '18.750', emp: '19.5', unit: '°C',
+    text: 'Jim {E:measures} the temperature as 19.5 °C. The {T:true temperature} is actually 18.750 °C.' }),
+  mk({ src: 'Worksheet #6 · 2', theo: '9.81', emp: '11', unit: 'm/s²',
+    text: 'Aaron {E:measures} the acceleration due to gravity to be 11 m/s². The {T:theoretical value} is 9.81 m/s².' }),
+  mk({ src: 'Worksheet #6 · 3', theo: '650.0', emp: '625', unit: 'mL',
+    text: 'Faith follows a recipe which is {T:supposed to produce} 650.0 mL of smoothie. She makes the recipe but {E:obtains} only 625 mL.' }),
+  mk({ src: 'Worksheet #6 · 4', theo: '12', emp: '11.75', unit: '″', theoExact: true,
+    note: '12″ is the size the record is sold as (a label size), so it is exact. It does not limit sig figs: only the measurement 11.75″ does.',
+    text: 'Emma has an old school vinyl {T:12″ record}. She {E:measures} it and finds it actually to be 11.75″.' }),
+  mk({ src: 'Worksheet #6 · 5', theo: '120', emp: '115', unit: 'min', theoExact: true, tShow: '2 h = 120 min',
+    note: 'Change 2 hours to minutes so both values have the same unit: 2 h × 60 = 120 min. The case\'s 2 hours is a label value, so 120 min is exact and does not limit sig figs.',
+    text: 'Amelia\'s {T:DVD case says} the movie is 2 hours long. She watches it and {E:times} it to be only 115 minutes.' }),
+  mk({ src: 'Extra', theo: '343', emp: '352', unit: 'm/s',
+    text: 'A class {E:measures} the speed of sound with an echo and gets 352 m/s. The {T:accepted} speed of sound in air at 20 °C is 343 m/s. What is the percent error?' }),
+  mk({ src: 'Extra', theo: '2.0', emp: '2.13', unit: 's',
+    text: 'Kyle {E:times} one swing of a pendulum at 2.13 s. The {T:textbook value} for this pendulum is 2.0 s. What is his percent error?' })
+];
+
+/* Random questions: a setting, a theoretical value, and a measurement a few percent off */
+const CTX = [
+  { theo: ['9.81'], unit: 'm/s²', dp: [1, 2], text: (t, e) => `A student {E:measures} the acceleration due to gravity as ${e}. The {T:accepted value} is ${t}.` },
+  { theo: ['343'], unit: 'm/s', dp: [0, 1], text: (t, e) => `The {T:accepted} speed of sound in air at 20 °C is ${t}. A class {E:measures} it with an echo and gets ${e}.` },
+  { theo: ['100.0'], unit: '°C', dp: [1], text: (t, e) => `Maya's thermometer {E:reads} ${e} in boiling water. Pure water {T:should} boil at ${t} at sea level.` },
+  { theo: ['2.70'], unit: 'g/cm³', dp: [1, 2], text: (t, e) => `Liam {E:finds} the density of an aluminium block to be ${e}. The {T:textbook value} for aluminium is ${t}.` },
+  { theo: ['1.00'], unit: 'g/mL', dp: [2], text: (t, e) => `The {T:accepted} density of water is ${t}. Your group {E:measures} it as ${e}.` },
+  { theo: ['100.0'], unit: 'm', dp: [1, 2], text: (t, e) => `A running track is {T:officially} ${t} long. Owen {E:measures} it with a trundle wheel and gets ${e}.` },
+  { theo: ['250.0', '500.0', '750.0'], unit: 'mL', dp: [0, 1], text: (t, e) => `A recipe is {T:supposed to make} ${t} of juice. Ava makes it and {E:ends up with} ${e}.` },
+  { theo: ['1.50', '2.00', '1.20'], unit: 's', dp: [2], text: (t, e) => `Noah {E:times} one swing of a pendulum at ${e}. The {T:theoretical} time for one swing is ${t}.` },
+  { theo: ['500.0'], unit: 'g', dp: [0, 1], text: (t, e) => `Mia puts a {T:standard mass} of ${t} on a kitchen scale. The scale {E:reads} ${e}.` },
+  { theo: ['8.96'], unit: 'g/cm³', dp: [1, 2], text: (t, e) => `Zoe {E:calculates} the density of a copper pipe as ${e}. In a {T:reference book}, the density of copper is ${t}.` }
+];
+function gen() {
+  for (;;) {
+    const c = pick(CTX), theo = pick(c.theo), dp = pick(c.dp), tv = +theo;
+    const off = (Math.random() < 0.85 ? ri(5, 120) : ri(121, 250)) / 1000 * (Math.random() < 0.5 ? -1 : 1);
+    const emp = (tv * (1 + off)).toFixed(dp);
+    if (+emp <= 0 || +emp === tv) continue;
+    const q = mk({ theo, emp, unit: c.unit, text: c.text(withU(theo, c.unit), withU(emp, c.unit)) });
+    if (!q.r.diffSF || BANK.some(b => b.id === q.id)) continue;
+    return q;
+  }
+}
+
+/* ---------- words used in feedback and steps ---------- */
+const lsdOf = s => MEAS.parse(s).lsd;
+const diffExact = q => MEAS.trim(q.r.diff);
+const diffRounded = q => MEAS.parse(q.r.diffShown).value;
+// What the subtraction rule does to this difference
+function diffNote(q) {
+  const r = q.r, same = MEAS.eq(diffExact(q), diffRounded(q));
+  const why = q.theoExact
+    ? `${q.theo} is exact, so the measurement ${q.emp} sets the place: the ${pn(r.diffPlace)} place.`
+    : `${q.theo} goes to the ${pn(lsdOf(q.theo))} place and ${q.emp} to the ${pn(lsdOf(q.emp))} place, so the difference keeps the ${pn(r.diffPlace)} place.`;
+  return same
+    ? `Subtraction rule: ${why} ${num(r.diffShown)} has ${sfWord(r.diffSF)}.`
+    : `Subtraction rule: ${why} The calculator says ${num(r.diffCalc)}, but it is only certain to the ${pn(r.diffPlace)} place (${num(r.diffShown)}), so it counts as ${sfWord(r.diffSF)}. Keep all of ${num(r.diffCalc)} in your calculator and round only at the end.`;
+}
+// Why the answer has the sig figs it has
+function sfWhy(q) {
+  const r = q.r;
+  return `The difference has ${sfWord(r.diffSF)}, ${q.theoExact ? `${q.theo} is ${T('exact', 'exact')}` : `${q.theo} has ${sfWord(r.theoSF)}`}, and 100 is ${T('exact', 'exact')}, so the answer has ${sfWord(r.sf)}.`;
+}
+
+/* ---------- state ---------- */
+const S = { tab: 'steps', idx: { steps: 0, full: 0 }, rand: null, q: null, stage: 0, tries: 0, help: 0, solved: false, fb: null, ch: null, input: {} };
+const qNow = () => S.tab === 'challenge' ? (S.ch && S.ch.started && !S.ch.done ? S.ch.list[S.ch.i] : null) : (S.rand || BANK[S.idx[S.tab]]);
+const doneKey = q => `${S.tab}:${q.id}`;
+
+function setTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  S.ch = { started: false }; S.rand = null; loadQ();
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+function loadQ() {
+  S.q = qNow(); S.stage = S.tab === 'steps' ? 0 : 2; S.tries = 0; S.help = 0; S.solved = false; S.fb = null; S.input = { d: '', c: '', e: '' };
+  render();
+}
+
+/* ---------- rendering ---------- */
+function render() { renderBar(); renderQ(); renderCoach(); renderHelp(); }
+function renderBar() {
+  const bar = $('#bar');
+  if (S.tab === 'challenge') {
+    const ch = S.ch;
+    bar.innerHTML = ch.started && !ch.done
+      ? `<span class="lbl">CHALLENGE</span><span>Question ${ch.i + 1} of 10</span><span class="score">SCORE ${ch.score}</span>`
+      : `<span class="lbl">CHALLENGE</span><span>Percent error</span>`;
+    return;
+  }
+  const at = S.idx[S.tab];
+  bar.innerHTML = `<span class="lbl">BOOKLET PRACTICE</span><div class="pick" role="group" aria-label="Choose a question">${BANK.map((q, i) => {
+    const done = store.solved[`${S.tab}:${q.id}`], on = !S.rand && i === at;
+    return `<button type="button" data-i="${i}" title="${esc(q.src)}" class="${on ? 'on' : ''} ${done ? 'done' : ''}"
+      aria-label="Question ${i + 1}${done ? ', solved' : ''}" aria-pressed="${on}">${i + 1}</button>`;
+  }).join('')}</div>
+    <button class="btn small" type="button" id="randBtn">${S.rand ? 'Another new one 🎲' : 'New question 🎲'}</button>`;
+  bar.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => { S.rand = null; S.idx[S.tab] = +b.dataset.i; loadQ(); }));
+  $('#randBtn').addEventListener('click', () => { S.rand = gen(); loadQ(); focusInput(); });
+}
+// The clue words light up once the student has picked the theoretical value (or the answer is out)
+const revealed = () => S.stage > 0 && (S.tab === 'steps' || S.solved) || S.solved;
+const qText = q => esc(q.text).replace(/\{([TE]):([^}]*)\}/g, (m, k, w) => `<span class="clue ${k === 'T' ? 't' : 'e'}">${w}</span>`);
+function questionHTML(q) {
+  const src = q.src ? `<p class="src">${esc(q.src)}</p>` : '';
+  const key = revealed() ? `<p class="cluekey">Clue words: <span class="clue t">theoretical</span> · <span class="clue e">empirical</span></p>` : '';
+  return `${src}<p class="qtext">${qText(q)}</p>${key}`;
+}
+function inputBox(id, f, cls, aria) {
+  return `<input id="${id}" data-f="${f}" class="${cls}" autocomplete="off" spellcheck="false" inputmode="decimal" value="${esc(S.input[f] || '')}" aria-label="${aria}">`;
+}
+function renderQ() {
+  const box = $('#qbox'), q = S.q;
+  if (!q) {
+    box.innerHTML = S.tab === 'challenge' ? challengeIntro() : '';
+    const b = box.querySelector('#chGo'); if (b) b.addEventListener('click', startChallenge);
+    return;
+  }
+  box.classList.toggle('reveal', revealed());
+  let h = questionHTML(q);
+  if (S.tab === 'steps') {
+    // 1. which value is theoretical?
+    const opts = [{ k: 'T', show: q.tShow, at: q.text.indexOf('{T:') }, { k: 'E', show: q.eShow, at: q.text.indexOf('{E:') }].sort((a, b) => a.at - b.at);
+    h += `<div class="stage"><p class="qtext"><b>1.</b> Which is the ${T('theoretical', 'theo')} (accepted) value?</p>
+      <div class="choices" role="group" aria-label="Pick the theoretical value">${opts.map(o =>
+        `<button class="btn ${S.stage > 0 && o.k === 'T' ? 'right' : ''}" type="button" data-pick="${o.k}" ${S.stage > 0 || S.solved ? 'disabled' : ''}>${num(o.show)}</button>`).join('')}</div>
+      ${S.stage > 0 && q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</div>`;
+    // 2. the difference
+    if (S.stage >= 1) {
+      const dis = S.stage > 1 || S.solved ? 'disabled' : '';
+      h += `<div class="stage"><p class="qtext"><b>2.</b> Subtract first: ${T('|', 'abs')} theoretical − empirical ${T('|', 'abs')} =</p>
+        <div class="ans"><span class="sbox">${inputBox('ansD', 'd', 'num wide', 'The difference').replace('>', ` ${dis}>`)}<span class="ulbl">${esc(q.unit)}</span></span>
+        ${dis ? '' : '<button class="btn primary" type="button" id="checkD">Check ✓</button>'}</div>
+        ${S.stage > 1 ? `<p class="note">${diffNote(q)}</p>` : '<p class="typehelp">Type the difference (always positive).</p>'}</div>`;
+    }
+  }
+  // 3. the percent error
+  if (S.stage >= 2) {
+    const dis = S.solved ? 'disabled' : '';
+    const lbl = S.tab === 'steps' ? `<p class="qtext"><b>3.</b> Divide by the theoretical value and × 100%. Round only at the end.</p>` : '';
+    h += `<div class="${S.tab === 'steps' ? 'stage' : ''}">${lbl}<div class="ans"><span class="albl">% error =</span><span class="sbox">
+      ${inputBox('ans', 'c', 'num', 'Percent error, front number').replace('>', ` ${dis}>`)}<span class="x10">× 10</span>${inputBox('ansE', 'e', 'exp', 'Exponent, leave empty for an ordinary number').replace('>', ` ${dis}>`)}<span class="ulbl">%</span></span>
+      ${dis ? '' : '<button class="btn primary" type="button" id="check">Check ✓</button>'}</div>
+      <p class="typehelp">Type the number only (the % is already there). Leave the small raised box empty unless you need scientific notation.</p></div>`;
+  }
+  box.innerHTML = h;
+  box.querySelectorAll('.ans input').forEach(inp => {
+    inp.addEventListener('input', () => { S.input[inp.dataset.f] = inp.value; });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.dataset.f === 'd' ? doDiff() : doCheck(); } });
+  });
+  box.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => doPick(b.dataset.pick)));
+  const c = $('#check'); if (c) c.addEventListener('click', doCheck);
+  const d = $('#checkD'); if (d) d.addEventListener('click', doDiff);
+}
+const focusInput = () => { const i = document.querySelector('#qbox input:not(:disabled), #qbox [data-pick]:not(:disabled)'); if (i) i.focus(); };
+
+/* ---------- step 1: pick the theoretical value ---------- */
+function doPick(k) {
+  const q = S.q; if (!q || S.solved || S.stage > 0) return;
+  if (k === 'T') {
+    S.stage = 1;
+    S.fb = { kind: 'good', tag: 'STEP 1 ✓', msg: `${esc(q.tShow)} is the theoretical value: the clue is "${esc(q.tClue)}". ${esc(q.eShow)} is the empirical value: somebody ${esc(q.eClue)} it.` };
+    render(); const i = $('#ansD'); if (i) i.focus();
+    return;
+  }
+  S.help = Math.max(S.help, 1);
+  S.fb = { kind: 'bad', msg: `${esc(q.eShow)} is what somebody got in the experiment (the clue is "${esc(q.eClue)}"), so it is the empirical value. Look for the accepted, true or expected value: "${esc(q.tClue)}".` };
+  render();
+}
+
+/* ---------- step 2: the difference ---------- */
+function checkDiff(q, raw) {
+  const p = MEAS.parse(raw);
+  if (!p.ok) return { hint: true, msg: 'Type a number, like 0.09.' };
+  if (p.sign < 0) return { hint: true, msg: `The bars ${T('| |', 'abs')} mean absolute value: the difference is always positive. Drop the minus sign.` };
+  if (MEAS.eq(p.value, diffExact(q)) || MEAS.eq(p.value, diffRounded(q))) return { ok: true, msg: `|${num(q.theo)} − ${num(q.emp)}| = ${num(q.r.diffCalc)}. ${diffNote(q)}` };
+  const t = MEAS.parse(q.theo).value, e = MEAS.parse(q.emp).value;
+  if (MEAS.eq(p.value, MEAS.add(t, e))) return { ok: false, msg: 'You added the two values. Subtract them: theoretical − empirical.' };
+  if (MEAS.eq(p.value, MEAS.roundAt(diffExact(q), p.lsd))) return { ok: false, msg: `Close, but check the rounding. ${diffNote(q)}` };
+  return { ok: false, msg: `Not yet. Line them up and subtract: ${num(q.theo)} − ${num(q.emp)}.` };
+}
+function doDiff() {
+  const q = S.q; if (!q || S.solved || S.stage !== 1) return;
+  const raw = (S.input.d || '').trim();
+  if (!raw) { S.fb = { kind: 'hint', msg: 'Type the difference first.' }; renderCoach(); return; }
+  const res = checkDiff(q, raw);
+  if (res.hint) { S.fb = { kind: 'hint', msg: res.msg }; renderCoach(); return; }
+  if (res.ok) { S.stage = 2; S.fb = { kind: 'good', tag: 'STEP 2 ✓', msg: res.msg }; render(); const i = $('#ans'); if (i) i.focus(); return; }
+  S.help = Math.max(S.help, 3);
+  S.fb = { kind: 'bad', msg: res.msg };
+  render();
+}
+
+/* ---------- step 3: the percent error ---------- */
+// The answers that common mistakes give, so the feedback can name the mistake
+function trapOf(q, p) {
+  const t = MEAS.parse(q.theo).value, e = MEAS.parse(q.emp).value, d = q.r.diff, H = MEAS.D(100n, 0);
+  const near = x => MEAS.eq(MEAS.roundAt(MEAS.trim(x), p.lsd), MEAS.trim(p.value));
+  if (near(MEAS.div(MEAS.mul(d, H), e))) return `You divided by the empirical value (${num(q.emp)}). Always divide by the theoretical value (${num(q.theo)}): it is the true value, so it goes on the bottom.`;
+  if (near(MEAS.div(d, t))) return 'That is the answer as a decimal. Multiply by 100% to make it a percent.';
+  if (near(MEAS.div(MEAS.mul(e, H), t))) return `That is the empirical value as a percent of the theoretical value. Subtract first: |${num(q.theo)} − ${num(q.emp)}|, then divide.`;
+  const noBrackets = MEAS.sub(t, MEAS.div(MEAS.mul(e, H), t));
+  if (near(noBrackets) || near(MEAS.D(-noBrackets.n, noBrackets.e))) return `Your calculator divided before it subtracted. Use brackets: (${num(q.theo)} − ${num(q.emp)}) ÷ ${num(q.theo)} × 100.`;
+  const dr = diffRounded(q);
+  if (!MEAS.eq(dr, diffExact(q))) {
+    if (near(MEAS.div(MEAS.mul(dr, H), t))) return `You rounded the difference to ${num(q.r.diffShown)} before dividing. Keep every digit (${num(q.r.diffCalc)}) in your calculator and round only at the end.`;
+  }
+  return '';
+}
+function checkPct(q, raw) {
+  const r = q.r, p = MEAS.parse(raw);
+  if (!p.ok) return { level: 'nan', hint: true, msg: 'Type a number, like 6.3.' };
+  if (p.sign < 0) return { hint: true, msg: `Percent error is never negative. The bars ${T('| |', 'abs')} make the difference positive, so drop the minus sign.` };
+  const g = MEAS.grade(raw, { answer: r.best, exact: MEAS.plainStr(MEAS.trim(r.exact)), unit: '%', example: '6.3', rule: 'muldiv' });
+  const slide = q.slideNote && r.best !== r.plain ? ` (The slides write it as ${num(r.plain)}%.)` : '';
+  if (g.ok) return { ok: true, msg: `${num(r.best)}%. ${sfWhy(q)}${slide}` };
+  if (g.level === 'unit' || g.level === 'nan') return Object.assign(g, { hint: true });
+  if (g.level === 'sf') {
+    // 20% for 2.0 × 10¹ %: the slides write it this way, so it is accepted
+    if (!p.sci && !p.hasPoint && MEAS.eq(MEAS.trim(p.value), MEAS.trim(r.value)) && r.best !== r.plain)
+      return { ok: true, msg: `${num(r.plain)}% is how the slides write it. Strictly, ${num(r.plain)} shows only ${sfWord(p.sf)}; ${num(r.sci)} % shows all ${r.sf}. ${sfWhy(q)}` };
+    const calc = MEAS.eq(MEAS.trim(p.value), MEAS.trim(r.exact));
+    return { ok: false, msg: `${calc ? "That's the calculator answer. " : 'Right value, wrong rounding. '}${sfWhy(q)} Yours has ${sfWord(p.sf)}.` };
+  }
+  // A long calculator readout copied with its last digits cut off (0.917431192 for 0.91743119266…)
+  const gap = MEAS.sub(MEAS.trim(r.exact), MEAS.trim(p.value));
+  if (p.sf > r.sf && gap.n >= 0n && MEAS.msd(gap) < p.lsd) return { ok: false, msg: `That's the calculator answer. ${sfWhy(q)} Yours has ${sfWord(p.sf)}.` };
+  const trap = trapOf(q, p);
+  if (trap) return { ok: false, msg: trap };
+  return { ok: false, msg: 'Not yet. Subtract first, then divide by the theoretical value, then multiply by 100%.' };
+}
+function boxedAnswer() {
+  const c = (S.input.c || '').trim().replace(/%\s*$/, ''), e = (S.input.e || '').trim().replace(/\s+/g, '');
+  if (!c) return '';
+  return c + (e ? ` x 10^${e}` : '') + ' %';
+}
+function doCheck() {
+  const q = S.q; if (!q || S.solved || S.stage < 2) return;
+  const raw = boxedAnswer();
+  if (!raw) { S.fb = { kind: 'hint', msg: 'Type your answer first.' }; renderCoach(); return; }
+  finish(checkPct(q, raw));
+}
+function finish(res) {
+  const q = S.q;
+  if (res.hint) { S.fb = { kind: 'hint', msg: res.msg }; renderCoach(); return; } // not counted as a try
+  S.tries++;
+  if (res.ok) {
+    S.solved = true;
+    if (S.tab === 'challenge') { const pts = Math.max(0, 4 - S.tries); S.ch.score += pts; res.pts = pts; }
+    else if (!S.rand) { store.solved[doneKey(q)] = true; save(); }
+    S.help = 99;
+  } else {
+    if (S.tab !== 'challenge') S.help = Math.max(S.help, Math.min(S.tries + 2, nSteps() - 1));
+    if (S.tab === 'challenge' && S.tries >= 3) { S.solved = true; S.help = 99; res.out = true; }
+  }
+  if (S.solved) showWorking();
+  S.fb = Object.assign({ kind: res.ok ? 'good' : 'bad' }, res);
+  render();
+  const n = $('#next') || $('#ans'); if (n && !n.disabled) n.focus();
+}
+// When the answer is shown, fill in the earlier steps so the question box shows them too
+function showWorking() {
+  if (S.tab === 'steps' && S.stage < 2) { S.stage = 2; S.input.d = S.q.r.diffCalc; }
+}
+
+/* ---------- challenge ---------- */
+function challengeIntro() {
+  const ch = S.ch;
+  if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / 30</span></p>
+    <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
+  return `<div class="say"><span class="tag">CHALLENGE · PERCENT ERROR</span><p>10 new word problems. No step-by-step help this time.</p>
+    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+    <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div>
+    <div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
+}
+function startChallenge() {
+  const list = [], seen = new Set();
+  while (list.length < 10) { const q = gen(); if (!seen.has(q.id)) { seen.add(q.id); list.push(q); } }
+  S.ch = { started: true, list, i: 0, score: 0, done: false };
+  loadQ(); focusInput();
+}
+function nextChallenge() {
+  if (S.ch.i >= 9) {
+    S.ch.done = true;
+    if (S.ch.score > (store.best || 0)) { store.best = S.ch.score; save(); }
+  } else S.ch.i++;
+  loadQ(); focusInput();
+}
+
+/* ---------- coach (feedback under the question) ---------- */
+function renderCoach() {
+  const box = $('#coach'), q = S.q, fb = S.fb;
+  if (!q) { box.innerHTML = ''; return; }
+  let h = '';
+  if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
+  else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
+  else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
+      ${fb.out ? `<p>The answer is <b>${num(q.r.best)}%</b>. See the steps.</p>` : ''}
+      ${!fb.out && S.tab !== 'challenge' ? '<p>A step is open on the right.</p>' : ''}</div>`;
+  const acts = [];
+  if (S.solved) {
+    if (S.tab === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
+    else if (S.rand) acts.push(`<button class="btn primary" type="button" id="next">Another new one 🎲</button>`);
+    else if (S.idx[S.tab] < BANK.length - 1) acts.push(`<button class="btn primary" type="button" id="next">Next question ▶</button>`);
+    else acts.push(`<button class="btn primary" type="button" id="next">New question 🎲</button>`);
+  } else if (S.tab !== 'challenge') {
+    acts.push(`<button class="btn" type="button" id="hintBtn" ${S.help >= nSteps() ? 'disabled' : ''}>${S.help >= nSteps() - 1 ? 'Show the answer' : 'Show the next step'}</button>`);
+  } else acts.push(`<button class="btn small" type="button" id="skip">Skip (0 points)</button>`);
+  box.innerHTML = h + (acts.length ? `<div class="acts">${acts.join('')}</div>` : '');
+  const on = (id, fn) => { const b = box.querySelector('#' + id); if (b) b.addEventListener('click', fn); };
+  on('next', () => {
+    if (S.tab === 'challenge') return nextChallenge();
+    if (S.rand || S.idx[S.tab] >= BANK.length - 1) S.rand = gen();
+    else S.idx[S.tab]++;
+    loadQ(); focusInput();
+  });
+  on('hintBtn', () => {
+    S.help++;
+    if (S.help >= nSteps()) { S.solved = true; showWorking(); S.fb = { kind: 'bad', out: true, msg: 'Here is the full working.' }; }
+    render();
+  });
+  on('skip', () => nextChallenge());
+}
+
+/* ---------- step-by-step help ---------- */
+const nSteps = () => 4;
+// "0.91|74…": a value with a bar after the place being kept
+function cutView(exact, place) {
+  let s = MEAS.plainStr(MEAS.trim(exact)).replace('-', '');
+  const idx = () => { const dot = s.includes('.') ? s.indexOf('.') : s.length; return place >= 0 ? dot - 1 - place : dot - place; };
+  if (idx() >= s.length) { if (!s.includes('.') && place < 0) s += '.'; while (idx() >= s.length) s += '0'; }
+  const i = idx(), tail = s.slice(i + 1), pre = tail[0] === '.' ? '.' : '';
+  let t = tail.slice(pre.length);
+  if (t.length > 5) t = t.slice(0, 4) + '…';
+  return { html: `${esc(s.slice(0, i + 1))}<span class="cut">|</span>${pre}${t ? `<span class="nexts">${esc(t[0])}</span>${esc(t.slice(1))}` : ''}`, next: +(t[0] || 0), empty: !/[1-9]/.test(tail) };
+}
+const roundLine = (cv, n) => cv.empty
+  ? `nothing after sig fig #${n} to round`
+  : `next digit ${cv.next} → ${cv.next >= 5 ? '5 or more → round up' : '4 or less → leave it'}`;
+function STEPS(q) {
+  const r = q.r, cv = cutView(r.exact, r.place);
+  return [
+    `<p><b>Identify.</b> ${T('Theoretical', 'theo')} (accepted) = <span class="vt">${num(q.tShow)}</span> (clue: "${esc(q.tClue)}")</p>
+     <p>${T('Empirical', 'emp')} (measured) = <span class="vt">${num(q.eShow)}</span> (clue: "${esc(q.eClue)}")</p>${q.note ? `<p>${esc(q.note)}</p>` : ''}`,
+    `<p><b>Formula.</b></p><div class="formula small"><span>% error =</span><span class="fr"><span class="tp">| theoretical − empirical |</span><span class="bt">theoretical</span></span><span>× 100%</span></div>`,
+    `<p><b>Substitute, then subtract first.</b></p>
+     <p class="vt wrap">= |${num(q.theo)} − ${num(q.emp)}| ÷ ${num(q.theo)} × 100%</p>
+     <p class="vt wrap">= ${num(r.diffCalc)} ÷ ${num(q.theo)} × 100%</p><p>${diffNote(q)}</p>`,
+    `<p><b>Calculate.</b> <span class="vt">= ${num(r.calc)}%</span></p>
+     <p>${sfWhy(q)}</p>
+     <p><span class="vt">${cv.html}</span> → ${roundLine(cv, r.sf)} → <span class="vt">${num(r.best)}%</span></p>
+     ${r.best !== r.plain ? `<p>${num(r.plain)} would show only ${sfWord(MEAS.sigFigs(r.plain))}, so write it in scientific notation.${q.slideNote ? ` The slides write it as ${num(r.plain)}%.` : ''}</p>` : ''}`
+  ];
+}
+function renderHelp() {
+  const box = $('#help'), q = S.q;
+  if (!q) { box.innerHTML = ''; return; }
+  const steps = STEPS(q);
+  const shown = S.tab === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
+  if (!shown) {
+    box.innerHTML = S.tab === 'challenge'
+      ? `<div class="helpwait">Work it out on paper. The steps show up after you get it right, or after 3 tries.</div>`
+      : `<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>`;
+    return;
+  }
+  box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;
+}
+
+/* ---------- start ---------- */
+function startLab() { $('#lab').hidden = false; $('#plain').open = false; store.seen = true; save(); }
+$('#goBtn').addEventListener('click', () => { startLab(); const t = document.querySelector('.tab[aria-selected=true]'); if (t) t.focus(); });
+if (store.seen) startLab();
+setTab('steps');
+if (DEBUG) window.__pe = { BANK, gen, checkPct, checkDiff, STEPS, S, setTab, loadQ };
+})();
+</script>
+</body></html>
