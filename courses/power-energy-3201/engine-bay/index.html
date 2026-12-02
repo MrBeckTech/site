@@ -137,6 +137,13 @@ body { margin: 0; background-color: var(--eb-night); color: var(--eb-ink); font-
 .endcard .in.d2{animation-delay:.25s} .endcard .in.d3{animation-delay:.5s} .endcard .in.d4{animation-delay:.8s}
 @keyframes pop{from{opacity:0;transform:translateX(-40px) scaleX(.72)}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.endcard .stripes,.endcard .in{animation:none}}
+/* Learn diagrams (learn-figs.js) */
+.lfig-wrap { background: var(--eb-panel); border: 3px solid #000; border-radius: 6px; padding: 10px; margin: 6px 0 14px; }
+.lfig { display: block; width: 100%; max-width: 680px; max-height: 300px; margin: 0 auto; font-family: inherit; }
+.lf-spin, .lf-spin2 { transform-box: view-box; animation: lfspin 8s linear infinite; }
+.lf-spin2 { animation-duration: 4s; animation-direction: reverse; } /* meshing gears turn opposite ways */
+@keyframes lfspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lf-spin, .lf-spin2 { animation: none; } }
 </style>
 <!--twilight:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -757,7 +764,7 @@ window.LEARN = [
   {
     id: 'overview', title: 'How an engine works', outcomes: '4.1, 4.2, 4.3',
     pages: [
-      { h: 'Four strokes, two turns',
+      { h: 'Four strokes, two turns', fig: 'fourStroke',
         body: ['A four-stroke engine makes power by burning a small amount of fuel and air above a piston. The burning gas pushes the piston down, and the crankshaft turns that push into spinning.',
           'One full cycle takes four strokes of the piston (one stroke = the piston moving all the way up or all the way down):',
           ['<b>Intake:</b> the piston moves down and the intake valve is open. Fuel and air are pulled into the cylinder.',
@@ -765,7 +772,7 @@ window.LEARN = [
            '<b>Power:</b> the spark plug fires, the mixture burns, and the hot, expanding gas pushes the piston down hard. This is the only stroke that makes power.',
            '<b>Exhaust:</b> the exhaust valve opens and the piston moves up, pushing the burned gas out.'],
           'Four strokes take two full turns of the crankshaft. The flywheel\'s spinning weight carries the engine through the three strokes that don\'t make power.'] },
-      { h: 'The six systems',
+      { h: 'The six systems', fig: 'sixSystems',
         body: ['Every part of the engine belongs to a system with one job. When an engine fails, a mechanic first works out which system has the problem.',
           ['<b>Ignition:</b> makes the spark at the right moment.',
            '<b>Fuel:</b> mixes fuel with air in the right amount.',
@@ -774,7 +781,7 @@ window.LEARN = [
            '<b>Lubrication / cooling:</b> keeps oil between moving parts and carries heat away.',
            '<b>Mechanical:</b> the moving parts that turn the push on the piston into rotation (piston, connecting rod, crankshaft, bearings, flywheel).'],
           'An engine needs three things to run: <b>spark</b>, <b>fuel and air</b>, and <b>compression</b>, all at the right time. If one is missing, it won\'t run.'] },
-      { h: 'Troubleshooting is a method',
+      { h: 'Troubleshooting is a method', fig: 'method',
         body: ['Troubleshooting means finding the cause of a problem by testing, not guessing. Mechanics follow the same steps every time:',
           ['<b>1. Get the complaint:</b> what does the customer say it does, and when did it start?',
            '<b>2. Check it yourself:</b> does it crank? Start? Run badly?',
@@ -795,24 +802,24 @@ window.LEARN = [
   {
     id: 'ignition', title: 'Ignition system', outcomes: '5.2, 5.3, 5.4',
     pages: [
-      { h: 'What the ignition system does',
+      { h: 'What the ignition system does', fig: 'magneto',
         body: ['The ignition system makes a spark across the spark plug gap at the exact moment the piston nears the top of the compression stroke.',
           'Small engines make their own electricity using a <b>magneto</b>: magnets in the flywheel spin past a coil (the armature) mounted beside it. A moving magnet near a wire coil makes electricity flow in it. This is called induction.'] },
-      { h: 'How a coil makes a high voltage',
+      { h: 'How a coil makes a high voltage', fig: 'coil',
         body: ['The coil has two windings around an iron core:',
           ['The <b>primary winding</b> has a few hundred turns of thick wire. The passing magnet makes current flow in it.',
            'The <b>secondary winding</b> has thousands of turns of very thin wire, wrapped around the primary.'],
           'At the right moment the primary current is suddenly switched off. The magnetic field collapses all at once, and that fast change induces a very high voltage in the secondary: over 10,000 volts. That is enough to jump the plug gap as a spark.'] },
-      { h: 'Three types of ignition',
+      { h: 'Three types of ignition', fig: 'ignTypes',
         body: ['They differ in <b>what switches the primary current off</b>:',
           ['<b>Breaker points:</b> a mechanical switch opened by a cam on the crankshaft, with a condenser to stop the points arcing. Found on older engines. The points wear and need adjusting.',
            '<b>Solid-state transistor (TCI):</b> a transistor in the coil switches the current electronically. No moving parts and nothing to adjust. Most modern small engines use this.',
            '<b>Capacitor discharge (CDI):</b> the magneto charges a capacitor, which then dumps its charge into the coil all at once. Common on two-strokes and dirt bikes.']] },
-      { h: 'Air gap, stop switch and timing',
+      { h: 'Air gap, stop switch and timing', fig: 'airGap',
         body: ['<b>Air gap:</b> the small space between the coil and the flywheel magnets. Too wide and the magnet can\'t induce enough current, giving a weak or no spark. It is set with a feeler gauge or a gauge card.',
           '<b>Stop (kill) switch:</b> stops the engine by connecting the primary winding to ground, so no spark can form. If that wire touches metal with the switch ON, the engine has no spark.',
           '<b>Timing:</b> the flywheel key locks the flywheel to the crankshaft, so the magnet passes the coil at the right moment. If the key shears, the timing is wrong.'] },
-      { h: 'Spark plug and tools',
+      { h: 'Spark plug and tools', fig: 'plug',
         body: ['A spark plug has a centre electrode, a side (ground) electrode, and a ceramic insulator. The <b>gap</b> is the space between the two electrodes, and it must match spec.',
           ['<b>Spark tester:</b> shows whether the coil makes a strong spark, without the risk of holding a plug lead.',
            '<b>Feeler gauge:</b> a set of thin steel blades, each marked with its thickness. It measures the plug gap and sets the coil air gap. The right blade slides in with a slight drag.',
@@ -831,28 +838,28 @@ window.LEARN = [
   {
     id: 'fuel', title: 'Fuel system', outcomes: '6.2, 6.3, 6.4, 6.5, 6.6',
     pages: [
-      { h: 'Getting fuel to the carburetor',
+      { h: 'Getting fuel to the carburetor', fig: 'feed',
         body: ['There are three common ways to supply fuel:',
           ['<b>Gravity feed:</b> the tank sits above the carburetor, so fuel simply flows down. This is what your lab engines use, with a fuel shut-off valve.',
            '<b>Suction (vacuum) feed:</b> the tank is below the carburetor, and air rushing through the carburetor lifts fuel up a pickup tube.',
            '<b>Pump feed:</b> a small diaphragm pump, driven by pressure pulses from the crankcase, pushes fuel to the carburetor. Used when the tank must sit low or far away.']] },
-      { h: 'How a carburetor works',
+      { h: 'How a carburetor works', fig: 'carb',
         body: ['A carburetor mixes fuel into the air going into the engine. It works on the <b>venturi principle</b>: when air is forced through a narrow section, it speeds up and its pressure drops.',
           'A fuel nozzle sits at the narrowest point. Normal air pressure in the float bowl pushes fuel up through the nozzle into that low-pressure airstream, where it breaks into a fine mist.',
           ['The <b>main jet</b> is a precisely sized hole that meters how much fuel can flow.',
            'The <b>throttle</b> is a valve that controls how much air (and so how much power) gets in.',
            'The <b>choke</b> blocks most of the air for cold starting. Less air with the same fuel makes a richer mixture that lights easily in a cold engine.']] },
-      { h: 'Three types of carburetor',
+      { h: 'Three types of carburetor', fig: 'carbTypes',
         body: [['<b>Float-type:</b> a float in a bowl rises with the fuel level and pushes a needle closed when the bowl is full, like a toilet tank. This keeps the level steady. It is the most common type, and it is on your lab engines.',
            '<b>Suction-type:</b> no float bowl. It sits on top of the tank and draws fuel straight up. It is simple and cheap, and found on old small Briggs engines.',
            '<b>Diaphragm-type:</b> a flexible rubber diaphragm controls fuel flow instead of a float, so it works at any angle, even upside down. Used on chainsaws, trimmers and blowers.'] ] },
-      { h: 'Air cleaners',
+      { h: 'Air cleaners', fig: 'airClean',
         body: ['The air cleaner stops dirt getting into the engine. Dirt acts like sandpaper on the piston, rings and cylinder.',
           ['<b>Paper (dry) element:</b> pleated paper that traps fine dust. It is replaced, never washed or oiled.',
            '<b>Foam element:</b> polyurethane foam, lightly oiled so dust sticks to it. It can be washed, re-oiled and reused. The 212 cc lab engines use a foam element on its own.',
            '<b>Dual-element:</b> a foam pre-cleaner wrapped over a paper element. The foam catches large dirt, so the paper lasts longer.'],
           'A clogged filter means not enough air, which makes the mixture rich: black smoke and low power.'] },
-      { h: 'Governors',
+      { h: 'Governors', fig: 'governor',
         body: ['A governor keeps engine speed steady as the load changes. For example, it opens the throttle when a log splitter starts pushing.',
           ['<b>Mechanical (centrifugal) governor:</b> small flyweights inside the crankcase spin with the engine and fly outward as speed rises. Through a linkage they close the throttle against a spring. Your lab engines use this.',
            '<b>Pneumatic (air-vane) governor:</b> a vane sits in the air blown by the flywheel fan. Faster engine, more air, and the vane closes the throttle against a spring.'],
@@ -869,9 +876,9 @@ window.LEARN = [
   {
     id: 'valvetrain', title: 'Valve train and timing', outcomes: '7.2, 7.3, 7.6',
     pages: [
-      { h: 'What the valve train does',
+      { h: 'What the valve train does', fig: 'valves',
         body: ['Each cylinder has two valves: an <b>intake</b> valve that lets the fuel-air mixture in, and an <b>exhaust</b> valve that lets burned gas out. The valve train opens each valve at exactly the right moment in the four-stroke cycle and lets it close tightly the rest of the time.'] },
-      { h: 'From crankshaft to valve',
+      { h: 'From crankshaft to valve', fig: 'ohv',
         body: ['On an overhead-valve (OHV) engine like yours, the motion goes:',
           ['<b>Crankshaft gear</b> turns the <b>camshaft gear</b>.',
            'Each egg-shaped <b>cam lobe</b> lifts a <b>lifter</b> (tappet) as it turns.',
@@ -879,11 +886,11 @@ window.LEARN = [
            'The pushrod tips a <b>rocker arm</b>, which pushes the <b>valve</b> open.',
            'A <b>valve spring</b> snaps the valve shut when the cam lobe rolls past.'],
           'On older <b>L-head (flathead)</b> engines, the valves sit in the block beside the cylinder and the lifters push them directly: no pushrods or rockers.'] },
-      { h: 'Why the cam turns at half speed',
+      { h: 'Why the cam turns at half speed', fig: 'halfSpeed',
         body: ['Each valve opens once per four-stroke cycle, and a cycle takes two crankshaft turns. So the camshaft must turn once for every two crankshaft turns.',
           'That is why the cam gear has twice as many teeth as the crank gear: a 2:1 ratio.',
           'The gears have <b>timing marks</b> that must line up during assembly. If the cam is off by even one tooth, the valves open at the wrong time and the engine runs badly or not at all.'] },
-      { h: 'Valve clearance',
+      { h: 'Valve clearance', fig: 'lash',
         body: ['<b>Valve clearance</b> (lash) is the small gap between the rocker arm and the top of the valve stem when the valve is closed.',
           'It is needed because metal expands when hot. With no gap, the hot valve stem would grow and hold the valve slightly open.',
           ['<b>Too tight:</b> the valve doesn\'t fully close, so compression leaks out, it is hard to start, and the valve can burn.',
@@ -901,20 +908,20 @@ window.LEARN = [
   {
     id: 'compression', title: 'Compression system', outcomes: '8.2, 8.4, 8.5',
     pages: [
-      { h: 'Why compression matters',
+      { h: 'Why compression matters', fig: 'ratio',
         body: ['Squeezing the fuel-air mixture into a small space before it burns makes it burn faster and push much harder. A poorly sealed cylinder lets the mixture leak away, so power drops, starting gets hard, and fuel is wasted.',
           'The <b>compression ratio</b> compares the cylinder\'s volume with the piston at the bottom to its volume with the piston at the top. Small engines are around 8:1 to 9:1. The Pro-Point manual gives 9.0:1, meaning the mixture is squeezed into one-ninth of the space.'] },
-      { h: 'What seals the cylinder',
+      { h: 'What seals the cylinder', fig: 'seals',
         body: [['<b>Piston rings:</b> springy metal rings in grooves around the piston. The top two (compression rings) press out against the cylinder wall to seal the gas above. The bottom ring (the oil control ring) scrapes oil off the wall so it doesn\'t burn.',
            '<b>Valves:</b> they must seat perfectly in the head when closed.',
            '<b>Head gasket:</b> it seals the joint between the cylinder head and the block.',
            '<b>Spark plug:</b> its washer or tapered seat seals the plug hole.'],
           'A leak at any of these lowers compression.'] },
-      { h: 'Automatic compression release',
+      { h: 'Automatic compression release', fig: 'release',
         body: ['Pulling a high-compression engine by hand would be very hard. Your lab engines have an <b>automatic compression release</b>: at slow cranking speed, a small weight on the camshaft holds the exhaust valve open a tiny amount during compression. Some pressure escapes, so the rope pulls easily.',
           'Once the engine starts and speeds up, the weight swings out of the way and full compression returns.',
           'This is why a healthy engine only shows about 40–65 psi on a gauge when pulled by hand.'] },
-      { h: 'Testing compression',
+      { h: 'Testing compression', fig: 'compTest',
         body: [['<b>Compression gauge:</b> screw it into the plug hole, open the throttle, and pull the rope several times. Compare the highest reading to spec.',
            '<b>Leak-down tester:</b> pumps air into the cylinder at TDC and measures how fast it leaks. You can find where it leaks by listening: hissing at the carburetor means the intake valve, at the muffler the exhaust valve, at the oil fill the rings.',
            '<b>Wet test:</b> if compression is low, squirt a little oil into the cylinder and test again. If the reading jumps up, the oil sealed the rings, so the rings are worn. If it stays low, look at the valves or head gasket.'],
@@ -931,21 +938,21 @@ window.LEARN = [
   {
     id: 'lubcool', title: 'Lubrication and cooling', outcomes: '9.2, 9.3, 9.4, 9.5',
     pages: [
-      { h: 'What oil does',
+      { h: 'What oil does', fig: 'oilFilm',
         body: ['Oil keeps a thin film between moving metal parts so they slide on oil instead of grinding on each other. It also carries heat away, helps the rings seal, and holds dirt so it drains out at the next oil change.',
           'Run an engine without oil and parts like the connecting rod overheat, weld together and break within minutes.'] },
-      { h: 'Types of lubrication systems',
+      { h: 'Types of lubrication systems', fig: 'lubeTypes',
         body: [['<b>Splash:</b> a dipper on the bottom of the connecting rod (or a spinning slinger) flings oil around the crankcase with every turn. Simple, and used on your lab engines.',
            '<b>Pressure:</b> a pump pushes oil through passages to each bearing. Used on larger engines and in cars.',
            '<b>Mixed fuel (two-strokes):</b> oil is mixed into the gasoline at a set ratio, such as 50:1, and lubricates parts as the mixture passes through the crankcase. There is no oil in the crankcase.'],
           'Many GX-style engines have an <b>oil alert</b>: a float switch that grounds the ignition when oil is low, so the engine stops before it is damaged.'] },
-      { h: 'Reading an oil label',
+      { h: 'Reading an oil label', fig: 'oilLabel',
         body: ['<b>Viscosity</b> means thickness, or how easily oil flows. Thin oil flows fast when cold; thick oil holds a stronger film when hot.',
           'A label like <b>SAE 10W-30</b> means:',
           ['<b>10W:</b> it flows like a thin 10-weight oil when cold. The W stands for winter.',
            '<b>30:</b> it protects like a 30-weight oil at running temperature.'],
           'Oil that is thin when cold and still strong when hot is called multigrade. The <b>API service class</b> (such as SJ or SN) shows the quality standard it meets. Always use what the manual specifies.'] },
-      { h: 'Cooling',
+      { h: 'Cooling', fig: 'cooling',
         body: [['<b>Air-cooled:</b> fins on the cylinder and head add surface area. A fan on the flywheel blows air across them (on the Pro-Point it is a separate plastic fan, clamped on by the flywheel nut), and the blower housing (shroud) guides that air. Your lab engines are air-cooled.',
            '<b>Liquid-cooled:</b> coolant is pumped through passages around the cylinder, picks up heat, and gives it off in a radiator. It holds a steadier temperature and is used on cars and bigger engines.'],
           'Grass and dirt packed in the fins, or a missing shroud, means the air can\'t carry heat away. The engine overheats, loses power, and wears quickly.'] },
@@ -961,20 +968,20 @@ window.LEARN = [
   {
     id: 'mechanical', title: 'Mechanical system', outcomes: '10.2, 10.4, 10.6',
     pages: [
-      { h: 'Turning a push into rotation',
+      { h: 'Turning a push into rotation', fig: 'crank',
         body: ['The piston only moves up and down. The <b>connecting rod</b> joins the piston (by the piston pin, or wrist pin) to an off-centre journal on the <b>crankshaft</b> called the crankpin. As the piston is pushed down, the rod pushes the crankpin around in a circle, like your legs on bicycle pedals.',
           'The <b>flywheel</b> on one end of the crankshaft is heavy. Its spinning weight (momentum) carries the crankshaft through the non-power strokes and smooths out the pulses.'] },
-      { h: 'Bearings and the crankcase',
+      { h: 'Bearings and the crankcase', fig: 'bearings',
         body: ['<b>Bearings</b> support spinning parts and let them turn with little friction:',
           ['<b>Ball bearings</b> support the crankshaft ends in the crankcase.',
            '<b>Plain bearings</b> (smooth, oiled surfaces) are used where the connecting rod wraps around the crankpin.'],
           'The <b>crankcase</b> holds everything and the oil. The <b>crankcase cover</b> (side cover) comes off to reach the crankshaft, camshaft and governor. A <b>gasket</b> seals the joint.',
           'The <b>PTO shaft</b> (power take-off) is the end of the crankshaft that drives the machine.'] },
-      { h: 'Horizontal and vertical shaft',
+      { h: 'Horizontal and vertical shaft', fig: 'shafts',
         body: [['<b>Horizontal shaft:</b> the crankshaft sticks out sideways. Used on go-karts, pumps, generators, pressure washers and snowblowers. Your lab engines are horizontal shaft.',
            '<b>Vertical shaft:</b> the crankshaft points straight down. Used on lawnmowers, where the blade bolts directly to the crankshaft.'],
           'The systems work the same way. Only the layout changes.'] },
-      { h: 'Measuring and wear',
+      { h: 'Measuring and wear', fig: 'measure',
         body: ['Mechanical parts wear slowly. Mechanics measure them and compare to the service limit, the point where a part must be replaced:',
           ['<b>Outside micrometer or caliper:</b> crankpin and piston diameter.',
            '<b>Telescoping gauge or bore gauge:</b> cylinder bore.',
@@ -1354,6 +1361,402 @@ window.EngineSVG = (function () {
 
 </script>
 <script>
+// Learn diagrams: one labelled drawing per Learn page (Mr. Beck, 2026-12-02: "very word heavy outside the teardown").
+// Each entry returns an inline SVG string. Parts are drawn in realistic metal colours; labels and highlights use the theme.
+// Moving parts (flywheel, gears) spin with CSS (.lf-spin, .lf-spin2), which stops when the student prefers reduced motion.
+(function (global) {
+  const INK = 'var(--eb-ink)', INK2 = 'var(--eb-ink2)', GOLD = 'var(--eb-gold)', SKY = 'var(--eb-sky)', MINT = 'var(--eb-mint)',
+    CORAL = 'var(--eb-coral)', WARM = 'var(--eb-warm)', LAV = 'var(--eb-lav)';
+  // Real-world colours (kept accurate: metal, fuel-air mix, flame, exhaust, oil).
+  const METAL = '#a9b2bc', METAL_D = '#6b7480', IRON = '#55595f', COPPER = '#c87533', MIX = '#8fd3ff', FLAME = '#ff9a3d',
+    EXH = '#8a8f99', OIL = '#c8902a', RUBBER = '#2b2b2b', CERAMIC = '#f2efe6', ALU = '#cfd5db', DIRT = '#7a5a3a', GRASS = '#5c8a3a';
+  const OUT = '#0b0614';
+
+  const svg = (w, h, title, body) =>
+    `<svg class="lfig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  const t = (x, y, s, o = {}) =>
+    `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" style="fill:${o.c || INK};font-size:${o.s || 13}px;font-weight:${o.b ? 700 : 400}">${s}</text>`;
+  const rect = (x, y, w, h, fill, o = {}) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" style="fill:${fill};stroke:${o.st || OUT};stroke-width:${o.sw ?? 2}${o.op ? ';opacity:' + o.op : ''}"/>`;
+  const circ = (x, y, r, fill, o = {}) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${fill};stroke:${o.st || OUT};stroke-width:${o.sw ?? 2}${o.dash ? ';stroke-dasharray:' + o.dash : ''}"/>`;
+  const line = (x1, y1, x2, y2, c = INK2, w = 2, dash) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w};stroke-linecap:round${dash ? ';stroke-dasharray:' + dash : ''}"/>`;
+  const path = (d, fill, o = {}) =>
+    `<path d="${d}" style="fill:${fill};stroke:${o.st || OUT};stroke-width:${o.sw ?? 2};stroke-linejoin:round${o.op ? ';opacity:' + o.op : ''}"/>`;
+  // Arrow with its own head, so it works in every browser.
+  const arrow = (x1, y1, x2, y2, c = GOLD, w = 3) => {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+    const p1 = [x2 - h * Math.cos(a - 0.45), y2 - h * Math.sin(a - 0.45)], p2 = [x2 - h * Math.cos(a + 0.45), y2 - h * Math.sin(a + 0.45)];
+    return line(x1, y1, x2 - Math.cos(a) * h * 0.6, y2 - Math.sin(a) * h * 0.6, c, w) +
+      `<polygon points="${x2},${y2} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" style="fill:${c}"/>`;
+  };
+  // A pointer line from a label to a part.
+  const callout = (lx, ly, px, py, s, o = {}) => line(lx, ly, px, py, INK2, 1.5) + circ(px, py, 2.5, INK2, { sw: 0 }) +
+    t(lx + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), ly + (o.dy ?? 4), s, { a: o.a || 'start', c: o.c || INK, s: o.s || 13, b: o.b });
+  const spark = (x, y, r = 9, c = '#9fd8ff') => `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+    const a = i * Math.PI / 4, rr = i % 2 ? r * 0.4 : r; return `${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)}`; }).join(' ')}" style="fill:${c};stroke:#fff;stroke-width:1"/>`;
+  const box = (x, y, w, h, c, title, sub) => rect(x, y, w, h, 'var(--eb-panel)', { st: c, sw: 3, r: 6 }) +
+    t(x + w / 2, y + 22, title, { b: true, c }) + (sub ? sub.map((s, i) => t(x + w / 2, y + 42 + i * 17, s, { s: 12, c: INK2 })).join('') : '');
+
+  // ---- one cylinder of a four-stroke, for the stroke panels ----
+  // th: crank angle (degrees from top dead centre). gas: colour above the piston. iv/ev: intake/exhaust valve open.
+  function cylinder(ox, th, { gas, iv, ev, fire, label, dir }) {
+    const cx = ox + 65, cy = 205, r = 22, L = 72;
+    const a = th * Math.PI / 180, kx = cx + r * Math.sin(a), ky = cy - r * Math.cos(a);
+    const pinY = ky - Math.sqrt(L * L - (r * Math.sin(a)) ** 2), top = pinY - 18;
+    let s = '';
+    s += rect(ox + 15, 52, 100, 22, METAL_D); // head
+    s += rect(ox + 25, 74, 80, 96, '#1a1424', { st: METAL, sw: 4 }); // bore
+    s += `<rect x="${ox + 27}" y="76" width="76" height="${Math.max(0, top - 76)}" style="fill:${gas}"/>`;
+    // valves: a stem and a head that drops 9 px when open
+    const valve = (vx, open) => { const d = open ? 11 : 0;
+      return line(vx, 30 + d, vx, 74 + d, METAL, 4) + rect(vx - 11, 72 + d, 22, 5, METAL, { sw: 1.5 }); };
+    s += valve(ox + 42, iv) + valve(ox + 88, ev);
+    s += rect(ox + 59, 34, 12, 22, CERAMIC, { sw: 1.5 }) + line(ox + 65, 56, ox + 65, 78, METAL, 2); // plug
+    if (fire) s += spark(ox + 65, 84, 11);
+    s += rect(ox + 28, top, 74, 30, METAL, { r: 2 }) + line(ox + 28, top + 7, ox + 102, top + 7, METAL_D, 1.5) + line(ox + 28, top + 12, ox + 102, top + 12, METAL_D, 1.5);
+    s += circ(cx, cy, r + 8, '#2a2236', { st: METAL_D, sw: 2 });
+    s += line(cx, pinY, kx, ky, METAL, 7) + circ(cx, pinY, 4, METAL_D, { sw: 1 }) + circ(kx, ky, 5, METAL_D, { sw: 1 }) + circ(cx, cy, 4, OUT, { sw: 0 });
+    if (iv) s += arrow(ox + 20, 40, ox + 38, 66, SKY, 2.5);
+    if (ev) s += arrow(ox + 92, 66, ox + 112, 40, INK2, 2.5);
+    s += arrow(ox + 122, top + (dir > 0 ? 0 : 30), ox + 122, top + (dir > 0 ? 30 : 0), GOLD, 3);
+    s += t(ox + 65, 20, label, { b: true, s: 13, c: GOLD });
+    return s;
+  }
+
+  const F = {};
+
+  // ================= How an engine works =================
+  F.fourStroke = () => svg(560, 280, 'The four strokes', [
+    cylinder(0, 120, { gas: MIX, iv: true, label: '1 INTAKE', dir: 1 }),
+    cylinder(140, 300, { gas: '#5fb2e6', label: '2 COMPRESSION', dir: -1 }),
+    cylinder(280, 50, { gas: FLAME, fire: true, label: '3 POWER', dir: 1 }),
+    cylinder(420, 240, { gas: EXH, ev: true, label: '4 EXHAUST', dir: -1 }),
+    line(10, 250, 270, 250, MINT, 3), t(140, 270, 'crankshaft turn 1', { c: MINT }),
+    line(290, 250, 550, 250, LAV, 3), t(420, 270, 'crankshaft turn 2', { c: LAV }),
+  ].join(''));
+
+  F.sixSystems = () => {
+    const sys = [['Ignition', GOLD, 'the spark'], ['Fuel', SKY, 'fuel + air'], ['Valve train', WARM, 'opens valves'],
+      ['Compression', CORAL, 'seals the cylinder'], ['Lubrication / cooling', MINT, 'oil + heat'], ['Mechanical', INK2, 'push → spin']];
+    let s = sys.map(([n, c, d], i) => box(10 + (i % 3) * 183, 10 + Math.floor(i / 3) * 78, 172, 66, c, n, [d])).join('');
+    s += t(280, 190, 'To run, an engine needs all three:', { c: INK2 });
+    s += [['SPARK', GOLD], ['FUEL + AIR', SKY], ['COMPRESSION', CORAL]].map(([n, c], i) =>
+      rect(60 + i * 160, 202, 140, 34, 'var(--eb-panel)', { st: c, sw: 3, r: 17 }) + t(130 + i * 160, 224, n, { b: true, c })).join('');
+    return svg(560, 246, 'The six systems', s);
+  };
+
+  F.method = () => {
+    const steps = ['Get the complaint', 'Check it yourself', 'Pick the system', 'Test cheap first', 'Fix the cause', 'Verify'];
+    let s = steps.map((n, i) => { const row = Math.floor(i / 3), col = row ? 2 - (i % 3) : i % 3, x = 8 + col * 185, y = 12 + row * 92;
+      return rect(x, y, 160, 62, 'var(--eb-panel)', { st: i === 3 ? GOLD : SKY, sw: 3, r: 8 }) + t(x + 22, y + 38, String(i + 1), { b: true, s: 22, c: GOLD }) +
+        t(x + 96, y + 37, n, { s: 13 }); }).join('');
+    s += arrow(170, 43, 190, 43) + arrow(355, 43, 375, 43) + arrow(458, 76, 458, 100);
+    s += arrow(375, 135, 355, 135) + arrow(190, 135, 170, 135);
+    s += t(280, 190, '10 seconds to check the fuel, an hour to pull the head: test the quick things first.', { s: 12, c: INK2 });
+    return svg(560, 200, 'Troubleshooting steps', s);
+  };
+
+  // ================= Ignition =================
+  // The flywheel spins; its magnet passes the coil (armature) and the coil's lead goes to the plug.
+  F.magneto = () => svg(560, 270, 'Magneto: flywheel magnets passing the coil', [
+    `<g class="lf-spin" style="transform-origin:170px 140px">`,
+    circ(170, 140, 105, ALU), circ(170, 140, 30, METAL_D), circ(170, 140, 8, OUT, { sw: 0 }),
+    rect(150, 37, 40, 22, '#3a3f46', { r: 3 }), t(170, 53, 'N S', { s: 11, c: '#fff', b: true }),
+    '</g>',
+    // armature: U-shaped iron core with the coil on one leg
+    path('M 300 40 L 300 105 L 285 105 L 285 55 L 255 55 L 255 105 L 240 105 L 240 40 Z', IRON, { sw: 2 }),
+    rect(232, 52, 76, 30, COPPER, { r: 4 }),
+    line(308, 66, 400, 66, RUBBER, 6), line(400, 66, 455, 120, RUBBER, 6),
+    rect(440, 116, 26, 18, RUBBER, { r: 3 }), rect(445, 134, 16, 46, CERAMIC, { sw: 1.5 }), rect(441, 180, 24, 16, METAL, { sw: 1.5 }),
+    spark(453, 206, 10),
+    callout(330, 30, 285, 60, 'coil (armature)', { b: true }),
+    callout(20, 30, 155, 48, 'magnet in the flywheel', { b: true, c: GOLD }),
+    callout(470, 150, 461, 150, 'spark plug'),
+    t(300, 250, 'A moving magnet near a coil of wire makes current flow: induction.', { c: INK2, s: 12 }),
+  ].join(''));
+
+  F.coil = () => svg(560, 240, 'Primary and secondary windings', [
+    rect(60, 105, 300, 30, IRON), t(75, 160, 'iron core', { c: INK2, s: 12 }),
+    // primary: a few thick turns
+    ...[0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${95 + i * 18}" cy="120" rx="6" ry="24" style="fill:none;stroke:${COPPER};stroke-width:6"/>`),
+    // secondary: many thin turns, over the primary
+    ...Array.from({ length: 34 }, (_, i) => `<ellipse cx="${206 + i * 4.3}" cy="120" rx="3" ry="36" style="fill:none;stroke:#e0a060;stroke-width:1.2"/>`),
+    callout(60, 50, 120, 96, 'PRIMARY: a few hundred thick turns', { b: true }),
+    callout(250, 210, 270, 157, 'SECONDARY: thousands of thin turns', { b: true }),
+    arrow(380, 120, 450, 120, GOLD), t(500, 110, 'over', { s: 13, c: GOLD, b: true }), t(500, 128, '10,000 V', { s: 15, c: GOLD, b: true }),
+    t(500, 146, 'jumps the gap', { s: 12, c: INK2 }),
+    t(280, 22, 'Primary current is switched OFF suddenly → the field collapses → high voltage in the secondary', { s: 12, c: INK2 }),
+  ].join(''));
+
+  F.ignTypes = () => svg(560, 190, 'Three types of ignition', [
+    box(5, 10, 175, 170, WARM, 'Breaker points', ['older engines', 'cam opens a switch']),
+    circ(70, 130, 20, METAL), path('M 62 112 Q 92 118 88 130 Q 84 146 62 148', METAL_D, { sw: 1.5 }),
+    line(105, 120, 150, 112, METAL, 4), circ(105, 120, 4, METAL_D, { sw: 1 }), line(150, 112, 150, 140, METAL, 3), t(145, 160, 'points', { s: 11, c: INK2 }),
+    box(192, 10, 175, 170, MINT, 'Transistor (TCI)', ['most modern engines', 'no moving parts']),
+    circ(280, 128, 26, 'none', { st: MINT, sw: 2.5 }), line(268, 112, 268, 144, MINT, 3), line(268, 128, 250, 128, MINT, 2.5),
+    line(268, 120, 292, 106, MINT, 2.5), line(268, 136, 292, 150, MINT, 2.5), arrow(282, 143, 292, 150, MINT, 2),
+    box(380, 10, 175, 170, SKY, 'Capacitor (CDI)', ['two-strokes, dirt bikes', 'dumps a stored charge']),
+    line(467, 100, 467, 120, SKY, 3), line(447, 120, 487, 120, SKY, 4), line(447, 132, 487, 132, SKY, 4), line(467, 132, 467, 152, SKY, 3),
+  ].join(''));
+
+  F.airGap = () => svg(560, 250, 'Air gap, stop switch and flywheel key', [
+    // flywheel edge and coil with the gap
+    path('M 20 200 A 160 160 0 0 1 180 40 L 180 200 Z', ALU), rect(120, 46, 40, 18, '#3a3f46', { r: 2 }),
+    rect(196, 30, 40, 50, IRON), rect(190, 40, 52, 26, COPPER, { r: 3 }),
+    line(181, 55, 195, 55, GOLD, 2), callout(205, 105, 188, 56, 'AIR GAP 0.2–0.6 mm', { b: true, c: GOLD }),
+    t(130, 235, 'Set the gap with a feeler gauge or gauge card.', { s: 11, c: INK2 }),
+    // stop switch to ground
+    line(242, 50, 330, 50, RUBBER, 4), rect(330, 34, 58, 32, 'var(--eb-panel)', { st: CORAL, sw: 3, r: 4 }), t(359, 55, 'STOP', { b: true, c: CORAL, s: 12 }),
+    line(388, 50, 410, 50, RUBBER, 4), line(410, 50, 410, 80, RUBBER, 4),
+    line(396, 80, 424, 80, INK2, 3), line(401, 87, 419, 87, INK2, 3), line(406, 94, 414, 94, INK2, 3),
+    t(470, 40, 'OFF: grounds the', { s: 12 }), t(470, 56, 'coil, no spark', { s: 12 }),
+    // flywheel key
+    circ(360, 175, 46, ALU), circ(360, 175, 16, METAL_D), rect(356, 152, 8, 10, GOLD, { sw: 1.5 }),
+    callout(440, 160, 362, 156, 'flywheel KEY', { b: true, c: GOLD }), t(470, 182, 'sets the timing;', { s: 12, c: INK2 }), t(470, 198, 'shears if the', { s: 12, c: INK2 }), t(470, 214, 'engine stops dead', { s: 12, c: INK2 }),
+  ].join(''));
+
+  F.plug = () => {
+    const tip = (x, ins, label, sub, c) => rect(x, 40, 36, 60, CERAMIC, { sw: 1.5 }) + `<rect x="${x + 6}" y="86" width="24" height="14" style="fill:${ins}"/>` +
+      rect(x - 4, 100, 44, 18, METAL, { sw: 1.5 }) + line(x + 18, 100, x + 18, 128, METAL_D, 3) + path(`M ${x} 118 L ${x} 136 L ${x + 22} 136`, 'none', { st: METAL_D, sw: 3 }) +
+      t(x + 18, 158, label, { b: true, s: 12, c }) + t(x + 18, 174, sub, { s: 11, c: INK2 });
+    return svg(560, 190, 'Spark plug and how to read one', [
+      rect(30, 20, 34, 70, CERAMIC, { sw: 1.5 }), rect(24, 90, 46, 24, METAL), line(47, 114, 47, 140, METAL_D, 4),
+      path('M 24 114 L 24 152 L 52 152', 'none', { st: METAL_D, sw: 4 }), line(47, 141, 47, 151, GOLD, 2),
+      callout(80, 30, 62, 40, 'ceramic insulator'), callout(80, 128, 49, 132, 'centre electrode'), callout(80, 170, 40, 152, 'side electrode'),
+      callout(80, 148, 48, 146, 'GAP', { b: true, c: GOLD }),
+      tip(235, '#c8b48a', 'Light tan', 'healthy', MINT), tip(315, '#1a1a1a', 'Dry black', 'running rich', GOLD),
+      tip(395, '#4a6a7a', 'Wet', 'fuel, no spark', SKY), tip(475, '#2b2010', 'Oily black', 'oil burning', CORAL),
+      t(395, 22, 'Reading the tip', { b: true, c: INK2 }),
+    ].join(''));
+  };
+
+  // ================= Fuel =================
+  const carbBox = (x, y) => rect(x, y, 46, 30, METAL, { r: 3 }) + t(x + 23, y + 20, 'carb', { s: 11, c: OUT });
+  const tank = (x, y, w = 70, h = 44) => rect(x, y, w, h, '#b03030', { r: 6 }) + `<rect x="${x + 4}" y="${y + h * 0.45}" width="${w - 8}" height="${h * 0.5}" style="fill:#e8c860;opacity:.8"/>`;
+  F.feed = () => svg(560, 210, 'Three ways to feed fuel', [
+    box(5, 5, 175, 200, MINT, 'Gravity', []), tank(55, 45), line(90, 89, 90, 140, '#e8c860', 4), carbBox(67, 140), arrow(108, 100, 108, 132, GOLD, 2.5),
+    t(92, 192, 'tank above: flows down', { s: 11, c: INK2 }),
+    box(192, 5, 175, 200, SKY, 'Suction', []), carbBox(256, 60), line(279, 90, 279, 140, '#e8c860', 4), tank(244, 130), arrow(300, 135, 300, 100, GOLD, 2.5),
+    t(279, 192, 'airflow lifts fuel up', { s: 11, c: INK2 }),
+    box(380, 5, 175, 200, WARM, 'Pump', []), tank(395, 140, 50, 36), rect(458, 100, 30, 24, LAV, { r: 4 }), carbBox(495, 50),
+    line(420, 140, 470, 124, '#e8c860', 4), line(475, 100, 515, 80, '#e8c860', 4), t(473, 116, 'pump', { s: 10, c: OUT }),
+    t(467, 192, 'diaphragm pump pushes', { s: 11, c: INK2 }),
+  ].join(''));
+
+  F.carb = () => svg(560, 260, 'How a carburetor works', [
+    // venturi body: narrowing in the middle
+    path('M 30 50 L 230 70 L 330 70 L 530 50 L 530 30 L 30 30 Z', METAL), path('M 30 150 L 230 130 L 330 130 L 530 150 L 530 170 L 30 170 Z', METAL),
+    // choke plate (left), throttle plate (right)
+    line(58, 96, 84, 104, METAL_D, 5), callout(70, 205, 70, 140, 'choke (closes for a cold start)', { a: 'middle', dy: 0 }),
+    line(470, 70, 490, 130, METAL_D, 5), callout(480, 205, 482, 140, 'throttle plate', { a: 'middle', dy: 0 }),
+    // float bowl, fuel, main jet, nozzle
+    rect(225, 170, 110, 60, METAL_D, { r: 4 }), `<rect x="229" y="196" width="102" height="30" style="fill:#e8c860;opacity:.85"/>`,
+    rect(255, 190, 40, 14, '#d9dde2', { r: 4, sw: 1.5 }), t(345, 212, 'float', { a: 'start', s: 11, c: INK2 }),
+    line(280, 226, 280, 100, '#e8c860', 5), rect(272, 160, 16, 8, GOLD, { sw: 1.5 }), callout(140, 240, 274, 165, 'MAIN JET', { b: true, c: GOLD }),
+    ...[0, 1, 2, 3, 4].map(i => circ(292 + i * 10, 96 - (i % 2) * 6, 2.2, '#e8c860', { sw: 0 })),
+    arrow(20, 100, 120, 100, SKY, 4), t(60, 92, 'air', { c: SKY, b: true }),
+    arrow(330, 100, 440, 100, SKY, 4), t(400, 90, 'fuel-air mist', { c: SKY }),
+    t(280, 22, 'VENTURI: narrow → air speeds up → pressure drops', { b: true, c: GOLD, s: 13 }),
+    t(395, 225, 'bowl pressure pushes fuel up', { a: 'start', s: 11, c: INK2 }),
+  ].join(''));
+
+  F.carbTypes = () => svg(560, 210, 'Three types of carburetor', [
+    box(5, 5, 175, 200, MINT, 'Float-type', ['lab engines']), rect(45, 70, 95, 80, METAL_D, { r: 4 }),
+    `<rect x="49" y="105" width="87" height="41" style="fill:#e8c860;opacity:.85"/>`, rect(70, 98, 45, 14, '#d9dde2', { r: 4, sw: 1.5 }),
+    line(92, 98, 92, 74, METAL, 3), path('M 86 74 L 98 74 L 92 64 Z', METAL, { sw: 1 }), callout(120, 175, 92, 112, 'float + needle', { a: 'middle', dy: 0 }),
+    box(192, 5, 175, 200, WARM, 'Suction-type', ['old small Briggs']), rect(240, 80, 80, 26, METAL, { r: 3 }), tank(230, 120, 100, 50), line(280, 106, 280, 160, '#e8c860', 3),
+    box(380, 5, 175, 200, SKY, 'Diaphragm-type', ['chainsaws, trimmers']), rect(420, 80, 95, 70, METAL, { r: 4 }),
+    path('M 425 120 Q 467 100 510 120', 'none', { st: RUBBER, sw: 4 }), t(467, 175, 'works at any angle', { s: 11, c: INK2 }),
+  ].join(''));
+
+  F.airClean = () => svg(560, 200, 'Air cleaner elements', [
+    box(5, 5, 175, 190, INK2, 'Paper', ['replace, never wash']),
+    rect(30, 80, 130, 70, '#efe6c8', { sw: 2, r: 3 }), path('M 34 84 ' + Array.from({ length: 12 }, (_, i) => `L ${40 + i * 10} ${i % 2 ? 84 : 146}`).join(' '), 'none', { st: '#b8ab80', sw: 2 }),
+    box(192, 5, 175, 190, WARM, 'Foam', ['wash, re-oil, reuse', 'on the 212 cc engines']),
+    rect(220, 100, 120, 60, '#d9b24a', { r: 10 }), ...Array.from({ length: 24 }, (_, i) => circ(230 + (i % 8) * 14, 112 + Math.floor(i / 8) * 18, 3, '#b08a2a', { sw: 0 })),
+    box(380, 5, 175, 190, MINT, 'Dual-element', ['foam over paper']),
+    rect(405, 95, 125, 75, '#d9b24a', { r: 12 }), rect(420, 107, 95, 51, '#efe6c8', { sw: 1.5, r: 2 }), path('M 424 110 ' + Array.from({ length: 9 }, (_, i) => `L ${430 + i * 10} ${i % 2 ? 110 : 155}`).join(' '), 'none', { st: '#b8ab80', sw: 2 }),
+  ].join(''));
+
+  F.governor = () => svg(560, 240, 'Mechanical governor', [
+    // flyweights on a gear
+    `<g class="lf-spin" style="transform-origin:110px 140px">`, circ(110, 140, 50, METAL, { dash: '6 4' }),
+    path('M 110 140 L 70 100 L 62 108 Z', METAL_D), path('M 110 140 L 150 180 L 158 172 Z', METAL_D), '</g>',
+    t(110, 215, 'flyweights fly out', { s: 12, c: INK2 }), t(110, 230, 'as speed rises', { s: 12, c: INK2 }),
+    line(160, 140, 300, 140, METAL, 5), arrow(200, 125, 280, 125, CORAL, 3), t(240, 115, 'speed: CLOSE', { b: true, c: CORAL, s: 12 }),
+    // throttle and spring
+    rect(300, 110, 70, 60, METAL_D, { r: 4 }), line(320, 120, 350, 160, OUT, 5), t(335, 190, 'throttle', { s: 12, c: INK2 }),
+    path('M 370 140 ' + Array.from({ length: 8 }, (_, i) => `l 10 ${i % 2 ? 14 : -14}`).join(' ') + ' l 10 0', 'none', { st: MINT, sw: 3 }),
+    arrow(460, 105, 380, 105, MINT, 3), t(420, 95, 'spring: OPEN', { b: true, c: MINT, s: 12 }),
+    t(430, 185, 'where they balance =', { s: 12, c: INK2 }), t(430, 201, 'governed speed', { s: 12, c: GOLD, b: true }),
+  ].join(''));
+
+  // ================= Valve train =================
+  F.valves = () => svg(560, 230, 'Intake and exhaust valves', [
+    rect(140, 40, 280, 40, METAL_D), rect(170, 80, 220, 130, '#1a1424', { st: METAL, sw: 4 }), `<rect x="172" y="82" width="216" height="60" style="fill:${MIX};opacity:.6"/>`,
+    line(220, 10, 220, 100, METAL, 5), rect(202, 98, 36, 6, METAL, { sw: 1.5 }), line(340, 10, 340, 80, METAL, 5), rect(322, 78, 36, 6, METAL, { sw: 1.5 }),
+    rect(172, 150, 216, 40, METAL, { r: 2 }),
+    arrow(110, 60, 200, 100, SKY, 4), t(90, 50, 'fuel-air in', { c: SKY, b: true }), t(220, 125, 'INTAKE (open)', { s: 12, b: true }),
+    arrow(360, 70, 460, 30, EXH, 4), t(480, 22, 'burned gas out', { c: INK2, b: true }), t(340, 125, 'EXHAUST (closed)', { s: 12, b: true }),
+  ].join(''));
+
+  F.ohv = () => svg(560, 300, 'From crankshaft to valve', [
+    // crank gear and cam gear
+    `<g class="lf-spin2" style="transform-origin:97px 252px">`, circ(97, 252, 22, METAL, { dash: '4 3' }), rect(93, 230, 8, 8, GOLD, { sw: 1 }), '</g>',
+    `<g class="lf-spin" style="transform-origin:160px 230px">`, circ(160, 230, 44, METAL, { dash: '4 3' }), path('M 160 230 m -18 -10 q 18 -38 36 0 z', METAL_D), '</g>',
+    callout(20, 292, 80, 268, 'crank gear', { s: 12 }), callout(215, 292, 190, 262, 'cam gear + lobe', { s: 12 }),
+    // lifter, pushrod, rocker, valve, spring
+    rect(150, 158, 22, 26, METAL_D), line(161, 158, 220, 52, METAL, 5), callout(240, 170, 172, 170, 'lifter', { s: 12 }), callout(240, 110, 192, 105, 'pushrod', { s: 12 }),
+    path('M 212 46 L 300 30 L 304 40 L 216 58 Z', METAL), circ(258, 40, 5, METAL_D, { sw: 1 }), callout(330, 22, 280, 34, 'rocker arm', { s: 12 }),
+    line(300, 42, 300, 150, METAL, 5), rect(284, 150, 32, 6, METAL, { sw: 1.5 }), callout(340, 150, 316, 152, 'valve', { s: 12 }),
+    path('M 300 62 ' + Array.from({ length: 7 }, (_, i) => `l ${i % 2 ? -14 : 14} 8`).join(' '), 'none', { st: MINT, sw: 3 }), callout(340, 80, 312, 80, 'valve spring (closes it)', { s: 12, c: MINT }),
+    t(440, 220, 'cam → lifter → pushrod', { s: 12, c: INK2 }), t(440, 238, '→ rocker → valve', { s: 12, c: INK2 }),
+  ].join(''));
+
+  F.halfSpeed = () => svg(560, 230, 'Cam gear turns at half crank speed', [
+    `<g class="lf-spin2" style="transform-origin:170px 120px">`, circ(170, 120, 40, METAL, { dash: '5 4', sw: 6 }), circ(170, 120, 12, METAL_D), rect(166, 80, 8, 12, GOLD, { sw: 1 }), '</g>',
+    `<g class="lf-spin" style="transform-origin:290px 120px">`, circ(290, 120, 80, METAL, { dash: '5 4', sw: 6 }), circ(290, 120, 18, METAL_D), rect(286, 188, 8, 12, GOLD, { sw: 1 }), '</g>',
+    t(170, 200, 'crank gear', { b: true }), t(170, 216, '2 turns', { c: GOLD, b: true }),
+    t(290, 222, 'cam gear: 1 turn', { b: true, c: GOLD }),
+    t(470, 90, '2 : 1', { b: true, s: 30, c: GOLD }), t(470, 120, 'twice the teeth', { s: 12, c: INK2 }),
+    t(470, 150, 'line up the', { s: 12, c: INK2 }), t(470, 166, 'timing marks', { s: 12, c: GOLD, b: true }),
+  ].join(''));
+
+  F.lash = () => svg(560, 230, 'Valve clearance', [
+    path('M 60 50 L 260 70 L 262 92 L 60 76 Z', METAL), circ(150, 72, 7, METAL_D, { sw: 1 }), t(110, 40, 'rocker arm', { s: 12, c: INK2 }),
+    line(250, 108, 250, 215, METAL, 10), callout(300, 200, 255, 190, 'valve stem', { s: 12 }),
+    rect(200, 93, 110, 10, GOLD, { sw: 1.5, r: 2 }), callout(330, 98, 310, 98, 'feeler blade in the GAP', { b: true, c: GOLD }),
+    t(420, 140, 'Intake 0.10–0.15 mm', { s: 13 }), t(420, 158, 'Exhaust 0.15–0.20 mm', { s: 13 }), t(420, 176, 'cold, piston at TDC', { s: 12, c: INK2 }), t(420, 192, 'on compression', { s: 12, c: INK2 }),
+    t(90, 140, 'Too tight:', { b: true, c: CORAL, a: 'start' }), t(90, 156, 'valve held open,', { s: 12, a: 'start', c: INK2 }), t(90, 172, 'compression leaks', { s: 12, a: 'start', c: INK2 }),
+    t(90, 196, 'Too loose:', { b: true, c: WARM, a: 'start' }), t(90, 212, 'tapping, less power', { s: 12, a: 'start', c: INK2 }),
+  ].join(''));
+
+  // ================= Compression =================
+  F.ratio = () => svg(560, 240, 'Compression ratio', [
+    rect(90, 30, 100, 180, '#1a1424', { st: METAL, sw: 4 }), `<rect x="92" y="32" width="96" height="144" style="fill:${MIX};opacity:.7"/>`, rect(92, 176, 96, 30, METAL),
+    t(140, 110, '9', { b: true, s: 26, c: OUT }), t(140, 228, 'piston at the bottom', { s: 12 }),
+    arrow(220, 120, 300, 120, GOLD, 4), t(260, 108, 'squeeze', { s: 12, c: GOLD }),
+    rect(330, 30, 100, 180, '#1a1424', { st: METAL, sw: 4 }), `<rect x="332" y="32" width="96" height="16" style="fill:#3d8fd0"/>`, rect(332, 48, 96, 30, METAL),
+    t(380, 45, '1', { b: true, s: 14, c: '#fff' }), t(380, 228, 'piston at the top', { s: 12 }),
+    t(500, 110, '9.0 : 1', { b: true, s: 22, c: GOLD }), t(500, 132, 'Pro-Point 212', { s: 12, c: INK2 }),
+  ].join(''));
+
+  F.seals = () => svg(560, 260, 'What seals the cylinder', [
+    rect(150, 50, 200, 26, METAL_D), rect(170, 76, 160, 170, '#1a1424', { st: METAL, sw: 4 }), rect(150, 74, 200, 5, CORAL, { sw: 0 }),
+    line(210, 20, 210, 80, METAL, 4), line(290, 20, 290, 80, METAL, 4), rect(194, 76, 32, 5, METAL, { sw: 1 }), rect(274, 76, 32, 5, METAL, { sw: 1 }),
+    rect(243, 26, 14, 26, CERAMIC, { sw: 1 }), rect(240, 46, 20, 4, GOLD, { sw: 0 }),
+    rect(172, 150, 156, 60, METAL, { r: 2 }), rect(172, 158, 156, 4, CORAL, { sw: 0 }), rect(172, 168, 156, 4, CORAL, { sw: 0 }), rect(172, 180, 156, 5, MINT, { sw: 0 }),
+    callout(380, 162, 328, 160, 'compression rings (seal)', { c: CORAL, b: true }), callout(380, 186, 328, 182, 'oil control ring (scrapes oil)', { c: MINT }),
+    callout(380, 80, 350, 76, 'head gasket', { c: CORAL, b: true }), callout(20, 30, 200, 70, 'valves seat tightly', { c: CORAL, b: true }),
+    callout(380, 40, 260, 48, 'plug washer', { c: GOLD }),
+  ].join(''));
+
+  F.release = () => svg(560, 220, 'Automatic compression release', [
+    box(5, 5, 270, 210, WARM, 'Pulling the rope (slow)', []),
+    rect(80, 60, 120, 20, METAL_D), rect(95, 80, 90, 110, '#1a1424', { st: METAL, sw: 3 }), line(160, 40, 160, 92, METAL, 4), rect(148, 90, 24, 4, METAL, { sw: 1 }),
+    arrow(170, 92, 230, 70, INK2, 2.5), t(235, 64, 'pssst', { a: 'start', s: 12, c: INK2 }), t(140, 205, 'exhaust held open a little: easy pull', { s: 11, c: INK2 }),
+    box(285, 5, 270, 210, MINT, 'Running (fast)', []),
+    rect(360, 60, 120, 20, METAL_D), rect(375, 80, 90, 110, '#1a1424', { st: METAL, sw: 3 }), line(440, 40, 440, 82, METAL, 4), rect(428, 80, 24, 4, METAL, { sw: 1 }),
+    t(420, 205, 'weight swings away: full compression', { s: 11, c: INK2 }),
+  ].join(''));
+
+  const gauge = (cx, cy, psi, label) => {
+    const ang = v => Math.PI * (1 - v / 100), pt = (v, r) => [cx + r * Math.cos(ang(v)), cy - r * Math.sin(ang(v))];
+    const [g1x, g1y] = pt(40, 58), [g2x, g2y] = pt(65, 58), [nx, ny] = pt(psi, 50);
+    return circ(cx, cy, 70, '#f4f1e8', { sw: 3 }) + `<path d="M ${g1x} ${g1y} A 58 58 0 0 1 ${g2x} ${g2y}" style="fill:none;stroke:#3aa860;stroke-width:10"/>` +
+      [0, 20, 40, 60, 80, 100].map(v => { const [x, y] = pt(v, 44); return `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:#222;font-size:10px">${v}</text>`; }).join('') +
+      line(cx, cy, nx, ny, '#c0392b', 3) + circ(cx, cy, 5, '#222', { sw: 0 }) + `<text x="${cx}" y="${cy + 24}" text-anchor="middle" style="fill:#222;font-size:11px">psi</text>` +
+      t(cx, cy + 92, label, { b: true });
+  };
+  F.compTest = () => svg(560, 260, 'Compression and wet tests', [
+    gauge(100, 110, 55, 'Healthy: 55 psi'), t(100, 22, 'green = spec (40–65)', { s: 11, c: MINT }),
+    gauge(290, 110, 25, 'Dry: 25 psi (low)'), gauge(470, 110, 50, 'Wet: 50 psi'),
+    arrow(370, 110, 392, 110, GOLD, 3), t(470, 228, 'jumped up → worn RINGS', { c: CORAL, b: true, s: 12 }), t(470, 246, 'stays low → valves or gasket', { c: INK2, s: 12 }),
+  ].join(''));
+
+  // ================= Lubrication and cooling =================
+  F.oilFilm = () => svg(560, 200, 'An oil film between moving parts', [
+    box(5, 5, 270, 190, MINT, 'With oil', []), rect(30, 60, 220, 34, METAL), `<rect x="30" y="94" width="220" height="12" style="fill:${OIL};opacity:.9"/>`, rect(30, 106, 220, 34, METAL),
+    arrow(80, 77, 200, 77, GOLD, 3), t(140, 170, 'slides on a thin film', { s: 12, c: INK2 }),
+    box(285, 5, 270, 190, CORAL, 'No oil', []),
+    path('M 310 60 L 530 60 L 530 94 ' + Array.from({ length: 11 }, (_, i) => `L ${530 - i * 20 - 10} ${i % 2 ? 94 : 100} `).join('') + ' L 310 94 Z', METAL),
+    path('M 310 140 L 530 140 L 530 100 ' + Array.from({ length: 11 }, (_, i) => `L ${530 - i * 20 - 10} ${i % 2 ? 106 : 100} `).join('') + ' L 310 100 Z', METAL),
+    spark(380, 100, 8, '#ffcf60'), spark(470, 100, 8, '#ffcf60'), t(420, 170, 'grinds, overheats, welds', { s: 12, c: INK2 }),
+  ].join(''));
+
+  F.lubeTypes = () => svg(560, 210, 'Types of lubrication', [
+    box(5, 5, 175, 200, MINT, 'Splash', ['lab engines']),
+    `<rect x="25" y="150" width="135" height="40" style="fill:${OIL};opacity:.85"/>`, line(92, 70, 92, 150, METAL, 6), path('M 92 150 l 8 18 l -6 0 z', METAL_D, { sw: 1 }),
+    ...[[60, 110], [125, 100], [70, 90], [118, 125]].map(([x, y]) => circ(x, y, 3, OIL, { sw: 0 })), t(130, 80, 'dipper', { s: 11, c: INK2 }),
+    box(192, 5, 175, 200, SKY, 'Pressure', ['bigger engines, cars']),
+    rect(250, 150, 60, 30, METAL_D, { r: 4 }), t(280, 170, 'pump', { s: 11, c: '#fff' }), line(280, 150, 280, 80, OIL, 4), line(280, 80, 340, 80, OIL, 4), line(280, 110, 225, 110, OIL, 4),
+    box(380, 5, 175, 200, WARM, 'Mixed fuel', ['two-strokes']),
+    rect(430, 80, 70, 90, '#b03030', { r: 8 }), t(465, 132, '50:1', { b: true, s: 18, c: '#fff' }), t(467, 192, 'oil in the gasoline', { s: 11, c: INK2 }),
+  ].join(''));
+
+  F.oilLabel = () => svg(560, 220, 'Reading SAE 10W-30', [
+    path('M 60 60 L 60 200 L 190 200 L 190 60 L 160 40 L 160 20 L 120 20 L 120 40 Z', '#1d3f8a'), rect(80, 90, 90, 70, '#f2efe6', { r: 4 }),
+    t(125, 118, 'SAE', { b: true, s: 14, c: '#1d3f8a' }), t(125, 142, '10W-30', { b: true, s: 18, c: '#1d3f8a' }),
+    callout(250, 70, 175, 135, '10W: flows like thin 10-weight when COLD', { c: SKY, b: true }), t(254, 90, 'W = winter', { a: 'start', s: 12, c: INK2 }),
+    callout(250, 160, 185, 140, '30: protects like 30-weight when HOT', { c: WARM, b: true }),
+    t(254, 196, 'Use what the manual says: 10W-30, 0.58 L', { a: 'start', s: 12, c: INK2 }),
+  ].join(''));
+
+  F.cooling = () => svg(560, 230, 'Air cooling', [
+    box(5, 5, 320, 220, MINT, 'Fins + fan + shroud', []),
+    `<g class="lf-spin" style="transform-origin:80px 130px">`, circ(80, 130, 40, ALU), ...[0, 60, 120, 180, 240, 300].map(a => line(80, 130, 80 + 38 * Math.cos(a * Math.PI / 180), 130 + 38 * Math.sin(a * Math.PI / 180), METAL_D, 4)), '</g>',
+    rect(170, 60, 70, 140, METAL_D), ...Array.from({ length: 8 }, (_, i) => rect(150, 66 + i * 16, 110, 7, METAL, { sw: 1 })),
+    path('M 30 60 Q 30 40 60 40 L 290 40 L 290 52 L 62 52 Q 42 52 42 70 L 42 200 L 30 200 Z', '#c2272d', { sw: 1.5 }), t(300, 66, 'shroud', { s: 11, c: INK2, a: 'end' }),
+    arrow(120, 100, 150, 100, SKY, 3), arrow(120, 130, 150, 130, SKY, 3), arrow(260, 100, 300, 100, WARM, 3), arrow(260, 140, 300, 140, WARM, 3),
+    t(80, 194, 'flywheel fan', { s: 11, c: INK2 }), t(205, 218, 'fins add surface area', { s: 11, c: INK2 }),
+    box(335, 5, 220, 220, CORAL, 'Packed with grass', []),
+    rect(410, 60, 70, 140, METAL_D), ...Array.from({ length: 8 }, (_, i) => rect(390, 66 + i * 16, 110, 7, METAL, { sw: 1 })),
+    ...Array.from({ length: 30 }, (_, i) => line(392 + (i * 37) % 106, 64 + (i * 23) % 130, 400 + (i * 37) % 106, 72 + (i * 23) % 130, GRASS, 3)),
+    t(445, 218, 'heat trapped: overheats', { s: 11, c: INK2 }),
+  ].join(''));
+
+  // ================= Mechanical =================
+  F.crank = () => svg(560, 270, 'Connecting rod and crankshaft', [
+    rect(90, 20, 100, 120, '#1a1424', { st: METAL, sw: 4 }), rect(92, 50, 96, 40, METAL, { r: 2 }), circ(140, 72, 6, METAL_D, { sw: 1 }),
+    line(140, 72, 170, 190, METAL, 10), circ(140, 205, 42, '#2a2236', { st: METAL_D }), circ(170, 190, 9, METAL_D), circ(140, 205, 6, OUT, { sw: 0 }),
+    arrow(205, 55, 205, 105, GOLD, 4), t(212, 82, 'push', { a: 'start', c: GOLD, b: true }),
+    path('M 186 230 A 52 52 0 0 1 98 236', 'none', { st: GOLD, sw: 3 }), arrow(105, 240, 96, 234, GOLD, 3), t(140, 262, 'spin', { c: GOLD, b: true }),
+    callout(20, 60, 96, 66, 'piston', { a: 'start', s: 12 }), callout(20, 140, 152, 130, 'connecting rod', { s: 12 }), callout(240, 190, 178, 190, 'crankpin', { s: 12 }),
+    // bicycle pedal comparison
+    circ(420, 160, 50, 'none', { st: INK2, sw: 2, dash: '5 5' }), line(420, 160, 455, 125, METAL, 6), rect(447, 115, 26, 10, METAL_D, { sw: 1 }), circ(420, 160, 6, METAL_D),
+    line(462, 60, 459, 118, '#d0a080', 9), t(420, 240, 'like your legs on bike pedals', { s: 12, c: INK2 }),
+  ].join(''));
+
+  F.bearings = () => svg(560, 220, 'Bearings, crankcase and PTO', [
+    rect(110, 50, 330, 130, '#2a2236', { st: METAL_D, sw: 3, r: 10 }), t(275, 42, 'crankcase', { s: 12, c: INK2 }),
+    line(20, 115, 540, 115, METAL, 12), rect(250, 85, 50, 60, METAL_D, { r: 4 }), circ(275, 140, 10, METAL, { sw: 1.5 }),
+    ...[110, 440].map(x => circ(x, 115, 22, '#9aa', { sw: 2 }) + [0, 1, 2, 3, 4, 5].map(i => circ(x + 15 * Math.cos(i * 1.047), 115 + 15 * Math.sin(i * 1.047), 4, METAL_D, { sw: 0.5 })).join('')),
+    callout(60, 170, 108, 134, 'ball bearing', { s: 12, a: 'middle', dy: 14 }), callout(290, 205, 278, 150, 'plain bearing at the crankpin', { s: 12, dy: 2 }),
+    t(520, 100, 'PTO', { b: true, c: GOLD }), t(520, 140, 'drives the', { s: 11, c: INK2 }), t(520, 154, 'machine', { s: 11, c: INK2 }),
+    t(30, 100, 'flywheel end', { a: 'start', s: 11, c: INK2 }),
+  ].join(''));
+
+  F.shafts = () => svg(560, 210, 'Horizontal and vertical shaft', [
+    box(5, 5, 270, 200, SKY, 'Horizontal shaft', ['go-karts, pumps, generators']),
+    rect(70, 90, 90, 80, '#c2272d', { r: 6 }), line(160, 130, 230, 130, METAL, 10), arrow(180, 155, 230, 155, GOLD, 3),
+    box(285, 5, 270, 200, MINT, 'Vertical shaft', ['lawnmowers']),
+    rect(375, 75, 90, 70, '#c2272d', { r: 6 }), line(420, 145, 420, 185, METAL, 10), line(360, 188, 480, 188, METAL_D, 5), arrow(500, 140, 500, 185, GOLD, 3),
+  ].join(''));
+
+  F.measure = () => svg(560, 200, 'Measuring tools', [
+    box(5, 5, 130, 190, SKY, 'Caliper', ['diameters']), rect(25, 90, 90, 10, METAL), rect(25, 90, 8, 50, METAL), rect(70, 90, 8, 50, METAL), circ(51, 128, 17, METAL_D),
+    box(145, 5, 130, 190, MINT, 'Bore gauge', ['cylinder bore']), line(210, 80, 210, 140, METAL, 5), line(180, 140, 240, 140, METAL, 4),
+    box(285, 5, 130, 190, GOLD, 'Feeler gauge', ['ring gap, clearances']), ...[0, 1, 2, 3].map(i => `<g transform="rotate(${-20 + i * 12} 300 140)">${rect(300, 136, 90, 7, METAL, { sw: 1 })}</g>`).join(''),
+    box(425, 5, 130, 190, WARM, 'Dial indicator', ['shaft runout']), circ(490, 115, 30, '#f4f1e8'), line(490, 115, 505, 98, '#c0392b', 2), line(490, 145, 490, 175, METAL, 4),
+  ].join(''));
+
+  global.LEARN_FIGS = F;
+})(window);
+
+</script>
+<script>
 // ENGINE BAY — main app. Data lives in data-*.js; save format in pengsave.js.
 (function () {
 const E = window.ENGINE_GX;
@@ -1461,10 +1864,10 @@ function home() {
     <div class="row"><span class="readout"><span class="k">Done</span><span class="v">${prog}</span></span><div class="eb-spacer"></div><button class="btn primary" data-go="${k}">Open</button></div></div>`;
   const c = S.cert;
   app().innerHTML = `<div class="grid">
-    ${tile('Learn', 'learn', 'How each engine system works, with a 5-question check.', `${learnDone()}/${LEARN.length}`, 'Step 1')}
-    ${tile('Teardown & Rebuild', 'teardown', 'Take each system apart in the right order with the right tool, then put it back together.', `${jobsDone()}/${JOBS.length}`, 'Step 2')}
-    ${tile('Measure', 'measure', 'Use a feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', 'Step 3')}
-    ${tile('Diagnose', 'diagnose', `Real shop cases: read the complaint, run tests, find the fault, fix it. A case counts as solved at ${CASE_PASS}% or more.`, `${casesDone()}/${E.CASES.length}`, 'Step 4')}
+    ${tile('Learn', 'learn', 'How each engine system works, with a 5-question check.', `${learnDone()}/${LEARN.length}`, 'Required: pass all 7')}
+    ${tile('Teardown & Rebuild', 'teardown', 'Take each system apart in the right order with the right tool, then put it back together.', `${jobsDone()}/${JOBS.length}`, 'Extra practice')}
+    ${tile('Measure', 'measure', 'Use a feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', 'Extra practice')}
+    ${tile('Diagnose', 'diagnose', `Real shop cases: read the complaint, run tests, find the fault, fix it. A case counts as solved at ${CASE_PASS}% or more.`, `${casesDone()}/${E.CASES.length}`, 'Required: 3 at 70%+')}
     ${tile('Certification', 'cert', `${CERT_CASES} random cases, one try each, no hints. This is marked.`, c.status === 'done' ? c.score + '%' : c.status === 'in_progress' ? '…' : '–', 'Final')}
     ${tile('My results', 'results', 'Everything you have done, on one screen. Show it to your teacher to get your mark.', c.status === 'done' ? c.score + '%' : '–', 'Show your teacher')}
   </div>
@@ -1515,6 +1918,7 @@ function learnPage(id, i) {
     <div class="row"><span class="label" style="margin:0">${esc(m.title)} · ${i + 1} of ${n}</span><div class="eb-spacer"></div><button class="btn" id="lback">All systems</button></div>
     <div class="pager" style="margin-top:12px">${m.pages.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}<span></span></div>
     <h2 style="color:var(--eb-sky)">${pg.h}</h2>
+    ${pg.fig && window.LEARN_FIGS && LEARN_FIGS[pg.fig] ? `<div class="lfig-wrap">${LEARN_FIGS[pg.fig]()}</div>` : ''}
     <div class="learn-body">${renderBody(pg.body)}</div>
     <div class="row" style="margin-top:16px">${i > 0 ? '<button class="btn" id="prev">← Back</button>' : ''}<div class="eb-spacer"></div><button class="btn primary" id="next">${i === n - 1 ? 'Take the check →' : 'Next →'}</button></div></div>`;
   $('#lback').onclick = learnList;
