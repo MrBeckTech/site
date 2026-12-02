@@ -507,6 +507,9 @@ window.ENGINE_GX = {
     { id: 'compression', system: 'Compression', name: 'Compression test (gauge in the plug hole, pull the rope 5 times)',
       normal: { result: 'Gauge reads 55 psi.',
         explain: 'Compression is how tightly the piston squeezes the air-fuel mixture. The engine needs a good seal from the rings, valves and head gasket. These engines have an automatic compression release: at slow pull-start speed it holds the exhaust valve open a tiny bit so the rope is easier to pull, which is why a healthy reading looks low. Compare to the spec card: well below the range means a leak somewhere.' } },
+    { id: 'wet', system: 'Compression', name: 'Wet compression test (a spoonful of oil in the plug hole, then test again)',
+      normal: { result: 'Gauge reads 57 psi, about the same as the dry test.',
+        explain: 'Oil squirted into the cylinder briefly seals the piston rings. If the reading jumps up, the rings were leaking. If it stays about the same, any leak is at the valves or the head gasket.' } },
     { id: 'valves', system: 'Valve train', name: 'Check valve clearance (piston at TDC on compression, feeler gauge)',
       normal: { result: 'Intake 0.12 mm, exhaust 0.18 mm. Both are inside spec.',
         explain: 'Valve clearance is the small gap between the rocker arm and the valve stem. It lets the valve close fully as parts heat up and expand. Too tight: the valve is held slightly open and compression leaks. Too loose: noisy, and the valve opens less.' } },
@@ -642,6 +645,106 @@ window.ENGINE_GX = {
       },
       fault: 'key_sheared', repair: 'replace_key',
       verify: 'With a new key installed and the flywheel nut torqued, the timing is correct again. The engine starts with no kickback.',
+    },
+  ],
+
+  // Certification only (Mr. Beck, 2026-12-02): students never see these in practice, so they can't be memorised.
+  // Most use faults the practice cases don't, but every result can be read with the spec card and the Learn pages.
+  // Certification picks 3 at random. Explanations are kept for the record; certification doesn't show them.
+  CERT: [
+    {
+      id: 'gxc-coil', title: 'The water pump with no spark',
+      complaint: 'Customer: "It ran fine all summer. Yesterday it just quit in the middle of pumping and won\'t start again. It has gas and oil."',
+      startAttempt: 'You pull it ten times: good compression feel, not even a pop.',
+      useful: ['spark', 'stop', 'oil', 'plug', 'fuel'],
+      results: {
+        spark: { result: 'No spark at the tester, on any pull.',
+          explain: 'No spark at all: either the coil is grounded out or it has failed.' },
+        stop: { result: 'Switch ON: no continuity from the stop wire to ground (normal). The oil alert lead also tests open (normal).',
+          explain: 'Nothing is grounding the coil, so the stop circuit and the oil alert are fine. With no spark and nothing grounding it, the coil itself has failed.' },
+        plug: { result: 'The plug tip is wet with fuel. Gap measures 0.75 mm.',
+          explain: 'Fuel is arriving but not being lit: an ignition problem.' },
+      },
+      fault: 'bad_coil', repair: 'replace_coil',
+      verify: 'With a new coil and the air gap set to spec, the spark tester shows a strong blue spark and the pump starts on the second pull.',
+    },
+    {
+      id: 'gxc-vent', title: 'The snowblower that dies every ten minutes',
+      complaint: 'Customer: "It starts great and runs fine for about ten minutes, then it slowly dies. If I wait a while, it starts again. I put a new gas cap on it last month."',
+      startAttempt: 'It starts on the first pull and runs smoothly. After several minutes it starts to stumble and stalls.',
+      useful: ['vent', 'fuel', 'spark', 'carb'],
+      results: {
+        vent: { result: 'You blow through the cap: no air passes at all. When you run the engine with the cap loosened, it keeps running past twenty minutes.',
+          explain: 'A blocked vent lets a vacuum build in the tank as fuel is used, until fuel stops flowing. Waiting lets air seep back in, so it restarts.' },
+        carb: { result: 'The bowl is nearly empty right after it stalls. The float, needle and main jet are clean.',
+          explain: 'The carburetor is clean but not getting fuel: the supply from the tank has stopped.' },
+      },
+      fault: 'vent_blocked', repair: 'replace_cap',
+      verify: 'With a vented cap that passes air, the engine runs for half an hour with no stumbling.',
+    },
+    {
+      id: 'gxc-air', title: 'The wood chipper with black smoke',
+      complaint: 'Customer: "We\'ve been chipping in a dusty yard all fall. Now it puffs black smoke and bogs down when I feed it branches."',
+      startAttempt: 'It starts, but runs with black smoke and loses speed under load.',
+      useful: ['air', 'plug', 'spark', 'fuel'],
+      results: {
+        air: { result: 'The filter element is packed solid with brown dust. You can\'t see light through it.',
+          explain: 'A clogged filter starves the engine of air, so the mixture runs rich: black smoke and low power.' },
+        plug: { result: 'The insulator tip has a light layer of dry black soot, but the spark tester still shows a strong spark through it. Gap measures 0.75 mm.',
+          explain: 'The soot is a symptom of running rich. A new plug would soot up again, because the cause is the blocked air supply.' },
+      },
+      fault: 'air_dirty', repair: 'replace_filter',
+      verify: 'With a new filter element, the black smoke stops and the chipper holds its speed under load.',
+    },
+    {
+      id: 'gxc-rings', title: 'The cement mixer that burns oil',
+      complaint: 'Customer: "This engine is about fifteen years old. It puffs blue smoke, it\'s hard to start, and I have to add oil every few hours."',
+      startAttempt: 'It starts after many pulls, smokes blue, and has little power.',
+      useful: ['compression', 'wet', 'valves', 'plug', 'oil'],
+      results: {
+        compression: { result: 'Gauge reads 25 psi.',
+          explain: 'Well below the spec card range: a leak at the rings, valves or head gasket.' },
+        wet: { result: 'After a spoonful of oil, the gauge reads 50 psi.',
+          explain: 'The oil sealed the rings and the reading jumped. The rings are worn.' },
+        valves: { result: 'Intake 0.12 mm, exhaust 0.17 mm. Both are inside spec.',
+          explain: 'The valves are not the leak.' },
+        plug: { result: 'The insulator tip is wet with black, oily deposits. Gap measures 0.75 mm.',
+          explain: 'Oil is getting into the combustion chamber past the rings and burning: that is the blue smoke.' },
+        oil: { result: 'Oil is at the lower mark and dark.',
+          explain: 'Oil is being used up, which matches oil burning past the rings.' },
+      },
+      fault: 'rings_worn', repair: 'rebuild_top',
+      verify: 'With new piston rings, compression reads 58 psi dry, the blue smoke is gone, and the oil level holds.',
+    },
+    {
+      id: 'gxc-gasket', title: 'The generator that overheated',
+      complaint: 'Customer: "It ran all day in the long grass during the power outage. Now it has no power and makes a puffing sound from the top of the engine."',
+      startAttempt: 'It starts after several pulls. You hear a rhythmic puff near the cylinder head, and it has little power.',
+      useful: ['compression', 'wet', 'valves', 'fins'],
+      results: {
+        compression: { result: 'Gauge reads 15 psi.',
+          explain: 'Far below the spec card range: a big leak.' },
+        wet: { result: 'After a spoonful of oil, the gauge still reads 15 psi.',
+          explain: 'Oil didn\'t help, so the rings are not the leak.' },
+        valves: { result: 'Intake 0.12 mm, exhaust 0.18 mm. Both are inside spec.',
+          explain: 'The valves are not the leak either.' },
+        fins: { result: 'The fins are packed with dry grass. There are black soot streaks along the joint between the cylinder head and the cylinder.',
+          explain: 'The engine overheated, the head gasket failed, and burning gas is escaping at the joint: the puffing sound.' },
+      },
+      fault: 'head_gasket', repair: 'replace_gasket',
+      verify: 'With a new head gasket, the head bolts torqued to spec and the fins cleaned, compression reads 55 psi and the puffing is gone.',
+    },
+    {
+      id: 'gxc-key', title: 'The mini-bike that backfires',
+      complaint: 'Customer: "The chain jammed and the engine stopped dead. Now it pops and backfires through the carburetor and won\'t start."',
+      startAttempt: 'You pull it: a few pops and a backfire, but it never starts.',
+      useful: ['spark', 'flywheel', 'compression', 'plug'],
+      results: {
+        flywheel: { result: 'The flywheel key is sheared. The keyways on the flywheel and the crankshaft are a few millimetres out of line.',
+          explain: 'The sudden stop sheared the key. The flywheel has moved, so the plug fires at the wrong moment and the engine backfires.' },
+      },
+      fault: 'key_sheared', repair: 'replace_key',
+      verify: 'With a new key and the flywheel nut torqued to spec, the timing is right again. The engine starts and runs with no backfire.',
     },
   ],
 };
@@ -1698,7 +1801,8 @@ function dialSVG(v) {
 }
 
 // ================= DIAGNOSE =================
-const caseById = id => E.CASES.find(c => c.id === id);
+const CERT_POOL = () => (E.CERT && E.CERT.length ? E.CERT : E.CASES); // certification-only cases, never shown in practice
+const caseById = id => E.CASES.find(c => c.id === id) || (E.CERT || []).find(c => c.id === id);
 const nameOf = (list, id) => (list.find(x => x.id === id) || {}).name || id;
 function caseList() {
   app().innerHTML = `<div class="win"><div class="row"><span class="label" style="margin:0">Diagnose · practice</span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button></div>
@@ -1787,7 +1891,7 @@ function certHome() {
       const code = $('#ccode') ? $('#ccode').value : '';
       if (PengSave.codeHash(code) !== CERT_CODE) { $('#cmsg').textContent = code.trim() ? 'That code is not right. Check with your teacher.' : 'Type the code your teacher gives you.'; return; }
       if (!confirm('Start certification now?')) return;
-      Object.assign(c, { status: 'in_progress', startedAt: now(), cases: shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES), results: {} });
+      Object.assign(c, { status: 'in_progress', startedAt: now(), cases: shuffle(CERT_POOL().map(x => x.id)).slice(0, CERT_CASES), results: {} });
       logEvent('cert-start'); markDirty();
     }
     certContinue();
@@ -1843,7 +1947,7 @@ function debugMenu() {
       ['New test student with Learn, Teardown, Measure and all practice cases done', () => { testStudent(true); jump('home', home); }],
       ['Show the "file was changed outside Engine Bay" warning', () => jump('home', () => { S.tampered = true; home(); })],
       ['My results screen (everything before certification done)', () => jump('results', results)],
-      ['My results screen with certification finished', () => jump('results', () => { const rec = fillAll(); const cases = shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES);
+      ['My results screen with certification finished', () => jump('results', () => { const rec = fillAll(); const cases = shuffle(CERT_POOL().map(x => x.id)).slice(0, CERT_CASES);
         S.cert = { status: 'done', startedAt: now(), finishedAt: now(), score: 100, cases, results: Object.fromEntries(cases.map(id => [id, rec(caseById(id))])) }; results(); })],
       ['Save this student\'s file (to try on the marks page)', () => { $('#dbg').close(); if (!S) testStudent(true); header(); save(); }]]],
     ['Learn: straight to the 5-question check', LEARN.map(m => [m.title, () => jump('learn', () => learnQuiz(m.id))])],
@@ -1856,9 +1960,9 @@ function debugMenu() {
     ['Certification', [
       ['Start screen, ready (asks for the code)', () => jump('cert', () => { fillAll(); S.cert = { status: 'none', cases: [], results: {} }; certHome(); })],
       ['Start screen, nothing done yet (shows what is still needed)', () => { testStudent(false); jump('cert', certHome); }],
-      ['First certification case', () => jump('cert', () => { fillAll(); Object.assign(S.cert, { status: 'in_progress', startedAt: now(), cases: shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES), results: {} }); certContinue(); })],
+      ['First certification case', () => jump('cert', () => { fillAll(); Object.assign(S.cert, { status: 'in_progress', startedAt: now(), cases: shuffle(CERT_POOL().map(x => x.id)).slice(0, CERT_CASES), results: {} }); certContinue(); })],
       ['Finished: score screen and the "see you next class" card', () => jump('cert', () => { const rec = fillAll();
-        const cases = shuffle(E.CASES.map(x => x.id)).slice(0, CERT_CASES);
+        const cases = shuffle(CERT_POOL().map(x => x.id)).slice(0, CERT_CASES);
         S.cert = { status: 'in_progress', startedAt: now(), cases, results: Object.fromEntries(cases.map(id => [id, rec(caseById(id))])) }; certContinue(); })]]],
   ];
   const d = document.createElement('dialog');
