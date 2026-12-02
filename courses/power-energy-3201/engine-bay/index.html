@@ -1890,9 +1890,22 @@ function header() {
   $('#tabs').innerHTML = S ? tabs.map(([k, l]) => `<button class="eb-tab ${tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('') : '';
   $('#tabs').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 }
+// Sections open in order (Mr. Beck, 2026-12-02): Learn modules one by one, then Teardown, Measure and Diagnose once all of Learn is passed.
+// Certification has its own checklist (Learn + 3 practice cases at CASE_PASS% + the teacher code). The test menu skips these locks.
+const learnOpen = i => i === 0 || !!(S.learn[LEARN[i - 1].id] || {}).passed;
+const AFTER_LEARN = ['teardown', 'measure', 'diagnose'];
+function lockedScreen(t) {
+  const name = { teardown: 'Teardown & Rebuild', measure: 'Measure', diagnose: 'Diagnose' }[t];
+  app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">${name}</span><h2>🔒 Pass all of Learn first</h2>
+    <p>${name} opens when all ${LEARN.length} Learn checks are passed. You have passed ${learnDone()} of ${LEARN.length}.</p>
+    ${LEARN.filter(m => !(S.learn[m.id] || {}).passed).map(m => `<div class="item"><div class="t">${esc(m.title)}</div><span class="badge new">NOT YET</span></div>`).join('')}
+    <button class="btn primary" id="toLearn" style="margin-top:12px">Go to Learn</button></div>`;
+  $('#toLearn').onclick = () => go('learn');
+}
 function go(t) {
   if (busy && !confirm('Leave this activity? Progress on it will be lost.')) return;
   busy = null; tab = t; header();
+  if (AFTER_LEARN.includes(t) && learnDone() < LEARN.length) { lockedScreen(t); window.scrollTo(0, 0); return; }
   ({ home, learn: learnList, teardown: jobList, measure: measureStart, diagnose: caseList, cert: certHome, results })[t]();
   window.scrollTo(0, 0);
 }
@@ -1943,7 +1956,7 @@ const jobsDone = () => JOBS.filter(j => (S.teardown[j.id] || {}).best != null).l
 const casesDone = () => Object.values(S.practice).filter(p => p.best != null && p.best >= CASE_PASS).length;
 const tries = o => Object.values(o).reduce((n, r) => n + (r.attempts || 0), 0);
 function home() {
-  const tile = (t, k, desc, prog, label) => `<div class="win" style="display:flex;flex-direction:column;gap:8px"><span class="label">${label}</span><h3 style="margin:0">${t}</h3><p class="muted" style="margin:0;flex:1">${desc}</p>
+  const tile = (t, k, desc, prog, label) => (AFTER_LEARN.includes(k) && learnDone() < LEARN.length ? (prog = '🔒 after Learn', '') : '') + `<div class="win" style="display:flex;flex-direction:column;gap:8px"><span class="label">${label}</span><h3 style="margin:0">${t}</h3><p class="muted" style="margin:0;flex:1">${desc}</p>
     <div class="row"><span class="readout"><span class="k">Done</span><span class="v">${prog}</span></span><div class="eb-spacer"></div><button class="btn primary" data-go="${k}">Open</button></div></div>`;
   const c = S.cert;
   app().innerHTML = `<div class="grid">
@@ -1984,9 +1997,9 @@ function results() {
 
 // ================= LEARN =================
 function learnList() {
-  app().innerHTML = `<div class="win"><span class="label">Learn</span><h2>Engine systems</h2><p class="muted">Read each one, then pass its check (4 out of 5). Do these before the teardown for each system.</p>
-    ${LEARN.map(m => { const r = S.learn[m.id] || {};
-      return `<div class="item"><div class="t"><b>${esc(m.title)}</b><div class="muted" style="font-size:14px">Outcomes ${m.outcomes}${r.best != null ? ` · Best check: ${r.best}/5` : ''}</div></div>${r.passed ? '<span class="badge good">PASSED</span>' : ''}<button class="btn" data-m="${m.id}">${r.best != null ? 'Review' : 'Start'}</button></div>`; }).join('')}</div>`;
+  app().innerHTML = `<div class="win"><span class="label">Learn</span><h2>Engine systems</h2><p class="muted">Read each one, then pass its check (4 out of 5). Each system opens when you pass the one before it. Teardown, Measure and Diagnose open when all ${LEARN.length} are passed.</p>
+    ${LEARN.map((m, i) => { const r = S.learn[m.id] || {}, open = learnOpen(i);
+      return `<div class="item" style="${open ? '' : 'opacity:.55'}"><div class="t"><b>${open ? '' : '🔒 '}${esc(m.title)}</b><div class="muted" style="font-size:14px">${open ? `Outcomes ${m.outcomes}${r.best != null ? ` · Best check: ${r.best}/5` : ''}` : `Pass “${esc(LEARN[i - 1].title)}” first`}</div></div>${r.passed ? '<span class="badge good">PASSED</span>' : ''}${open ? `<button class="btn" data-m="${m.id}">${r.best != null ? 'Review' : 'Start'}</button>` : ''}</div>`; }).join('')}</div>`;
   app().querySelectorAll('[data-m]').forEach(b => b.onclick = () => learnPage(b.dataset.m, 0));
 }
 function renderBody(body) {
