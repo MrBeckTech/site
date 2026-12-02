@@ -56,6 +56,16 @@ a{color:inherit;text-decoration:none}
 .n{font-family:var(--term);font-size:1.3rem;line-height:1;color:var(--mint);min-width:1.4em}
 .t{font-weight:700}
 .kind{margin-left:auto;font-family:var(--pix);font-size:7px;line-height:1;padding:4px 5px;border:2px solid #000;background:#3a2463;color:var(--ink2);white-space:nowrap}
+/* each unit is a drop-down: the title, a count and the one-line summary always show */
+.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;margin:-6px;padding:6px;border-radius:3px}
+.unit>summary::-webkit-details-marker{display:none}
+.unit>summary::before{content:'▶';font-size:.8em;color:var(--gold);transition:transform .15s}
+.unit[open]>summary::before{transform:rotate(90deg)}
+.unit>summary:hover,.unit>summary:focus-visible{background:#ffffff10}
+.unit>summary .sub{grid-column:2/-1;margin:0}
+.unit[open]>summary{margin-bottom:6px}
+.ucnt{font-family:var(--term);font-size:1.25rem;line-height:1;color:var(--mint);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.unit>summary::before,.group summary::before{transition:none}}
 /* weather sim groups (drop-downs) */
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:start}
 .group{background:var(--panel);border:3px solid #000;border-radius:4px}
@@ -111,117 +121,126 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="logs">
         <article class="log win" aria-labelledby="u1">
-          <h3 id="u1">UNIT 1 · WEATHER</h3>
-          <p class="sub">18 simulations in six groups, in the order we cover them. Open a group to see its simulations.</p>
-          <div class="groups">
-            <details class="group">
-              <summary><span class="g">ENERGY AND HEAT</span><span class="cnt">01–03</span></summary>
-              <ol class="quests">
-            <li><a href="courses/science-1206/weather/sims/energy-budget/"><span class="n">01</span><span class="t">Energy Budget and Albedo</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/heat-transfer/"><span class="n">02</span><span class="t">Conduction, Convection and Radiation</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/heat-sinks/"><span class="n">03</span><span class="t">Heat Sinks and Coastal Breezes</span></a></li>
-              </ol>
-            </details>
-            <details class="group">
-              <summary><span class="g">AIR AND WATER</span><span class="cnt">04–06</span></summary>
-              <ol class="quests">
-            <li><a href="courses/science-1206/weather/sims/atmosphere-pressure/"><span class="n">04</span><span class="t">Layers of the Atmosphere</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/humidity/"><span class="n">05</span><span class="t">Humidity and Dew Point</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/water-cycle/"><span class="n">06</span><span class="t">The Water Cycle and Energy</span></a></li>
-              </ol>
-            </details>
-            <details class="group">
-              <summary><span class="g">AIR MASSES AND PRESSURE</span><span class="cnt">07–08</span></summary>
-              <ol class="quests">
-            <li><a href="courses/science-1206/weather/sims/air-masses/"><span class="n">07</span><span class="t">Air Masses of North America</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/pressure-systems/"><span class="n">08</span><span class="t">High and Low Pressure Systems</span></a></li>
-              </ol>
-            </details>
-            <details class="group">
-              <summary><span class="g">WINDS AND FRONTS</span><span class="cnt">09–12</span></summary>
-              <ol class="quests">
-            <li><a href="courses/science-1206/weather/sims/coriolis-effect/"><span class="n">09</span><span class="t">The Coriolis Effect</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/global-winds/"><span class="n">10</span><span class="t">Global Wind Systems</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/jet-streams/"><span class="n">11</span><span class="t">Jet Streams</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/weather-fronts/"><span class="n">12</span><span class="t">Weather Fronts</span></a></li>
-              </ol>
-            </details>
-            <details class="group">
-              <summary><span class="g">OCEAN CURRENTS</span><span class="cnt">13–15</span></summary>
-              <ol class="quests">
-            <li><a href="courses/science-1206/weather/sims/surface-currents/"><span class="n">13</span><span class="t">Ocean Surface Currents</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/deep-currents/"><span class="n">14</span><span class="t">Deep Ocean Currents</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/el-nino-la-nina/"><span class="n">15</span><span class="t">El Niño and La Niña</span></a></li>
-              </ol>
-            </details>
-            <details class="group">
-              <summary><span class="g">SEVERE WEATHER</span><span class="cnt">16–18</span></summary>
-              <ol class="quests">
-            <li><a href="courses/science-1206/weather/sims/thunderstorms-tornadoes/"><span class="n">16</span><span class="t">Thunderstorms and Tornadoes</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/hurricanes/"><span class="n">17</span><span class="t">Hurricanes</span></a></li>
-            <li><a href="courses/science-1206/weather/sims/noreasters-blizzards/"><span class="n">18</span><span class="t">Nor'easters and Blizzards</span></a></li>
-              </ol>
-            </details>
-          </div>
-          <div class="extras">
-            <p class="label">SIDE QUESTS</p>
-            <ul class="quests" style="margin-top:8px">
-              <li><a href="courses/science-1206/weather/weather-map-lab/"><span class="t">Canada Weather Map Lab</span><span class="kind">LAB</span></a></li>
-              <li><a href="courses/science-1206/weather/u1-review-pt1/"><span class="t">Unit 1 Review, Part 1 (Test #1)</span><span class="kind">REVIEW</span></a></li>
-              <li><a href="courses/science-1206/weather/u1-review-pt2/"><span class="t">Unit 1 Review, Part 2 (Unit Test)</span><span class="kind">REVIEW</span></a></li>
-            </ul>
-          </div>
+          <details class="unit">
+            <summary><h3 id="u1">UNIT 1 · WEATHER</h3><span class="ucnt"></span><p class="sub">18 simulations in six groups, in the order we cover them. Open a group to see its simulations.</p></summary>
+            <div class="groups">
+              <details class="group">
+                <summary><span class="g">ENERGY AND HEAT</span><span class="cnt">01–03</span></summary>
+                <ol class="quests">
+              <li><a href="courses/science-1206/weather/sims/energy-budget/"><span class="n">01</span><span class="t">Energy Budget and Albedo</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/heat-transfer/"><span class="n">02</span><span class="t">Conduction, Convection and Radiation</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/heat-sinks/"><span class="n">03</span><span class="t">Heat Sinks and Coastal Breezes</span></a></li>
+                </ol>
+              </details>
+              <details class="group">
+                <summary><span class="g">AIR AND WATER</span><span class="cnt">04–06</span></summary>
+                <ol class="quests">
+              <li><a href="courses/science-1206/weather/sims/atmosphere-pressure/"><span class="n">04</span><span class="t">Layers of the Atmosphere</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/humidity/"><span class="n">05</span><span class="t">Humidity and Dew Point</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/water-cycle/"><span class="n">06</span><span class="t">The Water Cycle and Energy</span></a></li>
+                </ol>
+              </details>
+              <details class="group">
+                <summary><span class="g">AIR MASSES AND PRESSURE</span><span class="cnt">07–08</span></summary>
+                <ol class="quests">
+              <li><a href="courses/science-1206/weather/sims/air-masses/"><span class="n">07</span><span class="t">Air Masses of North America</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/pressure-systems/"><span class="n">08</span><span class="t">High and Low Pressure Systems</span></a></li>
+                </ol>
+              </details>
+              <details class="group">
+                <summary><span class="g">WINDS AND FRONTS</span><span class="cnt">09–12</span></summary>
+                <ol class="quests">
+              <li><a href="courses/science-1206/weather/sims/coriolis-effect/"><span class="n">09</span><span class="t">The Coriolis Effect</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/global-winds/"><span class="n">10</span><span class="t">Global Wind Systems</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/jet-streams/"><span class="n">11</span><span class="t">Jet Streams</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/weather-fronts/"><span class="n">12</span><span class="t">Weather Fronts</span></a></li>
+                </ol>
+              </details>
+              <details class="group">
+                <summary><span class="g">OCEAN CURRENTS</span><span class="cnt">13–15</span></summary>
+                <ol class="quests">
+              <li><a href="courses/science-1206/weather/sims/surface-currents/"><span class="n">13</span><span class="t">Ocean Surface Currents</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/deep-currents/"><span class="n">14</span><span class="t">Deep Ocean Currents</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/el-nino-la-nina/"><span class="n">15</span><span class="t">El Niño and La Niña</span></a></li>
+                </ol>
+              </details>
+              <details class="group">
+                <summary><span class="g">SEVERE WEATHER</span><span class="cnt">16–18</span></summary>
+                <ol class="quests">
+              <li><a href="courses/science-1206/weather/sims/thunderstorms-tornadoes/"><span class="n">16</span><span class="t">Thunderstorms and Tornadoes</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/hurricanes/"><span class="n">17</span><span class="t">Hurricanes</span></a></li>
+              <li><a href="courses/science-1206/weather/sims/noreasters-blizzards/"><span class="n">18</span><span class="t">Nor'easters and Blizzards</span></a></li>
+                </ol>
+              </details>
+            </div>
+            <div class="extras">
+              <p class="label">SIDE QUESTS</p>
+              <ul class="quests" style="margin-top:8px">
+                <li><a href="courses/science-1206/weather/weather-map-lab/"><span class="t">Canada Weather Map Lab</span><span class="kind">LAB</span></a></li>
+                <li><a href="courses/science-1206/weather/u1-review-pt1/"><span class="t">Unit 1 Review, Part 1 (Test #1)</span><span class="kind">REVIEW</span></a></li>
+                <li><a href="courses/science-1206/weather/u1-review-pt2/"><span class="t">Unit 1 Review, Part 2 (Unit Test)</span><span class="kind">REVIEW</span></a></li>
+              </ul>
+            </div>
+          </details>
         </article>
 
         <article class="log win tall" aria-labelledby="u2">
-          <h3 id="u2">UNIT 2 · CHEMISTRY</h3>
-          <p class="sub">Atoms, ions, bonds, naming compounds and chemical reactions.</p>
-          <div class="part">
-            <p class="label">PART 1 · ATOMS, IONS AND NAMING</p>
-            <ul class="quests" style="margin-top:8px">
-              <li><a href="courses/science-1206/chemistry/element-quest/"><span class="t">Element Quest</span></a></li>
-              <li><a href="courses/science-1206/chemistry/atoms-ions-bonds/"><span class="t">Atoms, Ions and Bonds</span></a></li>
-              <li><a href="courses/science-1206/chemistry/ionic-compounds/"><span class="t">Ionic Compounds</span></a></li>
-              <li><a href="courses/science-1206/chemistry/molecular-naming/"><span class="t">Naming Molecular Compounds</span></a></li>
-            </ul>
-            <p class="label side">SIDE QUESTS</p>
-            <ul class="quests extra">
-              <li><a href="courses/science-1206/chemistry/part1-answer-key/"><span class="t">Booklet #1 Answer Key</span><span class="kind">KEY</span></a></li>
-            </ul>
-          </div>
-          <div class="part">
-            <p class="label">PART 2 · CHEMICAL REACTIONS</p>
-            <ul class="quests" style="margin-top:8px">
-              <li><a href="courses/science-1206/chemistry/balancing-lab/"><span class="t">Balancing Equations Lab</span></a></li>
-              <li><a href="courses/science-1206/chemistry/mass-balance/"><span class="t">Conservation of Mass Bench</span></a></li>
-              <li><a href="courses/science-1206/chemistry/word-equations/"><span class="t">Words to Balanced Equation</span></a></li>
-              <li><a href="courses/science-1206/chemistry/reaction-types/"><span class="t">Reaction Types</span></a></li>
-              <li><a href="courses/science-1206/chemistry/acid-base-lab/"><span class="t">Acids and Bases Test Bench</span></a></li>
-              <li><a href="courses/science-1206/chemistry/neutralization-lab/"><span class="t">Neutralization Lab</span></a></li>
-              <li><a href="courses/science-1206/chemistry/collision-lab/"><span class="t">Reaction Rates: Collision Lab</span></a></li>
-            </ul>
-            <p class="label side">SIDE QUESTS</p>
-            <ul class="quests extra">
-              <li><a href="courses/science-1206/chemistry/part2-crash-course/"><span class="t">Part 2 Crash Course</span></a></li>
-              <li><a href="courses/science-1206/chemistry/part2-review/"><span class="t">Unit 2 Part 2 Review</span></a></li>
-              <li><a href="courses/science-1206/chemistry/part2-answer-key/"><span class="t">Booklet #2 Answer Key</span></a></li>
-            </ul>
-          </div>
+          <details class="unit">
+            <summary><h3 id="u2">UNIT 2 · CHEMISTRY</h3><span class="ucnt"></span><p class="sub">Atoms, ions, bonds, naming compounds and chemical reactions.</p></summary>
+            <div class="part">
+              <p class="label">PART 1 · ATOMS, IONS AND NAMING</p>
+              <ul class="quests" style="margin-top:8px">
+                <li><a href="courses/science-1206/chemistry/element-quest/"><span class="t">Element Quest</span></a></li>
+                <li><a href="courses/science-1206/chemistry/atoms-ions-bonds/"><span class="t">Atoms, Ions and Bonds</span></a></li>
+                <li><a href="courses/science-1206/chemistry/ionic-compounds/"><span class="t">Ionic Compounds</span></a></li>
+                <li><a href="courses/science-1206/chemistry/molecular-naming/"><span class="t">Naming Molecular Compounds</span></a></li>
+              </ul>
+              <p class="label side">SIDE QUESTS</p>
+              <ul class="quests extra">
+                <li><a href="courses/science-1206/chemistry/part1-answer-key/"><span class="t">Booklet #1 Answer Key</span><span class="kind">KEY</span></a></li>
+              </ul>
+            </div>
+            <div class="part">
+              <p class="label">PART 2 · CHEMICAL REACTIONS</p>
+              <ul class="quests" style="margin-top:8px">
+                <li><a href="courses/science-1206/chemistry/balancing-lab/"><span class="t">Balancing Equations Lab</span></a></li>
+                <li><a href="courses/science-1206/chemistry/mass-balance/"><span class="t">Conservation of Mass Bench</span></a></li>
+                <li><a href="courses/science-1206/chemistry/word-equations/"><span class="t">Words to Balanced Equation</span></a></li>
+                <li><a href="courses/science-1206/chemistry/reaction-types/"><span class="t">Reaction Types</span></a></li>
+                <li><a href="courses/science-1206/chemistry/acid-base-lab/"><span class="t">Acids and Bases Test Bench</span></a></li>
+                <li><a href="courses/science-1206/chemistry/neutralization-lab/"><span class="t">Neutralization Lab</span></a></li>
+                <li><a href="courses/science-1206/chemistry/collision-lab/"><span class="t">Reaction Rates: Collision Lab</span></a></li>
+              </ul>
+              <p class="label side">SIDE QUESTS</p>
+              <ul class="quests extra">
+                <li><a href="courses/science-1206/chemistry/part2-crash-course/"><span class="t">Part 2 Crash Course</span></a></li>
+                <li><a href="courses/science-1206/chemistry/part2-review/"><span class="t">Unit 2 Part 2 Review</span></a></li>
+                <li><a href="courses/science-1206/chemistry/part2-answer-key/"><span class="t">Booklet #2 Answer Key</span></a></li>
+              </ul>
+            </div>
+          </details>
         </article>
 
         <article class="log win" aria-labelledby="u3">
-          <h3 id="u3">UNIT 3 · MOTION</h3>
-          <p class="sub">Measurement, error, distance and displacement, speed and velocity.</p>
-          <div class="part">
-            <p class="label">PART 1 · MEASUREMENT AND MOTION</p>
-            <ul class="quests" style="margin-top:8px">
-              <li><a href="courses/science-1206/motion/sig-fig-practice/"><span class="t">Sig Fig Practice</span></a></li>
-              <li><a href="courses/science-1206/motion/sci-notation/"><span class="t">Scientific Notation Practice</span></a></li>
-              <li><a href="courses/science-1206/motion/unit-conversions/"><span class="t">Unit Conversions Practice</span></a></li>
-              <li><a href="courses/science-1206/motion/percent-error/"><span class="t">Percent Error Practice</span></a></li>
-              <li><a href="courses/science-1206/motion/describing-motion/"><span class="t">Describing Motion</span></a></li>
-            </ul>
-          </div>
+          <details class="unit" open>
+            <summary><h3 id="u3">UNIT 3 · MOTION</h3><span class="ucnt"></span><p class="sub">Measurement, error, distance and displacement, speed and velocity.</p></summary>
+            <div class="part">
+              <p class="label">PART 1 · MEASUREMENT AND MOTION</p>
+              <ul class="quests" style="margin-top:8px">
+                <li><a href="courses/science-1206/motion/sig-fig-practice/"><span class="t">Sig Fig Practice</span></a></li>
+                <li><a href="courses/science-1206/motion/sci-notation/"><span class="t">Scientific Notation Practice</span></a></li>
+                <li><a href="courses/science-1206/motion/unit-conversions/"><span class="t">Unit Conversions Practice</span></a></li>
+                <li><a href="courses/science-1206/motion/percent-error/"><span class="t">Percent Error Practice</span></a></li>
+                <li><a href="courses/science-1206/motion/describing-motion/"><span class="t">Describing Motion</span></a></li>
+                <li><a href="courses/science-1206/motion/uniform-motion/"><span class="t">Uniform Motion Practice</span></a></li>
+              </ul>
+              <p class="label side">SIDE QUESTS</p>
+              <ul class="quests extra">
+                <li><a href="courses/science-1206/motion/part1-crash-course/"><span class="t">Part 1 Crash Course</span></a></li>
+                <li><a href="courses/science-1206/study-sets/?set=motion-p1"><span class="t">Study Set: Part 1 Terms</span></a></li>
+              </ul>
+            </div>
+          </details>
         </article>
 
         <article class="log win" aria-labelledby="mt" style="grid-column:1/-1">
@@ -255,6 +274,14 @@ a{color:inherit;text-decoration:none}
   <p class="foot">Mr. Beck · Science</p>
 </div>
 <script>
+// Each unit drop-down shows how many quests are inside (counted here, so held pages taken off by the publish step never count).
+for(const u of document.querySelectorAll('details.unit')){
+  const n=u.querySelectorAll('.quests a').length, c=u.querySelector('.ucnt');
+  if(c)c.textContent=n+(n===1?' QUEST':' QUESTS');
+}
+// A link to #u1, #u2 ... opens that unit.
+function openFromHash(){const h=location.hash&&document.getElementById(location.hash.slice(1));const u=h&&h.closest('details.unit');if(u){u.open=true;h.scrollIntoView({block:'start'});}}
+openFromHash();addEventListener('hashchange',openFromHash);
 // Inside a Google Sites embed box, open quests in their own full tab instead of inside the box.
 try{
   if(window.top!==window.self){

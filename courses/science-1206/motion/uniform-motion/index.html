@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniform Motion Practice | Science 1206</title>
+<meta name="tw-titlecard" content="MOTION · SIM 07|UNIFORM|MOTION.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --warm:#ff9a4d;
+  --radius:6px; --focus:#5df2a4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1180px;margin:0 auto;padding:8px 12px 26px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.lead{flex-basis:100%;margin:2px 0 0;font-size:.95rem}
+.card{padding:12px 14px;margin:0 0 10px}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:0 0 6px;font-weight:400}
+.wtitle.mint{color:var(--mint)}
+[hidden]{display:none!important}
+sup{font-size:.62em;line-height:0}
+
+/* plain words */
+.plain p{margin:4px 0;max-width:72ch}
+.plain summary{cursor:pointer;list-style:none;font-family:'Press Start 2P','Courier New',monospace;font-size:10px;color:var(--sky);padding:2px 0}
+.plain summary::-webkit-details-marker{display:none}
+.plain summary::before{content:'▶ '}
+.plain[open] summary::before{content:'▼ '}
+.plain .go{margin-top:8px}
+
+/* buttons */
+.btn,.tab,.segbtn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:4px 9px;min-height:32px;font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tab{padding:7px 10px}
+.modes{display:flex;gap:6px;align-items:center;margin-left:auto}
+.modes .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.toprow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
+.toprow .tabs{margin:0}
+
+/* tap-to-define words */
+.term{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:help;
+  text-decoration:underline dotted var(--sky);text-underline-offset:3px;text-decoration-thickness:2px}
+#tip{position:absolute;z-index:50;max-width:300px;background:var(--panel);color:var(--ink);border:3px solid #000;
+  border-left:6px solid var(--sky);border-radius:4px;padding:7px 10px;font-size:.92rem;box-shadow:4px 4px 0 #000}
+
+/* question bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}
+.bar .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.pick{display:flex;flex-wrap:wrap;gap:4px}
+.pick button{min-width:28px;min-height:30px;padding:2px 5px;font:700 .9rem 'Atkinson Hyperlegible',system-ui,sans-serif;
+  background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94;cursor:pointer}
+.pick button.on{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.pick button.done::after{content:'✓';margin-left:2px;color:var(--mint)}
+.pick button.on.done::after{color:#0b5a32}
+.score{font:400 24px/1 'VT323','Courier New',monospace;color:var(--gold)}
+
+/* the question */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.qbox{background:var(--panel);border:3px solid #000;border-radius:4px;padding:10px 12px}
+.src{margin:0 0 2px;font-size:.8rem;color:var(--ink2)}
+.qtext{margin:0 0 6px;font-size:1.05rem}
+.big{font:400 44px/1.05 'VT323','Courier New',monospace;color:var(--gold);letter-spacing:.02em}
+.big sup{font-size:.55em}
+.big .arrow{color:var(--ink2);padding:0 6px}
+.one{border-bottom:3px solid var(--sky);padding:0 2px}
+.calc{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px;padding:3px 10px;background:#0e0820;border:2px solid var(--rim);border-radius:4px}
+.calc .k{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--ink2)}
+.calc .v{font:400 30px/1 'VT323','Courier New',monospace;color:var(--mint)}
+.calc .v sup{font-size:.55em}
+.ans{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.ans label{font-weight:700}
+.ans input{width:250px;height:42px;padding:0 10px;font:400 30px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;
+  border:2px solid var(--rim);border-radius:3px}
+.ans input:disabled{opacity:.7}
+.ans .albl{font-weight:700}
+.sbox{display:inline-flex;align-items:flex-start;gap:6px;padding-top:12px}
+.ans input.num{width:150px}
+.ans input.num.wide{width:210px}
+.ans input.exp{width:62px;height:34px;margin-top:-12px;font-size:24px;text-align:center}
+.ans input.unit{width:92px}
+.x10,.ulbl{font:400 30px/42px 'VT323','Courier New',monospace;color:var(--ink);white-space:nowrap}
+.ulbl{color:var(--gold)}
+@media(max-width:620px){.ans input.num{width:110px}.ans input.num.wide{width:170px}}
+.typehelp{margin:6px 0 0;font-size:.85rem;color:var(--ink2)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choices .btn{font:400 28px/1 'VT323','Courier New',monospace;min-width:110px}
+.choices .btn.picked{background:var(--mint);color:#1b1030}
+
+.say{background:var(--panel);border:3px solid #000;border-left:6px solid var(--sky);border-radius:4px;padding:8px 11px;margin:8px 0 0;font-size:.98rem}
+.say p{margin:3px 0}
+.say.good{border-left-color:var(--mint);background:#0f2219}
+.say.bad{border-left-color:var(--coral);background:#2a0f18}
+.say.warm{border-left-color:var(--warm);background:#24130f}
+.say.hint{border-left-color:var(--gold)}
+.say .tag{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;display:block;margin-bottom:3px;color:var(--gold)}
+.say.good .tag{color:var(--mint)} .say.bad .tag{color:var(--coral)} .say.warm .tag{color:var(--warm)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* worked steps */
+.steps{list-style:none;margin:0;padding:0}
+.steps ul{margin:4px 0;padding-left:1.2rem}
+.steps>li{background:var(--panel);border:3px solid #000;border-radius:4px;padding:7px 10px;margin:0 0 6px}
+.steps>li>.n{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--gold);display:block;margin-bottom:3px}
+.steps p{margin:3px 0}
+.vt{font:400 26px/1.1 'VT323','Courier New',monospace;color:var(--ink);white-space:nowrap}
+.vt sup{font-size:.55em}
+.cut{color:var(--coral);font-weight:700;padding:0 1px}
+.nexts{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.helpwait{color:var(--ink2);font-size:.95rem;background:var(--panel);border:3px dashed #3a2463;border-radius:4px;padding:10px}
+kbd{font:700 .85rem 'Atkinson Hyperlegible',system-ui,sans-serif;background:#3a2463;color:var(--ink);border:2px solid #000;border-radius:3px;padding:0 5px;white-space:nowrap}
+kbd.ee{background:var(--gold);color:#1b1030}
+
+/* percent error: clue words, stages, the formula */
+.clue{border-radius:3px;padding:0 2px}
+.reveal .clue.t{background:#123a2a;color:var(--mint);box-shadow:inset 0 -2px 0 var(--mint)}
+.reveal .clue.e{background:#10283a;color:var(--sky);box-shadow:inset 0 -2px 0 var(--sky)}
+.cluekey{margin:6px 0 0;font-size:.85rem;color:var(--ink2)}
+.cluekey .clue{font-weight:700}
+.stage{margin-top:10px;padding-top:8px;border-top:2px dashed #3a2463}
+.stage .qtext{margin:0 0 4px}
+.choices .btn.right{background:var(--mint);color:#1b1030}
+.stage .note{margin:6px 0 0;font-size:.92rem;color:var(--mint)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0;padding:8px 12px;background:#0e0820;border:2px solid var(--rim);
+  border-radius:4px;font:400 26px/1.1 'VT323','Courier New',monospace}
+.formula.small{font-size:22px;padding:6px 10px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap}
+.fr .tp{padding:0 4px 2px;border-bottom:2px solid var(--ink)}
+.fr .bt{padding:2px 4px 0}
+.vt.wrap{white-space:normal}
+.learn .watch{border-left:6px solid var(--warm)}
+.learn.pe{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tablewrap{overflow-x:auto;max-width:100%}
+.tablewrap .rules td{white-space:nowrap}
+
+/* learn cards */
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px}
+.learn .card{margin:0}
+.learn ol,.learn ul{margin:4px 0 0;padding-left:1.2rem}
+.learn li{margin:4px 0}
+.learn p{margin:4px 0}
+.learn .wide{grid-column:1/-1}
+.rules{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000;font-size:.95rem}
+.rules th{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;font-weight:400;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:2px solid #3a2463}
+.rules td{padding:5px 8px;border-bottom:1px solid #2a1850;vertical-align:top}
+.rules td.ex{font:400 22px/1.15 'VT323','Courier New',monospace;white-space:nowrap}
+.learn .ex{background:var(--panel);border:3px solid #000;border-radius:4px;padding:6px 8px;margin-top:8px}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:400 26px/1 'VT323','Courier New',monospace;margin:6px 0}
+.ladder b{font-weight:400;background:#2a1850;border:2px solid #000;border-radius:4px;padding:3px 8px}
+.ladder span{font-size:18px;color:var(--gold)}
+.foot{margin:12px 4px 0;font-size:.82rem}
+@media(max-width:620px){.big{font-size:34px}.ans input{width:190px}}
+
+/* describing motion */
+/* Vector arrow drawn over a letter with CSS (U+20D7 renders badly on Chromebooks) */
+.vec{display:inline-block;position:relative;padding-top:.2em;line-height:1;font-style:italic}
+.vec::before{content:"";position:absolute;left:.02em;right:.1em;top:.07em;border-top:.075em solid currentColor}
+.vec::after{content:"";position:absolute;right:.04em;top:-.015em;width:.18em;height:.18em;border-top:.075em solid currentColor;border-right:.075em solid currentColor;transform:rotate(45deg)}
+.sc{font-style:italic}
+.panes>[hidden]{display:none!important}
+.walk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.walk{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:#0e0820;border:3px solid #000;border-radius:4px;padding:4px}
+.stagebox svg{display:block;width:100%;height:auto}
+.stagebox.vert svg{width:auto;max-width:100%;height:min(56vh,470px);margin:0 auto}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.ctrls .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:32px;padding:2px 8px;font:700 .9rem 'Atkinson Hyperlegible',system-ui,sans-serif;background:#3a2463;color:var(--ink);
+  border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.stepper{display:inline-flex;align-items:center;gap:4px}
+.stepper input{width:78px;height:38px;padding:0 6px;text-align:center;font:400 28px/1 'VT323','Courier New',monospace;color:var(--gold);
+  background:#0e0820;border:2px solid var(--rim);border-radius:3px}
+.movebtns{display:flex;flex-wrap:wrap;gap:8px}
+.movebtns .btn{font:400 26px/1 'VT323','Courier New',monospace;min-width:150px}
+.read{background:var(--panel);border:3px solid #000;border-left-width:6px;border-radius:4px;padding:6px 10px;margin:0 0 6px}
+.read .k{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;display:block;margin-bottom:2px}
+.read .v{font:400 27px/1.15 'VT323','Courier New',monospace;color:var(--ink)}
+.read .s{margin:2px 0 0;font-size:.88rem;color:var(--ink2)}
+.read.pos{border-left-color:#6ad3ff}.read.pos .k{color:#6ad3ff}
+.read.dist{border-left-color:#c9a6ff}.read.dist .k{color:#c9a6ff}
+.read.disp{border-left-color:var(--gold)}.read.disp .k{color:var(--gold)}
+.moves{font:400 22px/1.2 'VT323','Courier New',monospace;color:var(--ink2);margin:2px 0 0;overflow-wrap:anywhere}
+.pic{background:#0e0820;border:2px solid var(--rim);border-radius:4px;padding:4px;margin:6px 0}
+.pic svg{display:block;width:100%;height:auto}
+.part{margin-top:10px;padding-top:8px;border-top:2px dashed #3a2463}
+.part:first-of-type{border-top:0;padding-top:0}
+.part .qtext{margin:0 0 4px}
+.part .note{margin:6px 0 0;font-size:.92rem;color:var(--mint)}
+.part .mark{font-weight:700;margin-left:4px}
+.part .mark.ok{color:var(--mint)} .part .mark.no{color:var(--coral)}
+.ans input.free{width:230px}
+.signkey{font:400 24px/1 'VT323','Courier New',monospace;color:var(--ink2);white-space:nowrap}
+/* scalar or vector cards */
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.svc{background:var(--panel);border:3px solid #000;border-radius:4px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
+.svc .m{font:400 30px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.svc .m sup{font-size:.55em}
+.svc .c{font-size:.85rem;color:var(--ink2);margin:0}
+.svc .b{display:flex;gap:6px}
+.svc .b .btn{flex:1;min-height:32px;padding:3px 6px;font-size:.92rem}
+.svc .b .btn.right{background:var(--mint);color:#1b1030}
+.svc .b .btn.wrong{background:var(--coral);color:#1b1030}
+.svc .why{margin:0;font-size:.88rem}
+.svc.good{border-left:6px solid var(--mint)} .svc.bad{border-left:6px solid var(--coral)}
+.think summary{cursor:pointer;color:var(--sky);font-weight:700}
+.think p{margin:4px 0}
+</style>
+<style>
+/* uniform motion */
+.tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
+.tagrow .tl{font:400 28px/1 'VT323','Courier New',monospace;color:var(--gold);min-width:130px}
+.seg button .vec,.choices .btn .vec{font-style:italic}
+.choices .btn{font-size:26px;min-width:0}
+.choices .btn.right{background:var(--mint);color:#1b1030}
+.watchgrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.watchgrid{grid-template-columns:minmax(0,1fr)}}
+.read.spd{border-left-color:var(--sky)}.read.spd .k{color:var(--sky)}
+.read.avg{border-left-color:var(--mint)}.read.avg .k{color:var(--mint)}
+.read.dir{border-left-color:#c9a6ff}.read.dir .k{color:#c9a6ff}
+.read.tm{border-left-color:var(--gold)}.read.tm .k{color:var(--gold)}
+.svc .b{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.svc .b .btn{font-size:.85rem;line-height:1.15}
+.svc .m4{font-weight:700;font-size:1rem;margin:0}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div id="app" class="app">
+  <header class="hd">
+    <h1>Uniform Motion Practice</h1>
+    <span class="pill">SCIENCE 1206 · UNIT 3</span>
+    <p class="lead">Uniform motion, average speed and average velocity. Watch motion that is and isn't uniform, then solve the booklet questions with G.R.A.S.S.</p>
+  </header>
+
+  <details class="card plain" id="plain" open>
+    <summary>IN PLAIN WORDS</summary>
+    <p>Speed is how fast. Velocity is how fast <b>and which way</b>. Average speed is your whole trip: total distance ÷ total time.</p>
+    <p>Uniform motion means the same speed in a straight line: equal distances in equal times. Speeding up, slowing down or turning is not uniform.</p>
+    <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
+  </details>
+
+  <div id="lab" hidden>
+    <div class="toprow">
+      <div class="tabs" role="tablist" aria-label="What to do">
+        <button class="tab" role="tab" data-tab="watch" type="button">Uniform or not?</button>
+        <button class="tab" role="tab" data-tab="steps" type="button">Step by step (G.R.A.S.S.)</button>
+        <button class="tab" role="tab" data-tab="challenge" type="button">Challenge (10)</button>
+        <button class="tab" role="tab" data-tab="sort" type="button">Instantaneous or average?</button>
+      </div>
+    </div>
+
+    <div class="panes">
+      <section class="card" id="watchPane" aria-label="Uniform or not">
+        <div class="watchgrid">
+          <div>
+            <div class="stagebox" id="stage"></div>
+            <div class="ctrls">
+              <span class="lbl">MOTION</span>
+              <div class="seg" id="movSeg" role="group" aria-label="Which motion"></div>
+              <button class="btn primary" type="button" id="playBtn">Play ▶</button>
+            </div>
+            <p class="typehelp">A dot is dropped every second. Equal spaces mean equal distances in equal times.</p>
+          </div>
+          <div>
+            <div class="read tm"><span class="k">TIME</span><div class="v" id="rT"></div></div>
+            <div class="read spd"><span class="k">SPEEDOMETER · INSTANTANEOUS SPEED</span><div class="v" id="rSp"></div><p class="s">How fast right now.</p></div>
+            <div class="read avg"><span class="k">TRIP COMPUTER · AVERAGE SPEED</span><div class="v" id="rAv"></div><p class="s">Total distance ÷ total time, so far.</p></div>
+            <div class="read dir"><span class="k">DIRECTION</span><div class="v" id="rDir"></div></div>
+            <div id="watchSay" aria-live="polite"></div>
+            <div class="acts"><button class="btn primary" type="button" id="toPractice">Start practice ▶</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="practicePane" aria-label="Practice" hidden>
+        <div class="bar" id="bar"></div>
+        <div class="grid">
+          <div>
+            <div class="qbox" id="qbox"></div>
+            <div id="coach" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="wtitle mint" id="helpTitle">STEP BY STEP</div>
+            <div id="help"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sortPane" aria-label="Instantaneous or average" hidden>
+        <div class="sortbar">
+          <span class="lbl wtitle" style="margin:0">INSTANTANEOUS OR AVERAGE? SPEED OR VELOCITY?</span>
+          <span id="sortScore" class="score"></span>
+          <button class="btn small" type="button" id="sortAgain">Shuffle and start again</button>
+        </div>
+        <p class="typehelp" style="margin:0 0 8px">One moment → instantaneous. A whole trip or time period → average. Direction given → velocity. No direction → speed.</p>
+        <div class="cards" id="cards"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="learn">
+    <section class="card">
+      <h2 class="wtitle">UNIFORM MOTION</h2>
+      <p><b>Uniform motion:</b> motion at a constant speed in a straight line (a constant velocity): the object travels equal distances in equal time intervals.</p>
+      <p>Example: a rolling ball on a flat surface.</p>
+      <ol><li>Speed is constant (same distance every second).</li><li>Velocity is constant (same speed AND same direction).</li></ol>
+      <p>A car going around a curve at a steady 50 km/h is <b>not</b> uniform motion: its direction changes.</p>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">SPEED AND AVERAGE SPEED</h2>
+      <p><b>Speed</b> (<span class="sc">v</span>): the distance travelled in a certain amount of time (how fast). A scalar.</p>
+      <p><b>Average speed:</b> the total distance travelled divided by the total time taken.</p>
+      <div class="ex"><p class="vt"><span class="sc">v</span><sub>ave</sub> = <span class="sc">d</span> ÷ <span class="sc">t</span></p></div>
+      <p>Units: m/s (or km/h, cm/s …).</p>
+    </section>
+    <section class="card watch">
+      <h2 class="wtitle">WATCH OUT</h2>
+      <p>Average speed is NOT the average of the speeds. Drive 60 km at 60 km/h (1.0 h), then 60 km at 30 km/h (2.0 h):</p>
+      <p class="vt wrap"><span class="sc">v</span><sub>ave</sub> = 120 km ÷ 3.0 h = 40 km/h</p>
+      <p>not (60 + 30) ÷ 2 = 45 km/h. You spent more time going slowly, so the slow part counts more.</p>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">SOLVING THE EQUATION</h2>
+      <ul>
+        <li>The units must be consistent. If they are not (km and m, or min and s), convert first.</li>
+        <li>Report the final answer with the correct sig figs AND units.</li>
+        <li>Rearrange with algebra (the triangle is only a check):</li>
+      </ul>
+      <div class="ex"><p class="vt"><span class="sc">d</span> = <span class="sc">v</span><sub>ave</sub> × <span class="sc">t</span></p><p class="vt"><span class="sc">t</span> = <span class="sc">d</span> ÷ <span class="sc">v</span><sub>ave</sub></p></div>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">HOW TO SET UP EVERY PROBLEM: G.R.A.S.S.</h2>
+      <ul>
+        <li><b>Given:</b> list what you know, with symbols and units (d = 18 m, t = 3.4 s)</li>
+        <li><b>Required:</b> what are you finding? (<span class="sc">v</span><sub>ave</sub> = ?)</li>
+        <li><b>Analysis:</b> write the formula first (rearrange it if needed); check the units match</li>
+        <li><b>Solution:</b> substitute the numbers and calculate (units in the working are optional)</li>
+        <li><b>Statement:</b> final answer ALWAYS has a unit, correct sig figs (and direction for vectors)</li>
+      </ul>
+      <p>Most lost marks come from skipping Given (mixing up d and t) or Statement (no units or sig figs).</p>
+    </section>
+    <section class="card wide">
+      <h2 class="wtitle">AVERAGE SPEED VS AVERAGE VELOCITY</h2>
+      <div class="tablewrap"><table class="rules">
+        <thead><tr><th scope="col"></th><th scope="col">AVERAGE SPEED</th><th scope="col">AVERAGE VELOCITY</th></tr></thead>
+        <tbody>
+          <tr><td>Symbol</td><td><span class="sc">v</span><sub>ave</sub></td><td><span class="vec">v</span><sub>ave</sub></td></tr>
+          <tr><td>Quantity type</td><td>scalar</td><td>vector</td></tr>
+          <tr><td>Uses</td><td>distance (<span class="sc">d</span>)</td><td>displacement (Δ<span class="vec">d</span>)</td></tr>
+          <tr><td>Formula</td><td><span class="sc">v</span><sub>ave</sub> = <span class="sc">d</span> ÷ <span class="sc">t</span></td><td><span class="vec">v</span><sub>ave</sub> = Δ<span class="vec">d</span> ÷ Δ<span class="sc">t</span></td></tr>
+        </tbody>
+      </table></div>
+      <p>Same trip, same time, but different top numbers: speed divides the whole path; velocity divides the straight-line change in position. Velocity's answer needs a direction.</p>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">TYPES OF VELOCITY</h2>
+      <p><b>Average velocity:</b> the change in position (displacement) divided by the change in time. A vector.</p>
+      <p><b>Instantaneous velocity:</b> the velocity of an object at one particular moment (instant) in time.</p>
+      <p>If an object has a constant velocity, its instantaneous velocity equals its average velocity.</p>
+      <p>A speedometer shows instantaneous <b>speed</b> (no direction). Add the direction you're driving ("80 km/h [N]") and you have instantaneous velocity.</p>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">BONUS · COMING IN PART 2</h2>
+      <p><b>Acceleration</b> is how fast velocity changes, in m/s². Speeding up, slowing down and turning are all acceleration.</p>
+      <p>Uniform motion has zero acceleration.</p>
+    </section>
+  </div>
+  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Uniform Motion and Worksheet #8 · NL Science 10, Sections 5.2 and 5.3. Your progress is saved on this device only.</p>
+</div>
+<!--meas:start-->
+<script id="meas-core">
+/* MEAS: measurement maths for the Motion pages. Pure functions, no DOM.
+   Canonical copy: shared/meas-core.js. tools/inline-meas.mjs copies it into each page between
+   the meas start and end comment markers, and tools/test-meas.mjs tests it in Node.
+   (Never write the markers themselves in this file: the inliner would stop at them.)
+   All arithmetic is exact decimal (BigInt digits × a power of ten), never floats, so 0.0305 to 2 SF is 0.031.
+   Conventions: NL Science 1206 Appendix A (see docs/motion-part1-plan.md §2.1). */
+const MEAS = (() => {
+  'use strict';
+  const B = BigInt, TEN = 10n;
+  const pow10 = k => TEN ** B(k);
+  const absB = n => n < 0n ? -n : n;
+
+  /* ---------- exact decimals: { n: BigInt, e: int } means n × 10^e ---------- */
+  const D = (n, e) => ({ n: B(n), e });
+  const isZero = d => d.n === 0n;
+  const digitsOf = d => absB(d.n).toString();
+  // exponent of the most significant digit (0.0072 -> -3, 1500 -> 3)
+  const msd = d => isZero(d) ? -Infinity : digitsOf(d).length - 1 + d.e;
+  function align(a, b) { const e = Math.min(a.e, b.e); return [a.n * pow10(a.e - e), b.n * pow10(b.e - e), e]; }
+  const add = (a, b) => { const [x, y, e] = align(a, b); return D(x + y, e); };
+  const sub = (a, b) => { const [x, y, e] = align(a, b); return D(x - y, e); };
+  const mul = (a, b) => D(a.n * b.n, a.e + b.e);
+  const neg = a => D(-a.n, a.e);
+  const absD = a => D(absB(a.n), a.e);
+  const cmp = (a, b) => { const [x, y] = align(a, b); return x < y ? -1 : x > y ? 1 : 0; };
+  const eq = (a, b) => cmp(a, b) === 0;
+  // Division to 40 significant digits (truncated). .inexact marks a quotient that did not end.
+  function div(a, b) {
+    if (b.n === 0n) throw new Error('divide by zero');
+    const k = Math.max(0, 40 - (digitsOf(a).length - digitsOf(b).length));
+    const num = a.n * pow10(k), q = num / b.n;
+    const out = D(q, a.e - b.e - k);
+    out.inexact = num % b.n !== 0n;
+    return out;
+  }
+  // Round to the place 10^p, half away from zero ("5 or more, let it soar")
+  function roundAt(d, p) {
+    if (d.e >= p) return D(d.n * pow10(d.e - p), p);
+    const k = pow10(p - d.e), a = absB(d.n);
+    let q = a / k; if ((a % k) * 2n >= k) q += 1n;
+    return D(d.n < 0n ? -q : q, p);
+  }
+  // Strip trailing zeros from n (same value, shortest form)
+  function trim(d) { let { n, e } = d; if (n === 0n) return D(0n, 0); while (n % TEN === 0n) { n /= TEN; e++; } return D(n, e); }
+
+  // Plain decimal string of n × 10^e, showing digits down to 10^e
+  function plainStr(d) {
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    if (d.e >= 0) return sign + (d.n === 0n ? '0' : s + '0'.repeat(d.e));
+    const k = -d.e, pad = s.padStart(k + 1, '0');
+    return sign + pad.slice(0, pad.length - k) + '.' + pad.slice(pad.length - k);
+  }
+  // Scientific-notation string with every digit of n shown: "3.20 × 10^3"
+  function sciStr(d) {
+    if (isZero(d)) return plainStr(d);
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    return `${sign}${s[0]}${s.length > 1 ? '.' + s.slice(1) : ''} × 10^${msd(d)}`;
+  }
+  // Calculator display: up to 9 significant digits, "…" when digits were cut off
+  function calcStr(d) {
+    const t = trim(d);
+    if (isZero(t)) return '0';
+    const s = digitsOf(t);
+    if (s.length <= 9 && !d.inexact) return plainStr(t);
+    return plainStr(trim(D(t.n / pow10(s.length - 9), t.e + s.length - 9))) + '…';
+  }
+
+  /* ---------- reading what a student typed ---------- */
+  const SUPS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
+  const DIRS = {
+    e: ['EW', 1, 'E'], east: ['EW', 1, 'E'], w: ['EW', -1, 'W'], west: ['EW', -1, 'W'],
+    n: ['NS', 1, 'N'], north: ['NS', 1, 'N'], s: ['NS', -1, 'S'], south: ['NS', -1, 'S'],
+    right: ['LR', 1, 'right'], left: ['LR', -1, 'left'], up: ['UD', 1, 'up'], down: ['UD', -1, 'down'],
+    forward: ['FB', 1, 'forward'], forwards: ['FB', 1, 'forward'], backward: ['FB', -1, 'backward'], backwards: ['FB', -1, 'backward']
+  };
+  const UNITS = {
+    mm: 'mm', millimetre: 'mm', millimetres: 'mm', millimeter: 'mm', millimeters: 'mm',
+    cm: 'cm', centimetre: 'cm', centimetres: 'cm', centimeter: 'cm', centimeters: 'cm',
+    m: 'm', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
+    km: 'km', kilometre: 'km', kilometres: 'km', kilometer: 'km', kilometers: 'km',
+    s: 's', sec: 's', secs: 's', second: 's', seconds: 's',
+    min: 'min', mins: 'min', minute: 'min', minutes: 'min',
+    h: 'h', hr: 'h', hrs: 'h', hour: 'h', hours: 'h',
+    'm/s': 'm/s', 'km/h': 'km/h', 'km/hr': 'km/h', kph: 'km/h',
+    g: 'g', kg: 'kg', '%': '%', step: 'steps', steps: 'steps', lap: 'laps', laps: 'laps'
+  };
+  const normUnit = u => { const k = u.replace(/\s+/g, ''); return UNITS[k] || UNITS[k.toLowerCase()] || k; };
+
+  // The number part of a string: mantissa text, exponent, and what is left over
+  const NUM = /^([+-]?)\s*(\d{1,3}(?:[   ,]\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)(?:\s*(?:[x×X*]\s*10\s*(?:\^|\*\*)?\s*\(?\s*([+-]?\d+)\s*\)?|[eE]([+-]?\d+)))?/;
+
+  function parse(str) {
+    let s = String(str == null ? '' : str).trim()
+      .replace(/[−–—]/g, '-')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUPS[c]).join(''))
+      .replace(/\^\^/g, '^');
+    const out = { raw: String(str == null ? '' : str), ok: false };
+    // direction: anything in [ ] wins; otherwise a trailing direction word
+    let dir = null;
+    const br = s.match(/\[\s*([^\]]*?)\s*\]/);
+    if (br) {
+      const w = br[1].toLowerCase();
+      if (!DIRS[w]) { out.error = 'dir'; out.dirText = br[1]; return out; }
+      dir = DIRS[w]; s = (s.slice(0, br.index) + ' ' + s.slice(br.index + br[0].length)).trim();
+    }
+    const m = s.match(NUM);
+    if (!m) { out.error = 'nan'; return out; }
+    let rest = s.slice(m[0].length).trim();
+    if (!dir) {
+      const words = rest.split(/\s+/);
+      const last = words[words.length - 1] || '', lw = last.toLowerCase();
+      // single letters N/E/S/W only count as a direction after a unit ("5.0 m S"), so "4.0 s" stays seconds
+      if (DIRS[lw] && (lw.length > 1 || (words.length > 1 && /^[NESW]$/.test(last)))) { dir = DIRS[lw]; words.pop(); rest = words.join(' '); }
+    }
+    if (/\d/.test(rest.replace(/[²³]|\^\s*-?\d/g, ''))) { out.error = 'nan'; return out; }
+    const mant = m[2].replace(/[   ,]/g, '');
+    const exp = m[3] != null ? +m[3] : m[4] != null ? +m[4] : 0;
+    const sci = m[3] != null || m[4] != null;
+    const hasPoint = mant.includes('.');
+    const digs = mant.replace('.', '').replace(/^0+(?=\d)/, '') || '0';
+    const decimals = hasPoint ? mant.length - mant.indexOf('.') - 1 : 0;
+    const sign = m[1] === '-' ? -1 : 1;
+    const val = D(B(digs) * B(sign), exp - decimals);
+    return Object.assign(out, {
+      ok: true, sign, explicitSign: !!m[1], mant, exp, sci, hasPoint, decimals,
+      value: val, sf: sigFigs(mant), lsd: lsdOf(mant) + exp,
+      unit: rest ? normUnit(rest) : '', dir: dir ? { axis: dir[0], sgn: dir[1], label: dir[2] } : null
+    });
+  }
+  // Exact value of a numeric string (no units)
+  const val = x => typeof x === 'object' ? x : parse(x).value;
+
+  /* ---------- counting sig figs (rule numbers from the slides: 1, 2A, 2B, 2C) ---------- */
+  function breakdown(input) {
+    const p = typeof input === 'string' ? parse(input) : input;
+    const mant = p.mant, hasPoint = mant.includes('.');
+    const chars = [...mant];
+    const isD = c => /\d/.test(c);
+    const firstNZ = chars.findIndex(c => /[1-9]/.test(c));
+    let lastNZ = -1; chars.forEach((c, i) => { if (/[1-9]/.test(c)) lastNZ = i; });
+    return chars.map((c, i) => {
+      if (!isD(c)) return { ch: c, counts: null, rule: '', why: 'decimal point' };
+      if (c !== '0') return { ch: c, counts: true, rule: '1', why: 'Non-zero digits always count.' };
+      if (firstNZ < 0) return hasPoint
+        ? { ch: c, counts: false, rule: '2B', why: 'A zero with no non-zero digit before it is a placeholder.' }
+        : { ch: c, counts: true, rule: '', why: 'The number zero.' };
+      if (i < firstNZ) return { ch: c, counts: false, rule: '2B', why: 'Leading zero: in front of the first non-zero digit, so it is only a placeholder.' };
+      if (i < lastNZ) return { ch: c, counts: true, rule: '2A', why: 'Middle zero: between non-zero digits, so it counts.' };
+      return hasPoint
+        ? { ch: c, counts: true, rule: '2C', why: 'Trailing zero with a decimal point, so it counts.' }
+        : { ch: c, counts: false, rule: '2C', why: 'Trailing zero with no decimal point, so it does not count.' };
+    });
+  }
+  // Count SF from the mantissa string (rule 2). "1500" -> 2, "1500." -> 4, "0.0072" -> 2.
+  function sigFigs(str) {
+    const p = /^[\d.]+$/.test(str) ? { mant: str } : parse(str);
+    if (!p.mant) return NaN;
+    const n = breakdown(p).filter(x => x.counts).length;
+    return n;
+  }
+  // Exponent of the last significant digit of a mantissa string (before any × 10^)
+  function lsdOf(mant) {
+    if (mant.includes('.')) return -(mant.length - mant.indexOf('.') - 1);
+    if (/^0+$/.test(mant)) return 0;
+    return mant.length - mant.replace(/0+$/, '').length;
+  }
+
+  /* ---------- rounding and formatting ---------- */
+  // A rounded result: shows the plain form when it shows the right number of SF, else scientific notation
+  function result(d, p, sf) {
+    const r = roundAt(d, p);
+    const plain = plainStr(r), sci = sciStr(r);
+    const sfShown = isZero(r) ? 0 : sigFigs(plain.replace('-', ''));
+    const best = isZero(r) || sfShown === sf ? plain : sci;
+    return { value: r, place: p, sf, plain, sci, best, plainOK: best === plain };
+  }
+  // Round to n sig figs. 3468 -> "3500"; 99.96 to 3 SF -> "1.00 × 10^2"; 0.0305 to 2 SF -> "0.031"
+  function roundSF(x, n) {
+    const d = val(x);
+    if (isZero(d)) return result(d, 0, 1);
+    let p = msd(d) - n + 1;
+    let r = roundAt(d, p);
+    if (msd(r) > msd(d)) p++; // 9.96 -> 10.0: the rounded number gained a digit
+    return result(d, p, n);
+  }
+  // Round to the place 10^p (p = -2 means hundredths)
+  function roundPlace(x, p) {
+    const d = val(x), r = roundAt(d, p);
+    return result(d, p, isZero(r) ? 0 : msd(r) - p + 1);
+  }
+
+  const PLACE = { 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths',
+    '-4': 'ten-thousandths', '-5': 'hundred-thousandths', '-6': 'millionths' };
+  const placeName = p => PLACE[p] || `10^${p} place`;
+
+  /* ---------- the two calculation rules ---------- */
+  // terms: [{ v: '25.5' }, { op: '+', v: '34.270' }, ...] or a string "25.5 + 34.270"
+  function terms(x, ops) {
+    if (Array.isArray(x)) return x.map((t, i) => typeof t === 'string' ? { op: i ? ops[0] : null, v: t } : t);
+    const s = String(x).replace(/[−–]/g, '-').replace(/[()]/g, ' ');
+    const out = []; const re = new RegExp(`\\s*([${ops.join('').replace('-', '\\-')}])?\\s*(-?[\\d.]+(?:\\s*×\\s*10\\^-?\\d+)?)`, 'g');
+    let m; while ((m = re.exec(s))) {
+      if (!m[2]) break;
+      // a minus in front of the first number is its sign, not an operation
+      out.push(out.length ? { op: m[1] || ops[0], v: m[2] } : { op: null, v: (m[1] === '-' ? '-' : '') + m[2] });
+    }
+    return out;
+  }
+  // Adding and subtracting: round to the least precise place (fewest decimal places)
+  function addSub(x) {
+    const ts = terms(x, ['+', '-']).map(t => Object.assign({}, t, { p: parse(t.v) }));
+    let sum = D(0n, 0);
+    ts.forEach((t, i) => { sum = i && t.op === '-' ? sub(sum, t.p.value) : add(sum, t.p.value); });
+    const place = Math.max(...ts.map(t => t.p.lsd));
+    const least = ts.findIndex(t => t.p.lsd === place);
+    return Object.assign(roundPlace(sum, place), {
+      exact: sum, calc: calcStr(sum), placeName: placeName(place), least,
+      terms: ts.map(t => ({ op: t.op, v: t.v, place: t.p.lsd, decimals: Math.max(0, -t.p.lsd), placeName: placeName(t.p.lsd) }))
+    });
+  }
+  // Multiplying and dividing: round to the fewest SF. Terms marked exact (counted numbers, 3.6, 1000 ...) don't count.
+  function mulDiv(x, exactFlags) {
+    const ts = terms(x, ['×', '÷', '*', '/', 'x']).map((t, i) => Object.assign({}, t, { p: parse(t.v), exact: t.exact || !!(exactFlags && exactFlags[i]) }));
+    let r = D(1n, 0), inexact = false;
+    ts.forEach((t, i) => {
+      if (i && /[÷/]/.test(t.op)) { r = div(r, t.p.value); inexact = inexact || r.inexact; r = trim(r); r.inexact = inexact; }
+      else { r = mul(r, t.p.value); r.inexact = inexact; }
+    });
+    const counted = ts.filter(t => !t.exact);
+    const sf = counted.length ? Math.min(...counted.map(t => t.p.sf)) : Infinity;
+    // every number exact: nothing limits the answer, so keep it as it is
+    const res = sf === Infinity ? result(trim(r), trim(r).e, digitsOf(trim(r)).length) : roundSF(r, sf);
+    return Object.assign(res, {
+      exact: r, calc: calcStr(r), least: ts.findIndex(t => !t.exact && t.p.sf === sf),
+      terms: ts.map(t => ({ op: t.op, v: t.v, sf: t.p.sf, exact: t.exact }))
+    });
+  }
+
+  /* ---------- scientific notation and units ---------- */
+  function toSci(x, n) { const r = roundSF(x, n); return Object.assign(r, { best: r.sci }); }
+  function fromSci(x) { const p = parse(x); return { plain: plainStr(p.value), sf: p.sf, value: p.value }; }
+  // Exact conversion factors to base units, as fractions [num, den]
+  const FACT = { mm: [1n, 1000n], cm: [1n, 100n], m: [1n, 1n], km: [1000n, 1n], s: [1n, 1n], min: [60n, 1n], h: [3600n, 1n],
+    'm/s': [1n, 1n], 'km/h': [1000n, 3600n] };
+  const KIND = { mm: 'L', cm: 'L', m: 'L', km: 'L', s: 'T', min: 'T', h: 'T', 'm/s': 'V', 'km/h': 'V' };
+  function convert(x, from, to) {
+    const p = parse(x);
+    if (!FACT[from] || !FACT[to] || KIND[from] !== KIND[to]) throw new Error(`can't convert ${from} to ${to}`);
+    const [a, b] = FACT[from], [c, d] = FACT[to];
+    const r = div(mul(p.value, D(a * d, 0)), D(b * c, 0));
+    return Object.assign(roundSF(r, p.sf), { exact: r, calc: calcStr(r), from, to });
+  }
+  // Percent error = |theoretical − empirical| ÷ theoretical × 100%. Subtraction rule, then division rule; round only at the end.
+  // opts.theoExact: the theoretical value is exact (a label or nominal size, like a 12 inch record), so it limits nothing.
+  function pctError(theo, emp, opts) {
+    const t = parse(theo), e = parse(emp), tx = !!(opts && opts.theoExact);
+    const diff = absD(sub(t.value, e.value));
+    const place = tx ? e.lsd : Math.max(t.lsd, e.lsd);
+    const dr = roundAt(diff, place);
+    if (isZero(dr)) return Object.assign(result(D(0n, 0), 0, 1), { diff, diffPlace: place, diffSF: 0, steps: [] });
+    const diffSF = msd(dr) - place + 1;
+    const sf = tx ? diffSF : Math.min(diffSF, t.sf);
+    const q = mul(div(diff, t.value), D(100n, 0));
+    const res = roundSF(q, sf);
+    return Object.assign(res, {
+      diff, diffShown: plainStr(dr), diffCalc: calcStr(diff), diffPlace: place, diffSF, theoSF: tx ? Infinity : t.sf, theoExact: tx, exact: q, calc: calcStr(q),
+      steps: [
+        `|${theo} − ${emp}| = ${calcStr(diff)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
+        `${calcStr(diff)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
+        `Fewest SF: the difference has ${diffSF}, ${theo} has ${tx ? 'no limit (exact)' : t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
+      ]
+    });
+  }
+
+  /* ---------- grading: the shared feedback ladder ---------- */
+  // expected: { answer: '330', exact?: '332.5', rule: 'addsub' | 'muldiv' | 'sf' (default), unit?: 'm',
+  //             vector?: true, scalar?: true }   For a vector, answer carries its direction: '8 m [W]' or '-8'.
+  function grade(student, expected) {
+    const s = parse(student);
+    const want = parse(expected.answer);
+    if (!s.ok) return { level: 'nan', ok: false, msg: s.error === 'dir' ? `"${s.dirText}" isn't a direction. Use [N], [S], [E], [W], left, right, up or down.` : `Type a number, like ${expected.example || '97.8 m'}.` };
+    if (expected.unit && s.unit !== expected.unit) {
+      return { level: 'unit', ok: false, hint: true, msg: s.unit
+        ? `Check the unit. This answer is in ${expected.unit}, not ${s.unit}.`
+        : `Add the unit (${expected.unit}). Every final answer needs one.` };
+    }
+    if (!expected.unit && s.unit && s.unit !== '%') return { level: 'unit', ok: false, hint: true, msg: `This answer has no unit. Leave "${s.unit}" off.` };
+    const mag = absD(s.value), wantMag = absD(want.value);
+    const precise = expected.rule === 'addsub' ? 'place' : 'sf';
+    const sameP = precise === 'place' ? s.lsd === want.lsd : s.sf === want.sf;
+    if (!eq(mag, wantMag)) {
+      // Right value, wrong rounding? (unrounded calculator value, or rounded to the wrong precision)
+      const ex = expected.exact != null ? absD(val(String(expected.exact))) : null;
+      if (ex && (eq(mag, ex) || eq(roundAt(ex, s.lsd), mag))) return sfMsg(s, want, expected, eq(mag, ex));
+      return { level: 'value', ok: false, msg: 'Not yet. Check your working one step at a time.' };
+    }
+    if (!sameP) return sfMsg(s, want, expected, false);
+    if (expected.scalar && s.dir) return { level: 'scalar', ok: false, msg: 'That is a scalar. Leave the direction off.' };
+    if (expected.vector) {
+      const wantSigned = want.dir ? want.sign * want.dir.sgn : want.sign;
+      if (!s.dir && !(want.dir == null && s.explicitSign)) return { level: 'nodir', ok: false, msg: "That's a speed or a distance. Velocity and displacement need a direction." };
+      if (s.dir && want.dir && s.dir.axis !== want.dir.axis) return { level: 'dir', ok: false, msg: `Use the same kind of direction as the question (${want.dir.label}).` };
+      const got = s.sign * (s.dir ? s.dir.sgn : 1);
+      if (!isZero(want.value) && got !== wantSigned) return { level: 'dir', ok: false, msg: 'Check the sign. A negative answer means the negative direction ([W], [S], left or down).' };
+    }
+    return { level: 'correct', ok: true, msg: '✓ Correct.' };
+  }
+  function sfMsg(s, want, expected, unrounded) {
+    if (expected.rule === 'addsub') {
+      const d = n => n <= 0 ? `${-n} decimal place${n === -1 ? '' : 's'}` : `the ${placeName(n)} place`;
+      return { level: 'sf', ok: false, msg: unrounded
+        ? `That's the calculator answer. Adding or subtracting: round to the least precise measurement (${d(want.lsd)}).`
+        : `Right idea, wrong rounding. Adding or subtracting: round to the least precise measurement, which is ${d(want.lsd)}. Yours shows ${d(s.lsd)}.` };
+    }
+    if (!s.sci && !s.hasPoint && s.sf < want.sf && eq(absD(s.value), absD(want.value))) {
+      // 45 → 45.0 can be shown with a decimal point; 900 → 9.0 × 10^2 needs scientific notation
+      const plainFix = !want.sci && want.hasPoint;
+      const fix = plainFix ? want.mant : sciStr(roundAt(want.value, want.lsd));
+      return { level: 'sf', ok: false, msg: `${s.mant} has only ${s.sf} sig fig${s.sf === 1 ? '' : 's'}. Write ${fix}${expected.unit ? ' ' + expected.unit : ''} to show ${want.sf}.`, sciNeeded: !plainFix };
+    }
+    const why = expected.rule === 'muldiv' ? 'Multiplying or dividing: the answer gets the fewest sig figs of the measurements.' : 'Count the sig figs again.';
+    return { level: 'sf', ok: false, msg: unrounded
+      ? `That's the calculator answer. ${why} That means ${want.sf} SF.`
+      : `Right idea, wrong rounding. ${why} The answer needs ${want.sf} SF; yours has ${s.sf}.` };
+  }
+
+  return { parse, sigFigs, breakdown, lsdOf, roundSF, roundPlace, addSub, mulDiv, toSci, fromSci, convert, pctError, grade,
+    placeName, plainStr, sciStr, calcStr, msd, D, add, sub, mul, div, roundAt, eq, trim };
+})();
+if (typeof module !== 'undefined') module.exports = MEAS;
+</script>
+<!--meas:end-->
+<script id="um-core">
+/* Uniform Motion Practice: questions, answers and checking. No DOM, so tools/test-uniform-motion.mjs can run it in Node.
+   Every answer is worked out with MEAS, following the answer key's rules:
+   - a leg found with v × t keeps the sig figs of its two measurements, which sets its place value;
+   - distances, displacements and times are added by place value (whole numbers count to the ones place);
+   - average speed and velocity keep the fewest sig figs of the rounded distance (or displacement) and time;
+   - round only at the end: every later step uses the unrounded values. */
+const UM = (() => {
+  'use strict';
+  const M = MEAS;
+  const V = s => `<span class="vec">${s}</span>`, SC = s => `<span class="sc">${s}</span>`;
+  const DD = `Δ${V('d')}`, DT = `Δ${SC('t')}`, VA = `${V('v')}<sub>ave</sub>`, SA = `${SC('v')}<sub>ave</sub>`;
+  const AX = {
+    EW: { p: 'E', n: 'W', pw: 'east', nw: 'west' },
+    NS: { p: 'N', n: 'S', pw: 'north', nw: 'south' },
+    LR: { p: 'right', n: 'left', pw: 'to the right', nw: 'to the left' },
+    UD: { p: 'up', n: 'down', pw: 'up', nw: 'down' }
+  };
+  const P = s => M.parse(s);
+  const abs = d => d.n < 0n ? M.D(-d.n, d.e) : d;
+  const isZ = d => d.n === 0n;
+  const plain = d => M.plainStr(M.trim(d));
+  const plc = p => p.hasPoint || p.sci ? p.lsd : 0;            // a whole number counts to the ones place, as in the key
+  const md = terms => M.mulDiv(terms.map(([op, v, ex], i) => ({ op: i ? op : null, v, exact: !!ex })));
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const fix = (x, dp) => x.toFixed(dp);
+
+  /* ================= one-formula problems (v, d or t unknown) ================= */
+  const NAME = { v: 'average speed', d: 'distance', t: 'time' };
+  const NAMEV = { v: 'average velocity', d: 'displacement', t: 'time' };
+  const SYM = { v: SA, d: SC('d'), t: SC('t') }, SYMV = { v: VA, d: DD, t: DT };
+  const FORM = { v: `${SA} = ${SC('d')} ÷ ${SC('t')}`, d: `${SC('d')} = ${SA} × ${SC('t')}`, t: `${SC('t')} = ${SC('d')} ÷ ${SA}` };
+  const FORMV = { v: `${VA} = ${DD} ÷ ${DT}`, d: `${DD} = ${VA} × ${DT}`, t: `${DT} = ${DD} ÷ ${VA}` };
+  const HOW = { v: ['d', 't', '÷'], d: ['v', 't', '×'], t: ['d', 'v', '÷'] };
+  // o: { src, text, find: 'v'|'d'|'t', g: { d:'18', t:'3.4' }, u: { d:'m', t:'s', v:'m/s' } (units as written; the unknown's unit is the answer's),
+  //      vec: { ax, s } for a velocity or displacement problem, conv: { k:'t', from:'min', to:'s', f:'60' } }
+  function mkSolve(o) {
+    const q = Object.assign({ type: 'solve', src: '', note: '', vec: null, conv: null }, o);
+    const u = q.u, cf = q.conv;
+    const T = (k, useConv = true) => { const t = [['×', q.g[k]]]; if (useConv && cf && cf.k === k) t.push(['×', cf.f, true]); return t; };
+    const calc = (a, b, op, useConv = true) => md([...T(a, useConv), ...T(b, useConv).map(x => [op, x[1], x[2]])]);
+    const [a, b, op] = HOW[q.find];
+    q.r = calc(a, b, op);
+    q.unit = u[q.find];
+    // a whole number ending in zero hides its sig figs, so show it in scientific notation, as the slides do (8.6 × 10^2 m)
+    q.mag = (/^-?\d+0$/.test(q.r.best) ? q.r.sci : q.r.best).replace('-', '');
+    q.dir = q.vec ? (q.vec.s > 0 ? AX[q.vec.ax].p : AX[q.vec.ax].n) : null;
+    q.answer = `${q.mag} ${q.unit}${q.dir ? ` [${q.dir}]` : ''}`;
+    q.exact = plain(q.r.exact);
+    q.sf = q.r.sf;
+    if (cf) { q.convVal = M.mul(P(q.g[cf.k]).value, P(cf.f).value); q.convAns = `${plain(q.convVal)} ${cf.to}`; }
+    // known wrong turns: the other two formulas, and skipping the conversion
+    const other = { v: [['d', 't', '×'], ['t', 'd', '÷']], d: [['v', 't', '÷'], ['t', 'v', '÷']], t: [['d', 'v', '×'], ['v', 'd', '÷']] }[q.find];
+    const form = q.vec ? FORMV : FORM;
+    q.traps = other.map(([x, y, z]) => ({ v: calc(x, y, z).exact, minSF: 2, msg: `Check the formula. To find the ${(q.vec ? NAMEV : NAME)[q.find]}, use ${form[q.find]}.` }));
+    if (cf) q.traps.unshift({ v: calc(a, b, op, false).exact, minSF: 2, msg: `The units don't match (${u.v} and ${cf.from}). Convert ${q.g[cf.k]} ${cf.from} to ${cf.to} first.` });
+    q.id = `s:${q.find}:${Object.entries(q.g).map(e => e.join('=')).join(',')}:${q.unit}`;
+    return q;
+  }
+  function solveParts(q, mode) {
+    const vec = !!q.vec, sym = vec ? SYMV : SYM, form = vec ? FORMV : FORM, u = q.u, cf = q.conv;
+    const lab = k => `${q.g[k]} ${u[k]}${vec && k !== 't' ? ` [${q.dir}]` : ''}`;
+    const final = { k: 'x', kind: 'final', what: (vec ? NAMEV : NAME)[q.find], answer: q.answer, exact: q.exact, unit: q.unit, rule: 'muldiv', vector: vec,
+      scalar: !vec, traps: q.traps, example: vec ? `5.0 ${q.unit} [${q.dir === AX[q.vec.ax].p ? AX[q.vec.ax].n : AX[q.vec.ax].p}]` : `5.0 ${q.unit}`,
+      prompt: `<b>S</b>tatement: ${sym[q.find]} =`,
+      done: `${sym[q.find]} = ${numS(q.answer)} (${sfNote(q)}).` };
+    if (mode === 'challenge') return [Object.assign({}, final, { prompt: `${sym[q.find]} =` })];
+    const keys = Object.keys(q.g);
+    const ps = [
+      { k: 'g', kind: 'tag', prompt: '<b>G</b>iven: what is each number? Tag it with its symbol.', items: keys.map(k => ({ label: lab(k), want: k })),
+        opts: ['d', 't', 'v'].map(k => ({ k, html: sym[k] })), done: `Given: ${keys.map(k => `${sym[k]} = ${lab(k)}`).join(', ')}` },
+      { k: 'r', kind: 'pick', prompt: '<b>R</b>equired: what are you finding?', opts: ['d', 't', 'v'].map(k => `${sym[k]} = ?`), ans: ['d', 't', 'v'].indexOf(q.find),
+        why: `The question asks for the ${(vec ? NAMEV : NAME)[q.find]}${q.find === 'v' ? '' : ''}. The other two are given.`, done: `Required: ${sym[q.find]} = ?` },
+      { k: 'a', kind: 'pick', prompt: '<b>A</b>nalysis: which formula?', opts: ['v', 'd', 't'].map(k => form[k]), ans: ['v', 'd', 't'].indexOf(q.find),
+        why: `Pick the one with ${sym[q.find]} alone on the left. Start from ${form.v} and rearrange: ${form[q.find]}.`, done: `Analysis: ${form[q.find]}${cf ? '. The units don\'t match, so convert first.' : ' (the units match)'}` }
+    ];
+    if (cf) ps.push({ k: 'c', kind: 'conv', prompt: `The units don't match (${u.v} and ${cf.from}). Convert first: ${q.g[cf.k]} ${cf.from} = ? ${cf.to}`,
+      answer: q.convAns, val: q.convVal, unit: cf.to, from: cf.from, f: cf.f,
+      done: `${q.g[cf.k]} ${cf.from} × ${cf.f} ${cf.to}/${cf.from} = ${numS(q.convAns)} (${cf.f} is exact)` });
+    ps.push({ k: 's', kind: 'calc', prompt: '<b>S</b>olution: substitute and calculate. What does the calculator show?', exact: q.r.exact, sf: q.sf, traps: q.traps,
+      done: `${sym[q.find]} = ${subst(q)} = ${M.calcStr(q.r.exact)} ${q.unit}` });
+    ps.push(final);
+    return ps;
+  }
+  const numS = s => String(s).replace(/×\s*10\^(-?\d+)/g, (m, e) => `× 10<sup>${e.replace('-', '−')}</sup>`);
+  function subst(q) {
+    const cf = q.conv, val = k => cf && cf.k === k ? plain(q.convVal) : q.g[k];
+    const [a, b, op] = HOW[q.find];
+    return `${val(a)} ${op} ${val(b)}`;
+  }
+  function sfNote(q) {
+    const ms = Object.keys(q.g).map(k => `${q.g[k]} has ${P(q.g[k]).sf}`);
+    return `${ms.join(', ')} SF${q.conv ? `; ${q.conv.f} is exact` : ''} → ${q.sf} SF`;
+  }
+
+  /* ================= trips with two or three legs ================= */
+  // o: { src, text, ax, du, tu, vu, legs: [{ d:'65', t:'22', s:-1 } or { v:'15', t:'5.0', s:1 }], ask: [...], labels: { disp:'(a)' }, extra: q => [parts] }
+  function mkTrip(o) {
+    const q = Object.assign({ type: 'trip', src: '', note: '', ask: ['dist', 'disp', 'speed', 'vel'], labels: {} }, o);
+    const ax = AX[q.ax];
+    q.L = q.legs.map((l, i) => {
+      const tp = P(l.t), out = Object.assign({ i, tp, tPlace: plc(tp) }, l);
+      if (l.v != null) { const r = md([[null, l.v], ['×', l.t]]); Object.assign(out, { fromV: true, d: r.exact, place: r.place, dR: r, dShow: r.best }); }
+      else { const p = P(l.d); Object.assign(out, { fromV: false, d: p.value, place: plc(p), dShow: l.d }); }
+      return out;
+    });
+    let dist = M.D(0n, 0), sum = M.D(0n, 0), time = M.D(0n, 0);
+    q.L.forEach(l => { dist = M.add(dist, l.d); sum = l.s > 0 ? M.add(sum, l.d) : M.sub(sum, l.d); time = M.add(time, l.tp.value); });
+    q.place = Math.max(...q.L.map(l => l.place)); q.tPlace = Math.max(...q.L.map(l => l.tPlace));
+    Object.assign(q, { dist, sum, time });
+    q.distR = M.roundPlace(dist, q.place); q.sumR = M.roundPlace(sum, q.place); q.timeR = M.roundPlace(time, q.tPlace);
+    q.dir = sum.n >= 0n ? ax.p : ax.n;
+    q.speedX = M.div(dist, time); q.speedR = M.roundSF(q.speedX, Math.min(q.distR.sf, q.timeR.sf));
+    q.velX = M.div(abs(sum), time); q.velR = M.roundSF(q.velX, Math.min(q.sumR.sf, q.timeR.sf));
+    const mag = r => r.best.replace('-', '');
+    q.ans = {
+      dist: `${mag(q.distR)} ${q.du}`, disp: `${mag(q.sumR)} ${q.du} [${q.dir}]`, time: `${mag(q.timeR)} ${q.tu}`,
+      speed: `${mag(q.speedR)} ${q.vu}`, vel: `${mag(q.velR)} ${q.vu} [${q.dir}]`
+    };
+    // average of the leg speeds: the classic wrong answer for average speed
+    const legV = q.L.map(l => l.v != null ? P(l.v).value : M.div(l.d, l.tp.value));
+    let vs = M.D(0n, 0); legV.forEach(v => { vs = M.add(vs, v); });
+    q.meanV = M.div(vs, M.D(BigInt(legV.length), 0));
+    q.id = `t:${q.ax}:${q.du}:${q.legs.map(l => (l.s > 0 ? '+' : '-') + (l.v != null ? 'v' + l.v : l.d) + '/' + l.t).join(',')}`;
+    if (q.extra) q.extraParts = q.extra(q);
+    return q;
+  }
+  const word = (q, l) => `${l.s > 0 ? '+' : '−'}`;
+  function tripParts(q, mode) {
+    const ax = AX[q.ax], L = q.labels, tag = k => L[k] ? `${L[k]} ` : '';
+    const legSum = (useSign) => q.L.map(l => useSign ? `(${l.s > 0 ? '+' : '−'}${l.fromV ? plain(l.d) : l.dShow})` : (l.fromV ? plain(l.d) : l.dShow)).join(' + ');
+    const tSum = q.L.map(l => l.t).join(' + ');
+    const steps = mode !== 'challenge';
+    const P_ = {
+      dist: { k: 'dist', kind: 'final', what: 'Distance', answer: q.ans.dist, exact: plain(q.dist), unit: q.du, rule: 'addsub', scalar: true, example: `99 ${q.du}`,
+        prompt: `${tag('dist')}Total distance: ${SC('d')} =`, traps: [{ v: abs(q.sum), msg: 'That is the size of the displacement. Distance adds every leg and ignores direction.' }],
+        done: `${SC('d')} = ${legSum(false)} = ${numS(plain(q.dist))} ${q.du}${M.eq(q.distR.value, q.dist) ? '' : ` → ${numS(q.ans.dist)}`}` },
+      disp: { k: 'disp', kind: 'final', what: 'Displacement', answer: q.ans.disp, exact: plain(abs(q.sum)), unit: q.du, rule: 'addsub', vector: true, ax: q.ax,
+        example: `31 ${q.du} [${ax.n}]`, prompt: `${tag('disp')}Displacement: ${DD} =`,
+        traps: M.eq(abs(q.sum), q.dist) ? [] : [{ v: q.dist, msg: `That is the distance. For displacement, give each leg a sign ([${ax.p}] = +, [${ax.n}] = −), then add.` }],
+        done: `${DD} = ${legSum(true)} = ${numS(M.plainStr(q.sum).replace('-', '−'))} ${q.du} → ${numS(q.ans.disp)}` },
+      time: { k: 'time', kind: 'final', what: 'Total time', answer: q.ans.time, exact: plain(q.time), unit: q.tu, rule: 'addsub', scalar: true, example: `33 ${q.tu}`,
+        prompt: `${tag('time')}Total time: ${DT} =`, done: `${DT} = ${tSum} = ${numS(q.ans.time)}` },
+      speed: { k: 'speed', kind: 'final', what: 'Average speed', answer: q.ans.speed, exact: plain(q.speedX), unit: q.vu, rule: 'muldiv', scalar: true, example: `3.0 ${q.vu}`,
+        prompt: `${tag('speed')}Average speed: ${SA} =`,
+        traps: [{ v: q.meanV, minSF: 1, msg: 'That is the average of the speeds. Average speed is the TOTAL distance ÷ the TOTAL time.' },
+          { v: q.velX, minSF: 2, msg: `That used the displacement. Average speed uses the distance: ${SA} = ${SC('d')} ÷ ${SC('t')}.` }],
+        done: `${SA} = ${SC('d')} ÷ ${SC('t')} = ${numS(plain(q.dist))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.speedX)} → ${numS(q.ans.speed)} (${q.distR.sf} and ${q.timeR.sf} SF → ${q.speedR.sf})` },
+      vel: { k: 'vel', kind: 'final', what: 'Average velocity', answer: q.ans.vel, exact: plain(q.velX), unit: q.vu, rule: 'muldiv', vector: true, ax: q.ax,
+        example: `0.94 ${q.vu} [${ax.n}]`, prompt: `${tag('vel')}Average velocity: ${VA} =`,
+        traps: [{ v: q.speedX, minSF: 2, msg: `That is the average speed: it used the distance. Velocity uses the displacement: ${VA} = ${DD} ÷ ${DT}.` }],
+        done: `${VA} = ${DD} ÷ ${DT} = ${numS(plain(abs(q.sum)))} ${q.du} [${q.dir}] ÷ ${numS(plain(q.time))} ${q.tu} = ${M.calcStr(q.velX)} → ${numS(q.ans.vel)} (${q.sumR.sf} and ${q.timeR.sf} SF → ${q.velR.sf})` }
+    };
+    let keys = q.ask.slice();
+    if (steps) {
+      // step by step: work out each leg first, then distance, displacement and time before the averages
+      const need = new Set(keys);
+      if (need.has('speed')) { need.add('dist'); need.add('time'); }
+      if (need.has('vel')) { need.add('disp'); need.add('time'); }
+      keys = ['dist', 'disp', 'time', 'speed', 'vel'].filter(k => need.has(k));
+    }
+    const legs = steps ? q.L.filter(l => l.fromV).map(l => ({ k: 'leg' + l.i, kind: 'final', what: `Leg ${l.i + 1} distance`, answer: `${l.dR.best} ${q.du}`, exact: plain(l.d), unit: q.du,
+      rule: 'muldiv', scalar: true, lenientSF: true, example: `75 ${q.du}`, prompt: `Leg ${l.i + 1}: ${SC('d')} = ${SC('v')} × ${SC('t')} = ${l.v} × ${l.t} =`,
+      done: `Leg ${l.i + 1}: ${l.v} ${q.vu} × ${l.t} ${q.tu} = ${numS(plain(l.d))} ${q.du} (keep it unrounded for the next steps)` })) : [];
+    return [...legs, ...keys.map(k => P_[k]), ...(q.extraParts || [])];
+  }
+
+  /* ================= special questions ================= */
+  function mkSpecial(o) { return Object.assign({ type: 'special', note: '' }, o, { id: 'x:' + o.src }); }
+
+  /* ================= the guided set: slides, then Worksheet #8 ================= */
+  const BANK = [
+    mkSolve({ src: 'Slide example 1', text: 'Zeke runs 18 m in 3.4 seconds. What is Zeke\'s average speed?', find: 'v', g: { d: '18', t: '3.4' }, u: { d: 'm', t: 's', v: 'm/s' } }),
+    mkSolve({ src: 'Slide example 2', text: 'Jerry hikes 4.4 hours at a speed of 2.6 km/h. What distance does Jerry hike?', find: 'd', g: { t: '4.4', v: '2.6' }, u: { d: 'km', t: 'h', v: 'km/h' } }),
+    mkSolve({ src: 'Slide example 3', text: 'How long does it take to cycle 21.5 km at a speed of 23.5 km/h?', find: 't', g: { d: '21.5', v: '23.5' }, u: { d: 'km', t: 'h', v: 'km/h' },
+      note: 'In minutes: 0.915 h × 60 min/h ≈ 54.9 min.' }),
+    mkSolve({ src: 'Slide example 4', text: 'You walk to school at a speed of 1.6 m/s and it takes 9.0 minutes. What is the distance from your home to school?', find: 'd',
+      g: { v: '1.6', t: '9.0' }, u: { d: 'm', t: 'min', v: 'm/s' }, conv: { k: 't', from: 'min', to: 's', f: '60' } }),
+    mkSolve({ src: 'Slide example: the train', text: 'A train travels at a constant speed through the countryside and has a displacement of 150 km [E] in a time of 1.7 h. What is the velocity of the train?',
+      find: 'v', g: { d: '150', t: '1.7' }, u: { d: 'km', t: 'h', v: 'km/h' }, vec: { ax: 'EW', s: 1 } }),
+    mkTrip({ src: 'Slide examples: the jogger', ax: 'EW', du: 'm', tu: 's', vu: 'm/s', legs: [{ d: '52', t: '10.0', s: 1 }, { d: '41', t: '8.0', s: -1 }],
+      text: 'A jogger runs 52 m east in 10.0 s and then 41 m west in 8.0 s. Find the total distance, the displacement, the average speed and the average velocity.' }),
+    mkTrip({ src: 'Slide example: north and south', ax: 'NS', du: 'm', tu: 's', vu: 'm/s', legs: [{ v: '5.20', t: '125', s: 1 }, { v: '6.40', t: '90.0', s: -1 }], ask: ['speed', 'vel'],
+      text: 'A jogger runs at 5.20 m/s north for 125 s and then 6.40 m/s south for 90.0 s. What is the jogger\'s average speed and average velocity?' }),
+    mkSpecial({ src: 'Slides: the goat (test-style)', unit: 'm',
+      text: 'Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. What is its average velocity?',
+      parts: [
+        { k: 'gaps', kind: 'count', ans: 6, prompt: 'How many gaps (spaces between posts) are there from post 5 to post 11?',
+          traps: [[7, 'That counts the posts. Count the spaces between them: 11 − 5 = 6 gaps.'], [16, 'Subtract, don\'t add: from post 5 to post 11 is 11 − 5 gaps.']], done: 'Gaps, not posts: 11 − 5 = 6 gaps.' },
+        { k: 'disp', kind: 'final', what: 'Displacement', answer: '15 m [W]', exact: '15', unit: 'm', rule: 'muldiv', vector: true, ax: 'EW', example: '15 m [W]',
+          prompt: `Displacement: ${DD} =`, done: `${DD} = 6 × 2.5 m = 15 m [W] (6 is a count, so it is exact)` },
+        { k: 'time', kind: 'final', what: 'Time', answer: '2.5 s', exact: '2.5', unit: 's', rule: 'addsub', scalar: true, example: '2.5 s',
+          prompt: `Time: ${DT} =`, traps: [{ v: M.D(115n, -1), msg: '11.5 s is when it passed post 11. The time between the posts is 11.5 s − 9.0 s.' }], done: `${DT} = 11.5 s − 9.0 s = 2.5 s` },
+        { k: 'vel', kind: 'final', what: 'Average velocity', answer: '6.0 m/s [W]', exact: '6', unit: 'm/s', rule: 'muldiv', vector: true, ax: 'EW', example: '6.0 m/s [W]',
+          prompt: `Average velocity: ${VA} =`, done: `${VA} = ${DD} ÷ ${DT} = 15 m [W] ÷ 2.5 s = 6 → 6.0 m/s [W] (15 and 2.5 both have 2 SF)` }
+      ],
+      steps: [
+        `<p><b>Gaps, not posts.</b> From post 5 to post 11 the goat runs past 11 − 5 = <b>6 gaps</b>. (Count them: 5→6, 6→7, 7→8, 8→9, 9→10, 10→11.)</p>`,
+        `<p><b>Displacement:</b> 6 gaps × 2.5 m, running west.</p><p class="vt">${DD} = 6 × 2.5 m = 15 m [W]</p><p>6 is a count, so it is exact: only 2.5 limits the sig figs.</p>`,
+        `<p><b>Time:</b> subtract the two clock readings.</p><p class="vt">${DT} = 11.5 s − 9.0 s = 2.5 s</p>`,
+        `<p class="vt">${VA} = ${DD} ÷ ${DT}</p><p class="vt">= 15 m [W] ÷ 2.5 s = 6.0 m/s [W]</p><p>Both have 2 SF, so the answer has 2: 6.0, not 6.</p>`
+      ] }),
+    mkSpecial({ src: 'Slides: watch out', unit: 'km/h',
+      text: 'You drive 60 km at 60 km/h, then another 60 km at 30 km/h. What is your average speed for the whole trip?',
+      note: 'The slides keep these as 1.0 h, 2.0 h and 40 km/h, so this one checks the number and the unit only.',
+      parts: [
+        { k: 't1', kind: 'val', answer: '1.0 h', value: '1', unit: 'h', prompt: 'Time for the first 60 km: t = d ÷ v =', done: 't = 60 km ÷ 60 km/h = 1.0 h' },
+        { k: 't2', kind: 'val', answer: '2.0 h', value: '2', unit: 'h', prompt: 'Time for the second 60 km:', done: 't = 60 km ÷ 30 km/h = 2.0 h' },
+        { k: 'speed', kind: 'val', answer: '40 km/h', value: '40', unit: 'km/h', prompt: `Average speed for the whole trip: ${SA} =`,
+          traps: [['45', 'That is (60 + 30) ÷ 2: the average of the speeds. Average speed is the TOTAL distance ÷ the TOTAL time.']],
+          done: `${SA} = total ${SC('d')} ÷ total ${SC('t')} = 120 km ÷ 3.0 h = 40 km/h. You spent more time going slowly, so the slow part counts more.` }
+      ],
+      steps: [
+        `<p><b>Find each leg's time:</b> ${SC('t')} = ${SC('d')} ÷ ${SA}</p><p class="vt">60 ÷ 60 = 1.0 h</p><p class="vt">60 ÷ 30 = 2.0 h</p>`,
+        `<p><b>Totals:</b></p><p class="vt">${SC('d')} = 60 + 60 = 120 km</p><p class="vt">${SC('t')} = 1.0 + 2.0 = 3.0 h</p>`,
+        `<p class="vt">${SA} = 120 km ÷ 3.0 h = 40 km/h</p><p>Not 45 km/h! You drove slowly for twice as long, so the slow part counts more.</p>`
+      ] }),
+    mkTrip({ src: 'Worksheet #8 · 1', ax: 'LR', du: 'm', tu: 's', vu: 'm/s', legs: [{ d: '65', t: '22', s: -1 }, { d: '34', t: '11', s: 1 }], labels: { dist: '(a)', speed: '(a)', disp: '(b)', vel: '(b)' },
+      text: 'A skateboarder cruises 65 m to the left in 22 seconds. She then turns instantly, and moves 34 m to the right in 11 seconds. (a) Determine the total distance and her average speed. (b) Determine her displacement and her average velocity.' }),
+    mkTrip({ src: 'Worksheet #8 · 2', ax: 'NS', du: 'cm', tu: 's', vu: 'cm/s', legs: [{ d: '15', t: '5.0', s: 1 }, { d: '12', t: '2.0', s: -1 }, { d: '21', t: '4.5', s: 1 }],
+      ask: ['disp', 'dist', 'speed', 'vel'], labels: { disp: '(a)', dist: '(b)', speed: '(c)', vel: '(e)' },
+      text: 'A spider moves 15 cm north in 5.0 s, 12 cm south in 2.0 s and 21 cm north in 4.5 s on his web. (a) Determine his final displacement. (b) State the total distance. (c) Calculate his average speed. (d) Calculate the time it would take him to travel a total distance of 52 cm at this average speed. (e) Calculate his average velocity.',
+      extra: q => [{ k: 't52', kind: 'final', what: 'Time', unit: 's', rule: 'muldiv', scalar: true, example: '12 s', prompt: `(d) Time for 52 cm: ${SC('t')} = ${SC('d')} ÷ ${SA} =`,
+        exact: plain(M.div(M.mul(M.D(52n, 0), q.time), q.dist)),
+        answer: `${M.roundSF(M.div(M.mul(M.D(52n, 0), q.time), q.dist), Math.min(2, q.speedR.sf)).best} s`,
+        done: `${SC('t')} = 52 cm ÷ ${M.calcStr(q.speedX)} cm/s = ${M.calcStr(M.div(M.mul(M.D(52n, 0), q.time), q.dist))} → 12 s. Use the unrounded speed; 52 and the speed both have 2 SF.` }] }),
+    mkTrip({ src: 'Worksheet #8 · 3', ax: 'NS', du: 'm', tu: 's', vu: 'm/s', legs: [{ v: '15', t: '5.0', s: 1 }, { v: '12', t: '3.0', s: -1 }], ask: ['dist', 'disp', 'vel', 'speed'],
+      labels: { dist: '(a)', disp: '(b)', vel: '(c)', speed: '(d)' },
+      text: 'A toy rocket at take-off has a velocity of 15 m/s [N] for 5.0 s. The engine suddenly stops, and the rocket starts falling toward the earth at a velocity of 12 m/s [S] for 3.0 s. Determine the rocket\'s (a) total distance, (b) displacement, (c) average velocity and (d) average speed.' }),
+    mkTrip({ src: 'Worksheet #8 · 4', ax: 'LR', du: 'cm', tu: 'min', vu: 'cm/min', legs: [{ v: '44', t: '0.50', s: 1 }, { v: '25', t: '0.75', s: -1 }], ask: ['disp', 'dist', 'vel', 'speed'],
+      labels: { disp: '(a)', dist: '(b)', vel: '(c)', speed: '(d)' },
+      note: 'Each leg is known only to the ones place (22 cm and 19 cm), so the displacement is 3 cm, and the velocity has 1 sig fig.',
+      text: 'A ball rolls at 44 cm/min to the right for 0.50 minutes. It then rolls at a velocity of 25 cm/min left for 0.75 minutes. What is the ball\'s (a) displacement, (b) total distance, (c) average velocity and (d) average speed?' })
+  ];
+
+  /* ================= random questions ================= */
+  const SOLVE_CTX = [
+    { who: 'A sprinter runs', u: { d: 'm', t: 's', v: 'm/s' }, v: [5.0, 9.8, 1], t: [8.0, 40.0, 1] },
+    { who: 'A cyclist rides', u: { d: 'km', t: 'h', v: 'km/h' }, v: [12, 32, 0], t: [0.50, 3.50, 2] },
+    { who: 'A car drives', u: { d: 'km', t: 'h', v: 'km/h' }, v: [45.0, 105.0, 1], t: [0.4, 4.8, 1] },
+    { who: 'A snail crawls', u: { d: 'cm', t: 's', v: 'cm/s' }, v: [0.15, 0.95, 2], t: [12, 95, 0] },
+    { who: 'A canoe glides', u: { d: 'm', t: 's', v: 'm/s' }, v: [1.2, 3.8, 1], t: [25, 95, 0] },
+    { who: 'A student walks', u: { d: 'm', t: 'min', v: 'm/s' }, v: [1.1, 1.9, 1], t: [4.0, 24.0, 1], conv: { k: 't', from: 'min', to: 's', f: '60' }, only: ['d', 'v'] },
+    { who: 'A runner jogs', u: { d: 'km', t: 's', v: 'm/s' }, v: [2.5, 4.5, 1], t: [300, 950, 0], conv: { k: 'd', from: 'km', to: 'm', f: '1000' }, only: ['t', 'v'], dKm: true }
+  ];
+  const rnd = ([a, b, dp]) => fix(ri(Math.round(a * 10 ** dp), Math.round(b * 10 ** dp)) / 10 ** dp, dp);
+  function genSolve() {
+    for (let n = 0; n < 200; n++) {
+      const c = pick(SOLVE_CTX), find = pick(c.only || ['v', 'd', 't']);
+      const vec = Math.random() < 0.25 && !c.conv ? { ax: pick(['EW', 'NS']), s: Math.random() < 0.5 ? 1 : -1 } : null;
+      let v = rnd(c.v), t = rnd(c.t);
+      if (/^\d+0$/.test(t) || /^\d+0$/.test(v)) continue;      // keep whole numbers free of trailing zeros
+      let dNum = (+v) * (+t) * (c.conv ? (c.conv.k === 't' ? 60 : 1 / 1000) : 1);
+      const dp = dNum >= 100 ? 0 : dNum >= 10 ? 1 : 2;
+      const d = fix(dNum, c.dKm ? 2 : dp);
+      if (+d <= 0 || /^\d+0$/.test(d)) continue;
+      const u = c.u, dirTxt = s => vec ? ` [${s > 0 ? AX[vec.ax].p : AX[vec.ax].n}]` : '';
+      let g, text;
+      const sp = vec ? 'velocity' : 'speed';
+      if (find === 'v') { g = { d, t }; text = vec ? `An object's displacement is ${d} ${u.d}${dirTxt(vec.s)} in ${t} ${u.t}. What is its average velocity?` : `${c.who} ${d} ${u.d} in ${t} ${u.t === 'min' ? 'minutes' : u.t}. What is the average speed in ${u.v}?`; }
+      else if (find === 'd') { g = { v, t }; text = vec ? `An object moves at an average velocity of ${v} ${u.v}${dirTxt(vec.s)} for ${t} ${u.t}. What is its displacement?` : `${c.who} at an average speed of ${v} ${u.v} for ${t} ${u.t === 'min' ? 'minutes' : u.t}. How far does it go, in ${u.d}?`; }
+      else { g = { d, v }; text = vec ? `How long does it take to have a displacement of ${d} ${u.d}${dirTxt(vec.s)} at an average velocity of ${v} ${u.v}${dirTxt(vec.s)}?` : `${c.who} ${d} ${u.d} at an average speed of ${v} ${u.v}. How long does it take, in ${u.t}?`; }
+      const q = mkSolve({ find, g, u, vec, conv: c.conv && (c.conv.k in g) ? c.conv : null, text: text.replace(/^A (\w+) (\w+) at/, 'A $1 $2 at') });
+      if (!q.conv && c.conv) continue;
+      if (q.sf < 2 || /×/.test(q.mag) && Math.random() < 0.6) continue;
+      if (BANK.some(b => b.id === q.id)) continue;
+      return q;
+    }
+    return BANK[0];
+  }
+  const TRIP_CTX = [
+    { who: 'A hockey player skates', ax: 'EW', du: 'm', tu: 's', vu: 'm/s', d: [8, 45, 0], v: [2.0, 9.0, 1], t: [2.0, 9.5, 1] },
+    { who: 'A boat sails', ax: 'NS', du: 'km', tu: 'h', vu: 'km/h', d: [3.0, 18.0, 1], v: [8.0, 25.0, 1], t: [0.25, 1.50, 2] },
+    { who: 'A robot rolls', ax: 'LR', du: 'cm', tu: 's', vu: 'cm/s', d: [12, 88, 0], v: [3.0, 9.5, 1], t: [2.0, 9.5, 1] },
+    { who: 'An elevator moves', ax: 'UD', du: 'm', tu: 's', vu: 'm/s', d: [6.0, 36.0, 1], v: [1.5, 4.5, 1], t: [3.0, 12.0, 1] },
+    { who: 'A dog runs', ax: 'EW', du: 'm', tu: 's', vu: 'm/s', d: [11, 65, 0], v: [3.0, 8.5, 1], t: [3.0, 15.0, 1] }
+  ];
+  function genTrip() {
+    for (let n = 0; n < 200; n++) {
+      const c = pick(TRIP_CTX), byV = Math.random() < 0.45, k = Math.random() < 0.8 ? 2 : 3;
+      let s = Math.random() < 0.5 ? 1 : -1;
+      const legs = [];
+      for (let i = 0; i < k; i++) { legs.push(byV ? { v: rnd(c.v), t: rnd(c.t), s } : { d: rnd(c.d), t: rnd(c.t), s }); s = -s; }
+      if (legs.some(l => [l.d, l.v, l.t].some(x => x != null && (/^\d+0$/.test(x) || +x === 0)))) continue;
+      const ax = AX[c.ax];
+      const phrase = l => byV ? `${l.v} ${c.vu} ${l.s > 0 ? ax.pw : ax.nw} for ${l.t} ${c.tu}` : `${l.d} ${c.du} ${l.s > 0 ? ax.pw : ax.nw} in ${l.t} ${c.tu}`;
+      const q = mkTrip({ ax: c.ax, du: c.du, tu: c.tu, vu: c.vu, legs, text: `${c.who} ${legs.map(phrase).join(', then ')}. Find the average speed and the average velocity.`, ask: ['speed', 'vel'] });
+      if (isZ(q.sumR.value) || q.sumR.sf < 1 || q.velR.sf < 1) continue;
+      if (/×/.test(q.ans.speed + q.ans.vel)) continue;
+      return q;
+    }
+    return BANK[5];
+  }
+  const gen = () => Math.random() < 0.55 ? genSolve() : genTrip();
+
+  /* ================= checking ================= */
+  const clean = raw => String(raw).replace(/\b(to the|to|the|of|towards?)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+  // a known wrong answer, matched at the precision the student wrote
+  function trapHit(traps, p) {
+    if (!traps) return null;
+    const mag = abs(p.value);
+    return traps.find(t => {
+      const tv = Array.isArray(t) ? P(t[0]).value : t.v;
+      return p.sf >= (t.minSF || 1) && M.eq(M.roundAt(tv, p.lsd), mag);
+    });
+  }
+  const trapMsg = t => Array.isArray(t) ? t[1] : t.msg;
+  function checkPart(q, part, raw) {
+    if (part.kind === 'pick') return +raw === part.ans ? { ok: true } : { ok: false, msg: part.why };
+    if (part.kind === 'tag') {
+      const sel = raw || [];
+      if (part.items.some((_, i) => !sel[i])) return { hint: true, msg: 'Tag every number first.' };
+      const bad = part.items.findIndex((it, i) => sel[i] !== it.want);
+      if (bad < 0) return { ok: true };
+      const it = part.items[bad], unit = it.label.split(' ')[1];
+      const kind = { d: 'a distance unit', t: 'a time unit', v: 'a speed unit (distance ÷ time)' }[it.want];
+      return { ok: false, msg: `Look at the unit: ${unit} is ${kind}, so ${it.label} is ${it.want === 'd' ? (q.vec ? 'the displacement' : 'the distance') : it.want === 't' ? 'the time' : (q.vec ? 'the velocity' : 'the speed')}.` };
+    }
+    const r = clean(raw), p = P(r);
+    if (part.kind === 'count') {
+      if (!/^\d+$/.test(r)) return { hint: true, msg: 'Type a whole number.' };
+      if (+r === part.ans) return { ok: true };
+      const t = (part.traps || []).find(([v]) => +r === v);
+      return { ok: false, msg: t ? t[1] : 'Not yet. Count the spaces between the posts.' };
+    }
+    if (!p.ok) return { hint: true, msg: p.error === 'dir' ? `"${p.dirText}" isn't a direction. Use [N], [S], [E], [W], left, right, up or down.` : `Type a number and a unit, like ${numS(part.example || part.answer || '5.0 m/s')}.` };
+    if (part.kind === 'conv') {
+      if (p.unit && p.unit !== part.unit) return { hint: true, msg: `Give it in ${part.unit}.` };
+      if (M.eq(abs(p.value), part.val)) return p.unit ? { ok: true } : { hint: true, msg: `Add the unit (${part.unit}).` };
+      const div = M.div(P(q.g[q.conv.k]).value, P(part.f).value);
+      if (M.eq(M.roundAt(div, p.lsd), abs(p.value))) return { ok: false, msg: `There are ${part.f} ${part.unit} in every ${part.from}, so the number of ${part.unit} is bigger: multiply by ${part.f}.` };
+      return { ok: false, msg: `Multiply by the conversion: 1 ${part.from} = ${part.f} ${part.unit}.` };
+    }
+    if (part.kind === 'calc') {
+      if (p.unit && p.unit !== q.unit) return { hint: true, msg: `Check the unit: this answer is in ${q.unit}.` };
+      const mag = abs(p.value);
+      // what the calculator shows: the exact value, rounded or cut off, with more digits than the final answer
+      const off = M.roundAt(M.sub(mag, part.exact), p.lsd), near = off.n >= -1n && off.n <= 1n;
+      if (M.eq(mag, M.trim(part.exact)) || (p.sf > part.sf && near)) return { ok: true };
+      if (M.eq(M.roundAt(part.exact, p.lsd), mag)) return { hint: true, msg: 'That is already rounded. Write down what the calculator shows first (at least 3 or 4 digits); you round in the Statement.' };
+      const t = trapHit(part.traps, p); if (t) return { ok: false, msg: trapMsg(t) };
+      return { ok: false, msg: `Not yet. Substitute into ${q.vec ? FORMV[q.find] : FORM[q.find]} and calculate.` };
+    }
+    if (part.kind === 'val') {
+      if (!p.unit) return { hint: true, msg: `Add the unit (${part.unit}).` };
+      if (p.unit !== part.unit) return { hint: true, msg: `Check the unit: this answer is in ${part.unit}.` };
+      if (M.eq(abs(p.value), P(part.value).value)) return { ok: true };
+      const t = (part.traps || []).find(([v]) => M.eq(abs(p.value), P(v).value));
+      return { ok: false, msg: t ? t[1] : 'Not yet. Check your working one step at a time.' };
+    }
+    // final answers
+    if (part.scalar && p.sign < 0) return { ok: false, msg: `${part.what} is never negative here. It is a scalar: no direction, no sign.` };
+    if (part.vector && p.dir && part.ax && p.dir.axis !== part.ax) return { ok: false, msg: `This question uses [${AX[part.ax].p}] and [${AX[part.ax].n}], so the answer needs one of those.` };
+    const g = M.grade(r, { answer: part.answer, exact: part.exact, unit: part.unit, rule: part.rule, vector: !!part.vector, scalar: !!part.scalar, example: part.example });
+    if (g.ok) return { ok: true };
+    if (g.level === 'sf' && part.lenientSF) return { ok: true };
+    if (g.hint || g.level === 'nan') return { hint: true, msg: g.msg };
+    if (g.level === 'value') { const t = trapHit(part.traps, p); if (t) return { ok: false, msg: trapMsg(t) }; }
+    if (g.level === 'scalar') return { ok: false, msg: `${part.what} is a scalar, so it has no direction. Leave the [ ] off.` };
+    if (g.level === 'nodir') return { ok: false, msg: `${part.what} is a vector, so it needs a direction, like ${numS(part.example)}.` };
+    if (g.level === 'dir') return { ok: false, msg: 'Check the direction. The direction comes from the displacement: which way did it end up from the start?' };
+    if (g.level === 'value') return { ok: false, msg: 'Not yet. Check your working one step at a time.' };
+    return { ok: false, msg: g.msg.replace(/^Right idea, wrong rounding\. /, 'Right number, wrong sig figs. ') };
+  }
+  function partsOf(q, mode) {
+    if (q.type === 'solve') return solveParts(q, mode);
+    if (q.type === 'trip') return tripParts(q, mode);
+    return mode === 'challenge' ? q.parts.filter(p => p.kind !== 'count') : q.parts;
+  }
+
+  /* ================= worked steps (the help column) ================= */
+  function STEPS(q) {
+    if (q.type === 'special') return q.steps;
+    if (q.type === 'solve') {
+      const vec = !!q.vec, sym = vec ? SYMV : SYM, form = vec ? FORMV : FORM, cf = q.conv, u = q.u;
+      const lab = k => `${q.g[k]} ${u[k]}${vec && k !== 't' ? ` [${q.dir}]` : ''}`;
+      const out = [
+        `<p><b>G</b>iven: read each unit to see what each number is.</p>${Object.keys(q.g).map(k => `<p class="vt">${sym[k]} = ${lab(k)}</p>`).join('')}`,
+        `<p><b>R</b>equired:</p><p class="vt">${sym[q.find]} = ?</p>`,
+        `<p><b>A</b>nalysis: formula first.</p><p class="vt">${form[q.find]}</p><p>Start from ${form.v}${q.find === 'v' ? '.' : ` and rearrange: ${q.find === 'd' ? `multiply both sides by ${vec ? DT : SC('t')}` : `divide both sides of ${form.d} by ${vec ? VA : SA}`}.`}</p>`
+      ];
+      if (cf) out.push(`<p><b>Check the units.</b> ${u.v} and ${cf.from} don't match, so convert first:</p><p class="vt">${q.g[cf.k]} ${cf.from} × ${cf.f} = ${numS(q.convAns)}</p>`);
+      out.push(`<p><b>S</b>olution: substitute and calculate.</p><p class="vt wrap">${sym[q.find]} = ${subst(q)} = ${M.calcStr(q.r.exact)}</p>`);
+      out.push(`<p><b>S</b>tatement: round, and write the unit${vec ? ' and the direction' : ''}.</p><p class="vt">${sym[q.find]} = ${numS(q.answer)}</p><p>${sfNote(q)}.</p>${q.note ? `<p>${q.note}</p>` : ''}`);
+      return out;
+    }
+    const ax = AX[q.ax], u = q.du;
+    const out = [`<p><b>Picture it.</b> [${ax.p}] = +, [${ax.n}] = −.</p><p>${q.L.map(l => `Leg ${l.i + 1}: ${l.fromV ? `${l.v} ${q.vu} × ${l.t} ${q.tu} = ${numS(plain(l.d))} ${u}` : `${l.dShow} ${u}`} [${l.s > 0 ? ax.p : ax.n}] in ${l.t} ${q.tu}`).join('<br>')}</p>
+      ${q.L.some(l => l.fromV) ? `<p>Each leg's distance is v × t. Keep the unrounded value; the leg's sig figs (${q.L.filter(l => l.fromV).map(l => `${l.dR.best} ${u}`).join(', ')}) set its place value.</p>` : ''}`];
+    out.push(`<p><b>Distance</b> (no signs) and <b>displacement</b> (with signs):</p><p class="vt wrap">${SC('d')} = ${numS(plain(q.dist))} → ${numS(q.ans.dist)}</p><p class="vt wrap">${DD} = ${numS(M.plainStr(q.sum).replace('-', '−'))} → ${numS(q.ans.disp)}</p><p>Adding: round to the least precise place (${M.placeName(q.place)}).</p>`);
+    out.push(`<p><b>Total time:</b></p><p class="vt">${DT} = ${q.L.map(l => l.t).join(' + ')} = ${numS(q.ans.time)}</p>`);
+    out.push(`<p><b>Average speed</b> uses the distance:</p><p class="vt wrap">${SA} = ${numS(plain(q.dist))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.speedX)} → ${numS(q.ans.speed)}</p>
+      <p><b>Average velocity</b> uses the displacement, and keeps its direction:</p><p class="vt wrap">${VA} = ${numS(plain(abs(q.sum)))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.velX)} → ${numS(q.ans.vel)}</p><p>Dividing: the fewest sig figs.${q.note ? ' ' + q.note : ''}</p>`);
+    return out;
+  }
+
+  /* ================= instantaneous or average? speed or velocity? ================= */
+  // [what it says, 'i' | 'a', 's' | 'v', source, explanation (optional)]
+  const DECK = [
+    ['A plane on autopilot at 255 m/s [S]', 'i', 'v', 'Slides'],
+    ['A triathlete\'s speed for an entire race is 10.0 km/h', 'a', 's', 'Slides'],
+    ['A highway radar records a car\'s speed as 65 km/h', 'i', 's', 'Slides'],
+    ['Cruise control for a car driving east is set at 110.0 km/h', 'i', 'v', 'Slides', 'At this moment, heading east: a direction is given, so it is a velocity.'],
+    ['A jogger runs 2.0 m/s for 1.0 h', 'a', 's', 'Slides', 'Over a whole hour, with no direction: average speed.'],
+    ['A speedometer reads 80 km/h', 'i', 's', 'Slides', 'A speedometer shows how fast right now, with no direction: instantaneous speed.'],
+    ['The speedometer reads 80 km/h while you drive north', 'i', 'v', 'Slides', 'Add the direction you are driving and it becomes instantaneous velocity.'],
+    ['St. John\'s to Terra Nova: 251 km in 3.0 h, so 84 km/h', 'a', 's', 'Slides'],
+    ['A radar gun clocks a fastball at 140 km/h', 'i', 's', 'Practice'],
+    ['A ferry ends up 12 km [N] of where it started, 0.50 h later: 24 km/h [N]', 'a', 'v', 'Practice'],
+    ['The ball leaves the bat at 40 m/s [up]', 'i', 'v', 'Practice'],
+    ['A snail crawls 30 cm in 10 minutes', 'a', 's', 'Practice'],
+    ['Right now the jet stream over Gander blows at 250 km/h [E]', 'i', 'v', 'Practice'],
+    ['A hiker\'s displacement for the day divided by the time: 1.5 km/h [W]', 'a', 'v', 'Practice'],
+    ['A bike computer shows 18 km/h for the whole ride', 'a', 's', 'Practice'],
+    ['A hawk dives at 45 m/s [down] at one moment', 'i', 'v', 'Practice']
+  ];
+  const CHOICES = [['i', 's', 'instantaneous speed'], ['i', 'v', 'instantaneous velocity'], ['a', 's', 'average speed'], ['a', 'v', 'average velocity']];
+  function whyCard(c) {
+    const rule = `${c[1] === 'i' ? 'One moment → instantaneous' : 'A whole trip or time period → average'}. ${c[2] === 'v' ? 'Direction given → velocity' : 'No direction → speed'}.`;
+    return c[4] ? `${c[4]} (${rule})` : rule;
+  }
+
+  return { AX, V, SC, DD, DT, VA, SA, FORM, FORMV, BANK, mkSolve, mkTrip, mkSpecial, genSolve, genTrip, gen, partsOf, checkPart, STEPS, DECK, CHOICES, whyCard, numS };
+})();
+if (typeof module !== 'undefined') module.exports = UM;
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// A minus sign only where a number follows ("−8"), so hyphenated words ("take-off") keep their hyphen
+const num = s => esc(s).replace(/(^|[\s(\[=^])-(?=[\d.])/g, '$1−').replace(/×\s*10\^(−?\d+)/g, '× 10<sup>$1</sup>');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const DEBUG = /[?&]debug\b/.test(location.search);
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Progress: this device only */
+const KEY = 'uniform-motion:v1';
+let store = { seen: false, solved: {}, best: 0, sortBest: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* ================= UNIFORM OR NOT? ================= */
+// Positions in metres along the path, over 5 s. Each one goes 10 m in total.
+const MOV = {
+  uni: { label: 'Steady', x: t => 2 * t, sp: () => 2,
+    say: ['UNIFORM ✓', 'Equal spaces: 2 m every second, in a straight line. The speedometer and the trip computer agree the whole time. This is uniform motion.'] },
+  up: { label: 'Speeding up', x: t => 0.4 * t * t, sp: t => 0.8 * t,
+    say: ['NOT UNIFORM', 'The spaces get bigger: more distance every second. The speed keeps changing, so the speedometer and the trip computer don\'t agree.'] },
+  down: { label: 'Slowing down', x: t => 3 * t - 0.2 * t * t, sp: t => 3 - 0.4 * t,
+    say: ['NOT UNIFORM', 'The spaces get smaller: less distance every second. The speed keeps changing, so this is not uniform motion.'] },
+  curve: { label: 'Around a curve', x: t => 2 * t, sp: () => 2, curve: true,
+    say: ['NOT UNIFORM', 'Equal spaces, so the speed is a steady 2 m/s, but the direction keeps changing. The velocity changes, so this is not uniform motion.'] }
+};
+const WS = { m: 'uni', t: 0, raf: null, done: false };
+const R = 10 / Math.PI, PX = 70, CX = 410, CY = 262;
+function placeAt(m, x) {
+  if (!MOV[m].curve) return { px: 60 + x * PX, py: 150, ang: 0 };
+  const th = Math.PI - x / R, r = R * PX;
+  return { px: CX + r * Math.cos(th), py: CY - r * Math.sin(th), ang: -(th - Math.PI / 2) * 180 / Math.PI };
+}
+const COMPASS = ['E', 'NE', 'N', 'NW', 'W', 'SW', 'S', 'SE'];
+function heading(m, x) {
+  if (!MOV[m].curve) return 'E';
+  const deg = (Math.PI - x / R - Math.PI / 2) * 180 / Math.PI;   // direction of travel, counter-clockwise from east
+  return COMPASS[((Math.round(deg / 45) % 8) + 8) % 8];
+}
+function drawWatch() {
+  const mv = MOV[WS.m], t = WS.t, x = mv.x(t);
+  let h = '';
+  if (mv.curve) h += `<path d="M${CX - R * PX} ${CY} A${R * PX} ${R * PX} 0 0 1 ${CX + R * PX} ${CY}" fill="none" stroke="#3a2463" stroke-width="30"/><path d="M${CX - R * PX} ${CY} A${R * PX} ${R * PX} 0 0 1 ${CX + R * PX} ${CY}" fill="none" stroke="#8a6fd0" stroke-width="2" stroke-dasharray="10 10"/>`;
+  else h += `<rect x="40" y="135" width="740" height="30" fill="#3a2463"/><line x1="40" y1="150" x2="780" y2="150" stroke="#8a6fd0" stroke-width="2" stroke-dasharray="10 10"/>`;
+  for (let s = 0; s <= Math.floor(t + 1e-9); s++) {
+    const p = placeAt(WS.m, mv.x(s));
+    h += `<circle cx="${p.px}" cy="${p.py}" r="7" fill="#ffd23f" stroke="#000" stroke-width="2"/>`;
+    // close dots: alternate the time labels between two rows, and only label a gap that is wide enough to read
+    const prev = s > 0 ? placeAt(WS.m, mv.x(s - 1)) : null, tight = prev && p.px - prev.px < 44;
+    const ly = mv.curve ? p.py + (s === 0 || s === 5 ? 26 : -14) : (tight && s % 2 ? 208 : 190);
+    h += `<text x="${p.px}" y="${ly}" text-anchor="middle" font-family="VT323,monospace" font-size="20" fill="#ffd23f">${s} s</text>`;
+    if (prev && !mv.curve && p.px - prev.px >= 64) h += `<text x="${(p.px + prev.px) / 2}" y="122" text-anchor="middle" font-family="VT323,monospace" font-size="20" fill="#c3b2e6">${(mv.x(s) - mv.x(s - 1)).toFixed(1)} m</text>`;
+  }
+  const c = placeAt(WS.m, x);
+  h += `<g transform="translate(${c.px} ${c.py}) rotate(${c.ang})"><rect x="-22" y="-11" width="44" height="22" rx="6" fill="#6ad3ff" stroke="#000" stroke-width="2.5"/><rect x="4" y="-8" width="12" height="16" rx="2" fill="#1b1030"/><polygon points="24,0 30,-5 30,5" fill="#000"/></g>`;
+  $('#stage').innerHTML = `<svg viewBox="0 0 820 ${mv.curve ? 300 : 220}" role="img" aria-label="${esc(mv.label)}: the car after ${t.toFixed(1)} seconds, with a dot dropped every second">${h}</svg>`;
+  $('#rT').textContent = `${t.toFixed(1)} s`;
+  $('#rSp').textContent = `${mv.sp(t).toFixed(1)} m/s`;
+  $('#rAv').textContent = t > 0 ? `${(x / t).toFixed(1)} m/s` : '–';
+  $('#rDir').textContent = `[${heading(WS.m, x)}]`;
+  const say = $('#watchSay');
+  if (WS.done) say.innerHTML = `<div class="say ${WS.m === 'uni' ? 'good' : 'warm'}"><span class="tag">${mv.say[0]}</span><p>${mv.say[1]}</p></div>`;
+  else say.innerHTML = '';
+}
+function drawMovSeg() {
+  $('#movSeg').innerHTML = Object.entries(MOV).map(([k, m]) => `<button type="button" data-m="${k}" aria-pressed="${k === WS.m}">${esc(m.label)}</button>`).join('');
+  $('#movSeg').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { stopWatch(); WS.m = b.dataset.m; WS.t = 0; WS.done = false; drawMovSeg(); drawWatch(); play(); }));
+}
+function stopWatch() { if (WS.raf) cancelAnimationFrame(WS.raf); WS.raf = null; }
+function play() {
+  stopWatch(); WS.t = 0; WS.done = false;
+  if (reduce) { WS.t = 5; WS.done = true; drawWatch(); return; }
+  const t0 = performance.now();
+  const step = now => {
+    WS.t = Math.min(5, (now - t0) / 1000);
+    if (WS.t >= 5) { WS.done = true; WS.raf = null; drawWatch(); $('#playBtn').textContent = 'Play again ▶'; return; }
+    drawWatch(); WS.raf = requestAnimationFrame(step);
+  };
+  $('#playBtn').textContent = 'Playing…';
+  WS.raf = requestAnimationFrame(step);
+}
+$('#playBtn').addEventListener('click', play);
+
+/* ================= PRACTICE ================= */
+const BANK = UM.BANK;
+const S = { tab: 'watch', idx: 0, rand: null, q: null, stage: 0, okp: {}, tries: 0, help: 0, solved: false, fb: null, ch: { started: false }, input: {}, sel: {} };
+const mode = () => S.tab === 'challenge' ? 'challenge' : 'steps';
+const qNow = () => S.tab === 'challenge' ? (S.ch.started && !S.ch.done ? S.ch.list[S.ch.i] : null) : (S.rand || BANK[S.idx]);
+const parts = () => UM.partsOf(S.q, mode());
+
+function setTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $('#watchPane').hidden = t !== 'watch';
+  $('#sortPane').hidden = t !== 'sort';
+  $('#practicePane').hidden = t !== 'steps' && t !== 'challenge';
+  if (t !== 'watch') stopWatch();
+  if (t === 'watch') { drawMovSeg(); drawWatch(); }
+  else if (t === 'sort') renderSort();
+  else { S.ch = { started: false }; S.rand = null; loadQ(); }
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+function loadQ() { S.q = qNow(); S.stage = 0; S.okp = {}; S.tries = 0; S.help = 0; S.solved = false; S.fb = null; S.input = {}; S.sel = {}; render(); }
+
+function render() { renderBar(); renderQ(); renderCoach(); renderHelp(); }
+function renderBar() {
+  const bar = $('#bar');
+  if (S.tab === 'challenge') {
+    const ch = S.ch;
+    bar.innerHTML = ch.started && !ch.done
+      ? `<span class="lbl">CHALLENGE</span><span>Question ${ch.i + 1} of 10</span><span class="score">SCORE ${ch.score}</span>`
+      : `<span class="lbl">CHALLENGE</span><span>Speed, velocity, distance and time</span>`;
+    return;
+  }
+  bar.innerHTML = `<span class="lbl">BOOKLET PRACTICE</span><div class="pick" role="group" aria-label="Choose a question">${BANK.map((q, i) => {
+    const done = store.solved[q.id], on = !S.rand && i === S.idx;
+    return `<button type="button" data-i="${i}" title="${esc(q.src)}" class="${on ? 'on' : ''} ${done ? 'done' : ''}" aria-label="Question ${i + 1}: ${esc(q.src)}${done ? ', solved' : ''}" aria-pressed="${on}">${i + 1}</button>`;
+  }).join('')}</div><button class="btn small" type="button" id="randBtn">${S.rand ? 'Another new one 🎲' : 'New question 🎲'}</button>`;
+  bar.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => { S.rand = null; S.idx = +b.dataset.i; loadQ(); }));
+  $('#randBtn').addEventListener('click', () => { S.rand = UM.gen(); loadQ(); focusInput(); });
+}
+const helpFor = part => part.kind === 'calc' ? 'Type the calculator\'s answer, before rounding. The unit is optional here.'
+  : part.kind === 'conv' ? 'Type the number and the unit.' : part.kind === 'count' ? 'Type a whole number.'
+  : part.vector ? 'Type the number, the unit and the direction, like 0.61 m/s [E]. "0.61 m/s east" works too.'
+  : 'Type the number and the unit, like 5.3 m/s. Type × 10² as x10^2.';
+function renderQ() {
+  const box = $('#qbox'), q = S.q;
+  if (!q) {
+    box.innerHTML = S.tab === 'challenge' ? challengeIntro() : '';
+    const b = box.querySelector('#chGo'); if (b) b.addEventListener('click', startChallenge);
+    return;
+  }
+  const ps = parts(), steps = S.tab === 'steps';
+  let h = `${q.src ? `<p class="src">${esc(q.src)}</p>` : ''}<p class="qtext">${num(q.text)}</p>${q.note && q.type !== 'solve' ? `<p class="typehelp">${esc(q.note)}</p>` : ''}`;
+  ps.forEach((part, i) => {
+    if (steps && i > S.stage) return;
+    const done = !!S.okp[part.k] || S.solved, dis = done ? 'disabled' : '';
+    let body;
+    if (part.kind === 'pick') {
+      body = `<div class="choices" role="group" aria-label="${esc(part.prompt.replace(/<[^>]+>/g, ''))}">${part.opts.map((o, j) => `<button class="btn ${done && j === part.ans ? 'right' : ''}" type="button" data-pick="${part.k}" data-j="${j}" ${dis}>${o}</button>`).join('')}</div>`;
+    } else if (part.kind === 'tag') {
+      const sel = S.sel[part.k] || [];
+      body = part.items.map((it, j) => `<div class="tagrow"><span class="tl">${num(it.label)}</span><span class="seg" role="group" aria-label="What is ${esc(it.label)}?">${part.opts.map(o =>
+        `<button type="button" data-tag="${part.k}" data-i="${j}" data-o="${o.k}" aria-pressed="${(done ? it.want : sel[j]) === o.k}" ${dis}>${o.html}</button>`).join('')}</span></div>`).join('')
+        + (steps && !done ? `<div class="acts"><button class="btn primary" type="button" data-check="${part.k}">Check ✓</button></div>` : '');
+    } else {
+      body = `<div class="ans"><input id="in_${part.k}" data-k="${part.k}" class="free" autocomplete="off" spellcheck="false" value="${esc(S.input[part.k] || '')}" aria-label="${esc(part.prompt.replace(/<[^>]+>/g, ''))}" ${dis}>
+        ${steps && !dis ? `<button class="btn primary" type="button" data-check="${part.k}">Check ✓</button>` : ''}${S.okp[part.k] ? '<span class="mark ok">✓</span>' : ''}</div>`;
+    }
+    const after = done && (steps || S.solved) ? `<p class="note">${part.done}</p>` : (part.kind === 'pick' || part.kind === 'tag' ? '' : `<p class="typehelp">${helpFor(part)}</p>`);
+    h += `<div class="part"><p class="qtext">${part.prompt}</p>${body}${after}</div>`;
+  });
+  if (!steps && !S.solved) h += `<div class="acts"><button class="btn primary" type="button" id="checkAll">Check ✓</button></div>`;
+  box.innerHTML = h;
+  box.querySelectorAll('.ans input').forEach(inp => {
+    inp.addEventListener('input', () => { S.input[inp.dataset.k] = inp.value; });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); steps ? doCheck(inp.dataset.k) : doCheckAll(); } });
+  });
+  box.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => doCheck(b.dataset.pick, b.dataset.j)));
+  box.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.tag; (S.sel[k] = S.sel[k] || [])[+b.dataset.i] = b.dataset.o;
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  box.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => doCheck(b.dataset.check)));
+  const c = $('#checkAll'); if (c) c.addEventListener('click', doCheckAll);
+}
+const focusInput = () => { const i = document.querySelector('#qbox input:not(:disabled), #qbox .part:last-of-type button:not(:disabled)'); if (i) i.focus(); };
+
+/* step by step: one part at a time */
+function doCheck(k, val) {
+  const q = S.q; if (!q || S.solved) return;
+  const ps = parts(), i = ps.findIndex(p => p.k === k), part = ps[i];
+  if (i !== S.stage) return;
+  const raw = part.kind === 'pick' ? val : part.kind === 'tag' ? S.sel[k] : (S.input[k] || '').trim();
+  if (part.kind !== 'pick' && part.kind !== 'tag' && !raw) { S.fb = { kind: 'hint', msg: 'Type your answer first.' }; renderCoach(); return; }
+  const res = UM.checkPart(q, part, raw);
+  if (res.hint) { S.fb = { kind: 'hint', msg: res.msg }; renderCoach(); return; }
+  if (!res.ok) {
+    S.tries++; S.help = Math.max(S.help, Math.min(nSteps(), helpStepFor(q, part)));
+    S.fb = { kind: 'bad', msg: res.msg }; render();
+    if (part.kind === 'pick') { const b = document.querySelector(`[data-pick="${k}"][data-j="${val}"]`); if (b) b.focus(); }
+    return;
+  }
+  S.okp[k] = true; S.stage = i + 1;
+  if (S.stage >= ps.length) {
+    S.solved = true; S.help = 99;
+    if (!S.rand) { store.solved[q.id] = true; save(); }
+    S.fb = { kind: 'good', tag: 'ALL DONE ✓', msg: part.done };
+  } else S.fb = { kind: 'good', tag: 'CORRECT ✓', msg: part.done };
+  render();
+  const n = S.solved ? $('#next') : (document.querySelector(`#in_${ps[S.stage].k}`) || document.querySelector(`[data-pick="${ps[S.stage].k}"], [data-tag="${ps[S.stage].k}"]`));
+  if (n) n.focus();
+}
+// Which help step a wrong answer opens
+function helpStepFor(q, part) {
+  if (q.type === 'special') return q.parts.indexOf(part) + 1;
+  if (q.type === 'solve') return { g: 1, r: 2, a: 3, c: 4, s: q.conv ? 5 : 4, x: q.conv ? 6 : 5 }[part.k] || 1;
+  return /^leg/.test(part.k) ? 1 : { dist: 2, disp: 2, time: 3, speed: 4, vel: 4, t52: 4 }[part.k] || 1;
+}
+
+/* challenge: every part at once, one Check */
+function doCheckAll() {
+  const q = S.q; if (!q || S.solved) return;
+  const ps = parts(), open = ps.filter(p => !S.okp[p.k]);
+  if (open.some(p => !(S.input[p.k] || '').trim())) { S.fb = { kind: 'hint', msg: ps.length > 1 ? 'Fill in every answer first.' : 'Type your answer first.' }; renderCoach(); return; }
+  const res = open.map(p => [p, UM.checkPart(q, p, S.input[p.k].trim())]);
+  const hint = res.find(([, r]) => r.hint);
+  const label = p => ps.length > 1 ? `<b>${esc(p.what || 'Answer')}:</b> ` : '';
+  if (hint) { S.fb = { kind: 'hint', msg: label(hint[0]) + hint[1].msg }; renderCoach(); return; }
+  S.tries++;
+  res.forEach(([p, r]) => { if (r.ok) S.okp[p.k] = true; });
+  const wrong = res.filter(([, r]) => !r.ok);
+  if (!wrong.length) {
+    S.solved = true; S.help = 99; const pts = Math.max(0, 4 - S.tries); S.ch.score += pts;
+    S.fb = { kind: 'good', tag: 'CORRECT! ✓', msg: ps.map(p => p.done).join('<br>'), pts };
+  } else if (S.tries >= 3) {
+    S.solved = true; S.help = 99; S.fb = { kind: 'bad', out: true, msg: wrong.map(([p, r]) => label(p) + r.msg).join('<br>') };
+    ps.forEach(p => { if (!S.okp[p.k]) S.input[p.k] = p.answer; });
+  } else S.fb = { kind: 'bad', msg: wrong.map(([p, r]) => label(p) + r.msg).join('<br>') + (res.length > wrong.length ? '<br>The other answers are right ✓' : '') };
+  render();
+  const n = $('#next') || document.querySelector('#qbox input:not(:disabled)'); if (n) n.focus();
+}
+function challengeIntro() {
+  const ch = S.ch;
+  if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / 30</span></p>
+    <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
+  return `<div class="say"><span class="tag">CHALLENGE · SPEED AND VELOCITY</span><p>10 new questions: some find a speed, a distance or a time; some are two-part trips that need the average speed and the average velocity. No step-by-step help this time.</p>
+    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+    <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
+}
+function startChallenge() {
+  const list = [], seen = new Set();
+  while (list.length < 10) { const q = UM.gen(); if (!seen.has(q.id)) { seen.add(q.id); list.push(q); } }
+  S.ch = { started: true, list, i: 0, score: 0, done: false };
+  loadQ(); focusInput();
+}
+function nextChallenge() {
+  if (S.ch.i >= 9) { S.ch.done = true; if (S.ch.score > (store.best || 0)) { store.best = S.ch.score; save(); } }
+  else S.ch.i++;
+  loadQ(); focusInput();
+}
+
+/* ---------- coach (feedback under the question) ---------- */
+function renderCoach() {
+  const box = $('#coach'), q = S.q, fb = S.fb;
+  if (!q) { box.innerHTML = ''; return; }
+  let h = '';
+  if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
+  else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
+  else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
+      ${fb.out ? '<p>The answers are filled in above. See the steps.</p>' : ''}${!fb.out && S.tab !== 'challenge' ? '<p>A step is open on the right.</p>' : ''}</div>`;
+  const acts = [];
+  if (S.solved) {
+    if (S.tab === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
+    else if (S.rand) acts.push('<button class="btn primary" type="button" id="next">Another new one 🎲</button>');
+    else if (S.idx < BANK.length - 1) acts.push('<button class="btn primary" type="button" id="next">Next question ▶</button>');
+    else acts.push('<button class="btn primary" type="button" id="next">New question 🎲</button>');
+  } else if (S.tab !== 'challenge') acts.push(`<button class="btn" type="button" id="hintBtn">${S.help >= nSteps() ? 'Show the answer' : 'Show the next step'}</button>`);
+  else acts.push('<button class="btn small" type="button" id="skip">Skip (0 points)</button>');
+  box.innerHTML = h + `<div class="acts">${acts.join('')}</div>`;
+  const on = (id, fn) => { const b = box.querySelector('#' + id); if (b) b.addEventListener('click', fn); };
+  on('next', () => {
+    if (S.tab === 'challenge') return nextChallenge();
+    if (S.rand || S.idx >= BANK.length - 1) S.rand = UM.gen(); else S.idx++;
+    loadQ(); focusInput();
+  });
+  on('hintBtn', () => {
+    if (S.help >= nSteps()) {
+      S.solved = true; S.help = 99;
+      parts().forEach(p => { if (!S.okp[p.k] && p.answer) S.input[p.k] = p.answer; });
+      S.fb = { kind: 'bad', out: true, msg: 'Here is the full working.' };
+    } else S.help++;
+    render();
+  });
+  on('skip', () => nextChallenge());
+}
+
+/* ---------- step-by-step help ---------- */
+const nSteps = () => S.q ? UM.STEPS(S.q).length : 4;
+function renderHelp() {
+  const box = $('#help'), q = S.q;
+  if (!q) { box.innerHTML = ''; return; }
+  const steps = UM.STEPS(q);
+  const shown = S.tab === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
+  if (!shown) {
+    box.innerHTML = S.tab === 'challenge'
+      ? '<div class="helpwait">Work it out on paper with G.R.A.S.S. The steps show up after you get it right, or after 3 tries.</div>'
+      : '<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>';
+    return;
+  }
+  box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;
+}
+
+/* ================= INSTANTANEOUS OR AVERAGE? ================= */
+const DECK = UM.DECK, SV = { order: [], ans: {} };
+function shuffleSort() { SV.order = DECK.map((_, i) => i).sort(() => Math.random() - 0.5); SV.ans = {}; }
+function renderSort() {
+  if (!SV.order.length) shuffleSort();
+  const answered = Object.keys(SV.ans).length, right = Object.values(SV.ans).filter(a => a.ok).length;
+  $('#sortScore').textContent = `${right} / ${answered} right${answered === DECK.length ? ` · done! Best: ${Math.max(store.sortBest || 0, right)} / ${DECK.length}` : ` · ${DECK.length - answered} to go`}`;
+  $('#cards').innerHTML = SV.order.map(i => {
+    const c = DECK[i], a = SV.ans[i];
+    const btn = ([w, s, name], j) => { const isRight = c[1] === w && c[2] === s;
+      return `<button class="btn ${a ? (isRight ? 'right' : a.pick === j ? 'wrong' : '') : ''}" type="button" data-c="${i}" data-j="${j}" ${a ? 'disabled' : ''}>${name}</button>`; };
+    return `<div class="svc ${a ? (a.ok ? 'good' : 'bad') : ''}"><p class="m4">${esc(c[0])}</p><p class="c">${esc(c[3])}</p>
+      <div class="b" role="group" aria-label="${esc(c[0])}">${UM.CHOICES.map(btn).join('')}</div>
+      ${a ? `<p class="why">${a.ok ? '✓' : '✗ Not quite.'} ${esc(UM.whyCard(c))}</p>` : ''}</div>`;
+  }).join('');
+  $('#cards').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.c, c = DECK[i], j = +b.dataset.j, ch = UM.CHOICES[j];
+    SV.ans[i] = { pick: j, ok: ch[0] === c[1] && ch[1] === c[2] };
+    if (Object.keys(SV.ans).length === DECK.length) { const r = Object.values(SV.ans).filter(a => a.ok).length; if (r > (store.sortBest || 0)) { store.sortBest = r; save(); } }
+    renderSort();
+    const all = [...document.querySelectorAll('#cards button:not(:disabled)')]; if (all.length) all[0].focus();
+  }));
+}
+$('#sortAgain').addEventListener('click', () => { shuffleSort(); renderSort(); });
+
+/* ---------- start ---------- */
+function startLab() { $('#lab').hidden = false; $('#plain').open = false; store.seen = true; save(); }
+$('#goBtn').addEventListener('click', () => { startLab(); const t = document.querySelector('.tab[aria-selected=true]'); if (t) t.focus(); });
+$('#toPractice').addEventListener('click', () => { setTab('steps'); focusInput(); });
+if (store.seen) startLab();
+setTab('watch');
+if (DEBUG) window.__um = { UM, S, setTab, loadQ, WS, play };
+})();
+</script>
+</body></html>

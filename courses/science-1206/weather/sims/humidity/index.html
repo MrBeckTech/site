@@ -459,7 +459,7 @@ Sim({
     const rows=Readout([['c','Air can hold'],['v','Vapour present'],['rh','Relative humidity'],['td','Dew point'],['l','Condensed as water']]),note=Callout();
     const rows2=Readout([['d0','Reference air density'],['d1','Your air density'],['p','Barometer (schematic)'],['f','Forecast']]),note2=Callout();
     ctx.info.append(rows,note);
-    ctx.onTab=id=>{ctx.info.replaceChildren(...(id==='dew'?[rows,note]:[rows2,note2]));ctx.setCaption(id==='dew'?'<b>Move the dot on the graph</b> by changing temperature and water content. Press “Cool the air” and watch for the dew point.':'<b>Same size box, same pressure, same temperature.</b> The right box has some heavy molecules swapped for lighter water vapour, so it holds less mass.');};
+    ctx.onTab=id=>{ctx.info.replaceChildren(...(id==='dew'?[rows,note]:[rows2,note2]));ctx.setCaption(id==='dew'?'<b>Move the dot on the graph</b> by changing temperature and water content. Press “Cool the air” and watch for the dew point.':'<b>Same size box.</b> Warmer air has fewer molecules in the box, and water vapour swaps heavy N₂ and O₂ molecules for lighter H₂O. Warm or humid air holds less mass, so it exerts less pressure: watch the barometer.');};
     ctx.setCaption('<b>Move the dot on the graph</b> by changing temperature and water content. Press “Cool the air” and watch for the dew point.');
     ctx.onReset=setP(25,15);
     /* molecules */
