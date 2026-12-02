@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Rush | Science 1206</title>
+<meta name="tw-titlecard" content="SCIENCE 1206|QUIZ|RUSH.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0; --deep:#0e0820; --line:#3a2463;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73;
+  --c0:#d7263d; --c1:#1f6fd1; --c2:#c99400; --c3:#1f8a4c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1060px;margin:0 auto;padding:8px 12px 26px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.lead{flex-basis:100%;margin:2px 0 0;font-size:.95rem}
+.card{padding:14px 16px;margin:0 0 12px}
+[hidden]{display:none!important}
+sup{font-size:.62em;line-height:0}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:0 0 8px;font-weight:400}
+.wtitle.mint{color:var(--mint)} .wtitle.gold{color:var(--gold)}
+.btn,.segbtn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn.small{padding:4px 9px;min-height:32px;font-size:.9rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.muted{color:var(--ink2);font-size:.92rem}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 18px;margin:8px 0}
+.setup label,.setup .lbl{display:block;font-weight:700;margin:0 0 4px}
+.setup select{font:inherit;font-weight:700;color:var(--ink);background:var(--deep);border:2px solid var(--rim);border-radius:4px;padding:5px 8px;min-height:38px;width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:36px;padding:4px 10px;font:700 .95rem 'Atkinson Hyperlegible',system-ui,sans-serif;background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.best{font:400 26px/1 'VT323','Courier New',monospace;color:var(--gold)}
+
+/* the game */
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 8px}
+.hud .k{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--ink2);display:block}
+.hud .v{font:400 30px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.hud .streak .v{color:var(--coral)}
+.hud .quit{margin-left:auto}
+.timer{height:16px;border:3px solid #000;border-radius:4px;background:var(--panel);overflow:hidden;margin:0 0 10px}
+.timer i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:left center}
+.timer.low i{background:var(--coral)}
+.timer .secs{display:none}
+.qcard{background:var(--panel);border:3px solid #000;border-radius:6px;box-shadow:5px 5px 0 #000;padding:18px 20px;margin:0 0 12px;display:flex;gap:12px;align-items:flex-start}
+.qcard .qt{font-size:1.5rem;font-weight:700;line-height:1.3;flex:1;margin:0}
+.qcard .tag{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--sky);display:block;margin-bottom:6px}
+.speak{appearance:none;border:2px solid var(--rim);background:var(--deep);color:var(--ink);border-radius:50%;width:40px;height:40px;min-height:0;padding:0;font-size:18px;cursor:pointer;flex:none}
+.no-tts .speak{display:none!important}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.answers{grid-template-columns:minmax(0,1fr)}}
+.ans{appearance:none;display:flex;align-items:center;gap:12px;min-height:88px;padding:12px 14px;border:4px solid #000;border-radius:8px;box-shadow:5px 5px 0 #000;
+  color:#fff;font:700 1.3rem/1.25 'Atkinson Hyperlegible',system-ui,sans-serif;text-align:left;cursor:pointer;min-width:0;overflow-wrap:anywhere;text-shadow:0 1px 0 #0006}
+.ans:hover:not(:disabled){filter:brightness(1.12)}
+.ans:active:not(:disabled){transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
+.ans:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.ans svg{flex:none;width:34px;height:34px}
+.ans .key{margin-left:auto;font:400 22px/1 'VT323','Courier New',monospace;opacity:.8;flex:none}
+.ans.a0{background:var(--c0)} .ans.a1{background:var(--c1)} .ans.a2{background:var(--c2)} .ans.a3{background:var(--c3)}
+.answers.done .ans{opacity:.38;cursor:default}
+.answers.done .ans.right{opacity:1;box-shadow:0 0 0 4px var(--mint),5px 5px 0 #000}
+.answers.done .ans.picked:not(.right){opacity:.85;box-shadow:0 0 0 4px #fff,5px 5px 0 #000}
+.ans .mark{font-size:1.6rem;margin-left:auto}
+.result{margin-top:12px;background:var(--panel);border:3px solid #000;border-left:8px solid var(--mint);border-radius:4px;padding:10px 14px}
+.result.bad{border-left-color:var(--coral)}
+.result .big{font:400 34px/1 'VT323','Courier New',monospace;color:var(--mint)}
+.result.bad .big{color:var(--coral)}
+.result p{margin:4px 0}
+.kbd{font-size:.82rem;color:var(--ink2)}
+/* end screen */
+.final{font:400 64px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:8px 0}
+.stats div{font-weight:700}
+.stats b{font:400 30px/1 'VT323','Courier New',monospace;color:var(--mint);display:block}
+.miss{list-style:none;padding:0;margin:8px 0}
+.miss li{background:var(--panel);border:3px solid #000;border-left:6px solid var(--coral);border-radius:4px;padding:8px 12px;margin:0 0 8px}
+.miss .q{font-weight:700} .miss .r{color:var(--mint)} .miss .w{color:var(--ink2);font-size:.92rem}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.ans:active:not(:disabled){transform:none}}
+.foot{margin:12px 4px 0;font-size:.82rem}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div id="app" class="app">
+  <header class="hd">
+    <h1>Quiz Rush</h1>
+    <span class="pill">SCIENCE 1206</span>
+    <p class="lead">Fast multiple-choice practice. Answer quickly for more points, keep a streak going, and beat your best score.</p>
+  </header>
+  <section class="card" id="screen" aria-live="polite"></section>
+  <p class="foot">Your best scores are saved on this device only. Read-aloud uses your Chromebook's built-in voice.</p>
+</div>
+
+<script type="application/json" id="quiz-data">
+{
+  "motion-p1": {
+    "title": "Motion Part 1: measurement, error, speed and velocity",
+    "short": "Motion Part 1",
+    "course": "Science 1206 · Unit 3",
+    "qs": [
+      { "q": "\"How can a snowplow be modified to clear roads faster?\" is…", "a": ["a technological problem", "a scientific question", "a quantitative description", "a qualitative description"], "why": "\"Modified\" means changing a design to solve a problem: technology." },
+      { "q": "\"What is the effect of tire pressure on how far a bike coasts?\" is…", "a": ["a scientific question", "a technological problem", "a measurement", "a conversion"], "why": "It asks for an effect: it wants to understand how nature works." },
+      { "q": "\"The bird has a large wingspan.\" This description is…", "a": ["qualitative", "quantitative", "precise", "a vector"], "why": "Words and qualities, no numbers: qualitative." },
+      { "q": "Physics is the study of…", "a": ["matter, energy, motion and force", "living things", "chemical reactions only", "the weather"], "why": "Physics studies matter, energy, motion and force, and how they interact." },
+      { "q": "Darts land close together, but far from the bullseye. They are…", "a": ["precise but not accurate", "accurate but not precise", "accurate and precise", "neither"], "why": "Close to each other = precise. Far from the true value = not accurate." },
+      { "q": "A bar ends exactly on the 4.3 cm mark of a mm ruler. Write the reading.", "a": ["4.30 cm", "4.3 cm", "4.300 cm", "4 cm"], "why": "Every certain digit (4.3) plus ONE estimated digit. Right on the mark, so the estimate is 0." },
+      { "q": "Which ruler gives the more precise reading?", "a": ["one marked in mm", "one marked in cm", "one marked in m", "they are all the same"], "why": "Smaller markings let you record one more digit you can trust." },
+      { "q": "How many significant figures are in 0.00250?", "a": ["3", "5", "6", "2"], "why": "Leading zeros never count. 2 and 5 count, and the last 0 counts because there is a decimal point.", "calc": ["sf", "0.00250"] },
+      { "q": "How many significant figures are in 1500?", "a": ["2", "4", "3", "1"], "why": "Trailing zeros count only with a decimal point. 1500 has none, so only the 1 and 5 count.", "calc": ["sf", "1500"] },
+      { "q": "How many significant figures are in 5009?", "a": ["4", "2", "3", "1"], "why": "Middle zeros count: 5, 0, 0, 9.", "calc": ["sf", "5009"] },
+      { "q": "Adding or subtracting: round the answer to…", "a": ["the fewest decimal places", "the fewest sig figs", "the most decimal places", "two decimal places"], "why": "+ and − keep the precision of the least precise measurement: the fewest decimal places." },
+      { "q": "Multiplying or dividing: round the answer to…", "a": ["the fewest sig figs", "the fewest decimal places", "the most sig figs", "three sig figs"], "why": "× and ÷ keep the fewest sig figs of the measurements." },
+      { "q": "Which number is NOT in proper scientific notation?", "a": ["47 × 10^3", "4.7 × 10^4", "1.0 × 10^0", "9.99 × 10^-2"], "why": "The coefficient must be at least 1 and less than 10. 47 is too big." },
+      { "q": "To change km/h into m/s you…", "a": ["divide by 3.6", "multiply by 3.6", "divide by 1000", "multiply by 60"], "why": "1 km/h = 1000 m ÷ 3600 s = 1 ÷ 3.6 m/s. The m/s number is always smaller." },
+      { "q": "Which unit is a derived unit?", "a": ["m/s", "m", "s", "kg"], "why": "m/s is made by combining base units: metres ÷ seconds." },
+      { "q": "A balance always reads 0.5 g too high. This is…", "a": ["systematic error", "random error", "parallax error", "percent error"], "why": "\"Always\" off in the same direction = systematic. Zero the balance to fix it." },
+      { "q": "Reading a graduated cylinder from above causes…", "a": ["parallax error", "random error", "systematic error", "no error"], "why": "Reading a scale at an angle is parallax. Read at eye level." },
+      { "q": "Starting and stopping a stopwatch by hand mostly causes…", "a": ["random error", "systematic error", "parallax error", "no error"], "why": "Your reaction time is sometimes fast, sometimes slow: random." },
+      { "q": "Repeating a measurement and averaging reduces…", "a": ["random error", "systematic error", "parallax error", "every kind of error"], "why": "Random errors push some readings high and some low, so they partly cancel. Averaging does not fix systematic error." },
+      { "q": "In percent error, you divide by…", "a": ["the theoretical value", "the empirical value", "the difference", "100"], "why": "% error = |theoretical − empirical| ÷ theoretical × 100%." },
+      { "q": "Which of these is a vector?", "a": ["12 m [N]", "12 m", "12 s", "12 km/h"], "why": "A vector has a direction in [ ]." },
+      { "q": "−3.0 km [N] is the same as…", "a": ["3.0 km [S]", "3.0 km [N]", "−3.0 km [S]", "0 km"], "why": "The − sign flips the direction: north becomes south." },
+      { "q": "You run one full lap of a track. Your displacement is…", "a": ["0 m", "the length of the track", "twice the track", "a negative number"], "why": "You finish where you started, so the change in position is zero." },
+      { "q": "Can an object's displacement ever be bigger than its distance travelled?", "a": ["No, never", "Yes, always", "Only when it moves west", "Only for vectors"], "why": "Displacement is the straight-line path, the shortest one. It can never be longer than the whole path." },
+      { "q": "Which is uniform motion?", "a": ["a ball rolling across a flat floor at a steady speed", "a car going around a curve at 50 km/h", "a car speeding up from a stop", "a ball thrown up in the air"], "why": "Uniform = constant speed in a straight line. The curve changes direction; the others change speed." },
+      { "q": "A car's speedometer shows…", "a": ["instantaneous speed", "average speed", "average velocity", "displacement"], "why": "How fast right now, with no direction: instantaneous speed." },
+      { "q": "Average velocity uses…", "a": ["displacement ÷ time", "distance ÷ time", "speed × time", "time ÷ distance"], "why": "Velocity uses displacement (with a direction); speed uses distance." },
+      { "q": "Which formula finds the time?", "a": ["t = d ÷ v", "t = d × v", "t = v ÷ d", "t = d − v"], "why": "Start from v = d ÷ t: multiply by t, then divide by v." },
+      { "q": "60 km at 60 km/h, then 60 km at 30 km/h. Average speed?", "a": ["40 km/h", "45 km/h", "50 km/h", "30 km/h"], "why": "Total distance ÷ total time = 120 km ÷ 3.0 h. Not the average of the two speeds." },
+      { "q": "Which direction is negative?", "a": ["[S]", "[N]", "[E]", "up"], "why": "Positive: up, right, [E], [N]. Negative: down, left, [W], [S]." },
+      { "q": "25.5 + 34.270 = ?", "a": ["59.8", "59.77", "59.770", "60"], "why": "Calculator: 59.77. 25.5 has the fewest decimal places (1), so round to tenths.", "calc": ["addSub", "25.5 + 34.270"] },
+      { "q": "100.45 − 2.7 = ?", "a": ["97.8", "97.75", "97.75 m", "98"], "why": "Calculator: 97.75. 2.7 has 1 decimal place, so round to tenths.", "calc": ["addSub", "100.45 - 2.7"] },
+      { "q": "320 + 12.5 = ?", "a": ["330", "332.5", "332", "333"], "why": "320 is known only to the tens place, so round to tens.", "calc": ["addSub", "320 + 12.5"] },
+      { "q": "26.13 × 2.56 = ?", "a": ["66.9", "66.89", "66.8928", "67"], "why": "Calculator: 66.8928. 2.56 has the fewest sig figs (3).", "calc": ["mulDiv", "26.13 × 2.56"] },
+      { "q": "9.80 ÷ 2.1 = ?", "a": ["4.7", "4.67", "4.666", "5"], "why": "Calculator: 4.666… 2.1 has 2 sig figs.", "calc": ["mulDiv", "9.80 ÷ 2.1"] },
+      { "q": "Round 0.0037421 to 3 sig figs.", "a": ["0.00374", "0.004", "0.0037", "374"], "why": "Start at the first significant digit (3) and count 3: 0.00374|21. The next digit is 2, so leave it.", "calc": ["roundSF", "0.0037421", 3] },
+      { "q": "Write 0.000855 in scientific notation with 2 sig figs.", "a": ["8.6 × 10^-4", "8.5 × 10^-4", "8.6 × 10^4", "86 × 10^-5"], "why": "8.55 → the decimal moved 4 places right → × 10^−4. Round to 2 SF: 8.6. (86 × 10^−5 is the same size, but 86 is not between 1 and 10, so it is not proper scientific notation.)", "calc": ["toSci", "0.000855", 2] },
+      { "q": "Convert 90.0 km/h to m/s.", "a": ["25.0 m/s", "324 m/s", "25 m/s", "0.0900 m/s"], "why": "90.0 ÷ 3.6 = 25. 90.0 has 3 sig figs (3.6 is exact), so 25.0 m/s.", "calc": ["convert", "90.0", "km/h", "m/s"] },
+      { "q": "Convert 15 min to seconds.", "a": ["9.0 × 10^2 s", "0.25 s", "9.0 × 10^3 s", "1.5 × 10^2 s"], "why": "15 × 60 = 900 s. 15 has 2 sig figs, so write 9.0 × 10^2 s.", "calc": ["convert", "15", "min", "s"] },
+      { "q": "Convert 1.4 h to seconds.", "a": ["5.0 × 10^3 s", "84 s", "5040 s", "5.0 × 10^2 s"], "why": "1.4 × 3600 = 5040 s. 1.4 has 2 sig figs: 5.0 × 10^3 s.", "calc": ["convert", "1.4", "h", "s"] },
+      { "q": "Gravity is measured as 9.65 m/s². The accepted value is 9.81 m/s². Percent error?", "a": ["1.6%", "1.7%", "0.16%", "16%"], "why": "|9.81 − 9.65| ÷ 9.81 × 100% = 1.63…% → 1.6%. Dividing by 9.65 gives 1.7%, which is wrong.", "calc": ["pctError", "9.81", "9.65"] },
+      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Displacement?", "a": ["8 m [W]", "8 m [E]", "76 m", "76 m [W]"], "why": "(+20) + (−42) + (+14) = −8 m → 8 m [W].", "calc": ["ones", "20 - 42 + 14"] },
+      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Distance?", "a": ["76 m", "8 m", "8 m [W]", "34 m"], "why": "Distance ignores direction: 20 + 42 + 14 = 76 m.", "calc": ["ones", "20 + 42 + 14"] },
+      { "q": "Zeke runs 18 m in 3.4 s. Average speed?", "a": ["5.3 m/s", "61 m/s", "0.19 m/s", "5.29 m/s"], "why": "v = d ÷ t = 18 ÷ 3.4 = 5.29… → 5.3 m/s (2 sig figs).", "calc": ["mulDiv", "18 ÷ 3.4"] },
+      { "q": "Jerry hikes 4.4 h at 2.6 km/h. Distance?", "a": ["11 km", "1.7 km", "0.59 km", "11.44 km"], "why": "d = v × t = 2.6 × 4.4 = 11.44 → 11 km (2 sig figs).", "calc": ["mulDiv", "2.6 × 4.4"] },
+      { "q": "You walk at 1.6 m/s for 9.0 min. Distance?", "a": ["8.6 × 10^2 m", "14 m", "864 m", "5.6 m"], "why": "Convert first: 9.0 min = 540 s. d = 1.6 × 540 = 864 → 8.6 × 10^2 m (2 sig figs).", "calc": ["mulDiv", "1.6 × 9.0 × 60", [false, false, true]] },
+      { "q": "A train's displacement is 150 km [E] in 1.7 h. Average velocity?", "a": ["88 km/h [E]", "88 km/h", "255 km/h [E]", "0.011 km/h [E]"], "why": "150 ÷ 1.7 = 88.2… → 88 km/h, and velocity keeps the direction: [E].", "calc": ["mulDiv", "150 ÷ 1.7"] },
+      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average velocity?", "a": ["0.61 m/s [E]", "5.2 m/s [E]", "0.61 m/s", "0.61 m/s [W]"], "why": "Δd = +52 − 41 = 11 m [E]; Δt = 18.0 s; 11 ÷ 18.0 = 0.61 m/s [E].", "calc": ["mulDiv", "11 ÷ 18.0"] },
+      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average speed?", "a": ["5.2 m/s", "0.61 m/s", "5.17 m/s", "0.19 m/s"], "why": "Distance 93 m ÷ 18.0 s = 5.17 → 5.2 m/s (93 has 2 sig figs).", "calc": ["mulDiv", "93 ÷ 18.0"] },
+      { "q": "Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. Average velocity?", "a": ["6.0 m/s [W]", "7.0 m/s [W]", "6.0 m/s", "6 m/s [W]"], "why": "6 gaps (not 7 posts) × 2.5 m = 15 m [W] in 2.5 s → 6.0 m/s [W].", "calc": ["mulDiv", "15 ÷ 2.5"] }
+    ]
+  }
+}
+</script>
+<script id="quiz-core">
+/* Quiz Rush logic with no DOM, so tools/test-quiz-rush.mjs can test it. In every question, a[0] is the right answer; the page shuffles them. */
+const QUIZ = (() => {
+  'use strict';
+  function rng(seed) {
+    let a = (seed >>> 0) || 1;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const isCalc = q => !!q.calc && q.calc[0] !== 'sf';
+  const limitOf = q => isCalc(q) ? 60 : 20;    // seconds: calculation questions leave time for the calculator
+  // A game: n questions with about a third calculations, each with its answers shuffled. order[k] is the original index of the k-th answer shown.
+  function build(set, n, r) {
+    const calc = shuffle(set.qs.filter(isCalc), r), think = shuffle(set.qs.filter(q => !isCalc(q)), r);
+    const nc = Math.min(calc.length, Math.round(n / 3)), nt = Math.min(think.length, n - nc);
+    const pickd = shuffle([...calc.slice(0, nc), ...think.slice(0, nt), ...calc.slice(nc, nc + (n - nc - nt))], r);
+    return pickd.map(q => ({ q, order: shuffle([0, 1, 2, 3], r), limit: limitOf(q) }));
+  }
+  // Points: 500 for being right, up to 500 more for speed, plus a streak bonus. Relaxed mode (no timer): 1000 flat.
+  function points(right, left, limit, streak, relaxed) {
+    if (!right) return 0;
+    const base = relaxed ? 1000 : Math.round(500 + 500 * Math.max(0, Math.min(1, left / limit)));
+    return base + 100 * Math.min(Math.max(streak - 1, 0), 5);
+  }
+  return { rng, shuffle, build, points, limitOf, isCalc };
+})();
+if (typeof module !== 'undefined') module.exports = QUIZ;
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// a number string for the screen: real minus signs before numbers, and × 10^3 as a superscript
+const num = s => esc(s).replace(/(^|[\s(\[=^|])-(?=[\d.])/g, '$1−').replace(/10\^(−?\d+)/g, '10<sup>$1</sup>');
+const SETS = JSON.parse($('#quiz-data').textContent);
+const R = QUIZ.rng(Date.now() % 4294967296);
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* saved on this device only */
+const KEY = 'sci1206-quiz-rush';
+let store = { best: {}, relaxed: false, n: 15 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* read aloud */
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+if (!TTS) document.documentElement.classList.add('no-tts');
+function speak(text) {
+  if (!TTS) return;
+  try {
+    speechSynthesis.cancel();
+    const t = String(text).replace(/×\s*10\^(-?\d+)/g, ' times ten to the $1').replace(/÷/g, ' divided by ').replace(/\bm\/s\b/g, 'metres per second').replace(/km\/h/g, 'kilometres per hour').replace(/\[([NSEW])\]/g, (m, d) => ({ N: ' north', S: ' south', E: ' east', W: ' west' }[d]));
+    const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices().find(v => /^en[-_](CA|US|GB)/i.test(v.lang));
+    if (v) u.voice = v; u.rate = 0.95; speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+let setId = new URLSearchParams(location.search).get('set');
+if (!SETS[setId]) setId = Object.keys(SETS)[0];
+const bestKey = () => `${setId}:${store.relaxed ? 'relaxed' : 'timed'}:${store.n}`;
+
+/* the four answer shapes: each colour also has its own shape, so colour is never the only clue */
+const SHAPES = [
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,4 37,35 3,35" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 38,20 20,38 2,20" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" fill="#fff"/></svg>'
+];
+const SHAPE_NAME = ['triangle', 'diamond', 'circle', 'square'];
+
+/* ================= start screen ================= */
+function startScreen() {
+  const set = SETS[setId], total = set.qs.length;
+  const ns = [10, 15, total].filter((v, i, a) => v <= total && a.indexOf(v) === i);
+  if (!ns.includes(store.n)) store.n = ns.includes(15) ? 15 : ns[0];
+  $('#screen').innerHTML = `<h2 class="wtitle mint">READY?</h2>
+    <div class="setup">
+      <div><label for="setPick">Question set</label><select id="setPick">${Object.entries(SETS).map(([id, s]) => `<option value="${id}" ${id === setId ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select></div>
+      <div><span class="lbl" id="nLbl">Questions</span><div class="seg" role="group" aria-labelledby="nLbl">${ns.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === store.n}">${n === total ? `All ${n}` : n}</button>`).join('')}</div></div>
+      <div><span class="lbl" id="mLbl">Mode</span><div class="seg" role="group" aria-labelledby="mLbl">
+        <button type="button" data-relaxed="0" aria-pressed="${!store.relaxed}">Timed</button><button type="button" data-relaxed="1" aria-pressed="${!!store.relaxed}">Relaxed (no timer)</button></div></div>
+    </div>
+    <p class="muted">${store.relaxed ? 'Relaxed: take as long as you need. Every right answer is worth 1000.' : 'Timed: 20 seconds for a thinking question, 60 for a calculation. Right answers score 500 to 1000: the faster, the more.'} A streak of right answers adds a bonus.</p>
+    <p>Your best: <span class="best">${store.best[bestKey()] != null ? store.best[bestKey()] : '–'}</span></p>
+    <div class="acts"><button class="btn primary" type="button" id="go">Start ▶</button><span class="kbd">Keys: 1, 2, 3, 4 to answer · Enter for the next question</span></div>`;
+  $('#setPick').addEventListener('change', e => { setId = e.target.value; try { history.replaceState(null, '', '?set=' + setId); } catch (err) {} startScreen(); });
+  document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { store.n = +b.dataset.n; save(); startScreen(); }));
+  document.querySelectorAll('[data-relaxed]').forEach(b => b.addEventListener('click', () => { store.relaxed = b.dataset.relaxed === '1'; save(); startScreen(); }));
+  $('#go').addEventListener('click', startGame);
+  $('#go').focus({ preventScroll: true });
+}
+
+/* ================= the game ================= */
+let G = null;
+function startGame() {
+  G = { list: QUIZ.build(SETS[setId], store.n, R), i: 0, score: 0, streak: 0, bestStreak: 0, right: 0, missed: [], relaxed: !!store.relaxed };
+  ask();
+}
+function ask() {
+  const it = G.list[G.i], q = it.q;
+  G.answered = false; G.t0 = performance.now();
+  $('#screen').innerHTML = `<div class="hud">
+      <div><span class="k">QUESTION</span><span class="v">${G.i + 1} / ${G.list.length}</span></div>
+      <div><span class="k">SCORE</span><span class="v">${G.score}</span></div>
+      <div class="streak"><span class="k">STREAK</span><span class="v">${G.streak ? '🔥 ' + G.streak : '0'}</span></div>
+      <div id="secsBox" ${G.relaxed ? 'hidden' : ''}><span class="k">TIME</span><span class="v" id="secs">${it.limit}</span></div>
+      <button class="btn small quit" type="button" id="quit">End game</button></div>
+    ${G.relaxed ? '' : '<div class="timer" id="timer" aria-hidden="true"><i id="bar"></i></div>'}
+    <div class="qcard pop"><div style="flex:1"><span class="tag">${QUIZ.isCalc(q) ? 'CALCULATE · USE YOUR CALCULATOR' : 'THINK'}</span><p class="qt">${num(q.q)}</p></div>
+      <button class="speak" type="button" id="say" aria-label="Read the question and answers aloud" title="Read aloud">🔊</button></div>
+    <div class="answers" id="answers" role="group" aria-label="Answers">${it.order.map((k, j) => `<button class="ans a${j}" type="button" data-j="${j}" aria-label="${j + 1}, ${SHAPE_NAME[j]}: ${esc(q.a[k])}">${SHAPES[j]}<span>${num(q.a[k])}</span><span class="key" aria-hidden="true">${j + 1}</span></button>`).join('')}</div>
+    <div id="result"></div>`;
+  document.querySelectorAll('#answers [data-j]').forEach(b => b.addEventListener('click', () => choose(+b.dataset.j)));
+  $('#quit').addEventListener('click', finish);
+  $('#say').addEventListener('click', () => speak(`${q.q}. ${it.order.map((k, j) => `${j + 1}: ${q.a[k]}`).join('. ')}`));
+  document.querySelector('#answers [data-j]').focus({ preventScroll: true });
+  if (!G.relaxed) tick();
+}
+function tick() {
+  cancelAnimationFrame(G.raf);
+  const it = G.list[G.i];
+  const step = now => {
+    if (!G || G.answered) return;
+    // the frame clock can start a moment before the question did, so never count negative time
+    const left = Math.min(it.limit, Math.max(0, it.limit - (now - G.t0) / 1000));
+    const bar = $('#bar'); if (bar) bar.style.transform = `scaleX(${left / it.limit})`;
+    const tm = $('#timer'); if (tm) tm.classList.toggle('low', left <= 5);
+    const s = $('#secs'); if (s) s.textContent = Math.ceil(left);
+    if (left <= 0) return choose(null);
+    G.raf = requestAnimationFrame(step);
+  };
+  G.raf = requestAnimationFrame(step);
+}
+function choose(j) {
+  if (!G || G.answered) return;
+  G.answered = true; cancelAnimationFrame(G.raf);
+  const it = G.list[G.i], q = it.q, rightJ = it.order.indexOf(0), right = j === rightJ;
+  const left = Math.max(0, it.limit - (performance.now() - G.t0) / 1000);
+  G.streak = right ? G.streak + 1 : 0; G.bestStreak = Math.max(G.bestStreak, G.streak);
+  const pts = QUIZ.points(right, left, it.limit, G.streak, G.relaxed);
+  G.score += pts; if (right) G.right++; else G.missed.push({ q: q.q, right: q.a[0], picked: j == null ? null : q.a[it.order[j]], why: q.why });
+  const box = $('#answers'); box.classList.add('done');
+  box.querySelectorAll('[data-j]').forEach(b => { const k = +b.dataset.j; b.disabled = true; if (k === rightJ) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', '<span class="mark" aria-hidden="true">✓</span>'); } if (k === j) b.classList.add('picked'); });
+  const last = G.i === G.list.length - 1;
+  $('#result').innerHTML = `<div class="result ${right ? '' : 'bad'} pop"><span class="big">${right ? `Right! +${pts}` : j == null ? 'Time\'s up!' : 'Not quite'}</span>
+    ${right && G.streak > 1 ? `<p>🔥 ${G.streak} in a row: +${100 * Math.min(G.streak - 1, 5)} streak bonus.</p>` : ''}
+    ${right ? '' : `<p>The answer is <b>${num(q.a[0])}</b>.</p>`}<p>${num(q.why)}</p>
+    <div class="acts"><button class="btn primary" type="button" id="next">${last ? 'See my score ▶' : 'Next question ▶'}</button><span class="kbd">or press Enter</span></div></div>`;
+  $('#next').addEventListener('click', next);
+  $('#next').focus({ preventScroll: true });
+  const hud = document.querySelectorAll('.hud .v'); if (hud[1]) hud[1].textContent = G.score; if (hud[2]) hud[2].textContent = G.streak ? '🔥 ' + G.streak : '0';
+}
+function next() { if (!G) return; if (TTS) try { speechSynthesis.cancel(); } catch (e) {} if (G.i >= G.list.length - 1) return finish(); G.i++; ask(); window.scrollTo(0, $('#screen').offsetTop - 8); }
+function finish() {
+  if (!G) return startScreen();
+  cancelAnimationFrame(G.raf);
+  const k = bestKey(), done = G.i + (G.answered ? 1 : 0), full = done === G.list.length;
+  const isBest = full && (store.best[k] == null || G.score > store.best[k]);
+  if (isBest) { store.best[k] = G.score; save(); }
+  $('#screen').innerHTML = `<h2 class="wtitle gold">${full ? 'FINISHED!' : 'GAME ENDED'}</h2>
+    <div class="final pop">${G.score}</div>${isBest ? '<p><b>A new personal best!</b></p>' : store.best[k] != null ? `<p class="muted">Your best: ${store.best[k]}</p>` : ''}
+    <div class="stats"><div><b>${G.right} / ${done}</b>right</div><div><b>🔥 ${G.bestStreak}</b>best streak</div><div><b>${G.relaxed ? 'Relaxed' : 'Timed'}</b>mode</div></div>
+    ${G.missed.length ? `<h3 class="wtitle">LOOK AGAIN AT THESE</h3><ul class="miss">${G.missed.map(m => `<li><div class="q">${num(m.q)}</div><div class="r">Answer: ${num(m.right)}</div>${m.picked ? `<div class="w">You picked: ${num(m.picked)}</div>` : '<div class="w">Time ran out.</div>'}<div>${num(m.why)}</div></li>`).join('')}</ul>` : done ? '<p>Every one right. Excellent!</p>' : ''}
+    <div class="acts"><button class="btn primary" type="button" id="again">Play again ▶</button><button class="btn" type="button" id="menu">Change settings</button></div>`;
+  G = null;
+  $('#again').addEventListener('click', startGame); $('#menu').addEventListener('click', startScreen);
+  $('#again').focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => {
+  if (!G || e.target.closest('input,select,textarea')) return;
+  if (!G.answered && /^[1-4]$/.test(e.key)) { e.preventDefault(); choose(+e.key - 1); }
+  else if (G.answered && e.key === 'Enter' && document.activeElement !== $('#next')) { e.preventDefault(); next(); }
+});
+document.addEventListener('visibilitychange', () => { /* the timer keeps running in another tab, the same as the clock on the wall */ });
+
+startScreen();
+if (/[?&]debug\b/.test(location.search)) window.__qr = { QUIZ, SETS, startGame, choose, finish, get G() { return G; } };
+})();
+</script>
+</body></html>
