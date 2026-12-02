@@ -1053,7 +1053,8 @@ window.PARTS = {
     off: 'When you pull the rope, the recoil starter\'s pawls grab this cup and turn the crankshaft. The flywheel nut is all that holds it on, so it lifts off once the nut is out.' },
   fan: { name: 'Cooling fan (plastic)', sys: 'Cooling', tool: 'hands', under: ['startcup'], ext: false,
     off: 'The fan blows air through the shroud and over the cylinder fins. The same flywheel nut clamps it to the flywheel. Check for cracked or missing blades: a broken blade cuts the cooling air and throws the flywheel out of balance.' },
-  flywheel: { name: 'Flywheel', sys: 'Ignition', tool: 'puller', under: ['fan'], ext: false,
+  flywheel: { name: 'Flywheel', sys: 'Ignition', tool: 'puller', toolOn: 'hands', under: ['fan'], ext: false,
+    onWhy: 'The puller only takes the flywheel off. To put it back, slide it onto the crankshaft taper by hand with the keyway lined up on the key; the flywheel nut pulls it tight.',
     off: 'The flywheel sits on a taper, a cone-shaped fit that grips tight. The puller pushes on the crankshaft and draws the flywheel straight off.' },
   key: { name: 'Flywheel key', sys: 'Ignition', tool: 'pliers', under: ['flywheel'], ext: false,
     off: 'Check the key: if it is sheared or bent, the ignition timing is off.',
@@ -2134,10 +2135,11 @@ function choosePart(id) {
 }
 function chooseTool(t) {
   const B = busy, p = PARTS[B.step.part], rebuild = B.phase === 'on';
-  const right = rebuild && p.torque ? 'torque' : p.tool;
+  // toolOn: a part that comes off with one tool but goes back on with another (the flywheel: puller off, hands on).
+  const right = rebuild && p.torque ? 'torque' : rebuild && p.toolOn ? p.toolOn : p.tool;
   if (t !== right) {
     B.step.wrong.push(t);
-    const why = TOOL_WHY[t] || (rebuild && p.torque && t === p.tool ? `That gets it snug, but this fastener has a torque spec, so it is finished with the torque wrench.` : `${TOOLS.find(x => x.id === t).name} isn't the right tool for the ${p.name.toLowerCase()}.`);
+    const why = (rebuild && p.toolOn && t === p.tool && p.onWhy) || TOOL_WHY[t] || (rebuild && p.torque && t === p.tool ? `That gets it snug, but this fastener has a torque spec, so it is finished with the torque wrench.` : `${TOOLS.find(x => x.id === t).name} isn't the right tool for the ${p.name.toLowerCase()}.`);
     return err(why);
   }
   if (rebuild && p.check) { B.step.stage = 'check'; B.step.wrong = []; return drawJob(); }
