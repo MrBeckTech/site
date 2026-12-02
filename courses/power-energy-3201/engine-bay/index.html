@@ -1845,7 +1845,7 @@ window.EngineSVG = (function () {
 (function () {
 const E = window.ENGINE_GX;
 const SCORING = { wastedTest: 4, wrongFault: 20, wrongRepair: 15, teardownError: 3 };
-const CERT_CASES = 3, CERT_NEEDS = 3, CASE_PASS = 70, REMIND_MIN = 10;
+const CERT_CASES = 3, CASE_PASS = 70, MEASURE_PASS = 70, REMIND_MIN = 10;
 // Certification also needs the teacher's code (the word is in docs/engine-bay-codes.md; only its hash is here).
 const CERT_CODE = 'br1spebdia';
 
@@ -1891,22 +1891,31 @@ function header() {
   $('#tabs').innerHTML = S ? tabs.map(([k, l]) => `<button class="eb-tab ${tab === k ? 'on' : ''}" data-tab="${k}">${l}</button>`).join('') : '';
   $('#tabs').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => go(b.dataset.tab));
 }
-// Sections open in order (Mr. Beck, 2026-12-02): Learn modules one by one, then Teardown, Measure and Diagnose once all of Learn is passed.
-// Certification has its own checklist (Learn + 3 practice cases at CASE_PASS% + the teacher code). The test menu skips these locks.
+// Everything is required, in order (Mr. Beck, 2026-12-02: "no optional"): Learn modules one by one, then every Teardown job,
+// then Measure at MEASURE_PASS%, then every practice case at CASE_PASS%, then certification (which also needs the teacher's code).
+// Each section opens only when the one before it is complete. The test menu skips these locks.
 const learnOpen = i => i === 0 || !!(S.learn[LEARN[i - 1].id] || {}).passed;
-const AFTER_LEARN = ['teardown', 'measure', 'diagnose'];
-function lockedScreen(t) {
-  const name = { teardown: 'Teardown & Rebuild', measure: 'Measure', diagnose: 'Diagnose' }[t];
-  app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">${name}</span><h2>🔒 Pass all of Learn first</h2>
-    <p>${name} opens when all ${LEARN.length} Learn checks are passed. You have passed ${learnDone()} of ${LEARN.length}.</p>
-    ${LEARN.filter(m => !(S.learn[m.id] || {}).passed).map(m => `<div class="item"><div class="t">${esc(m.title)}</div><span class="badge new">NOT YET</span></div>`).join('')}
-    <button class="btn primary" id="toLearn" style="margin-top:12px">Go to Learn</button></div>`;
-  $('#toLearn').onclick = () => go('learn');
+const STAGES = [
+  { t: 'learn', name: 'Learn', need: () => `Pass all ${LEARN.length} Learn checks`, have: () => `${learnDone()} of ${LEARN.length}`, done: () => learnDone() >= LEARN.length },
+  { t: 'teardown', name: 'Teardown & Rebuild', need: () => `Finish all ${JOBS.length} teardown jobs`, have: () => `${jobsDone()} of ${JOBS.length}`, done: () => jobsDone() >= JOBS.length },
+  { t: 'measure', name: 'Measure', need: () => `Score ${MEASURE_PASS}% or more on a Measure round`, have: () => `best ${S.measure.best ?? 0}%`, done: () => (S.measure.best ?? 0) >= MEASURE_PASS },
+  { t: 'diagnose', name: 'Diagnose', need: () => `Score ${CASE_PASS}% or more on all ${E.CASES.length} practice cases`, have: () => `${casesDone()} of ${E.CASES.length}`, done: () => casesDone() >= E.CASES.length },
+];
+// The first unfinished section before t (null when t is open).
+const blockerFor = t => { const i = t === 'cert' ? STAGES.length : STAGES.findIndex(x => x.t === t); return i > 0 ? STAGES.slice(0, i).find(x => !x.done()) || null : null; };
+function lockedScreen(t, b) {
+  const name = t === 'cert' ? 'Certification' : STAGES.find(x => x.t === t).name;
+  app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">${name}</span><h2>🔒 Finish ${b.name} first</h2>
+    <p>Each section opens when the one before it is finished.</p>
+    ${STAGES.map(x => `<div class="item"><div class="t">${x.need()} <span class="muted">(${x.have()})</span></div><span class="badge ${x.done() ? 'good' : 'new'}">${x.done() ? 'DONE' : 'NOT YET'}</span></div>`).join('')}
+    <button class="btn primary" id="toB" style="margin-top:12px">Go to ${b.name}</button></div>`;
+  $('#toB').onclick = () => go(b.t);
 }
 function go(t) {
   if (busy && !confirm('Leave this activity? Progress on it will be lost.')) return;
   busy = null; tab = t; header();
-  if (AFTER_LEARN.includes(t) && learnDone() < LEARN.length) { lockedScreen(t); window.scrollTo(0, 0); return; }
+  const blocked = t === 'cert' && S.cert.status !== 'none' ? null : blockerFor(t); // a certification already started can always continue
+  if (blocked) { lockedScreen(t, blocked); window.scrollTo(0, 0); return; }
   ({ home, learn: learnList, teardown: jobList, measure: measureStart, diagnose: caseList, cert: certHome, results })[t]();
   window.scrollTo(0, 0);
 }
@@ -1957,14 +1966,14 @@ const jobsDone = () => JOBS.filter(j => (S.teardown[j.id] || {}).best != null).l
 const casesDone = () => Object.values(S.practice).filter(p => p.best != null && p.best >= CASE_PASS).length;
 const tries = o => Object.values(o).reduce((n, r) => n + (r.attempts || 0), 0);
 function home() {
-  const tile = (t, k, desc, prog, label) => (AFTER_LEARN.includes(k) && learnDone() < LEARN.length ? (prog = '🔒 after Learn', '') : '') + `<div class="win" style="display:flex;flex-direction:column;gap:8px"><span class="label">${label}</span><h3 style="margin:0">${t}</h3><p class="muted" style="margin:0;flex:1">${desc}</p>
+  const tile = (t, k, desc, prog, label) => ((b => b && k !== 'results' ? (prog = '🔒 after ' + b.name.split(' ')[0], '') : '')(blockerFor(k))) + `<div class="win" style="display:flex;flex-direction:column;gap:8px"><span class="label">${label}</span><h3 style="margin:0">${t}</h3><p class="muted" style="margin:0;flex:1">${desc}</p>
     <div class="row"><span class="readout"><span class="k">Done</span><span class="v">${prog}</span></span><div class="eb-spacer"></div><button class="btn primary" data-go="${k}">Open</button></div></div>`;
   const c = S.cert;
   app().innerHTML = `<div class="grid">
-    ${tile('Learn', 'learn', 'How each engine system works, with a 5-question check.', `${learnDone()}/${LEARN.length}`, 'Required: pass all 7')}
-    ${tile('Teardown & Rebuild', 'teardown', 'Take each system apart in the right order with the right tool, then put it back together.', `${jobsDone()}/${JOBS.length}`, 'Extra practice')}
-    ${tile('Measure', 'measure', 'Use a feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', 'Extra practice')}
-    ${tile('Diagnose', 'diagnose', `Real shop cases: read the complaint, run tests, find the fault, fix it. A case counts as solved at ${CASE_PASS}% or more.`, `${casesDone()}/${E.CASES.length}`, 'Required: 3 at 70%+')}
+    ${tile('Learn', 'learn', 'How each engine system works, with a 5-question check.', `${learnDone()}/${LEARN.length}`, 'Step 1 · pass all 7')}
+    ${tile('Teardown & Rebuild', 'teardown', 'Take each system apart in the right order with the right tool, then put it back together.', `${jobsDone()}/${JOBS.length}`, 'Step 2 · finish all 6')}
+    ${tile('Measure', 'measure', 'Use a feeler gauge, caliper and compression gauge, and judge each reading against spec.', S.measure.best != null ? S.measure.best + '%' : '–', `Step 3 · ${MEASURE_PASS}% or more`)}
+    ${tile('Diagnose', 'diagnose', `Real shop cases: read the complaint, run tests, find the fault, fix it. A case counts as solved at ${CASE_PASS}% or more.`, `${casesDone()}/${E.CASES.length}`, `Step 4 · all 6 at ${CASE_PASS}%+`)}
     ${tile('Certification', 'cert', `${CERT_CASES} random cases, one try each, no hints. This is marked.`, c.status === 'done' ? c.score + '%' : c.status === 'in_progress' ? '…' : '–', 'Final')}
     ${tile('My results', 'results', 'Everything you have done, on one screen. Show it to your teacher to get your mark.', c.status === 'done' ? c.score + '%' : '–', 'Show your teacher')}
   </div>
@@ -1998,7 +2007,7 @@ function results() {
 
 // ================= LEARN =================
 function learnList() {
-  app().innerHTML = `<div class="win"><span class="label">Learn</span><h2>Engine systems</h2><p class="muted">Read each one, then pass its check (4 out of 5). Each system opens when you pass the one before it. Teardown, Measure and Diagnose open when all ${LEARN.length} are passed.</p>
+  app().innerHTML = `<div class="win"><span class="label">Learn</span><h2>Engine systems</h2><p class="muted">Read each one, then pass its check (4 out of 5). Each system opens when you pass the one before it. Teardown opens when all ${LEARN.length} are passed.</p>
     ${LEARN.map((m, i) => { const r = S.learn[m.id] || {}, open = learnOpen(i);
       return `<div class="item" style="${open ? '' : 'opacity:.55'}"><div class="t"><b>${open ? '' : '🔒 '}${esc(m.title)}</b><div class="muted" style="font-size:14px">${open ? `Outcomes ${m.outcomes}${r.best != null ? ` · Best check: ${r.best}/5` : ''}` : `Pass “${esc(LEARN[i - 1].title)}” first`}</div></div>${r.passed ? '<span class="badge good">PASSED</span>' : ''}${open ? `<button class="btn" data-m="${m.id}">${r.best != null ? 'Review' : 'Start'}</button>` : ''}</div>`; }).join('')}</div>`;
   app().querySelectorAll('[data-m]').forEach(b => b.onclick = () => learnPage(b.dataset.m, 0));
@@ -2308,7 +2317,7 @@ const caseById = id => E.CASES.find(c => c.id === id) || (E.CERT || []).find(c =
 const nameOf = (list, id) => (list.find(x => x.id === id) || {}).name || id;
 function caseList() {
   app().innerHTML = `<div class="win"><div class="row"><span class="label" style="margin:0">Diagnose · practice</span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button></div>
-    <h2>${esc(E.name)}</h2><p class="muted">A case counts as solved at ${CASE_PASS}% or more. Solve at least ${CERT_NEEDS} before certification.</p>
+    <h2>${esc(E.name)}</h2><p class="muted">A case counts as solved at ${CASE_PASS}% or more. Solve all ${E.CASES.length} to open certification.</p>
     ${E.CASES.map(cs => { const p = S.practice[cs.id];
       return `<div class="item"><div class="t"><b>${esc(cs.title)}</b><div class="muted" style="font-size:14px">${p ? `Attempts: ${p.attempts} · Best: ${p.best ?? '–'}%` : 'Not tried yet'}</div></div>${p && p.best >= CASE_PASS ? '<span class="badge good">SOLVED</span>' : ''}<button class="btn" data-case="${cs.id}">${p ? 'Again' : 'Start'}</button></div>`; }).join('')}</div>`;
   app().querySelectorAll('[data-case]').forEach(b => b.onclick = () => startCase(b.dataset.case, 'practice'));
@@ -2377,14 +2386,12 @@ function certHome() {
   if (c.status === 'done') return certSummary(false);
   // To start: every Learn check passed, enough practice cases at CASE_PASS% or more, and the teacher's code.
   // A certification already in progress just continues (it was unlocked when it started).
-  const learnOk = learnDone() >= LEARN.length, casesOk = casesDone() >= CERT_NEEDS, started = c.status === 'in_progress';
-  const ready = started || (learnOk && casesOk);
+  const started = c.status === 'in_progress', ready = started || !blockerFor('cert');
   const need = (ok, text) => `<div class="item"><div class="t">${text}</div><span class="badge ${ok ? 'good' : 'new'}">${ok ? 'DONE' : 'NOT YET'}</span></div>`;
   app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">Certification</span><h2>Small engine diagnosis</h2>
     <p>${CERT_CASES} random cases. One attempt each, and the tests show results without the explanations. Wasted tests and wrong answers cost points, just like in practice. Your teacher marks this.</p>
     ${started ? '' : `<span class="label">Before you can start</span>
-      ${need(learnOk, `Pass all ${LEARN.length} Learn checks (${learnDone()} of ${LEARN.length})`)}
-      ${need(casesOk, `Score ${CASE_PASS}% or more on ${CERT_NEEDS} practice cases (${Math.min(casesDone(), CERT_NEEDS)} of ${CERT_NEEDS})`)}`}
+      ${STAGES.map(x => need(x.done(), `${x.need()} (${x.have()})`)).join('')}`}
     <div class="callout warm">Once you start a case you must finish it. When you finish, show your teacher the <b>My results</b> screen.</div>
     ${ready && !started ? `<label class="f" for="ccode">Certification code (your teacher gives it out on certification day)</label>
       <input id="ccode" autocomplete="off" maxlength="30" style="max-width:280px"><p class="muted" id="cmsg" style="margin:6px 0 0"></p>` : ''}
