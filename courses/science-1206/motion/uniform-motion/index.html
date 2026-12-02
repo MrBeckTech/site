@@ -224,8 +224,10 @@ kbd.ee{background:var(--gold);color:#1b1030}
 .read.avg{border-left-color:var(--mint)}.read.avg .k{color:var(--mint)}
 .read.dir{border-left-color:#c9a6ff}.read.dir .k{color:#c9a6ff}
 .read.tm{border-left-color:var(--gold)}.read.tm .k{color:var(--gold)}
-.svc .b{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.svc .b .btn{font-size:.85rem;line-height:1.15}
+/* four answers per card: columns may shrink below the word "instantaneous", so the buttons never spill out of the card */
+#sortPane .cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.svc .b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.svc .b .btn{min-width:0;padding:3px 4px;font-size:.85rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .svc .m4{font-weight:700;font-size:1rem;margin:0}
 </style>
 <!--twilight:start-->
