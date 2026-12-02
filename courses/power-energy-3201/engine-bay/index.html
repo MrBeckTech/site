@@ -144,6 +144,9 @@ body { margin: 0; background-color: var(--eb-night); color: var(--eb-ink); font-
 .lf-spin2 { animation-duration: 4s; animation-direction: reverse; } /* meshing gears turn opposite ways */
 @keyframes lfspin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lf-spin, .lf-spin2 { animation: none; } }
+/* Diagnose: a picture of each reading (diag-figs.js) */
+.log .entry .reading { display: flex; gap: 12px; align-items: center; }
+.dfig { flex: 0 0 120px; width: 120px; height: 83px; background: #120a22; border: 2px solid #000; border-radius: 4px; }
 </style>
 <!--twilight:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1757,6 +1760,86 @@ window.EngineSVG = (function () {
 
 </script>
 <script>
+// Diagnose: a small picture of each test reading, shown in the shop log beside the words (Mr. Beck, 2026-12-02: more visuals).
+// The picture shows only what the mechanic would SEE (a dial, a plug tip, a dipstick). It never colours a reading as good or bad,
+// so certification still makes the student judge it against the spec card.
+// The state is read from the result text, so every case (practice and certification) gets a picture with no extra data.
+(function (global) {
+  const OUT = '#0b0614', METAL = '#a9b2bc', METAL_D = '#6b7480', CERAMIC = '#f2efe6', INK2 = 'var(--eb-ink2)';
+  const S = (body, label) => `<svg class="dfig" viewBox="0 0 130 90" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  const r = (x, y, w, h, f, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" style="fill:${f};stroke:${o.st || OUT};stroke-width:${o.sw ?? 1.5}"/>`;
+  const c = (x, y, rr, f, o = {}) => `<circle cx="${x}" cy="${y}" r="${rr}" style="fill:${f};stroke:${o.st || OUT};stroke-width:${o.sw ?? 1.5}"/>`;
+  const l = (x1, y1, x2, y2, col, w = 2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col};stroke-width:${w};stroke-linecap:round"/>`;
+  const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" style="fill:${o.c || INK2};font-size:${o.s || 10}px;font-weight:${o.b ? 700 : 400}">${s}</text>`;
+  const star = (x, y, rr, col) => `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4, q = i % 2 ? rr * 0.4 : rr;
+    return `${(x + q * Math.cos(a)).toFixed(1)},${(y + q * Math.sin(a)).toFixed(1)}`; }).join(' ')}" style="fill:${col};stroke:#fff;stroke-width:.8"/>`;
+  const num = (s, re) => { const m = s.match(re); return m ? parseFloat(m[1]) : null; };
+
+  const gauge = psi => {
+    const pt = (v, rr) => { const a = Math.PI * (1 - v / 100); return [65 + rr * Math.cos(a), 72 - rr * Math.sin(a)]; };
+    const [nx, ny] = pt(psi, 46);
+    return c(65, 72, 60, '#f4f1e8', { sw: 2.5 }) + `<rect x="0" y="74" width="130" height="16" style="fill:var(--eb-panel)"/>` +
+      [0, 20, 40, 60, 80, 100].map(v => { const [x, y] = pt(v, 50); const [x2, y2] = pt(v, 58);
+        return l(x, y, x2, y2, '#222', 1.5) + `<text x="${pt(v, 40)[0]}" y="${pt(v, 40)[1] + 3}" text-anchor="middle" style="fill:#222;font-size:8px">${v}</text>`; }).join('') +
+      l(65, 72, nx, ny, '#c0392b', 2.5) + c(65, 72, 4, '#222', { sw: 0 }) + t(65, 86, `${psi} psi`, { b: true, s: 11, c: 'var(--eb-ink)' });
+  };
+  const plugTip = (s, label) => {
+    const tip = /oily/.test(s) ? '#2b2010' : /wet/.test(s) ? '#4a6a7a' : /soot|carbon/.test(s) ? (/light layer/.test(s) ? '#3a3632' : '#141414') : '#c8b48a';
+    return S(r(47, 4, 36, 40, CERAMIC) + `<rect x="54" y="30" width="22" height="14" style="fill:${tip}"/>` + r(41, 44, 48, 14, METAL) +
+      l(65, 58, 65, 76, METAL_D, 3) + `<path d="M 45 58 L 45 82 L 66 82" style="fill:none;stroke:${METAL_D};stroke-width:3"/>` +
+      (/wet/.test(s) && !/oily/.test(s) ? c(58, 66, 2, '#7fb7d8', { sw: 0 }) + c(72, 70, 2, '#7fb7d8', { sw: 0 }) : ''), label);
+  };
+
+  const FIG = {
+    oil: s => { const low = /barely|well below/.test(s), mid = /lower mark/.test(s), dark = /dark|black/.test(s);
+      const top = low ? 80 : mid ? 64 : 26;
+      return S(r(57, 4, 16, 82, METAL, { r: 3 }) + `<rect x="59" y="${top}" width="12" height="${84 - top}" style="fill:${dark ? '#3a2a10' : '#c8902a'};opacity:.9"/>` +
+        l(52, 26, 78, 26, INK2, 1.5) + l(52, 64, 78, 64, INK2, 1.5) + t(82, 29, 'FULL', { a: 'start', s: 9 }) + t(82, 67, 'LOW', { a: 'start', s: 9 }), 'Dipstick'); },
+    fuel: s => { const stale = /sour|dark|brown/.test(s);
+      return S(r(42, 14, 46, 70, 'rgba(255,255,255,.12)', { r: 6, st: METAL }) + `<rect x="44" y="40" width="42" height="42" rx="4" style="fill:${stale ? '#8a5a1a' : '#f3e7a0'};opacity:.9"/>` +
+        r(50, 6, 30, 9, METAL_D, { r: 2 }), 'Fuel sample'); },
+    air: s => { const dirty = /packed|dust/.test(s);
+      return S(r(25, 18, 80, 56, dirty ? '#7a5a3a' : '#e3c35a', { r: 12 }) +
+        Array.from({ length: 18 }, (_, i) => c(36 + (i % 6) * 12, 32 + Math.floor(i / 6) * 14, 2.5, dirty ? '#5a3f25' : '#c9a63e', { sw: 0 })).join(''), 'Air filter element'); },
+    spark: s => { const none = /No spark/.test(s), brief = /first pull or two/.test(s);
+      return S(r(10, 36, 46, 18, METAL_D, { r: 3 }) + r(74, 36, 46, 18, METAL_D, { r: 3 }) + l(56, 45, 60, 45, METAL, 3) + l(70, 45, 74, 45, METAL, 3) +
+        (none ? t(65, 76, 'no spark', { b: true, s: 11 }) : star(65, 45, brief ? 7 : 11, brief ? '#9fb8cf' : '#8fd0ff') + (brief ? t(65, 76, 'then nothing', { s: 10 }) : '')) +
+        t(65, 18, 'spark tester gap', { s: 9 }), 'Spark tester'); },
+    plug: s => plugTip(s, 'Spark plug tip'),
+    stop: s => { const shortWire = /CONTINUITY from the stop wire/.test(s), alert = /oil alert lead tests to ground/.test(s);
+      const row = (y, k, v) => t(16, y, k, { a: 'start', s: 9, c: '#1c2a1c' }) + t(114, y, v, { a: 'end', s: 12, b: true, c: '#1c2a1c' });
+      return S(r(14, 6, 102, 80, '#f0c419', { r: 8 }) + r(22, 14, 86, 44, '#b9d3a8', { r: 3 }) +
+        (/oil alert/.test(s) ? row(30, 'stop', 'OL') + row(50, 'oil alert', alert ? '0.2 Ω' : 'OL') : row(42, 'switch ON', shortWire ? '0.2 Ω' : 'OL')) +
+        c(65, 72, 9, '#333', { sw: 1 }), 'Multimeter, switch ON'); },
+    compression: s => S(gauge(num(s, /reads (\d+) psi/) ?? 0), 'Compression gauge'),
+    wet: s => S(gauge(num(s, /reads (\d+) psi/) ?? 0), 'Compression gauge, wet test'),
+    valves: s => { const i = num(s, /Intake (\d\.\d+)/), e = num(s, /[Ee]xhaust (\d\.\d+)/);
+      const blade = (y, k, v) => `<g transform="rotate(-8 20 ${y})">${r(20, y - 5, 80, 10, METAL, { r: 2 })}</g>` + t(108, y + 4, `${v} mm`, { a: 'start', s: 10, b: true, c: 'var(--eb-ink)' }) + t(20, y - 9, k, { a: 'start', s: 9 });
+      return S(blade(30, 'intake', i) + blade(70, 'exhaust', e), 'Feeler gauge readings'); },
+    flywheel: s => { const sheared = /sheared/.test(s);
+      return S(c(65, 45, 38, '#cfd5db') + c(65, 45, 13, METAL_D) +
+        (sheared ? r(61, 27, 8, 5, '#e0b040', { sw: 1 }) + r(66, 23, 8, 5, '#e0b040', { sw: 1 }) + t(65, 88, 'key sheared, keyways out of line', { s: 8 })
+          : r(61, 24, 8, 10, '#e0b040', { sw: 1 }) + t(65, 88, 'key whole', { s: 9 })), 'Flywheel key'); },
+    carb: s => { const blocked = /no light/.test(s), empty = /nearly empty/.test(s), gummy = /gummy/.test(s);
+      return S(r(10, 30, 56, 44, METAL_D, { r: 4 }) + `<rect x="12" y="${empty ? 68 : 48}" width="52" height="${empty ? 4 : 24}" style="fill:${gummy ? '#7a4a1a' : '#e8c860'};opacity:.85"/>` +
+        t(38, 22, 'bowl', { s: 9 }) + c(98, 50, 12, '#d9b24a') + c(98, 50, 3, blocked ? '#3a2a10' : '#fff', { sw: 0 }) +
+        (blocked ? '' : l(98, 50, 126, 50, '#fff6b0', 2)) + t(98, 22, 'main jet', { s: 9 }) + t(98, 82, blocked ? 'no light' : 'light through', { s: 9 }), 'Carburetor bowl and main jet'); },
+    vent: s => { const blocked = /no air/.test(s);
+      return S(r(35, 30, 60, 26, '#2b2b2b', { r: 6 }) + c(65, 30, 3, '#555', { sw: 0 }) +
+        (blocked ? l(57, 8, 73, 22, '#ff5d73', 3) + l(73, 8, 57, 22, '#ff5d73', 3) + t(65, 76, 'no air through', { s: 10 })
+          : l(65, 6, 65, 24, '#8fd0ff', 2.5) + `<polygon points="65,28 60,20 70,20" style="fill:#8fd0ff"/>` + t(65, 76, 'air passes', { s: 10 })), 'Fuel cap vent'); },
+    fins: s => { const grass = /packed/.test(s), soot = /soot/.test(s);
+      return S(r(45, 8, 40, 76, METAL_D) + Array.from({ length: 7 }, (_, i) => r(25, 12 + i * 10, 80, 5, METAL, { sw: 1 })).join('') +
+        (grass ? Array.from({ length: 16 }, (_, i) => l(27 + (i * 29) % 76, 12 + (i * 17) % 68, 33 + (i * 29) % 76, 18 + (i * 17) % 68, '#8a9a4a', 2.5)).join('') : '') +
+        (soot ? l(25, 22, 105, 22, '#111', 3) : ''), 'Cooling fins'); },
+    recoil: () => S(c(40, 45, 26, '#c2272d') + c(40, 45, 6, METAL_D) + l(66, 45, 118, 45, '#e8e0c8', 3) + r(112, 38, 10, 14, '#222', { r: 2 }), 'Recoil starter'),
+  };
+
+  global.DIAG_FIG = (testId, resultText) => (FIG[testId] ? FIG[testId](resultText || '') : '');
+})(window);
+
+</script>
+<script>
 // ENGINE BAY — main app. Data lives in data-*.js; save format in pengsave.js.
 (function () {
 const E = window.ENGINE_GX;
@@ -2229,7 +2312,8 @@ function drawCase() {
   const tests = systems.map(sys => `<div class="sysname">${sys}</div>` + E.TESTS.filter(t => t.system === sys).map(t =>
     `<button class="btn block" data-test="${t.id}" style="${R.tests.includes(t.id) ? 'opacity:.55' : ''}" ${R.stage !== 'test' ? 'disabled' : ''}><span class="dot" style="background:${sysVar(sys)};margin-right:8px"></span>${esc(t.name)}</button>`).join('')).join('');
   const log = R.tests.map((tid, i) => { const t = E.TESTS.find(x => x.id === tid), r = resultFor(cs, tid);
-    return `<div class="entry" style="border-left-color:${sysVar(t.system)}"><div class="name">Test ${i + 1}: ${esc(t.name)}</div><div>${esc(r.result)}</div>${cert ? '' : `<div class="explain">${esc(r.explain)}</div>`}</div>`; }).join('')
+    const fig = window.DIAG_FIG ? DIAG_FIG(tid, r.result) : '';
+    return `<div class="entry" style="border-left-color:${sysVar(t.system)}"><div class="name">Test ${i + 1}: ${esc(t.name)}</div><div class="reading">${fig}<div>${esc(r.result)}</div></div>${cert ? '' : `<div class="explain">${esc(r.explain)}</div>`}</div>`; }).join('')
     || '<p class="muted">Pick a test. Think like a mechanic: start with the system the complaint points to, and with quick, cheap checks.</p>';
   let action = '';
   if (R.stage === 'test') action = `<div class="win"><button class="btn primary" id="toDiag" ${R.tests.length < 2 ? 'disabled' : ''}>I know what's wrong →</button>
