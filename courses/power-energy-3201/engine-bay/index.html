@@ -2000,6 +2000,8 @@ function results() {
       ${ro('Measure best', S.measure.best != null ? S.measure.best + '%' : '–')}
       ${ro(`Practice cases at ${CASE_PASS}%+`, `${casesDone()}/${E.CASES.length} (${tries(S.practice)} tries)`)}
     </div>
+    ${jobsDone() ? `<p style="margin:10px 0 0;font-size:15px"><span class="label">Teardown jobs</span><br>${JOBS.filter(j => (S.teardown[j.id] || {}).best != null).map(j => { const r = S.teardown[j.id];
+      return `${esc(j.title)}: <b>${r.best}%</b>${r.bestHints != null ? ` · ${r.bestHints} hint${r.bestHints === 1 ? '' : 's'}` : ''}`; }).join('<br>')}</p>` : ''}
     <p class="muted" style="margin:10px 0 0;text-align:center">Screen shown <span id="resClock"></span></p></div>`;
   const tick = () => { const el = $('#resClock'); if (!el) return clearInterval(tick.id); el.textContent = when(now()); };
   tick(); tick.id = setInterval(tick, 15000);
@@ -2200,6 +2202,8 @@ function finishStep() {
 function jobDone() {
   const B = busy, charged = Math.max(0, B.errors - SCORING.teardownFree), score = Math.max(0, 100 - charged * SCORING.teardownError);
   const r = S.teardown[B.job.id] || (S.teardown[B.job.id] = { attempts: 0, best: null });
+  // bestHints: hints used on the run that set the best score (a tie with fewer hints replaces it).
+  if (r.best == null || score > r.best || (score === r.best && B.hints < (r.bestHints ?? Infinity))) r.bestHints = B.hints;
   r.attempts++; r.best = Math.max(r.best ?? 0, score); r.last = { score, errors: B.errors, hints: B.hints, startedAt: B.startedAt, finishedAt: now() };
   logEvent(`teardown ${B.job.id} ${score}`); markDirty(); busy = null;
   app().innerHTML = `<div class="win" style="max-width:620px;margin:30px auto;text-align:center"><span class="label">Job complete</span><h2>${esc(B.job.title)}</h2>
