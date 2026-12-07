@@ -2235,11 +2235,16 @@ function measureTask() {
       measureScore([+rd === T.v, +b.dataset.j === correctJ], `${plug ? 'Plug gap' : 'Valve ' + T.side}: actual ${T.v.toFixed(2)} mm, you read ${rd}. ${['In spec', plug ? 'Too narrow' : 'Too tight', plug ? 'Too wide' : 'Too loose'][correctJ]}.`, { tries: tries.length });
     });
   } else if (T.k === 'caliper') {
+    const R = caliperParts(T.v);
     app().innerHTML = `<div class="win" style="max-width:860px;margin:0 auto">${head}<h2>Read the vernier caliper</h2>
-      <div class="callout"><b>How to read it:</b> (1) Find the last whole millimetre on the main scale <i>before</i> the vernier's 0 line. (2) Find the one vernier line that lines up exactly with a main-scale line. Each vernier line is 0.05 mm, and the numbers 1–10 mark tenths (0.1–1.0 mm). (3) Add them: whole mm + vernier.</div>
+      <div class="callout"><b>What the vernier is for:</b> the white main scale only shows whole millimetres. The yellow <b>0</b> line is where the jaws are, and it usually sits <i>between</i> two millimetre lines. The yellow vernier lines are spaced a little closer than the white ones (1.95 mm apart instead of 2 mm), so each yellow line is 0.05 mm closer to lining up than the one before. The <b>one</b> yellow line that lines up exactly with a white line tells you how far past the millimetre line the 0 is.</div>
       <div class="gaugebox" id="calbox" style="overflow-x:auto">${caliperSVG(T.v)}</div>
-      <div class="row" style="margin-top:8px;align-items:center"><span class="muted">Magnify (the matching line is easier to see up close):</span>${[1, 2, 3].map(z => `<button class="btn" data-z="${z}">${z}×</button>`).join('')}</div>
-      <label class="f">Your reading (mm, to 2 decimals)</label><input id="rd" inputmode="decimal" placeholder="e.g. 23.45">
+      <div class="row" style="margin-top:8px;align-items:center"><span class="muted">Magnify, then scroll sideways to check each yellow line:</span>${[1, 2, 3].map(z => `<button class="btn" data-z="${z}">${z}×</button>`).join('')}</div>
+      <label class="f"><b>Step 1 · Whole millimetres.</b> Find the yellow 0, then the last white line at or <i>before</i> it. Count from the nearest number (long lines are every 10 mm, medium lines are the 5s).</label>
+      <input id="cw" inputmode="numeric" placeholder="e.g. 26">
+      <label class="f"><b>Step 2 · The extra.</b> Find the one yellow line that lines up exactly with a white line. A numbered yellow line is that many tenths (7 = 0.70 mm); the short line just after it adds 0.05 (0.75 mm). If the 0 itself lines up, the extra is 0.00 (the 10 at the far end lines up too, which means the same thing).</label>
+      <input id="ce" inputmode="decimal" placeholder="e.g. 0.75">
+      <div class="callout" id="csum" style="margin-top:10px"><b>Step 3 · Add them:</b> <span id="csumv">fill in steps 1 and 2</span></div>
       <div class="row" style="margin-top:12px"><div class="eb-spacer"></div><button class="btn primary" id="sub">Record it</button></div></div>`;
     const zoom = z => { const box = $('#calbox'), svg = box.querySelector('svg');
       svg.style.width = z * 100 + '%';
@@ -2247,9 +2252,15 @@ function measureTask() {
       box.scrollLeft = 0; };
     app().querySelectorAll('[data-z]').forEach(b => b.onclick = () => zoom(+b.dataset.z));
     zoom(2);
-    $('#sub').onclick = () => { const x = parseFloat($('#rd').value.replace(',', '.')); if (isNaN(x)) { alert('Type a number.'); return; }
-      const ok = Math.abs(x - T.v) < 0.001;
-      measureScore([ok, ok], `Caliper: actual ${T.v.toFixed(2)} mm, you read ${x.toFixed(2)}.`); };
+    const num = id => parseFloat($(id).value.replace(',', '.'));
+    const sum = () => { const w = num('#cw'), e = num('#ce');
+      $('#csumv').textContent = isNaN(w) || isNaN(e) ? 'fill in steps 1 and 2' : `${w} + ${e.toFixed(2)} = ${(w + e).toFixed(2)} mm`; };
+    $('#cw').oninput = sum; $('#ce').oninput = sum;
+    $('#sub').onclick = () => { const w = num('#cw'), e = num('#ce');
+      if (isNaN(w) || isNaN(e)) { alert('Fill in step 1 and step 2 first.'); return; }
+      const okW = Math.abs(w - R.whole) < 0.001, okE = Math.abs(e - R.extra) < 0.001;
+      $('#calbox').innerHTML = caliperSVG(T.v, true); zoom(1);
+      measureScore([okW, okE], `Caliper: ${okW ? '✔' : '✘'} whole mm is ${R.whole}${okW ? '' : ` (you put ${w})`}. ${okE ? '✔' : '✘'} ${R.lineName} lines up, so the extra is ${R.extra.toFixed(2)}${okE ? '' : ` (you put ${e.toFixed(2)})`}. Reading: ${R.whole} + ${R.extra.toFixed(2)} = ${T.v.toFixed(2)} mm. The orange and green marks on the scale show where.`); };
   } else if (T.k === 'comp') {
     app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto">${head}<h2>Compression gauge</h2>
       <p class="muted">The gauge was screwed into the plug hole with the throttle open, and the rope pulled five times. Read the needle: small lines are every 5 psi.</p>
@@ -2283,9 +2294,15 @@ function measureDone() {
     <div class="row" style="justify-content:center"><button class="btn primary" onclick="ebSave()">Save my file</button><button class="btn" id="again">New round</button></div></div>`;
   $('#again').onclick = () => go('measure');
 }
-function caliperSVG(v) {
+// Whole mm, the matching vernier step k (0-19), its value and name, and where it is drawn.
+function caliperParts(v) {
+  const whole = Math.floor(v + 1e-9), k = Math.round((v - whole) * 20), start = Math.floor(v / 10) * 10 - 2;
+  return { whole, k, extra: k * 0.05, start, xMatch: 30 + (v + 1.95 * k - start) * 12,
+    lineName: k === 0 ? 'the 0 (and the 10)' : k % 2 === 0 ? `the yellow ${k / 2}` : `the short yellow line just after ${(k - 1) / 2}` };
+}
+function caliperSVG(v, show) {
   // The window always starts just before the tens mark below v, so a numbered line sits left of the vernier's 0.
-  const s = 12, start = Math.floor(v / 10) * 10 - 2, X = mm => 30 + (mm - start) * s;
+  const s = 12, start = caliperParts(v).start, X = mm => 30 + (mm - start) * s;
   let main = '', vern = '';
   for (let mm = start; mm <= start + 58; mm++) {
     const h = mm % 10 === 0 ? 30 : mm % 5 === 0 ? 22 : 14;
@@ -2297,11 +2314,21 @@ function caliperSVG(v) {
     vern += `<line x1="${x}" x2="${x}" y1="90" y2="${90 + h}" stroke="#ffd23f" stroke-width="0.8"/>`;
     if (k % 2 === 0) vern += `<text x="${x}" y="134" fill="#ffd23f" font-size="13" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${k / 2}</text>`;
   }
-  return `<svg viewBox="0 0 760 150" style="width:100%;height:auto;display:block;max-width:none" role="img" aria-label="Vernier caliper scale">
+  return `<svg viewBox="0 -22 760 190" style="width:100%;height:auto;display:block;max-width:none" role="img" aria-label="Vernier caliper scale">
     <rect x="10" y="30" width="740" height="62" fill="#2a1d4d" stroke="#000" stroke-width="2"/>
     <rect x="${X(v) - 14}" y="92" width="${1.95 * 20 * s + 28}" height="50" rx="4" fill="#3b2468" stroke="#000" stroke-width="2"/>
     <text x="14" y="24" fill="#c3b2e6" font-size="12" font-family="Atkinson Hyperlegible, sans-serif">main scale (mm)</text>
-    ${main}${vern}</svg>`;
+    ${main}${vern}${show ? caliperMarks(v, X) : ''}</svg>`;
+}
+// Answer marks drawn after "Record it": orange = the whole-mm line before the 0, green = the pair that lines up.
+function caliperMarks(v, X) {
+  const R = caliperParts(v), F = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="bold" text-anchor="middle"';
+  const hit = k => { const x = X(v + 1.95 * k); return `<line x1="${x}" x2="${x}" y1="56" y2="118" stroke="#3ddc84" stroke-width="3"/>`; };
+  return `<line x1="${X(R.whole)}" x2="${X(R.whole)}" y1="56" y2="90" stroke="#ff9f1c" stroke-width="3"/>
+    <text x="${X(R.whole)}" y="-6" fill="#ff9f1c" font-size="13" ${F}>${R.whole} mm</text>
+    <line x1="${X(v)}" x2="${X(v)}" y1="90" y2="118" stroke="#ff9f1c" stroke-width="3"/>
+    ${hit(R.k)}${R.k === 0 ? hit(20) : ''}
+    <text x="${R.xMatch}" y="160" fill="#3ddc84" font-size="13" ${F}>lines up: +${R.extra.toFixed(2)} mm</text>`;
 }
 function dialSVG(v) {
   const cx = 160, cy = 160, R = 130, max = 200, A = p => (-225 + 270 * p / max) * Math.PI / 180;
