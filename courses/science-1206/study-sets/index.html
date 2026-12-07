@@ -562,6 +562,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-say]
 let setId = new URLSearchParams(location.search).get('set');
 if (!SETS[setId]) setId = Object.keys(SETS)[0];
 const cards = () => SETS[setId].cards;
+/* How much of the set Match, Test and Print use (this visit only). "All" means every card in the set. */
+const opt = { matchAll: false, testN: 10, printAll: false };
+const choiceRow = (label, name, choices, cur) => `<div class="acts" role="group" aria-label="${esc(label)}"><span class="muted">${esc(label)}:</span>${choices.map(([v, t]) =>
+  `<button class="segbtn" type="button" data-${name}="${v}" aria-pressed="${String(v) === String(cur)}">${esc(t)}</button>`).join('')}</div>`;
 $('#setPick').innerHTML = Object.entries(SETS).map(([id, s]) => `<option value="${id}">${esc(s.title)}</option>`).join('');
 $('#setPick').value = setId;
 $('#setPick').addEventListener('change', e => {
@@ -743,15 +747,22 @@ function Learn() {
 function Match() {
   const el = $('#mode'), my = mine();
   let tiles, sel = null, left, t0, timer = null, penalty = 0, done = false;
+  // "Every term": the whole set in rounds of 6, each term used once. deck is the shuffled set; round counts from 0.
+  let deck = [], round = 0, total = 0;
+  const rounds = () => Math.ceil(deck.length / 6);
+  function newRun() { deck = S.shuffle(cards(), R); round = 0; total = 0; start(); }
   function start() {
-    tiles = S.matchTiles(cards(), R, 6); sel = null; left = 6; penalty = 0; done = false; t0 = performance.now();
+    const use = opt.matchAll ? deck.slice(round * 6, round * 6 + 6) : cards();
+    tiles = S.matchTiles(use, R, 6); sel = null; left = tiles.length / 2; penalty = 0; done = false; t0 = performance.now();
     el.innerHTML = `<h2 class="wtitle mint" style="margin-top:0">MATCH</h2>
+      ${choiceRow('Words', 'mall', [[0, '6 random terms'], [1, `Every term (${cards().length}, in rounds of 6)`]], opt.matchAll ? 1 : 0)}
       <div class="top"><span class="clock" id="clock" aria-hidden="true">0.0</span>
-        <span class="muted">Click a term, then its definition. A wrong pair adds 1 second.${my.best ? ` Your best: <b>${my.best.toFixed(1)} s</b>.` : ''}</span>
+        <span class="muted">${opt.matchAll ? `<b>Round ${round + 1} of ${rounds()}.</b> ` : ''}Click a term, then its definition. A wrong pair adds 1 second.${!opt.matchAll && my.best ? ` Your best: <b>${my.best.toFixed(1)} s</b>.` : ''}</span>
         <button class="btn small" type="button" id="restart" style="margin-left:auto">New game</button></div>
       <div class="mgrid" id="mgrid" role="group" aria-label="Match tiles">${tiles.map((t, k) => `<button class="tile ${t.side === 't' ? 'term' : ''}" type="button" data-t="${k}">${esc(t.text)}</button>`).join('')}</div>
       <p class="muted" id="mstat" aria-live="polite">${left} pairs left</p>`;
-    $('#restart').addEventListener('click', start);
+    $('#restart').addEventListener('click', () => opt.matchAll ? newRun() : start());
+    el.querySelectorAll('[data-mall]').forEach(b => b.addEventListener('click', () => { opt.matchAll = b.dataset.mall === '1'; opt.matchAll ? newRun() : start(); const f = el.querySelector(`[data-mall="${b.dataset.mall}"]`); if (f) f.focus(); }));
     el.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => tap(+b.dataset.t)));
     clearInterval(timer); timer = setInterval(tick, 100);
   }
@@ -776,6 +787,14 @@ function Match() {
   }
   function win() {
     done = true; clearInterval(timer);
+    if (opt.matchAll) {
+      const t = elapsed(); total += t; $('#clock').textContent = t.toFixed(1);
+      const last = round + 1 >= rounds();
+      $('#mgrid').insertAdjacentHTML('beforebegin', `<div class="say"><p class="prompt">${last ? `You matched all ${deck.length} terms in ${total.toFixed(1)} seconds!` : `Round ${round + 1} of ${rounds()} done in ${t.toFixed(1)} seconds.`}</p>
+        <div class="acts"><button class="btn primary" type="button" id="again">${last ? 'Go through them again' : `Next round (${round + 2} of ${rounds()}) ▶`}</button></div></div>`);
+      $('#again').addEventListener('click', () => { if (last) newRun(); else { round++; start(); } }); $('#again').focus();
+      return;
+    }
     const t = elapsed(), best = !my.best || t < my.best;
     if (best) { my.best = Math.round(t * 10) / 10; save(); }
     $('#clock').textContent = t.toFixed(1);
@@ -783,17 +802,20 @@ function Match() {
     $('#again').addEventListener('click', start); $('#again').focus();
   }
   cleanup = () => clearInterval(timer);
-  start();
+  opt.matchAll ? newRun() : start();
 }
 
 /* ================= TEST ================= */
 function Test() {
   const el = $('#mode'), cs = cards();
-  let test = S.buildTest(cs, R, 10);
+  const lens = [10, 20, cs.length].filter((v, i, a) => v <= cs.length && a.indexOf(v) === i);
+  if (!lens.includes(opt.testN)) opt.testN = lens[0];
+  let test = S.buildTest(cs, R, opt.testN);
   const given = [];
   function draw() {
     el.innerHTML = `<h2 class="wtitle mint" style="margin-top:0">PRACTICE TEST</h2>
-      <p class="muted">${test.length} questions. Answer them all, then press <b>Check my test</b> at the bottom.</p>
+      ${choiceRow('Questions', 'tlen', lens.map(n => [n, n === cs.length ? `All ${n} terms` : String(n)]), opt.testN)}
+      <p class="muted">${test.length} questions${test.length === cs.length ? ', one for every term in the set' : ''}. Answer them all, then press <b>Check my test</b> at the bottom.</p>
       ${test.map((q, k) => {
         const head = `<span class="qnum">QUESTION ${k + 1} OF ${test.length}</span>`;
         if (q.kind === 'mc') return `<div class="qbox" data-q="${k}"><div class="qhead"><div>${head}<p class="prompt">Which term matches this definition?</p><p>${esc(q.card.d)}</p></div>${spk(q.card.d)}</div>
@@ -816,6 +838,7 @@ function Test() {
       const inp = box.querySelector('[data-typed]'); if (inp) inp.addEventListener('input', () => { given[k] = inp.value; });
     });
     $('#submit').addEventListener('click', submit);
+    el.querySelectorAll('[data-tlen]').forEach(b => b.addEventListener('click', () => { opt.testN = +b.dataset.tlen; test = S.buildTest(cs, R, opt.testN); given.length = 0; draw(); const f = el.querySelector(`[data-tlen="${opt.testN}"]`); if (f) f.focus(); }));
   }
   function submit() {
     const missing = test.map((_, k) => k).filter(k => given[k] == null || given[k] === '');
@@ -835,9 +858,9 @@ function Test() {
     });
     $('#submit').remove(); $('#left').remove();
     el.insertAdjacentHTML('afterbegin', `<div class="say" id="result" tabindex="-1"><span class="score">${score} / ${test.length}</span>
-      <p>${score === test.length ? 'Perfect!' : score >= 8 ? 'Strong work. Look at the ones you missed below.' : 'Look at the ones you missed below, then try Learn mode on them.'}</p>
+      <p>${score === test.length ? 'Perfect!' : score >= Math.ceil(test.length * 0.8) ? 'Strong work. Look at the ones you missed below.' : 'Look at the ones you missed below, then try Learn mode on them.'}</p>
       <div class="acts"><button class="btn primary" type="button" id="newTest">New test</button><button class="btn" type="button" id="toLearn">Learn mode ▶</button></div></div>`);
-    $('#newTest').addEventListener('click', () => { test = S.buildTest(cs, R, 10); given.length = 0; draw(); window.scrollTo(0, $('#mode').offsetTop); });
+    $('#newTest').addEventListener('click', () => { test = S.buildTest(cs, R, opt.testN); given.length = 0; draw(); window.scrollTo(0, $('#mode').offsetTop); });
     $('#toLearn').addEventListener('click', () => showMode('learn', true));
     $('#result').focus(); $('#result').scrollIntoView({ block: 'start' });
   }
@@ -848,21 +871,25 @@ function Test() {
 function Print() {
   const el = $('#mode'), set = SETS[setId];
   function draw() {
-    const w = S.buildWorksheet(cards(), R);
+    const n = cards().length;
+    const w = opt.printAll ? S.buildWorksheet(cards(), R, Math.ceil(n / 2), n - Math.ceil(n / 2)) : S.buildWorksheet(cards(), R);
+    const spare = w.bank.length - w.match.length;
     const sheet = (key) => `<div class="ws ${key ? 'key' : ''}">
       <h2>${esc(set.course)} · ${esc(set.short)}: Terms${key ? ' · ANSWER KEY' : ''}</h2>
       ${key ? '' : '<div class="nm"><span>Name: ______________________________</span><span>Date: ______________</span></div>'}
-      <h3>A. Matching</h3><p>Write the letter of the term that matches each definition. Two terms are not used.</p>
+      <h3>A. Matching</h3><p>Write the letter of the term that matches each definition.${spare ? ` ${spare === 2 ? 'Two terms are' : spare === 1 ? 'One term is' : spare + ' terms are'} not used.` : ' Each term is used once.'}</p>
       <div class="bank">${w.bank.map(b => `<span><b>${b.letter}.</b> ${esc(b.t)}</span>`).join('')}</div>
       <ol>${w.match.map(m => `<li>${key ? `<span class="ans">${m.letter}</span> · ` : '_____ '}${esc(m.d)}</li>`).join('')}</ol>
       ${w.write.length ? `<h3>B. Write the term</h3><ol start="${w.match.length + 1}">${w.write.map(m => `<li>${esc(m.d)}<br>${key ? `<span class="ans">${esc(m.t)}</span>` : '<span class="blank">&nbsp;</span>'}</li>`).join('')}</ol>` : ''}
     </div>`;
     el.innerHTML = `<h2 class="wtitle mint" style="margin-top:0">PRINTABLE WORKSHEET</h2>
-      <p class="muted">Every worksheet is different. The answer key prints on its own page after the worksheet.</p>
+      ${choiceRow('Worksheet', 'pall', [[0, `Short (${Math.min(16, n)} terms)`], [1, `All ${n} terms`]], opt.printAll ? 1 : 0)}
+      <p class="muted">Every worksheet is different. The answer key prints on its own page after the worksheet.${opt.printAll ? ' This one uses every term in the set once.' : ''}</p>
       <div class="acts"><button class="btn primary" type="button" id="doPrint">🖨 Print worksheet + key</button><button class="btn" type="button" id="newWs">New worksheet</button></div>
       <div id="wsArea" style="margin-top:10px">${sheet(false)}${sheet(true)}</div>`;
     $('#doPrint').addEventListener('click', () => window.print());
     $('#newWs').addEventListener('click', draw);
+    el.querySelectorAll('[data-pall]').forEach(b => b.addEventListener('click', () => { opt.printAll = b.dataset.pall === '1'; draw(); const f = el.querySelector(`[data-pall="${b.dataset.pall}"]`); if (f) f.focus(); }));
   }
   draw();
 }

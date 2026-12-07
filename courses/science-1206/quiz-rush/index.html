@@ -311,57 +311,77 @@ a{color:var(--tw-sky)}
     "title": "Motion Part 1: measurement, error, speed and velocity",
     "short": "Motion Part 1",
     "course": "Science 1206 · Unit 3",
+    "topics": ["Science, technology and physics", "Qualitative vs. quantitative", "Accuracy and precision", "Count sig figs and round", "The + − and × ÷ rules", "Scientific notation", "Units and conversions", "Random, systematic and parallax error", "Percent error", "Scalar vs. vector", "Position, distance and displacement", "Uniform motion", "vave = d ÷ t (and rearranged)", "Average speed vs. average velocity", "Instantaneous vs. average"],
     "qs": [
-      { "q": "\"How can a snowplow be modified to clear roads faster?\" is…", "a": ["a technological problem", "a scientific question", "a quantitative description", "a qualitative description"], "why": "\"Modified\" means changing a design to solve a problem: technology." },
-      { "q": "\"What is the effect of tire pressure on how far a bike coasts?\" is…", "a": ["a scientific question", "a technological problem", "a measurement", "a conversion"], "why": "It asks for an effect: it wants to understand how nature works." },
-      { "q": "\"The bird has a large wingspan.\" This description is…", "a": ["qualitative", "quantitative", "precise", "a vector"], "why": "Words and qualities, no numbers: qualitative." },
-      { "q": "Physics is the study of…", "a": ["matter, energy, motion and force", "living things", "chemical reactions only", "the weather"], "why": "Physics studies matter, energy, motion and force, and how they interact." },
-      { "q": "Darts land close together, but far from the bullseye. They are…", "a": ["precise but not accurate", "accurate but not precise", "accurate and precise", "neither"], "why": "Close to each other = precise. Far from the true value = not accurate." },
-      { "q": "A bar ends exactly on the 4.3 cm mark of a mm ruler. Write the reading.", "a": ["4.30 cm", "4.3 cm", "4.300 cm", "4 cm"], "why": "Every certain digit (4.3) plus ONE estimated digit. Right on the mark, so the estimate is 0." },
-      { "q": "Which ruler gives the more precise reading?", "a": ["one marked in mm", "one marked in cm", "one marked in m", "they are all the same"], "why": "Smaller markings let you record one more digit you can trust." },
-      { "q": "How many significant figures are in 0.00250?", "a": ["3", "5", "6", "2"], "why": "Leading zeros never count. 2 and 5 count, and the last 0 counts because there is a decimal point.", "calc": ["sf", "0.00250"] },
-      { "q": "How many significant figures are in 1500?", "a": ["2", "4", "3", "1"], "why": "Trailing zeros count only with a decimal point. 1500 has none, so only the 1 and 5 count.", "calc": ["sf", "1500"] },
-      { "q": "How many significant figures are in 5009?", "a": ["4", "2", "3", "1"], "why": "Middle zeros count: 5, 0, 0, 9.", "calc": ["sf", "5009"] },
-      { "q": "Adding or subtracting: round the answer to…", "a": ["the fewest decimal places", "the fewest sig figs", "the most decimal places", "two decimal places"], "why": "+ and − keep the precision of the least precise measurement: the fewest decimal places." },
-      { "q": "Multiplying or dividing: round the answer to…", "a": ["the fewest sig figs", "the fewest decimal places", "the most sig figs", "three sig figs"], "why": "× and ÷ keep the fewest sig figs of the measurements." },
-      { "q": "Which number is NOT in proper scientific notation?", "a": ["47 × 10^3", "4.7 × 10^4", "1.0 × 10^0", "9.99 × 10^-2"], "why": "The coefficient must be at least 1 and less than 10. 47 is too big." },
-      { "q": "To change km/h into m/s you…", "a": ["divide by 3.6", "multiply by 3.6", "divide by 1000", "multiply by 60"], "why": "1 km/h = 1000 m ÷ 3600 s = 1 ÷ 3.6 m/s. The m/s number is always smaller." },
-      { "q": "Which unit is a derived unit?", "a": ["m/s", "m", "s", "kg"], "why": "m/s is made by combining base units: metres ÷ seconds." },
-      { "q": "A balance always reads 0.5 g too high. This is…", "a": ["systematic error", "random error", "parallax error", "percent error"], "why": "\"Always\" off in the same direction = systematic. Zero the balance to fix it." },
-      { "q": "Reading a graduated cylinder from above causes…", "a": ["parallax error", "random error", "systematic error", "no error"], "why": "Reading a scale at an angle is parallax. Read at eye level." },
-      { "q": "Starting and stopping a stopwatch by hand mostly causes…", "a": ["random error", "systematic error", "parallax error", "no error"], "why": "Your reaction time is sometimes fast, sometimes slow: random." },
-      { "q": "Repeating a measurement and averaging reduces…", "a": ["random error", "systematic error", "parallax error", "every kind of error"], "why": "Random errors push some readings high and some low, so they partly cancel. Averaging does not fix systematic error." },
-      { "q": "In percent error, you divide by…", "a": ["the theoretical value", "the empirical value", "the difference", "100"], "why": "% error = |theoretical − empirical| ÷ theoretical × 100%." },
-      { "q": "Which of these is a vector?", "a": ["12 m [N]", "12 m", "12 s", "12 km/h"], "why": "A vector has a direction in [ ]." },
-      { "q": "−3.0 km [N] is the same as…", "a": ["3.0 km [S]", "3.0 km [N]", "−3.0 km [S]", "0 km"], "why": "The − sign flips the direction: north becomes south." },
-      { "q": "You run one full lap of a track. Your displacement is…", "a": ["0 m", "the length of the track", "twice the track", "a negative number"], "why": "You finish where you started, so the change in position is zero." },
-      { "q": "Can an object's displacement ever be bigger than its distance travelled?", "a": ["No, never", "Yes, always", "Only when it moves west", "Only for vectors"], "why": "Displacement is the straight-line path, the shortest one. It can never be longer than the whole path." },
-      { "q": "Which is uniform motion?", "a": ["a ball rolling across a flat floor at a steady speed", "a car going around a curve at 50 km/h", "a car speeding up from a stop", "a ball thrown up in the air"], "why": "Uniform = constant speed in a straight line. The curve changes direction; the others change speed." },
-      { "q": "A car's speedometer shows…", "a": ["instantaneous speed", "average speed", "average velocity", "displacement"], "why": "How fast right now, with no direction: instantaneous speed." },
-      { "q": "Average velocity uses…", "a": ["displacement ÷ time", "distance ÷ time", "speed × time", "time ÷ distance"], "why": "Velocity uses displacement (with a direction); speed uses distance." },
-      { "q": "Which formula finds the time?", "a": ["t = d ÷ v", "t = d × v", "t = v ÷ d", "t = d − v"], "why": "Start from v = d ÷ t: multiply by t, then divide by v." },
-      { "q": "60 km at 60 km/h, then 60 km at 30 km/h. Average speed?", "a": ["40 km/h", "45 km/h", "50 km/h", "30 km/h"], "why": "Total distance ÷ total time = 120 km ÷ 3.0 h. Not the average of the two speeds." },
-      { "q": "Which direction is negative?", "a": ["[S]", "[N]", "[E]", "up"], "why": "Positive: up, right, [E], [N]. Negative: down, left, [W], [S]." },
-      { "q": "25.5 + 34.270 = ?", "a": ["59.8", "59.77", "59.770", "60"], "why": "Calculator: 59.77. 25.5 has the fewest decimal places (1), so round to tenths.", "calc": ["addSub", "25.5 + 34.270"] },
-      { "q": "100.45 − 2.7 = ?", "a": ["97.8", "97.75", "97.75 m", "98"], "why": "Calculator: 97.75. 2.7 has 1 decimal place, so round to tenths.", "calc": ["addSub", "100.45 - 2.7"] },
-      { "q": "320 + 12.5 = ?", "a": ["330", "332.5", "332", "333"], "why": "320 is known only to the tens place, so round to tens.", "calc": ["addSub", "320 + 12.5"] },
-      { "q": "26.13 × 2.56 = ?", "a": ["66.9", "66.89", "66.8928", "67"], "why": "Calculator: 66.8928. 2.56 has the fewest sig figs (3).", "calc": ["mulDiv", "26.13 × 2.56"] },
-      { "q": "9.80 ÷ 2.1 = ?", "a": ["4.7", "4.67", "4.666", "5"], "why": "Calculator: 4.666… 2.1 has 2 sig figs.", "calc": ["mulDiv", "9.80 ÷ 2.1"] },
-      { "q": "Round 0.0037421 to 3 sig figs.", "a": ["0.00374", "0.004", "0.0037", "374"], "why": "Start at the first significant digit (3) and count 3: 0.00374|21. The next digit is 2, so leave it.", "calc": ["roundSF", "0.0037421", 3] },
-      { "q": "Write 0.000855 in scientific notation with 2 sig figs.", "a": ["8.6 × 10^-4", "8.5 × 10^-4", "8.6 × 10^4", "86 × 10^-5"], "why": "8.55 → the decimal moved 4 places right → × 10^−4. Round to 2 SF: 8.6. (86 × 10^−5 is the same size, but 86 is not between 1 and 10, so it is not proper scientific notation.)", "calc": ["toSci", "0.000855", 2] },
-      { "q": "Convert 90.0 km/h to m/s.", "a": ["25.0 m/s", "324 m/s", "25 m/s", "0.0900 m/s"], "why": "90.0 ÷ 3.6 = 25. 90.0 has 3 sig figs (3.6 is exact), so 25.0 m/s.", "calc": ["convert", "90.0", "km/h", "m/s"] },
-      { "q": "Convert 15 min to seconds.", "a": ["9.0 × 10^2 s", "0.25 s", "9.0 × 10^3 s", "1.5 × 10^2 s"], "why": "15 × 60 = 900 s. 15 has 2 sig figs, so write 9.0 × 10^2 s.", "calc": ["convert", "15", "min", "s"] },
-      { "q": "Convert 1.4 h to seconds.", "a": ["5.0 × 10^3 s", "84 s", "5040 s", "5.0 × 10^2 s"], "why": "1.4 × 3600 = 5040 s. 1.4 has 2 sig figs: 5.0 × 10^3 s.", "calc": ["convert", "1.4", "h", "s"] },
-      { "q": "Gravity is measured as 9.65 m/s². The accepted value is 9.81 m/s². Percent error?", "a": ["1.6%", "1.7%", "0.16%", "16%"], "why": "|9.81 − 9.65| ÷ 9.81 × 100% = 1.63…% → 1.6%. Dividing by 9.65 gives 1.7%, which is wrong.", "calc": ["pctError", "9.81", "9.65"] },
-      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Displacement?", "a": ["8 m [W]", "8 m [E]", "76 m", "76 m [W]"], "why": "(+20) + (−42) + (+14) = −8 m → 8 m [W].", "calc": ["ones", "20 - 42 + 14"] },
-      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Distance?", "a": ["76 m", "8 m", "8 m [W]", "34 m"], "why": "Distance ignores direction: 20 + 42 + 14 = 76 m.", "calc": ["ones", "20 + 42 + 14"] },
-      { "q": "Zeke runs 18 m in 3.4 s. Average speed?", "a": ["5.3 m/s", "61 m/s", "0.19 m/s", "5.29 m/s"], "why": "v = d ÷ t = 18 ÷ 3.4 = 5.29… → 5.3 m/s (2 sig figs).", "calc": ["mulDiv", "18 ÷ 3.4"] },
-      { "q": "Jerry hikes 4.4 h at 2.6 km/h. Distance?", "a": ["11 km", "1.7 km", "0.59 km", "11.44 km"], "why": "d = v × t = 2.6 × 4.4 = 11.44 → 11 km (2 sig figs).", "calc": ["mulDiv", "2.6 × 4.4"] },
-      { "q": "You walk at 1.6 m/s for 9.0 min. Distance?", "a": ["8.6 × 10^2 m", "14 m", "864 m", "5.6 m"], "why": "Convert first: 9.0 min = 540 s. d = 1.6 × 540 = 864 → 8.6 × 10^2 m (2 sig figs).", "calc": ["mulDiv", "1.6 × 9.0 × 60", [false, false, true]] },
-      { "q": "A train's displacement is 150 km [E] in 1.7 h. Average velocity?", "a": ["88 km/h [E]", "88 km/h", "255 km/h [E]", "0.011 km/h [E]"], "why": "150 ÷ 1.7 = 88.2… → 88 km/h, and velocity keeps the direction: [E].", "calc": ["mulDiv", "150 ÷ 1.7"] },
-      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average velocity?", "a": ["0.61 m/s [E]", "5.2 m/s [E]", "0.61 m/s", "0.61 m/s [W]"], "why": "Δd = +52 − 41 = 11 m [E]; Δt = 18.0 s; 11 ÷ 18.0 = 0.61 m/s [E].", "calc": ["mulDiv", "11 ÷ 18.0"] },
-      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average speed?", "a": ["5.2 m/s", "0.61 m/s", "5.17 m/s", "0.19 m/s"], "why": "Distance 93 m ÷ 18.0 s = 5.17 → 5.2 m/s (93 has 2 sig figs).", "calc": ["mulDiv", "93 ÷ 18.0"] },
-      { "q": "Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. Average velocity?", "a": ["6.0 m/s [W]", "7.0 m/s [W]", "6.0 m/s", "6 m/s [W]"], "why": "6 gaps (not 7 posts) × 2.5 m = 15 m [W] in 2.5 s → 6.0 m/s [W].", "calc": ["mulDiv", "15 ÷ 2.5"] }
+      { "q": "\"How can a snowplow be modified to clear roads faster?\" is…", "a": ["a technological problem", "a scientific question", "a quantitative description", "a qualitative description"], "why": "\"Modified\" means changing a design to solve a problem: technology.", "t": 1 },
+      { "q": "\"What is the effect of tire pressure on how far a bike coasts?\" is…", "a": ["a scientific question", "a technological problem", "a measurement", "a conversion"], "why": "It asks for an effect: it wants to understand how nature works.", "t": 1 },
+      { "q": "\"The bird has a large wingspan.\" This description is…", "a": ["qualitative", "quantitative", "precise", "a vector"], "why": "Words and qualities, no numbers: qualitative.", "t": 2 },
+      { "q": "Physics is the study of…", "a": ["matter, energy, motion and force", "living things", "chemical reactions only", "the weather"], "why": "Physics studies matter, energy, motion and force, and how they interact.", "t": 1 },
+      { "q": "Darts land close together, but far from the bullseye. They are…", "a": ["precise but not accurate", "accurate but not precise", "accurate and precise", "neither"], "why": "Close to each other = precise. Far from the true value = not accurate.", "t": 3 },
+      { "q": "A bar ends exactly on the 4.3 cm mark of a mm ruler. Write the reading.", "a": ["4.30 cm", "4.3 cm", "4.300 cm", "4 cm"], "why": "Every certain digit (4.3) plus ONE estimated digit. Right on the mark, so the estimate is 0.", "t": 3 },
+      { "q": "Which ruler gives the more precise reading?", "a": ["one marked in mm", "one marked in cm", "one marked in m", "they are all the same"], "why": "Smaller markings let you record one more digit you can trust.", "t": 3 },
+      { "q": "How many significant figures are in 0.00250?", "a": ["3", "5", "6", "2"], "why": "Leading zeros never count. 2 and 5 count, and the last 0 counts because there is a decimal point.", "calc": ["sf", "0.00250"], "t": 4 },
+      { "q": "How many significant figures are in 1500?", "a": ["2", "4", "3", "1"], "why": "Trailing zeros count only with a decimal point. 1500 has none, so only the 1 and 5 count.", "calc": ["sf", "1500"], "t": 4 },
+      { "q": "How many significant figures are in 5009?", "a": ["4", "2", "3", "1"], "why": "Middle zeros count: 5, 0, 0, 9.", "calc": ["sf", "5009"], "t": 4 },
+      { "q": "Adding or subtracting: round the answer to…", "a": ["the fewest decimal places", "the fewest sig figs", "the most decimal places", "two decimal places"], "why": "+ and − keep the precision of the least precise measurement: the fewest decimal places.", "t": 5 },
+      { "q": "Multiplying or dividing: round the answer to…", "a": ["the fewest sig figs", "the fewest decimal places", "the most sig figs", "three sig figs"], "why": "× and ÷ keep the fewest sig figs of the measurements.", "t": 5 },
+      { "q": "Which number is NOT in proper scientific notation?", "a": ["47 × 10^3", "4.7 × 10^4", "1.0 × 10^0", "9.99 × 10^-2"], "why": "The coefficient must be at least 1 and less than 10. 47 is too big.", "t": 6 },
+      { "q": "To change km/h into m/s you…", "a": ["divide by 3.6", "multiply by 3.6", "divide by 1000", "multiply by 60"], "why": "1 km/h = 1000 m ÷ 3600 s = 1 ÷ 3.6 m/s. The m/s number is always smaller.", "t": 7 },
+      { "q": "Which unit is a derived unit?", "a": ["m/s", "m", "s", "kg"], "why": "m/s is made by combining base units: metres ÷ seconds.", "t": 7 },
+      { "q": "A balance always reads 0.5 g too high. This is…", "a": ["systematic error", "random error", "parallax error", "percent error"], "why": "\"Always\" off in the same direction = systematic. Zero the balance to fix it.", "t": 8 },
+      { "q": "Reading a graduated cylinder from above causes…", "a": ["parallax error", "random error", "systematic error", "no error"], "why": "Reading a scale at an angle is parallax. Read at eye level.", "t": 8 },
+      { "q": "Starting and stopping a stopwatch by hand mostly causes…", "a": ["random error", "systematic error", "parallax error", "no error"], "why": "Your reaction time is sometimes fast, sometimes slow: random.", "t": 8 },
+      { "q": "Repeating a measurement and averaging reduces…", "a": ["random error", "systematic error", "parallax error", "every kind of error"], "why": "Random errors push some readings high and some low, so they partly cancel. Averaging does not fix systematic error.", "t": 8 },
+      { "q": "In percent error, you divide by…", "a": ["the theoretical value", "the empirical value", "the difference", "100"], "why": "% error = |theoretical − empirical| ÷ theoretical × 100%.", "t": 9 },
+      { "q": "Which of these is a vector?", "a": ["12 m [N]", "12 m", "12 s", "12 km/h"], "why": "A vector has a direction in [ ].", "t": 10 },
+      { "q": "−3.0 km [N] is the same as…", "a": ["3.0 km [S]", "3.0 km [N]", "−3.0 km [S]", "0 km"], "why": "The − sign flips the direction: north becomes south.", "t": 10 },
+      { "q": "You run one full lap of a track. Your displacement is…", "a": ["0 m", "the length of the track", "twice the track", "a negative number"], "why": "You finish where you started, so the change in position is zero.", "t": 11 },
+      { "q": "Can an object's displacement ever be bigger than its distance travelled?", "a": ["No, never", "Yes, always", "Only when it moves west", "Only for vectors"], "why": "Displacement is the straight-line path, the shortest one. It can never be longer than the whole path.", "t": 11 },
+      { "q": "Which is uniform motion?", "a": ["a ball rolling across a flat floor at a steady speed", "a car going around a curve at 50 km/h", "a car speeding up from a stop", "a ball thrown up in the air"], "why": "Uniform = constant speed in a straight line. The curve changes direction; the others change speed.", "t": 12 },
+      { "q": "A car's speedometer shows…", "a": ["instantaneous speed", "average speed", "average velocity", "displacement"], "why": "How fast right now, with no direction: instantaneous speed.", "t": 15 },
+      { "q": "Average velocity uses…", "a": ["displacement ÷ time", "distance ÷ time", "speed × time", "time ÷ distance"], "why": "Velocity uses displacement (with a direction); speed uses distance.", "t": 14 },
+      { "q": "Which formula finds the time?", "a": ["t = d ÷ v", "t = d × v", "t = v ÷ d", "t = d − v"], "why": "Start from v = d ÷ t: multiply by t, then divide by v.", "t": 13 },
+      { "q": "60 km at 60 km/h, then 60 km at 30 km/h. Average speed?", "a": ["40 km/h", "45 km/h", "50 km/h", "30 km/h"], "why": "Total distance ÷ total time = 120 km ÷ 3.0 h. Not the average of the two speeds.", "t": 14 },
+      { "q": "Which direction is negative?", "a": ["[S]", "[N]", "[E]", "up"], "why": "Positive: up, right, [E], [N]. Negative: down, left, [W], [S].", "t": 10 },
+      { "q": "25.5 + 34.270 = ?", "a": ["59.8", "59.77", "59.770", "60"], "why": "Calculator: 59.77. 25.5 has the fewest decimal places (1), so round to tenths.", "calc": ["addSub", "25.5 + 34.270"], "t": 5 },
+      { "q": "100.45 − 2.7 = ?", "a": ["97.8", "97.75", "97.75 m", "98"], "why": "Calculator: 97.75. 2.7 has 1 decimal place, so round to tenths.", "calc": ["addSub", "100.45 - 2.7"], "t": 5 },
+      { "q": "320 + 12.5 = ?", "a": ["330", "332.5", "332", "333"], "why": "320 is known only to the tens place, so round to tens.", "calc": ["addSub", "320 + 12.5"], "t": 5 },
+      { "q": "26.13 × 2.56 = ?", "a": ["66.9", "66.89", "66.8928", "67"], "why": "Calculator: 66.8928. 2.56 has the fewest sig figs (3).", "calc": ["mulDiv", "26.13 × 2.56"], "t": 5 },
+      { "q": "9.80 ÷ 2.1 = ?", "a": ["4.7", "4.67", "4.666", "5"], "why": "Calculator: 4.666… 2.1 has 2 sig figs.", "calc": ["mulDiv", "9.80 ÷ 2.1"], "t": 5 },
+      { "q": "Round 0.0037421 to 3 sig figs.", "a": ["0.00374", "0.004", "0.0037", "374"], "why": "Start at the first significant digit (3) and count 3: 0.00374|21. The next digit is 2, so leave it.", "calc": ["roundSF", "0.0037421", 3], "t": 4 },
+      { "q": "Write 0.000855 in scientific notation with 2 sig figs.", "a": ["8.6 × 10^-4", "8.5 × 10^-4", "8.6 × 10^4", "86 × 10^-5"], "why": "8.55 → the decimal moved 4 places right → × 10^−4. Round to 2 SF: 8.6. (86 × 10^−5 is the same size, but 86 is not between 1 and 10, so it is not proper scientific notation.)", "calc": ["toSci", "0.000855", 2], "t": 6 },
+      { "q": "Convert 90.0 km/h to m/s.", "a": ["25.0 m/s", "324 m/s", "25 m/s", "0.0900 m/s"], "why": "90.0 ÷ 3.6 = 25. 90.0 has 3 sig figs (3.6 is exact), so 25.0 m/s.", "calc": ["convert", "90.0", "km/h", "m/s"], "t": 7 },
+      { "q": "Convert 15 min to seconds.", "a": ["9.0 × 10^2 s", "0.25 s", "9.0 × 10^3 s", "1.5 × 10^2 s"], "why": "15 × 60 = 900 s. 15 has 2 sig figs, so write 9.0 × 10^2 s.", "calc": ["convert", "15", "min", "s"], "t": 7 },
+      { "q": "Convert 1.4 h to seconds.", "a": ["5.0 × 10^3 s", "84 s", "5040 s", "5.0 × 10^2 s"], "why": "1.4 × 3600 = 5040 s. 1.4 has 2 sig figs: 5.0 × 10^3 s.", "calc": ["convert", "1.4", "h", "s"], "t": 7 },
+      { "q": "Gravity is measured as 9.65 m/s². The accepted value is 9.81 m/s². Percent error?", "a": ["1.6%", "1.7%", "0.16%", "16%"], "why": "|9.81 − 9.65| ÷ 9.81 × 100% = 1.63…% → 1.6%. Dividing by 9.65 gives 1.7%, which is wrong.", "calc": ["pctError", "9.81", "9.65"], "t": 9 },
+      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Displacement?", "a": ["8 m [W]", "8 m [E]", "76 m", "76 m [W]"], "why": "(+20) + (−42) + (+14) = −8 m → 8 m [W].", "calc": ["ones", "20 - 42 + 14"], "t": 11 },
+      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Distance?", "a": ["76 m", "8 m", "8 m [W]", "34 m"], "why": "Distance ignores direction: 20 + 42 + 14 = 76 m.", "calc": ["ones", "20 + 42 + 14"], "t": 11 },
+      { "q": "Zeke runs 18 m in 3.4 s. Average speed?", "a": ["5.3 m/s", "61 m/s", "0.19 m/s", "5.29 m/s"], "why": "v = d ÷ t = 18 ÷ 3.4 = 5.29… → 5.3 m/s (2 sig figs).", "calc": ["mulDiv", "18 ÷ 3.4"], "t": 13 },
+      { "q": "Jerry hikes 4.4 h at 2.6 km/h. Distance?", "a": ["11 km", "1.7 km", "0.59 km", "11.44 km"], "why": "d = v × t = 2.6 × 4.4 = 11.44 → 11 km (2 sig figs).", "calc": ["mulDiv", "2.6 × 4.4"], "t": 13 },
+      { "q": "You walk at 1.6 m/s for 9.0 min. Distance?", "a": ["8.6 × 10^2 m", "14 m", "864 m", "5.6 m"], "why": "Convert first: 9.0 min = 540 s. d = 1.6 × 540 = 864 → 8.6 × 10^2 m (2 sig figs).", "calc": ["mulDiv", "1.6 × 9.0 × 60", [false,false,true]], "t": 13 },
+      { "q": "A train's displacement is 150 km [E] in 1.7 h. Average velocity?", "a": ["88 km/h [E]", "88 km/h", "255 km/h [E]", "0.011 km/h [E]"], "why": "150 ÷ 1.7 = 88.2… → 88 km/h, and velocity keeps the direction: [E].", "calc": ["mulDiv", "150 ÷ 1.7"], "t": 14 },
+      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average velocity?", "a": ["0.61 m/s [E]", "5.2 m/s [E]", "0.61 m/s", "0.61 m/s [W]"], "why": "Δd = +52 − 41 = 11 m [E]; Δt = 18.0 s; 11 ÷ 18.0 = 0.61 m/s [E].", "calc": ["mulDiv", "11 ÷ 18.0"], "t": 14 },
+      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average speed?", "a": ["5.2 m/s", "0.61 m/s", "5.17 m/s", "0.19 m/s"], "why": "Distance 93 m ÷ 18.0 s = 5.17 → 5.2 m/s (93 has 2 sig figs).", "calc": ["mulDiv", "93 ÷ 18.0"], "t": 14 },
+      { "q": "Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. Average velocity?", "a": ["6.0 m/s [W]", "7.0 m/s [W]", "6.0 m/s", "6 m/s [W]"], "why": "6 gaps (not 7 posts) × 2.5 m = 15 m [W] in 2.5 s → 6.0 m/s [W].", "calc": ["mulDiv", "15 ÷ 2.5"], "t": 14 },
+      { "t": 2, "q": "\"Sam runs at 2.0 m/s.\" This description is…", "a": ["quantitative", "qualitative", "a technological problem", "a scientific question"], "why": "A number and a unit, from measuring: quantitative." },
+      { "t": 3, "q": "Which of these improves accuracy?", "a": ["Zero (calibrate) the instrument before measuring", "Keep every digit the calculator shows", "Measure only once, carefully", "Round the answer to fewer digits"], "why": "Zeroing or calibrating removes a shift that would make every reading wrong. Repeating and averaging, and reading at eye level, help too." },
+      { "t": 5, "q": "Which of these numbers never limits the sig figs of an answer?", "a": ["the 60 in 1 min = 60 s", "a measured time of 60.0 s", "a measured length of 6.0 m", "a measured mass of 0.60 kg"], "why": "Defined conversion factors and counted numbers are exact, so they have unlimited sig figs. Only measurements limit the answer." },
+      { "t": 6, "q": "Write 4.6 × 10^-3 in decimal form.", "a": ["0.0046", "0.00046", "4600", "0.046"], "why": "A negative exponent means a number less than 1: move the decimal 3 places left.", "calc": ["fromSci", "4.6 × 10^-3"] },
+      { "t": 6, "q": "Write 7.05 × 10^4 in decimal form.", "a": ["70 500", "7050", "705 000", "0.000705"], "why": "A positive exponent means a big number: move the decimal 4 places right, filling with zeros.", "calc": ["fromSci", "7.05 × 10^4"] },
+      { "t": 7, "q": "Convert 2345 m to km.", "a": ["2.345 km", "2 345 000 km", "23.45 km", "0.2345 km"], "why": "1 km = 1000 m. Small unit to big unit: divide by 1000. The number gets smaller.", "calc": ["convert", "2345", "m", "km"] },
+      { "t": 7, "q": "Convert 48 mm to cm.", "a": ["4.8 cm", "480 cm", "0.48 cm", "0.048 cm"], "why": "1 cm = 10 mm, so divide by 10.", "calc": ["convert", "48", "mm", "cm"] },
+      { "t": 7, "q": "Convert 3.5 m to cm.", "a": ["350 cm", "35 cm", "0.035 cm", "3500 cm"], "why": "1 m = 100 cm. Big unit to small unit: multiply by 100.", "calc": ["convert", "3.5", "m", "cm"] },
+      { "t": 7, "q": "Which of these is an SI base unit?", "a": ["the metre (m)", "km/h", "m/s", "cm/s"], "why": "Base units (metre, second, kilogram) build all the others. km/h, m/s and cm/s are derived: distance ÷ time." },
+      { "t": 9, "q": "Two students measure a 10.0 cm pencil: one gets 8.0 cm, the other 12.0 cm. Their percent errors are…", "a": ["both 20%", "25% and 17%", "20% and 25%", "both 2.0%"], "why": "Both are off by 2.0 cm, and you always divide by the theoretical 10.0 cm: 2.0 ÷ 10.0 × 100% = 20% for each. (25% and 17% come from dividing by the measured values.)" },
+      { "t": 11, "q": "A reference point is…", "a": ["a point that doesn't move, used to describe position (the origin)", "where an object ends its trip", "the fastest point of a trip", "the total length of the path"], "why": "Positions are measured from a stationary reference point, usually called the origin, or 0." },
+      { "t": 11, "q": "A skater stops 6 m east of a fire hydrant. Using the hydrant as the reference point, her position is…", "a": ["6 m [E]", "6 m", "6 m [W]", "−6 m [E]"], "why": "A position needs a distance from the reference point and a direction: 6 m [E]. \"6 m\" alone has no direction." },
+      { "t": 12, "q": "A ball in uniform motion rolls 2 m in its first second. How far does it roll in the next 3 s?", "a": ["6 m", "2 m", "8 m", "3 m"], "why": "Uniform motion covers equal distances in equal times: 2 m every second, so 3 × 2 m = 6 m." },
+      { "t": 13, "q": "A problem gives a speed in km/h and a time in minutes. Before you calculate, you…", "a": ["convert the minutes to hours", "convert the km/h to minutes", "multiply the time by 3.6", "nothing: the units already match"], "why": "The units must match. km/h needs the time in hours: minutes ÷ 60." },
+      { "t": 15, "q": "A plane on autopilot flies at 255 m/s [S]. This is its…", "a": ["instantaneous velocity", "average speed", "instantaneous speed", "displacement"], "why": "One moment, with a direction: instantaneous velocity." },
+      { "t": 15, "q": "A triathlete's speed for the whole race is 10.0 km/h. This is…", "a": ["average speed", "instantaneous speed", "instantaneous velocity", "average velocity"], "why": "A whole race, with no direction: average speed." },
+      { "t": 15, "q": "When does an object's instantaneous velocity equal its average velocity?", "a": ["When its velocity is constant (uniform motion)", "Always", "Never", "Only when it is speeding up"], "why": "With a constant velocity, the velocity at any moment is the same as the average over the trip." },
+      { "q": "Which description is qualitative?", "a": ["The water felt very cold.", "The water was 4.0 °C.", "The pool is 25 m long.", "The swim took 32.5 s."], "why": "Words and qualities from your senses, with no number or unit: qualitative.", "t": 2 },
+      { "q": "A car drives around a curve at a steady 50 km/h. Is this uniform motion?", "a": ["No: its direction keeps changing", "Yes: its speed is steady", "Yes: 50 km/h is a constant number", "No: 50 km/h is too fast"], "why": "Uniform motion is a constant speed in a straight line. On a curve the direction changes, so the velocity is not constant.", "t": 12 }
     ]
   }
 }
@@ -426,7 +446,10 @@ function speak(text) {
 
 let setId = new URLSearchParams(location.search).get('set');
 if (!SETS[setId]) setId = Object.keys(SETS)[0];
-const bestKey = () => `${setId}:${store.relaxed ? 'relaxed' : 'timed'}:${store.n}`;
+// Topic: 0 = every topic. A set with "topics" tags each question with t (1 = its first topic), so students can practise one topic or all.
+let topic = 0;
+const pool = () => { const s = SETS[setId]; return topic && s.topics ? Object.assign({}, s, { qs: s.qs.filter(q => q.t === topic) }) : s; };
+const bestKey = () => `${setId}:${topic ? 't' + topic + ':' : ''}${store.relaxed ? 'relaxed' : 'timed'}:${store.n}`;
 
 /* the four answer shapes: each colour also has its own shape, so colour is never the only clue */
 const SHAPES = [
@@ -439,20 +462,24 @@ const SHAPE_NAME = ['triangle', 'diamond', 'circle', 'square'];
 
 /* ================= start screen ================= */
 function startScreen() {
-  const set = SETS[setId], total = set.qs.length;
+  const full = SETS[setId], set = pool(), total = set.qs.length;
   const ns = [10, 15, total].filter((v, i, a) => v <= total && a.indexOf(v) === i);
-  if (!ns.includes(store.n)) store.n = ns.includes(15) ? 15 : ns[0];
+  if (!ns.includes(store.n)) store.n = ns.includes(15) ? 15 : ns[ns.length - 1];
+  const topics = full.topics || [];
   $('#screen').innerHTML = `<h2 class="wtitle mint">READY?</h2>
     <div class="setup">
       <div><label for="setPick">Question set</label><select id="setPick">${Object.entries(SETS).map(([id, s]) => `<option value="${id}" ${id === setId ? 'selected' : ''}>${esc(s.title)}</option>`).join('')}</select></div>
+      ${topics.length ? `<div><label for="topicPick">Topic</label><select id="topicPick"><option value="0">All topics (${full.qs.length} questions)</option>${topics.map((t, i) => `<option value="${i + 1}" ${topic === i + 1 ? 'selected' : ''}>${i + 1}. ${esc(t)} (${full.qs.filter(q => q.t === i + 1).length})</option>`).join('')}</select></div>` : ''}
       <div><span class="lbl" id="nLbl">Questions</span><div class="seg" role="group" aria-labelledby="nLbl">${ns.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === store.n}">${n === total ? `All ${n}` : n}</button>`).join('')}</div></div>
       <div><span class="lbl" id="mLbl">Mode</span><div class="seg" role="group" aria-labelledby="mLbl">
         <button type="button" data-relaxed="0" aria-pressed="${!store.relaxed}">Timed</button><button type="button" data-relaxed="1" aria-pressed="${!!store.relaxed}">Relaxed (no timer)</button></div></div>
     </div>
     <p class="muted">${store.relaxed ? 'Relaxed: take as long as you need. Every right answer is worth 1000.' : 'Timed: 20 seconds for a thinking question, 60 for a calculation. Right answers score 500 to 1000: the faster, the more.'} A streak of right answers adds a bonus.</p>
+    ${topics.length ? `<p class="muted">${topic ? 'One topic from the Save Point list. Pick "All topics" to mix them.' : `All topics together cover every item on the Save Point list. Choose <b>All ${full.qs.length}</b> to answer every question, or pick one topic to practise it.`}</p>` : ''}
     <p>Your best: <span class="best">${store.best[bestKey()] != null ? store.best[bestKey()] : '–'}</span></p>
     <div class="acts"><button class="btn primary" type="button" id="go">Start ▶</button><span class="kbd">Keys: 1, 2, 3, 4 to answer · Enter for the next question</span></div>`;
-  $('#setPick').addEventListener('change', e => { setId = e.target.value; try { history.replaceState(null, '', '?set=' + setId); } catch (err) {} startScreen(); });
+  $('#setPick').addEventListener('change', e => { setId = e.target.value; topic = 0; try { history.replaceState(null, '', '?set=' + setId); } catch (err) {} startScreen(); });
+  if ($('#topicPick')) $('#topicPick').addEventListener('change', e => { topic = +e.target.value; startScreen(); $('#topicPick').focus(); });
   document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { store.n = +b.dataset.n; save(); startScreen(); }));
   document.querySelectorAll('[data-relaxed]').forEach(b => b.addEventListener('click', () => { store.relaxed = b.dataset.relaxed === '1'; save(); startScreen(); }));
   $('#go').addEventListener('click', startGame);
@@ -462,7 +489,7 @@ function startScreen() {
 /* ================= the game ================= */
 let G = null;
 function startGame() {
-  G = { list: QUIZ.build(SETS[setId], store.n, R), i: 0, score: 0, streak: 0, bestStreak: 0, right: 0, missed: [], relaxed: !!store.relaxed };
+  G = { list: QUIZ.build(pool(), store.n, R), i: 0, score: 0, streak: 0, bestStreak: 0, right: 0, missed: [], relaxed: !!store.relaxed };
   ask();
 }
 function ask() {
