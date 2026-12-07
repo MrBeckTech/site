@@ -1844,7 +1844,7 @@ window.EngineSVG = (function () {
 // ENGINE BAY — main app. Data lives in data-*.js; save format in pengsave.js.
 (function () {
 const E = window.ENGINE_GX;
-const SCORING = { wastedTest: 4, wrongFault: 20, wrongRepair: 15, teardownError: 3, teardownFree: 8 };
+const SCORING = { wastedTest: 4, freeTests: 2, wrongFault: 20, wrongRepair: 15, teardownError: 3, teardownFree: 8 };
 const CERT_CASES = 3, CASE_PASS = 70, MEASURE_PASS = 70, REMIND_MIN = 10;
 // Certification also needs the teacher's code (the word is in docs/engine-bay-codes.md; only its hash is here).
 const CERT_CODE = 'br1spebdia';
@@ -2425,14 +2425,15 @@ function drawCase() {
 }
 function finishCase(why) {
   const R = busy, cs = caseById(R.id);
-  const wasted = R.tests.filter(t => !cs.useful.includes(t)).length;
-  const score = Math.max(0, 100 - wasted * SCORING.wastedTest - R.wrongFaults.length * SCORING.wrongFault - R.wrongRepairs.length * SCORING.wrongRepair);
-  const rec = { score, tests: R.tests, wasted, wrongFaults: R.wrongFaults, wrongRepairs: R.wrongRepairs, explanation: why, startedAt: R.startedAt, finishedAt: now() };
+  // Extra tests (not on the case's useful list): the first SCORING.freeTests are free, since a careful mechanic confirms before repairing.
+  const extra = R.tests.filter(t => !cs.useful.includes(t)), wasted = extra.length, charged = Math.max(0, wasted - SCORING.freeTests);
+  const score = Math.max(0, 100 - charged * SCORING.wastedTest - R.wrongFaults.length * SCORING.wrongFault - R.wrongRepairs.length * SCORING.wrongRepair);
+  const rec = { score, tests: R.tests, wasted, charged, wrongFaults: R.wrongFaults, wrongRepairs: R.wrongRepairs, explanation: why, startedAt: R.startedAt, finishedAt: now() };
   if (R.mode === 'cert') { S.cert.results[R.id] = rec; logEvent(`cert-case ${R.id} ${score}`); }
   else { const p = S.practice[R.id] || (S.practice[R.id] = { attempts: 0, best: null }); p.attempts++; p.best = Math.max(p.best ?? 0, score); p.last = rec; logEvent(`practice ${R.id} ${score}`); }
   markDirty(); const mode = R.mode; busy = null;
   app().innerHTML = `<div class="win" style="max-width:660px;margin:30px auto;text-align:center"><span class="label">Work order closed</span><div class="score">${score}%</div>
-    <p class="muted">Tests run: ${rec.tests.length} (${wasted} didn't help: −${wasted * SCORING.wastedTest})<br>Wrong diagnoses: ${rec.wrongFaults.length} (−${rec.wrongFaults.length * SCORING.wrongFault})<br>Wrong repairs: ${rec.wrongRepairs.length} (−${rec.wrongRepairs.length * SCORING.wrongRepair})</p>
+    <p class="muted">Tests run: ${rec.tests.length}${wasted ? ` (${wasted} extra: the first ${SCORING.freeTests} are free${charged ? `, −${charged * SCORING.wastedTest}` : ''})` : ''}<br>${wasted ? `Extra (didn't point to this fault): ${extra.map(t => esc(E.TESTS.find(x => x.id === t).name)).join('; ')}<br>` : ''}Wrong diagnoses: ${rec.wrongFaults.length} (−${rec.wrongFaults.length * SCORING.wrongFault})<br>Wrong repairs: ${rec.wrongRepairs.length} (−${rec.wrongRepairs.length * SCORING.wrongRepair})</p>
     ${mode === 'practice' ? `<div class="callout" style="text-align:left">Useful tests for this case: ${cs.useful.map(t => esc(E.TESTS.find(x => x.id === t).name)).join('; ')}.</div>` : ''}
     <div class="row" style="justify-content:center">${mode === 'cert' ? '<button class="btn primary" id="nextCert">Next certification case →</button>' : '<button class="btn primary" id="toCases">Back to cases</button>'}<button class="btn" onclick="ebSave()">Save my file</button></div></div>`;
   const n = $('#nextCert'); if (n) n.onclick = certContinue;
@@ -2448,7 +2449,7 @@ function certHome() {
   const started = c.status === 'in_progress', ready = started || !blockerFor('cert');
   const need = (ok, text) => `<div class="item"><div class="t">${text}</div><span class="badge ${ok ? 'good' : 'new'}">${ok ? 'DONE' : 'NOT YET'}</span></div>`;
   app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">Certification</span><h2>Small engine diagnosis</h2>
-    <p>${CERT_CASES} random cases. One attempt each, and the tests show results without the explanations. Wasted tests and wrong answers cost points, just like in practice. Your teacher marks this.</p>
+    <p>${CERT_CASES} random cases. One attempt each, and the tests show results without the explanations. Extra tests (after the first ${SCORING.freeTests}) and wrong answers cost points, just like in practice. Your teacher marks this.</p>
     ${started ? '' : `<span class="label">Before you can start</span>
       ${STAGES.map(x => need(x.done(), `${x.need()} (${x.have()})`)).join('')}`}
     <div class="callout warm">Once you start a case you must finish it. When you finish, show your teacher the <b>My results</b> screen.</div>
