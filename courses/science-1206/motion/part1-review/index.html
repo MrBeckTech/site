@@ -38,37 +38,44 @@ sub,sup{font-size:.68em;line-height:0}
 .prog .bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
 .prog .txt{font-size:.85rem;color:var(--ink2);margin-top:2px}
 
-/* part 1 */
+/* key words */
 .vocab{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000}
 .vocab th{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;font-weight:400;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:2px solid #3a2463}
 .vocab td{padding:6px 8px;border-bottom:1px solid #2a1850;vertical-align:top}
-.vocab td.c{font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold);width:44px}
 .vocab td.t{width:230px}
 .vocab .term{font-weight:700;color:var(--mint)}
 
-/* part 2 */
-.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
-.concepts section{background:var(--panel);border:3px solid #000;border-radius:4px;padding:8px 12px}
-.concepts h3{margin:0 0 4px;font-size:1rem;color:var(--sky)}
-.concepts ul{margin:0;padding-left:1.1rem}
-.concepts li{margin:3px 0;font-size:.94rem}
-.concepts a{font-size:.85rem}
-
-/* study guide */
-.sg{margin:0;padding-left:0;list-style:none}
-.sg li{margin:4px 0;padding:6px 0;border-bottom:1px solid #2a1850}
-.sg .lbl{display:inline-block;min-width:124px;font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold)}
-.sg .idea{font-size:.85rem;color:var(--ink2);margin-left:6px}
-.sg .st2{font-size:.85rem;color:var(--ink2);margin-left:6px}
-.sg li.all .st2{color:var(--mint)}
-.sg li .btn{margin-left:8px}
-.sg .flag{display:block;margin:4px 0 0 124px;font-size:.88rem;color:var(--warm)}
-
-/* part 3 */
-.q{background:var(--panel);border:3px solid #000;border-left:6px solid #3a2463;border-radius:4px;padding:9px 12px;margin:0 0 10px}
+/* topic menu */
+.menu{padding:10px 14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:6px}
+.mitem{display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid #000;border-radius:4px;padding:5px 8px;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.25}
+.mitem:hover{border-color:var(--gold)}
+.mitem .mn{font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold);min-width:18px}
+.mitem .mt{flex:1}
+.mitem .mc{font-size:.82rem;color:var(--ink2);white-space:nowrap}
+.mitem.all .mc{color:var(--mint);font-weight:700}
+/* topic cards */
+.topic{scroll-margin-top:44px}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px}
+.thead .tnum{font-family:'Press Start 2P','Courier New',monospace;font-size:12px;color:#1b1030;background:var(--gold);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 8px}
+.thead h2{margin:0;font-size:1.2rem;color:var(--sky)}
+.thead .ttest{font-size:.82rem;color:var(--ink2);margin-left:auto}
+.remember{background:#0e0820;border:3px solid var(--gold);border-radius:4px;padding:6px 10px 4px;margin:0 0 10px}
+.remember .rk{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--gold);margin:2px 0 4px}
+.remember table{border-collapse:collapse;width:100%}
+.remember td{padding:4px 0;border-top:1px solid #2a1850;vertical-align:top}
+.remember tr:first-child td{border-top:0}
+.remember td.ex{color:var(--gold);padding-left:14px;width:40%}
+.note{margin:-4px 0 10px;font-size:.9rem;color:var(--warm)}
+.say{margin:0 0 6px}
+.words summary{cursor:pointer;font-weight:700;color:var(--mint);padding:4px 0}
+@media(max-width:640px){.remember td.ex{display:block;width:auto;padding:0 0 4px;border:0}}
+/* questions */
+.q{display:flex;gap:10px;background:var(--panel);border:3px solid #000;border-left:6px solid #3a2463;border-radius:4px;padding:9px 12px;margin:0 0 8px}
+.q .qb{flex:1;min-width:0}
 .q.done{border-left-color:var(--mint)}
-.q .num{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--gold);display:block;margin-bottom:3px}
-.q .num .sec{color:var(--ink2)}
+.q .num{font:400 26px/1 'VT323','Courier New',monospace;color:var(--gold);min-width:16px}
+.q.done .num{color:var(--mint)}
 .q .stem{font-weight:700;margin:0 0 6px}
 .q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px}
 .q .fb{margin-top:6px;font-size:.95rem}
@@ -315,41 +322,19 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Unit 3 Part 1 Review</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Measurement, error, distance and displacement, speed and velocity. Get ready for Test #1.</p>
+    <p class="lead">Get ready for Test #1. One topic at a time: read the <b>Remember</b> box, then answer the questions. Type number answers with a unit, like <b>12.5 m/s [E]</b>.</p>
   </header>
-
-  <div class="card plain">
-    <h2 class="wtitle">IN PLAIN WORDS</h2>
-    <p>This page has four parts. <b>Part 1</b> is the key words from Physics Review Test #1. <b>Part 2</b> is the big ideas, short and simple. The <b>study guide</b> shows which practice questions match each question on Review Test #1. <b>Part 3</b> is practice questions that check your answers.</p>
-    <p>Answer every question in Part 3 correctly to finish. Wrong answers are fine: each one tells you what to fix, so try again. Type number answers with their unit (and a direction for vectors), like <b>12.5 m/s [E]</b>. For scientific notation, type <b>4.0 x 10^2</b>.</p>
-  </div>
 
   <div class="prog" aria-live="polite"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt"></div></div>
 
-  <section class="card" aria-labelledby="p1">
-    <h2 class="part" id="p1">PART 1: KEY WORDS</h2>
-    <p style="margin:0 0 8px">These are the terms in the box at the top of Physics Review Test #1. Read each meaning. Say the word to yourself, then tap to check.</p>
-    <table class="vocab" id="vocab"></table>
-    <p class="links" id="vlinks"></p>
-  </section>
+  <nav class="card menu" aria-labelledby="menuh">
+    <h2 class="wtitle" id="menuh">TOPICS</h2>
+    <div class="mgrid" id="menu"></div>
+    <p class="links" id="keylink"></p>
+  </nav>
 
-  <section class="card" aria-labelledby="p2">
-    <h2 class="part" id="p2">PART 2: BIG IDEAS</h2>
-    <p style="margin:0 0 8px">One window for each item on the Save Point slide ("Ready for Test #1?"). Each one links to the page that practises it.</p>
-    <div class="concepts" id="concepts"></div>
-  </section>
-
-  <section class="card" aria-labelledby="sgh">
-    <h2 class="part" id="sgh">STUDY GUIDE: REVIEW TEST #1</h2>
-    <p style="margin:0 0 8px">Each question on Physics Review Test #1 (in your booklet), the big idea it tests, and the practice questions in Part 3 that use the same skill with new numbers. The answers to the booklet's own questions are on the <span id="keylink">Booklet #1 Answer Key</span> page.</p>
-    <ul class="sg" id="sgList"></ul>
-  </section>
-
-  <section class="card" aria-labelledby="p3">
-    <h2 class="part" id="p3">PART 3: PRACTICE QUESTIONS</h2>
-    <div id="questions"></div>
-    <div class="acts"><button class="btn small" type="button" id="resetAll">Clear my answers</button></div>
-  </section>
+  <div id="topics"></div>
+  <div class="acts"><button class="btn small" type="button" id="resetAll">Clear my answers</button></div>
   <p class="foot">Science 1206 · Unit 3 Motion, Part 1 (Booklet #1) · NL Science 10, Sections 5.1 to 5.3. Your answers are saved on this device only.</p>
 </div>
 <div id="endcard" class="endcard" role="dialog" aria-modal="true" aria-label="Review complete" hidden tabindex="-1">
@@ -735,76 +720,6 @@ const VOCAB = [
   ['instantaneous velocity', 'How fast an object is moving, and in what direction, at one particular moment (instant) in time.']
 ];
 
-/* ---------- Part 2: the 15 Save Point items (slide 95). [title, points, page, page label] ---------- */
-const CONCEPTS = [
-  ['1. Science vs. technology (S or T)', [
-    'Science tries to understand the natural world: how and why things happen. Technology solves practical problems by designing and building.',
-    'Look for the verb. Design, build, modify, improve, increase or make safer → technological problem (T).',
-    'What is the effect of…, how does…, why… → scientific question (S).'], 'motion/part1-crash-course/#lesson-1', 'Crash Course, Lesson 1'],
-  ['2. Qualitative vs. quantitative', [
-    'Qualitative = qualities: words from your senses, no numbers. "Sam runs faster than Jack."',
-    'Quantitative = quantity: a number and a unit, from measuring or counting. "Sam runs at 2.0 m/s."'], 'motion/part1-crash-course/#lesson-1', 'Crash Course, Lesson 1'],
-  ['3. Accuracy vs. precision', [
-    'Accuracy: how close a measurement is to the true (accepted) value. Precision: how close repeated measurements are to each other.',
-    'Darts: accurate = near the bullseye. Precise = darts close together. You can be precise without being accurate.',
-    'Improve precision: use a finer scale (a mm ruler, not a cm ruler) and record every certain digit plus one estimated digit.',
-    'Improve accuracy: repeat at least 3 times and average, zero or calibrate the instrument, and read scales at eye level.'], 'motion/part1-crash-course/#lesson-2', 'Crash Course, Lesson 2'],
-  ['4. Count sig figs and round', [
-    'Sig figs are every certain digit plus one estimated digit. A calculator can\'t make your ruler better.',
-    'Non-zero digits count. Middle zeros count. Leading zeros never count. Trailing zeros count only with a decimal point: 1500 has 2, 14.0 has 3.',
-    'In scientific notation every digit of the coefficient counts: 1.50 × 10^3 has 3.',
-    'Rounding: 5 or more, round up. 4 or less, leave it. Keep placeholder zeros: 3468 to 2 SF is 3500.'], 'motion/sig-fig-practice/', 'Sig Fig Practice'],
-  ['5. The + − rule and the × ÷ rule', [
-    'Adding or subtracting: round to the least precise place (the fewest decimal places). 25.5 + 34.270 = 59.77 → 59.8.',
-    'A whole number ending in zero is known only to its last non-zero digit: 320 + 12.5 = 332.5 → 330.',
-    'Multiplying or dividing: keep the fewest sig figs. 68.2 × 3.8 = 259.16 → 260 (2 SF).',
-    'Exact numbers (counted things, 60, 1000, 3600, 3.6) never limit sig figs. Round only at the end.'], 'motion/sig-fig-practice/', 'Sig Fig Practice'],
-  ['6. Scientific notation (both ways)', [
-    'A coefficient that is at least 1 and less than 10, times a power of 10: 4.7 × 10^4.',
-    'Count how many places the decimal moves. Big number → positive exponent. Number less than 1 → negative exponent.',
-    '47 × 10^3 is not proper scientific notation: the front number must be at least 1 and less than 10.',
-    'It also shows sig figs: 400 with 2 SF is written 4.0 × 10^2.'], 'motion/sci-notation/', 'Scientific Notation Practice'],
-  ['7. Convert distance, time, km/h ↔ m/s', [
-    '1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 min = 60 s, 1 h = 60 min = 3600 s.',
-    'Big unit → small unit: multiply (you need more of the small unit). Small → big: divide.',
-    'km/h → m/s: ÷ 3.6. m/s → km/h: × 3.6. The m/s number is always the smaller one.',
-    'The factors are exact, so the answer keeps the sig figs of the value you started with.'], 'motion/unit-conversions/', 'Unit Conversions Practice'],
-  ['8. Random, systematic and parallax error', [
-    'Random: unpredictable, sometimes too high, sometimes too low. Fix: repeat and average. It hurts precision.',
-    'Systematic: always off the same way by about the same amount. Fix: zero or calibrate. Repeating does NOT fix it. It hurts accuracy.',
-    'Parallax: reading a scale at an angle. Fix: read straight on, at eye level.',
-    'Clue words: always, every time, consistently → systematic. Sometimes, suddenly, all over → random.'], 'motion/part1-crash-course/#lesson-6', 'Crash Course, Lesson 6'],
-  ['9. Percent error (divide by theoretical)', [
-    '% error = |theoretical − empirical| ÷ theoretical × 100%. Theoretical = the accepted value. Empirical = what you measured.',
-    'Always divide by the theoretical value. (The booklet\'s picture has empirical on the bottom: cross it out.)',
-    'Subtract first. The difference follows the + − rule, then the division follows the × ÷ rule: |9.81 − 9.72| = 0.09 (1 SF) → 0.9%.'], 'motion/percent-error/', 'Percent Error Practice'],
-  ['10. Scalar vs. vector', [
-    'Scalar: a number and a unit only (distance, time, speed). Vector: a number, a unit AND a direction (position, displacement, velocity).',
-    'Directions go in square brackets: 125 km [E]. Up, right, [N] and [E] are positive; down, left, [S] and [W] are negative.',
-    'A sign on a vector is a direction: −3.0 km [N] = 3.0 km [S].'], 'motion/describing-motion/', 'Describing Motion'],
-  ['11. Position, distance, displacement', [
-    'Position (' + V('d') + '): where something is compared with a reference point (the origin, 0), with a direction.',
-    'Distance (<span class="sc">d</span>): every step of the path. Add them all and ignore direction. Never negative.',
-    'Displacement (' + DD + ' = ' + V('d') + '<sub>2</sub> − ' + V('d') + '<sub>1</sub>): straight from start to finish, with a direction. Turn directions into signs, add, then turn the sign back into a direction.',
-    'End where you started and the displacement is 0, however far you went.'], 'motion/describing-motion/', 'Describing Motion'],
-  ['12. Uniform motion', [
-    'Constant speed in a straight line: equal distances in equal time intervals.',
-    'No speeding up, no slowing down and no turning. A car going around a curve at a steady 50 km/h is not uniform motion: its direction changes.'], 'motion/uniform-motion/', 'Uniform Motion Practice'],
-  ['13. ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span> (and rearranged)', [
-    VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span>, so <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span> and <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.',
-    'The units must match. Minutes with km/h? Convert first.',
-    'G.R.A.S.S.: Given, Required, Analysis (formula first), Solution, Statement (unit and sig figs).'], 'motion/uniform-motion/', 'Uniform Motion Practice'],
-  ['14. Average speed vs. average velocity', [
-    'Average speed = total distance ÷ total time. A scalar.',
-    'Average velocity (' + VVAVE + ' = ' + DD + ' ÷ Δ<span class="sc">t</span>) = displacement ÷ time. A vector: it needs a direction.',
-    'Two-part trip: find each part\'s distance (<span class="sc">d</span> = <span class="sc">v</span> × <span class="sc">t</span>) first, then use the totals.',
-    'Average speed is not the average of the speeds: 60 km at 60 km/h, then 60 km at 30 km/h, is 120 km ÷ 3.0 h = 40 km/h, not 45.'], 'motion/uniform-motion/', 'Uniform Motion Practice'],
-  ['15. Instantaneous vs. average', [
-    'One moment → instantaneous (a speedometer, a radar gun). A whole trip or time period → average.',
-    'Direction given → velocity. No direction → speed.',
-    'With a constant velocity, the instantaneous velocity equals the average velocity.'], 'motion/uniform-motion/', 'Uniform Motion Practice']
-];
-
 /* ---------- Part 3: practice questions ---------- */
 const Q = [];
 const best = r => r.best;
@@ -818,77 +733,77 @@ function num(id, sec, q, exp, work, hint, extra) { Q.push(Object.assign({ id, ki
 
 // 1-3 Science and technology, qualitative and quantitative
 const ST = ['Scientific question (S)', 'Technological problem (T)'];
-mc('st1', 'Science & technology', 'S or T? "How can a snowmobile be modified to use less fuel?"', ST, 1, '"Modified" and "use less fuel" mean making a product work better: a technological problem.');
-mc('st2', 'Science & technology', 'S or T? "What is the effect of tire pressure on how far a bike rolls?"', ST, 0, '"What is the effect of…" asks to understand how nature works: a scientific question.');
+mc('st1', 'Science & technology', 'S or T? "How can a snowmobile be modified to use less fuel?"', ST, 1, '"Modified" means improving a product: technology.');
+mc('st2', 'Science & technology', 'S or T? "What is the effect of tire pressure on how far a bike rolls?"', ST, 0, '"What is the effect of…" asks how nature works: science.');
 mc('ql1', 'Descriptions', 'Which description is quantitative?', ['The puck slid a long way.', 'The puck slid 14.2 m.', 'The puck was black and cold.', 'The puck moved faster than the stick.'], 1,
-  '14.2 m is a number with a unit, made by measuring. The others describe qualities with words.');
+  '14.2 m is a number with a unit. The others use only words.');
 // 4-5 accuracy and precision
 mc('ap1', 'Accuracy & precision', 'A 50.0 g mass is weighed four times: 46.1 g, 46.0 g, 46.2 g and 46.1 g. These readings are…', ['accurate and precise', 'precise but not accurate', 'accurate but not precise', 'neither accurate nor precise'], 1,
-  'The readings are close to each other (precise) but all about 4 g below the true 50.0 g (not accurate). That pattern points to a systematic error.');
+  'Close to each other (precise), but all about 4 g below 50.0 g (not accurate).');
 mc('ap2', 'Accuracy & precision', 'Which change makes a length measurement more precise?', ['Measure it three times', 'Use a ruler marked in mm instead of one marked only in cm', 'Measure in km instead of m', 'Round the answer to fewer digits'], 1,
-  'A finer scale lets you record more digits you can trust. (Repeating and averaging improves accuracy.)');
+  'A finer scale gives more digits you can trust. (Repeating improves accuracy.)');
 // 6-9 sig figs: count, purpose, exact numbers
-sf('sf1', '0.04050', '0.04050 m', 4, 'The 0.0 in front are leading zeros (they don\'t count). 4 counts, the 0 between 4 and 5 is a middle zero (counts), 5 counts, and the last 0 is a trailing zero with a decimal point (counts): 4 SF.');
-sf('sf2', '72000', '72 000 s', 2, 'No decimal point, so the trailing zeros are only placeholders. Only the 7 and 2 count: 2 SF.');
+sf('sf1', '0.04050', '0.04050 m', 4, 'Zeros in front don\'t count. Count 4, 0, 5, 0 (the end zero counts: there is a decimal point): 4 SF.');
+sf('sf2', '72000', '72 000 s', 2, 'No decimal point, so the end zeros don\'t count: 2 SF.');
 sf('sf3', '3.010 × 10^4', '3.010 × 10^4 km', 4, 'In scientific notation every digit of the coefficient counts: 3, 0, 1, 0 → 4 SF.');
 mc('sf4', 'Sig figs', 'Why do we use significant figures?', ['To make numbers shorter', 'To show how precise a measurement is, so a calculation never claims more precision than the measurements', 'Because calculators can\'t show many digits', 'To make every answer a whole number'], 1,
-  'Sig figs are the digits you actually measured. A calculator answer gets rounded so it is no more precise than the measurements it came from.');
+  'Sig figs show what you really measured. An answer can\'t be more precise than its measurements.');
 mc('sf5', 'Sig figs', 'In 1 min = 60 s, why doesn\'t the 60 limit the sig figs of an answer?', ['60 has 2 SF, so it always limits', 'It is a defined (exact) number, so it has unlimited sig figs', 'Because 60 ends in a zero', 'Only measured numbers bigger than 100 count'], 1,
-  'Defined conversion factors and counted numbers are exact. Only measurements limit sig figs.');
+  'Defined and counted numbers are exact. Only measurements limit sig figs.');
 // 10-12 rounding
 { const r = M.roundSF('6.4753', 3);
   num('rd1', 'Rounding', 'Round <b>6.4753 km</b> to 3 significant figures.', { answer: best(r) + ' km', unit: 'km', example: '2.35 km' },
     'Count 3 SF: 6.47|53. The next digit is 5, so round up: 6.48 km.', 'Count 3 significant digits from the first non-zero digit, then look at the very next digit.'); }
 { const r = M.roundSF('0.08362', 2);
   num('rd2', 'Rounding', 'Round <b>0.08362 s</b> to 2 significant figures.', { answer: best(r) + ' s', unit: 's', example: '0.091 s' },
-    'Start at the 8 (leading zeros don\'t count): 0.083|62. The next digit is 6, so round up: 0.084 s. Keep the zeros in front.', 'Leading zeros don\'t count, but keep them as placeholders.'); }
+    'Start at the 8: 0.083|62. The next digit is 6, so round up: 0.084 s.', 'Leading zeros don\'t count, but keep them as placeholders.'); }
 { const r = M.roundSF('46820', 2);
   num('rd3', 'Rounding', 'Round <b>46 820 m</b> to 2 significant figures.', { answer: best(r) + ' m', unit: 'm', example: '52 000 m' },
-    '46|820: the next digit is 8, so round up to 47, and fill the dropped places with zeros: 47 000 m (or 4.7 × 10^4 m).', 'Keep 2 digits, round, then fill the dropped places with placeholder zeros so the number stays the same size.'); }
+    '46|820: the next digit is 8, so round up to 47. Fill with zeros: 47 000 m.', 'Keep 2 digits, round, then fill the rest with zeros.'); }
 // 13-16 calculations
 { const r = M.addSub('450 + 23.6');
   num('ca1', 'Calculations', 'Add, with the right sig figs: <b>450 m + 23.6 m</b>', { answer: best(r) + ' m', exact: exactOf(r), unit: 'm', rule: 'addsub', example: '380 m' },
-    '450 + 23.6 = 473.6. 450 is known only to the tens place (its 0 isn\'t significant), so round to the tens: 470 m.', 'Adding: round to the least precise place. Which place is the last significant digit of 450?'); }
+    '450 + 23.6 = 473.6. 450 is known only to the tens place, so 470 m.', 'Adding: round to the least precise place. 450 is known to which place?'); }
 { const r = M.addSub('15.62 - 3.4');
   num('ca2', 'Calculations', 'Subtract, with the right sig figs: <b>15.62 cm − 3.4 cm</b>', { answer: best(r) + ' cm', exact: exactOf(r), unit: 'cm', rule: 'addsub', example: '9.8 cm' },
     '15.62 − 3.4 = 12.22. 3.4 has the fewest decimal places (1), so round to tenths: 12.2 cm.', 'Subtracting: count decimal places, not sig figs.'); }
 { const r = M.mulDiv('25.0 × 16');
   num('ca3', 'Calculations', 'A cart moves at 25.0 m/s for 16 s. Multiply to find the distance, with the right sig figs: <b>25.0 m/s × 16 s</b>', { answer: best(r) + ' m', exact: exactOf(r), unit: 'm', rule: 'muldiv', example: '3.0 x 10^2 m' },
-    '25.0 × 16 = 400. 16 has 2 SF, so the answer needs 2 SF. Plain 400 shows only 1, so write 4.0 × 10^2 m.', 'Multiplying: keep the fewest sig figs. Then check that your answer actually shows that many.'); }
+    '25.0 × 16 = 400. 16 has 2 SF, but 400 shows only 1, so write 4.0 × 10^2 m.', 'Keep the fewest sig figs. Does your answer show that many?'); }
 { const r = M.mulDiv('98.4 ÷ 1.2');
   num('ca4', 'Calculations', 'Divide, with the right sig figs: <b>98.4 km ÷ 1.2 h</b>', { answer: best(r) + ' km/h', exact: exactOf(r), unit: 'km/h', rule: 'muldiv', example: '64 km/h' },
-    '98.4 ÷ 1.2 = 82. 1.2 has 2 SF (fewer than 98.4\'s 3), so 82 km/h.', 'Dividing: count sig figs, not decimal places.'); }
+    '98.4 ÷ 1.2 = 82. 1.2 has 2 SF, so 82 km/h.', 'Dividing: count sig figs, not decimal places.'); }
 // 17-19 scientific notation
 { const r = M.toSci('0.000720', 3);
   num('sn1', 'Scientific notation', 'Write <b>0.000720 m</b> in scientific notation.', { answer: best(r) + ' m', unit: 'm', example: '3.1 x 10^-5 m' },
-    'Move the decimal 4 places right to get 7.20, so the exponent is −4: 7.20 × 10^-4 m. The trailing 0 is significant, so keep it.', 'Put the decimal after the first non-zero digit and count how far it moved. Keep every significant digit.', { form: 'sci' }); }
+    'Move the decimal 4 places right: 7.20 × 10^-4 m. Keep the end 0: it is significant.', 'Put the decimal after the first non-zero digit. Count how far it moved.', { form: 'sci' }); }
 { const r = M.toSci('58300', 3);
   num('sn2', 'Scientific notation', 'Write <b>58 300 s</b> in scientific notation.', { answer: best(r) + ' s', unit: 's', example: '2.46 x 10^5 s' },
-    '58 300 has 3 SF (no decimal point, so the end zeros don\'t count). Move the decimal 4 places left: 5.83 × 10^4 s.', 'Count the sig figs first; only those go in the coefficient.', { form: 'sci' }); }
+    '58 300 has 3 SF. Move the decimal 4 places left: 5.83 × 10^4 s.', 'Count the sig figs first; only those go in the coefficient.', { form: 'sci' }); }
 { const r = M.fromSci('2.07 × 10^-3');
   num('sn3', 'Scientific notation', 'Write <b>2.07 × 10^-3 km</b> in decimal form.', { answer: r.plain + ' km', unit: 'km', example: '0.0315 km' },
-    'A negative exponent means a small number: move the decimal 3 places left. 2.07 → 0.00207 km.', 'Negative exponent → the number is less than 1, so the decimal moves left.', { form: 'plain' }); }
+    'Negative power: move the decimal 3 places left. 0.00207 km.', 'Negative exponent → the number is less than 1, so the decimal moves left.', { form: 'plain' }); }
 // 20-23 conversions
 { const r = M.convert('6420', 'm', 'km');
   num('cv1', 'Conversions', 'Convert <b>6420 m</b> to km.', { answer: best(r) + ' km', exact: exactOf(r), unit: 'km', rule: 'muldiv', example: '3.75 km' },
-    '6420 m × 1 km / 1000 m = 6.42 km. 6420 has 3 SF and 1000 is exact, so 3 SF. km is the bigger unit, so the number got smaller ✓', '1 km = 1000 m. Small unit → big unit: divide.'); }
+    '6420 ÷ 1000 = 6.42 km (3 SF, like 6420).', '1 km = 1000 m. Small unit → big unit: divide.'); }
 { const r = M.convert('2.75', 'h', 's');
   num('cv2', 'Conversions', 'Convert <b>2.75 h</b> to seconds.', { answer: best(r) + ' s', exact: exactOf(r), unit: 's', rule: 'muldiv', example: '1.25 x 10^4 s' },
-    '2.75 h × 3600 s / 1 h = 9900 s. 2.75 has 3 SF, but 9900 shows only 2, so write 9.90 × 10^3 s.', '1 h = 3600 s. Big unit → small unit: multiply.'); }
+    '2.75 × 3600 = 9900. It needs 3 SF, so write 9.90 × 10^3 s.', '1 h = 3600 s. Big unit → small unit: multiply.'); }
 { const r = M.convert('72.0', 'km/h', 'm/s');
   num('cv3', 'Conversions', 'Convert <b>72.0 km/h</b> to m/s.', { answer: best(r) + ' m/s', exact: exactOf(r), unit: 'm/s', rule: 'muldiv', example: '12.5 m/s' },
-    '72.0 ÷ 3.6 = 20 m/s. 3.6 is exact, so keep the 3 SF of 72.0: 20.0 m/s. The m/s number is smaller ✓', 'km/h → m/s: divide by 3.6.'); }
+    '72.0 ÷ 3.6 = 20. Keep 3 SF: 20.0 m/s.', 'km/h → m/s: divide by 3.6.'); }
 { const r = M.convert('15.0', 'm/s', 'km/h');
   num('cv4', 'Conversions', 'Convert <b>15.0 m/s</b> to km/h.', { answer: best(r) + ' km/h', exact: exactOf(r), unit: 'km/h', rule: 'muldiv', example: '81.0 km/h' },
-    '15.0 × 3.6 = 54 km/h. Keep the 3 SF of 15.0: 54.0 km/h. The km/h number is bigger ✓', 'm/s → km/h: multiply by 3.6.'); }
+    '15.0 × 3.6 = 54. Keep 3 SF: 54.0 km/h.', 'm/s → km/h: multiply by 3.6.'); }
 // 24-26 error types
 const ERR = ['Random error', 'Systematic error', 'Parallax error'];
 mc('er1', 'Error', 'A balance always reads 0.3 g too high, even with nothing on it. What type of error is this?', ERR, 1,
-  '"Always", by the same amount and in the same direction → systematic. Fix it by zeroing (taring) the balance.');
+  '"Always" off the same way → systematic. Fix: zero the balance.');
 mc('er2', 'Error', 'Timing a falling ball, your stopwatch presses are sometimes a little early and sometimes a little late. What type of error is this?', ERR, 0,
-  'Sometimes too high, sometimes too low → random. Repeat the trial and average.');
+  'Sometimes high, sometimes low → random. Fix: repeat and average.');
 mc('er3', 'Error', 'You read the water level in a graduated cylinder while looking down at it from above. What type of error is this?', ERR, 2,
-  'Reading a scale at an angle → parallax. Read it at eye level, looking straight at the scale.');
+  'Reading at an angle → parallax. Fix: read at eye level.');
 // 27 percent error, with the divide-by-empirical trap
 { const r = M.pctError('343', '331'), trap = M.pctError('331', '343');
   num('pe1', 'Percent error', 'The accepted speed of sound in a room is 343 m/s. Your class measures 331 m/s. What is the percent error?', { answer: best(r) + '%', exact: exactOf(r), unit: '%', rule: 'muldiv', example: '2.4%' },
@@ -896,31 +811,31 @@ mc('er3', 'Error', 'You read the water level in a graduated cylinder while looki
     { traps: [{ answer: best(trap), exact: exactOf(trap), msg: 'You divided by the empirical (measured) value. Always divide by the theoretical (accepted) value: 343.' }] }); }
 // 28-30 scalars, vectors, displacement
 mc('vs1', 'Scalar or vector', 'Which of these is a vector?', ['12 km/h', '30 s', '8.0 m [N]', '45 kg'], 2,
-  'Only 8.0 m [N] has a direction in square brackets. The others are scalars.');
+  'Only 8.0 m [N] has a direction.');
 { const d = M.addSub('14 + 25 + 6'), dd = M.addSub('14 - 25 + 6');
   num('dp1', 'Distance & displacement', 'A dog runs 14 m [E], then 25 m [W], then 6 m [E]. What total <b>distance</b> does it run?', { answer: best(d) + ' m', unit: 'm', scalar: true, rule: 'addsub', example: '30 m' },
-    'Distance ignores direction: 14 + 25 + 6 = 45 m.', 'Distance: add every part of the path, ignoring direction.');
+    'No direction: 14 + 25 + 6 = 45 m.', 'Distance: add every part of the path, ignoring direction.');
   num('dp2', 'Distance & displacement', 'Same dog: 14 m [E], then 25 m [W], then 6 m [E]. What is its <b>displacement</b>?', { answer: withDir(best(dd), 'm', 'E', 'W'), unit: 'm', vector: true, rule: 'addsub', example: '9 m [E]' },
-    'Signs: +14, −25, +6. Add: (+14) + (−25) + (+6) = −5 m. Negative means west: ' + DD + ' = 5 m [W].', 'Turn each direction into a sign (E +, W −), add, then turn the sign back into a direction.'); }
+    '(+14) + (−25) + (+6) = −5 m. Negative means west: ' + DD + ' = 5 m [W].', 'Turn each direction into a sign (E +, W −), add, then turn the sign back into a direction.'); }
 mc('dp3', 'Distance & displacement', 'A go-kart does 3 laps of a 400 m track and stops exactly where it started. What is its displacement?', ['1200 m', '400 m', '0 m', '3 laps'], 2,
-  'It ends where it started, so final position − initial position = 0. Its distance is 1200 m, but its displacement is 0 m.');
+  'It ends where it started, so its displacement is 0 m. (Its distance is 1200 m.)');
 // 31-32 uniform motion, rearranging
 mc('um1', 'Uniform motion', 'Which of these is uniform motion?', ['A car going around a curve at a steady 60 km/h', 'A puck sliding in a straight line at a constant 4.0 m/s', 'A bus slowing down for a stop', 'A ball dropped from a window'], 1,
-  'Uniform motion is a constant speed in a straight line. The curve changes direction, the bus slows down and the ball speeds up.');
+  'Constant speed in a straight line. The curve turns, the bus slows down, the ball speeds up.');
 mc('um2', 'Rearranging', 'Rearrange ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span> to find <span class="sc">t</span>.', ['<span class="sc">t</span> = <span class="sc">d</span> × ' + VAVE, '<span class="sc">t</span> = ' + VAVE + ' ÷ <span class="sc">d</span>', '<span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE, '<span class="sc">t</span> = <span class="sc">d</span> − ' + VAVE], 2,
-  'Multiply both sides by <span class="sc">t</span> to get <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span>, then divide both sides by ' + VAVE + ': <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.');
+  '<span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span>, so <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.');
 // 33-36 G.R.A.S.S. problems
 { const r = M.mulDiv([{ v: '38' }, { op: '÷', v: '25' }, { op: '×', v: '60', exact: true }]);
   num('gr1', 'Average speed', 'A snowmobile travels 38 km in 25 min. What is its average speed in <b>km/h</b>?', { answer: best(r) + ' km/h', exact: exactOf(r), unit: 'km/h', rule: 'muldiv', example: '75 km/h' },
-    'Units don\'t match, so convert: 25 min ÷ 60 = 0.41666… h. ' + VAVE + ' = 38 km ÷ 0.41666… h = 91.2 km/h → 91 km/h (38 and 25 have 2 SF).', 'The answer is in km/h, so the time must be in hours first: minutes ÷ 60.'); }
+    'Convert: 25 min ÷ 60 = 0.4166… h. 38 km ÷ 0.4166… h = 91.2 → 91 km/h (2 SF).', 'Change minutes to hours first: ÷ 60.'); }
 { const r = M.mulDiv('34.5 ÷ 23.0');
   num('gr2', 'Average speed', 'How long does it take a boat to travel 34.5 km at an average speed of 23.0 km/h?', { answer: best(r) + ' h', exact: exactOf(r), unit: 'h', rule: 'muldiv', example: '2.25 h' },
-    '<span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + ' = 34.5 km ÷ 23.0 km/h = 1.5 h. Both have 3 SF, so write 1.50 h.', 'Rearrange: <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.'); }
+    '<span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + ' = 34.5 ÷ 23.0 = 1.5. Keep 3 SF: 1.50 h.', 'Rearrange: <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.'); }
 { const r = M.mulDiv([{ v: '6.5' }, { op: '×', v: '12.0' }, { op: '×', v: '60', exact: true }]);
   num('gr3', 'Average speed', 'A cyclist rides at an average speed of 6.5 m/s for 12.0 min. How far does she ride, in <b>metres</b>?', { answer: best(r) + ' m', exact: exactOf(r), unit: 'm', rule: 'muldiv', example: '3.2 x 10^3 m' },
-    'Units don\'t match (m/s and min), so convert: 12.0 min × 60 = 720 s. <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span> = 6.5 m/s × 720 s = 4680 m → 4700 m, or 4.7 × 10^3 m (6.5 has 2 SF).', 'Convert minutes to seconds first (× 60), then use <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span>.'); }
+    'Convert: 12.0 min × 60 = 720 s. <span class="sc">d</span> = 6.5 m/s × 720 s = 4680 → 4700 m (2 SF).', 'Minutes to seconds first (× 60). Then <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span>.'); }
 mc('gr4', 'Average speed', 'You drive 40 km at 80 km/h, then 40 km at 40 km/h. What is your average speed for the whole trip?', ['60 km/h', 'about 53 km/h', '120 km/h', '40 km/h'], 1,
-  'Total distance ÷ total time: the first part takes 0.5 h and the second 1.0 h, so 80 km ÷ 1.5 h ≈ 53 km/h. 60 km/h is the average of the speeds, which is a trap: you spent longer going slowly.');
+  'Times: 0.5 h + 1.0 h = 1.5 h. 80 km ÷ 1.5 h ≈ 53 km/h. 60 is the average of the speeds: a trap.');
 // 37-40 a two-part trip: average speed vs average velocity
 { const d = M.addSub('127 + 85'), dd = M.addSub('127 - 85'), t = M.addSub('24.0 + 18.0');
   const v = M.mulDiv(`${best(d)} ÷ ${best(t)}`), vv = M.mulDiv(`${best(dd)} ÷ ${best(t)}`);
@@ -930,32 +845,99 @@ mc('gr4', 'Average speed', 'You drive 40 km at 80 km/h, then 40 km at 40 km/h. W
   num('tr2', 'Speed vs velocity', trip + ' What is the <b>displacement</b>?', { answer: withDir(best(dd), 'm', 'N', 'S'), unit: 'm', vector: true, rule: 'addsub', example: '20 m [N]' },
     '(+127) + (−85) = +42 m, so ' + DD + ' = 42 m [N].', 'N is +, S is −. Add with signs, then turn the sign back into a direction.', { trip: true });
   num('tr3', 'Speed vs velocity', trip + ' What is the <b>average speed</b>?', { answer: best(v) + ' m/s', exact: exactOf(v), unit: 'm/s', scalar: true, rule: 'muldiv', example: '3.25 m/s' },
-    'Total time = 24.0 + 18.0 = 42.0 s. ' + VAVE + ' = 212 m ÷ 42.0 s = 5.047… → 5.05 m/s (212 and 42.0 have 3 SF).', 'Average speed = total distance ÷ total time.', { trip: true });
+    'Total time = 42.0 s. 212 m ÷ 42.0 s = 5.047… → 5.05 m/s.', 'Average speed = total distance ÷ total time.', { trip: true });
   num('tr4', 'Speed vs velocity', trip + ' What is the <b>average velocity</b>?', { answer: withDir(best(vv), 'm/s', 'N', 'S'), exact: exactOf(vv), unit: 'm/s', vector: true, rule: 'muldiv', example: '2.0 m/s [N]' },
-    VVAVE + ' = ' + DD + ' ÷ Δ<span class="sc">t</span> = 42 m [N] ÷ 42.0 s = 1.0 m/s [N]. 42 has only 2 SF (both legs are known to the ones place), so 2 SF.', 'Average velocity = displacement ÷ total time, with a direction.', { trip: true }); }
+    VVAVE + ' = ' + DD + ' ÷ Δ<span class="sc">t</span> = 42 m [N] ÷ 42.0 s = 1.0 m/s [N]. 42 has 2 SF.', 'Average velocity = displacement ÷ total time, with a direction.', { trip: true }); }
 // 41-43 instantaneous or average
 const IA = ['Instantaneous speed', 'Instantaneous velocity', 'Average speed', 'Average velocity'];
 mc('ia1', 'Instantaneous or average', 'A speed camera clocks a truck at 92 km/h.', IA, 0, 'One moment (the camera\'s reading) and no direction → instantaneous speed.');
 mc('ia2', 'Instantaneous or average', 'At 2:15 p.m. a plane\'s instruments show 820 km/h [W].', IA, 1, 'One moment, with a direction → instantaneous velocity.');
 mc('ia3', 'Instantaneous or average', 'A hiker covers 14 km of trail in 4.0 h.', IA, 2, 'A whole trip and no direction → average speed.');
 
-/* Study guide: each Review Test #1 question, the big idea it tests (Part 2 numbers) and the practice questions */
-const SG = [
-  ['Matching', 'Matching the terms', [], 'Part 1 (key words)', ''],
-  ['Q1', 'Convert to the wanted unit', ['cv1', 'cv2', 'cv3', 'cv4'], '7', ''],
-  ['Q2', 'Write in scientific notation', ['sn1', 'sn2'], '6', ''],
-  ['Q3', 'Write in decimal form', ['sn3'], '6', ''],
-  ['Q4', 'Count significant figures', ['sf1', 'sf2', 'sf3'], '4', ''],
-  ['Q5', 'Round to a number of sig figs', ['rd1', 'rd2', 'rd3'], '4', ''],
-  ['Q6', 'Calculate with units and sig figs', ['ca1', 'ca2', 'ca3', 'ca4'], '5', ''],
-  ['Q7', 'Why we use significant figures', ['sf4'], '4', ''],
-  ['Q8', 'Sig figs, leading zeros and scientific notation', ['sf1', 'sf5', 'sn1'], '4, 5, 6', 'Q8(a) has two values with two significant digits (the students and the distance). The number of students is an exact count, so the distance is the cleanest answer.'],
-  ['Q9', 'Rearrange ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span>', ['um2'], '13', ''],
-  ['Q10 to Q12', 'Average speed, distance and time', ['gr1', 'gr2', 'gr3'], '13', 'Q12 says "to drive to Clarenville to St. John\'s". Read it as "from Clarenville to St. John\'s".'],
-  ['Q13', 'Convert minutes to hours, then use ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span> in several steps', ['gr1', 'gr2', 'gr3'], '7, 13', ''],
-  ['Q14', 'Distance and displacement on a closed track', ['dp3', 'um1', 'gr3'], '11, 12', ''],
-  ['Q15, Q16', 'Two-part trips: distance, displacement, average speed and average velocity', ['dp1', 'dp2', 'tr1', 'tr2', 'tr3', 'tr4', 'gr4'], '11, 14', ''],
-  ['Save Point', 'Science vs. technology, descriptions, accuracy and precision, errors, percent error, instantaneous vs. average (on the test even where Review Test #1 has no question for them)', ['st1', 'st2', 'ql1', 'ap1', 'ap2', 'er1', 'er2', 'er3', 'pe1', 'vs1', 'ia1', 'ia2', 'ia3'], '1, 2, 3, 8, 9, 10, 15', '']
+/* ---------- Topics: one card each, a short Remember box (rule, example), then its questions.
+   save = the Save Point slide items (slide 95) the topic covers; test = where it is on Review Test #1. ---------- */
+const sc = s => `<span class="sc">${s}</span>`;
+const TOPICS = [
+  { id: 'words', title: 'Key words', test: 'Review Test #1: Matching', words: true, save: [], qs: [],
+    links: [['study-sets/?set=motion-p1', 'Study Set'], ['quiz-rush/?set=motion-p1', 'Quiz Rush']] },
+  { id: 'st', title: 'Science or technology? Words or numbers?', test: 'Save Point slide', save: [1, 2],
+    remember: [
+      ['<b>Science (S)</b> asks how or why nature works.', '"What is the effect of…?"'],
+      ['<b>Technology (T)</b> designs, builds or improves something.', '"How can it be made safer?"'],
+      ['<b>Qualitative</b>: words only, no numbers.', '"The puck is fast."'],
+      ['<b>Quantitative</b>: a number and a unit.', '"The puck moves at 4.0 m/s."']],
+    qs: ['st1', 'st2', 'ql1'], links: [['motion/part1-crash-course/#lesson-1', 'Crash Course, Lesson 1']] },
+  { id: 'ap', title: 'Accuracy and precision', test: 'Save Point slide', save: [3],
+    remember: [
+      ['<b>Accuracy</b>: close to the true value.', 'darts near the bullseye'],
+      ['<b>Precision</b>: repeated readings close to each other.', 'darts close together'],
+      ['More precise: use a finer scale.', 'a mm ruler, not a cm ruler'],
+      ['More accurate: repeat and average, calibrate, read at eye level.', '']],
+    qs: ['ap1', 'ap2'], links: [['motion/part1-crash-course/#lesson-2', 'Crash Course, Lesson 2']] },
+  { id: 'sf', title: 'Count and round sig figs', test: 'Review Test #1: Q4, Q5, Q7, Q8', save: [4],
+    remember: [
+      ['Non-zero digits count. Zeros between them count.', '305 → 3 SF'],
+      ['Zeros in front never count.', '0.042 → 2 SF'],
+      ['Zeros at the end count only with a decimal point.', '1500 → 2 SF · 14.0 → 3 SF'],
+      ['Scientific notation: every digit of the front number counts.', '1.50 × 10^3 → 3 SF'],
+      ['Round: next digit 5 or more, round up. Keep placeholder zeros.', '3468 to 2 SF → 3500'],
+      ['Exact numbers (counts, 60 s in 1 min) never limit sig figs.', '']],
+    note: 'Q8(a): the number of students is a count (exact), so the distance is the answer.',
+    qs: ['sf1', 'sf2', 'sf3', 'sf4', 'sf5', 'rd1', 'rd2', 'rd3'], links: [['motion/sig-fig-practice/', 'Sig Fig Practice']] },
+  { id: 'ca', title: 'Calculate with sig figs', test: 'Review Test #1: Q6', save: [5],
+    remember: [
+      ['<b>+ or −</b>: round to the least precise place.', '25.5 + 34.270 = 59.77 → 59.8'],
+      ['320 is known only to the tens place.', '320 + 12.5 = 332.5 → 330'],
+      ['<b>× or ÷</b>: keep the fewest sig figs.', '68.2 × 3.8 = 259.16 → 260'],
+      ['Round only at the end.', '']],
+    qs: ['ca1', 'ca2', 'ca3', 'ca4'], links: [['motion/sig-fig-practice/', 'Sig Fig Practice']] },
+  { id: 'sn', title: 'Scientific notation', test: 'Review Test #1: Q2, Q3, Q8', save: [6],
+    remember: [
+      ['Front number: at least 1 and less than 10.', '4.7 × 10^4 ✓ · 47 × 10^3 ✗'],
+      ['Big number → positive power. Less than 1 → negative power.', '0.0052 = 5.2 × 10^-3'],
+      ['Keep every sig fig in the front number.', '400 with 2 SF = 4.0 × 10^2']],
+    qs: ['sn1', 'sn2', 'sn3'], links: [['motion/sci-notation/', 'Scientific Notation Practice']] },
+  { id: 'cv', title: 'Unit conversions', test: 'Review Test #1: Q1, Q13', save: [7],
+    remember: [
+      ['1 km = 1000 m · 1 m = 100 cm · 1 h = 60 min = 3600 s', ''],
+      ['Big unit → small unit: multiply. Small → big: divide.', '3.5 km = 3500 m'],
+      ['km/h → m/s: ÷ 3.6. m/s → km/h: × 3.6.', '90.0 km/h = 25.0 m/s'],
+      ['Conversion numbers are exact: keep the sig figs you started with.', '']],
+    qs: ['cv1', 'cv2', 'cv3', 'cv4'], links: [['motion/unit-conversions/', 'Unit Conversions Practice']] },
+  { id: 'er', title: 'Errors and percent error', test: 'Save Point slide', save: [8, 9],
+    remember: [
+      ['<b>Random</b>: sometimes high, sometimes low.', 'fix: repeat and average'],
+      ['<b>Systematic</b>: always off the same way.', 'fix: zero or calibrate'],
+      ['<b>Parallax</b>: reading a scale at an angle.', 'fix: read at eye level'],
+      ['% error = |theoretical − empirical| ÷ <b>theoretical</b> × 100%', 'divide by theoretical, not empirical']],
+    qs: ['er1', 'er2', 'er3', 'pe1'], links: [['motion/part1-crash-course/#lesson-6', 'Crash Course, Lesson 6'], ['motion/percent-error/', 'Percent Error Practice']] },
+  { id: 'dd', title: 'Distance and displacement', test: 'Review Test #1: Q14, Q15, Q16', save: [10, 11],
+    remember: [
+      ['<b>Scalar</b>: number + unit. <b>Vector</b>: number + unit + direction.', '12 m · 12 m [E]'],
+      ['<b>Distance</b>: add every part of the path. No direction.', '3 m [E], 2 m [W] → 5 m'],
+      ['<b>Displacement</b>: E is +, W is −. Add, then turn the sign back into a direction.', '(+3) + (−2) = +1 → 1 m [E]'],
+      ['End where you started → displacement is 0.', '']],
+    qs: ['vs1', 'dp1', 'dp2', 'dp3'], links: [['motion/describing-motion/', 'Describing Motion']] },
+  { id: 'vt', title: 'Uniform motion and ' + 'v = d ÷ t', titleHTML: 'Uniform motion and ' + VAVE + ' = ' + sc('d') + ' ÷ ' + sc('t'), test: 'Review Test #1: Q9 to Q14', save: [12, 13],
+    remember: [
+      ['<b>Uniform motion</b>: constant speed in a straight line.', 'no speeding up, slowing down or turning'],
+      [VAVE + ' = ' + sc('d') + ' ÷ ' + sc('t') + ' · ' + sc('d') + ' = ' + VAVE + ' × ' + sc('t') + ' · ' + sc('t') + ' = ' + sc('d') + ' ÷ ' + VAVE, ''],
+      ['Units must match. Convert first.', '25 min ÷ 60 = 0.4166… h'],
+      ['G.R.A.S.S.: Given, Required, Analysis, Solution, Statement.', '']],
+    note: 'Q12 says "to Clarenville to St. John\'s". Read it as "from Clarenville to St. John\'s".',
+    qs: ['um1', 'um2', 'gr1', 'gr2', 'gr3'], links: [['motion/uniform-motion/', 'Uniform Motion Practice']] },
+  { id: 'av', title: 'Average speed vs. average velocity', test: 'Review Test #1: Q15, Q16', save: [14],
+    remember: [
+      ['<b>Average speed</b> = total distance ÷ total time.', 'no direction'],
+      ['<b>Average velocity</b> = displacement ÷ total time.', 'needs a direction'],
+      ['It is NOT the average of the speeds.', '60 km at 60 km/h, 60 km at 30 km/h → 40 km/h']],
+    qs: ['gr4', 'tr1', 'tr2', 'tr3', 'tr4'], links: [['motion/uniform-motion/', 'Uniform Motion Practice']] },
+  { id: 'ia', title: 'Instantaneous or average?', test: 'Save Point slide', save: [15],
+    remember: [
+      ['One moment → <b>instantaneous</b>.', 'speedometer, radar gun'],
+      ['A whole trip → <b>average</b>.', '14 km in 4.0 h'],
+      ['Direction given → velocity. No direction → speed.', '']],
+    qs: ['ia1', 'ia2', 'ia3'], links: [['motion/uniform-motion/', 'Uniform Motion Practice']] }
 ];
 
 /* ---------- checking an answer: { ok, msg, hint? } ---------- */
@@ -988,7 +970,7 @@ function check(q, raw) {
 }
 const answerOf = q => q.kind === 'mc' ? q.opts[q.k] : q.kind === 'sf' ? String(q.k) : q.exp.answer;
 
-const out = { VOCAB, CONCEPTS, Q, SG, check, answerOf, fmtNum, V };
+const out = { VOCAB, TOPICS, Q, check, answerOf, fmtNum, V };
 if (typeof module !== 'undefined') module.exports = out;
 return out;
 })();
@@ -1000,7 +982,7 @@ return out;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SITE = 'https://mrbecktech.github.io/site/courses/science-1206/';
-const { VOCAB, CONCEPTS, Q, SG, check, fmtNum } = RV;
+const { VOCAB, TOPICS, Q, check, fmtNum } = RV;
 const T = s => fmtNum(s);   // the page's own strings may hold HTML; student text is always escaped first
 
 /* Progress: this device only */
@@ -1010,34 +992,56 @@ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.ass
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 const link = (path, label) => `<a href="${SITE}${path}" target="_blank" rel="noopener">${label} ↗</a>`;
 
-/* ================= PART 1: key words ================= */
+/* ================= the topic menu ================= */
+const Q_OF = Object.fromEntries(Q.map(q => [q.id, q]));
+const doneIn = t => t.qs.filter(id => store.done[id]).length;
+function renderMenu() {
+  $('#menu').innerHTML = TOPICS.map((t, i) => {
+    const all = t.qs.length && doneIn(t) === t.qs.length;
+    const count = t.qs.length ? `<span class="mc">${all ? '✓' : doneIn(t) + '/' + t.qs.length}</span>` : '';
+    return `<a class="mitem ${all ? 'all' : ''}" href="#t-${t.id}"><span class="mn">${i + 1}</span><span class="mt">${t.titleHTML ? T(t.titleHTML) : esc(t.title)}</span>${count}</a>`;
+  }).join('');
+}
+$('#keylink').innerHTML = `Booklet answers: ${link('motion/part1-answer-key/', 'Booklet #1 Answer Key')}`;
+
+/* ================= key words ================= */
 function renderVocab() {
   const seen = store.vocab || {};
-  $('#vocab').innerHTML = `<thead><tr><th scope="col">#</th><th scope="col">MEANING</th><th scope="col">WORD</th></tr></thead><tbody>${VOCAB.map(([w, d], i) =>
-    `<tr><td class="c">${i + 1}</td><td>${d}</td><td class="t">${seen[i] ? `<span class="term">${esc(w)}</span>` : `<button class="btn small" type="button" data-v="${i}" aria-label="Show word ${i + 1}">Tap to check</button>`}</td></tr>`).join('')}</tbody>
-    <tfoot><tr><td colspan="3"><button class="btn small" type="button" id="vAll">Show all words</button> <button class="btn small" type="button" id="vHide">Hide all words</button></td></tr></tfoot>`;
+  $('#vocab').innerHTML = `<tbody>${VOCAB.map(([w, d], i) =>
+    `<tr><td>${d}</td><td class="t">${seen[i] ? `<span class="term">${esc(w)}</span>` : `<button class="btn small" type="button" data-v="${i}" aria-label="Show word ${i + 1}">Show word</button>`}</td></tr>`).join('')}</tbody>`;
   $('#vocab').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
     const i = b.dataset.v; (store.vocab = store.vocab || {})[i] = true; save(); renderVocab();
     const row = $('#vocab tbody').children[i]; if (row) { const n = row.nextElementSibling && row.nextElementSibling.querySelector('button'); if (n) n.focus({ preventScroll: true }); }
   }));
-  $('#vAll').addEventListener('click', () => { store.vocab = Object.fromEntries(VOCAB.map((_, i) => [i, true])); save(); renderVocab(); $('#vAll').focus(); });
-  $('#vHide').addEventListener('click', () => { store.vocab = {}; save(); renderVocab(); $('#vHide').focus(); });
 }
-$('#vlinks').innerHTML = `Practise these words: ${link('study-sets/?set=motion-p1', 'Study Set')} · ${link('quiz-rush/?set=motion-p1', 'Quiz Rush')}`;
-$('#keylink').innerHTML = link('motion/part1-answer-key/', 'Booklet #1 Answer Key');
 
-/* ================= PART 2: big ideas ================= */
-$('#concepts').innerHTML = CONCEPTS.map(([t, pts, path, label]) => `<section><h3>${T(t)}</h3><ul>${pts.map(p => `<li>${T(p)}</li>`).join('')}</ul>
-  ${link(path, 'Practise: ' + label)}</section>`).join('');
-
-/* ================= PART 3: practice questions ================= */
-const SG_OF = {}; SG.forEach(([lbl, , ids]) => ids.forEach(id => { (SG_OF[id] = SG_OF[id] || []).includes(lbl) || SG_OF[id].push(lbl); }));
-const state = {};   // feedback this visit
-function renderQs() {
-  $('#questions').innerHTML = Q.map((q, n) => qHTML(q, n)).join('');
+/* ================= topics ================= */
+function topicHTML(t, i) {
+  const head = `<div class="thead"><span class="tnum">${i + 1}</span><h2 id="h-${t.id}">${t.titleHTML ? T(t.titleHTML) : esc(t.title)}</h2><span class="ttest">${esc(t.test)}</span></div>`;
+  const more = `<p class="links">More practice: ${t.links.map(([p, l]) => link(p, l)).join(' · ')}</p>`;
+  if (t.words) return `<section class="card topic" id="t-${t.id}" aria-labelledby="h-${t.id}">${head}
+    <p class="say">Read the meaning. Say the word, then check.</p>
+    <details class="words"><summary>Show the ${VOCAB.length} key words</summary>
+      <table class="vocab" id="vocab"></table>
+      <div class="acts"><button class="btn small" type="button" id="vAll">Show all words</button><button class="btn small" type="button" id="vHide">Hide all words</button></div>
+    </details>${more}</section>`;
+  const rem = `<div class="remember"><div class="rk">REMEMBER</div><table>${t.remember.map(([r, ex]) => `<tr><td>${T(r)}</td><td class="ex">${T(ex)}</td></tr>`).join('')}</table></div>`;
+  const note = t.note ? `<p class="note">⚠ Booklet note, ${T(t.note)}</p>` : '';
+  return `<section class="card topic" id="t-${t.id}" aria-labelledby="h-${t.id}">${head}${rem}${note}
+    <div class="qs">${t.qs.map((id, n) => qHTML(Q_OF[id], n)).join('')}</div>${more}</section>`;
+}
+function renderTopics() {
+  $('#topics').innerHTML = TOPICS.map(topicHTML).join('');
   Q.forEach(q => wire(q.id));
+  renderVocab();
+  $('#vAll').addEventListener('click', () => { store.vocab = Object.fromEntries(VOCAB.map((_, i) => [i, true])); save(); renderVocab(); });
+  $('#vHide').addEventListener('click', () => { store.vocab = {}; save(); renderVocab(); });
   renderProgress();
 }
+
+/* ================= questions ================= */
+const state = {};   // feedback this visit
+const numOf = id => TOPICS.find(t => t.qs.includes(id)).qs.indexOf(id);
 function wire(id) {
   const box = document.querySelector(`.q[data-id="${id}"]`);
   box.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => answer(id, b.dataset.v)));
@@ -1045,7 +1049,7 @@ function wire(id) {
   box.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); answer(id); } }));
 }
 function qHTML(q, n) {
-  const done = store.done[q.id], fb = state[q.id] || (done ? { ok: true, msg: 'Done ✓', why: q.kind === 'mc' ? q.why : q.kind === 'sf' ? q.why : q.work } : null);
+  const done = store.done[q.id], fb = state[q.id] || (done ? { ok: true, msg: 'Done ✓', why: q.kind === 'num' ? q.work : q.why } : null);
   let body;
   if (q.kind === 'mc') body = `<p class="stem">${T(q.q)}</p><div class="opts" role="group" aria-label="Answers">${q.opts.map((o, i) => `<button class="segbtn" type="button" data-v="${i}">${T(o)}</button>`).join('')}</div>`;
   else {
@@ -1053,43 +1057,27 @@ function qHTML(q, n) {
     const ph = q.kind === 'sf' ? 'e.g. 3' : 'e.g. ' + q.exp.example;
     body = `<p class="stem">${T(q.q)}</p><div class="acts ansin"><input aria-label="Your answer" autocomplete="off" spellcheck="false" placeholder="${esc(ph)}" value="${esc(val)}"><button class="btn primary small" type="button" data-check="1">Check ✓</button>${q.kind === 'num' && q.form === 'sci' ? '<span class="tip">type × as x, like 4.5 x 10^3</span>' : ''}</div>`;
   }
-  const where = SG_OF[q.id] ? ' · REVIEW TEST ' + SG_OF[q.id].filter(l => l !== 'Save Point').join(', ').toUpperCase() : '';
-  return `<div class="q ${done ? 'done' : ''}" data-id="${q.id}" id="q-${q.id}"><span class="num">QUESTION ${n + 1} <span class="sec">· ${esc(q.sec.toUpperCase())}${where.endsWith('TEST ') ? '' : where}</span></span>${body}
-    <div class="fb ${fb ? (fb.ok ? 'good' : 'bad') : ''}" aria-live="polite">${fb ? `<b>${T(esc(fb.msg))}</b>${fb.why ? ` <span class="why">${T(fb.why)}</span>` : ''}${fb.hint ? `<span class="hint">Hint: ${T(fb.hint)}</span>` : ''}${!fb.ok && q.kind === 'mc' ? ' Try again.' : ''}` : ''}</div></div>`;
+  return `<div class="q ${done ? 'done' : ''}" data-id="${q.id}" id="q-${q.id}"><span class="num">${n + 1}</span><div class="qb">${body}
+    <div class="fb ${fb ? (fb.ok ? 'good' : 'bad') : ''}" aria-live="polite">${fb ? `<b>${T(esc(fb.msg))}</b>${fb.why ? ` <span class="why">${T(fb.why)}</span>` : ''}${fb.hint ? `<span class="hint">Hint: ${T(fb.hint)}</span>` : ''}${!fb.ok && q.kind === 'mc' ? ' Try again.' : ''}` : ''}</div></div></div>`;
 }
 function answer(id, v) {
-  const q = Q.find(x => x.id === id), box = document.querySelector(`.q[data-id="${id}"]`);
+  const q = Q_OF[id], box = document.querySelector(`.q[data-id="${id}"]`);
   const input = box.querySelector('input'), raw = q.kind === 'mc' ? v : input.value;
   const r = check(q, raw);
   state[id] = Object.assign({}, r, { val: q.kind === 'mc' ? null : raw });
   if (r.ok && !store.done[id]) { store.done[id] = true; save(); }
-  box.outerHTML = qHTML(q, Q.indexOf(q));
+  box.outerHTML = qHTML(q, numOf(id));
   wire(id);
   const nb = document.querySelector(`.q[data-id="${id}"]`);
   const f = q.kind === 'mc' ? nb.querySelector(`[data-v="${v}"]`) : r.ok ? nb.querySelector('[data-check]') : nb.querySelector('input');
   if (f) f.focus({ preventScroll: true });
   renderProgress();
 }
-function renderChecklist() {
-  $('#sgList').innerHTML = SG.map(([lbl, t, ids, idea, flag]) => {
-    const d = ids.filter(id => store.done[id]).length, next = ids.find(id => !store.done[id]);
-    const ideaTxt = /^\d/.test(idea) ? `Big idea ${idea}` : idea;
-    const status = ids.length ? `<span class="st2">${d === ids.length ? '✓ all ' + ids.length + ' done' : d + ' of ' + ids.length + ' done'}</span>` : '';
-    const go = ids.length ? (next ? `<button class="btn small" type="button" data-go="${next}">Practise ▶</button>` : '') : `<button class="btn small" type="button" data-top="p1">Key words ▶</button>`;
-    return `<li class="${ids.length && d === ids.length ? 'all' : ''}"><span class="lbl">${esc(lbl)}</span>${T(t)}<span class="idea">(${ideaTxt})</span>${status}${go}${flag ? `<span class="flag">⚠ Booklet note: ${T(flag)}</span>` : ''}</li>`;
-  }).join('');
-  $('#sgList').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
-    const el = $('#q-' + b.dataset.go); el.scrollIntoView({ block: 'center' }); const f = el.querySelector('button, input'); if (f) f.focus({ preventScroll: true });
-  }));
-  $('#sgList').querySelectorAll('[data-top]').forEach(b => b.addEventListener('click', () => {
-    const el = $('#' + b.dataset.top); el.scrollIntoView({ block: 'start' }); const f = $('#vocab button'); if (f) f.focus({ preventScroll: true });
-  }));
-}
 function renderProgress() {
-  renderChecklist();
+  renderMenu();
   const n = Q.filter(q => store.done[q.id]).length;
   $('#progBar').style.width = (100 * n / Q.length) + '%';
-  $('#progTxt').textContent = n === Q.length ? `All ${Q.length} questions done!` : `Part 3: ${n} of ${Q.length} questions done`;
+  $('#progTxt').textContent = n === Q.length ? `All ${Q.length} questions done!` : `${n} of ${Q.length} questions done`;
   if (n === Q.length && !store.shown) { store.shown = true; save(); showEnd(); }
 }
 
@@ -1103,9 +1091,9 @@ function showEnd() {
 function hideEnd() { $('#endcard').hidden = true; if (endFrom && endFrom.focus) endFrom.focus(); }
 $('#endcard').addEventListener('click', hideEnd);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#endcard').hidden) hideEnd(); });
-$('#resetAll').addEventListener('click', () => { store.done = {}; store.shown = false; save(); Object.keys(state).forEach(k => delete state[k]); renderQs(); });
+$('#resetAll').addEventListener('click', () => { store.done = {}; store.shown = false; save(); Object.keys(state).forEach(k => delete state[k]); renderTopics(); });
 
-renderVocab(); renderQs();
+renderTopics();
 if (/[?&]debug\b/.test(location.search)) window.__rv = RV;
 })();
 </script>

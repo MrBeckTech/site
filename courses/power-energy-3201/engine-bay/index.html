@@ -2237,9 +2237,16 @@ function measureTask() {
   } else if (T.k === 'caliper') {
     app().innerHTML = `<div class="win" style="max-width:860px;margin:0 auto">${head}<h2>Read the vernier caliper</h2>
       <div class="callout"><b>How to read it:</b> (1) Find the last whole millimetre on the main scale <i>before</i> the vernier's 0 line. (2) Find the one vernier line that lines up exactly with a main-scale line. Each vernier line is 0.05 mm, and the numbers 1–10 mark tenths (0.1–1.0 mm). (3) Add them: whole mm + vernier.</div>
-      <div class="gaugebox">${caliperSVG(T.v)}</div>
+      <div class="gaugebox" id="calbox" style="overflow-x:auto">${caliperSVG(T.v)}</div>
+      <div class="row" style="margin-top:8px;align-items:center"><span class="muted">Magnify (the matching line is easier to see up close):</span>${[1, 2, 3].map(z => `<button class="btn" data-z="${z}">${z}×</button>`).join('')}</div>
       <label class="f">Your reading (mm, to 2 decimals)</label><input id="rd" inputmode="decimal" placeholder="e.g. 23.45">
       <div class="row" style="margin-top:12px"><div class="eb-spacer"></div><button class="btn primary" id="sub">Record it</button></div></div>`;
+    const zoom = z => { const box = $('#calbox'), svg = box.querySelector('svg');
+      svg.style.width = z * 100 + '%';
+      app().querySelectorAll('[data-z]').forEach(b => b.classList.toggle('primary', +b.dataset.z === z));
+      box.scrollLeft = 0; };
+    app().querySelectorAll('[data-z]').forEach(b => b.onclick = () => zoom(+b.dataset.z));
+    zoom(2);
     $('#sub').onclick = () => { const x = parseFloat($('#rd').value.replace(',', '.')); if (isNaN(x)) { alert('Type a number.'); return; }
       const ok = Math.abs(x - T.v) < 0.001;
       measureScore([ok, ok], `Caliper: actual ${T.v.toFixed(2)} mm, you read ${x.toFixed(2)}.`); };
@@ -2277,19 +2284,20 @@ function measureDone() {
   $('#again').onclick = () => go('measure');
 }
 function caliperSVG(v) {
-  const s = 12, start = Math.floor(v) - 5, X = mm => 30 + (mm - start) * s;
+  // The window always starts just before the tens mark below v, so a numbered line sits left of the vernier's 0.
+  const s = 12, start = Math.floor(v / 10) * 10 - 2, X = mm => 30 + (mm - start) * s;
   let main = '', vern = '';
   for (let mm = start; mm <= start + 58; mm++) {
     const h = mm % 10 === 0 ? 30 : mm % 5 === 0 ? 22 : 14;
-    main += `<line x1="${X(mm)}" x2="${X(mm)}" y1="90" y2="${90 - h}" stroke="#f6efff" stroke-width="1.5"/>`;
+    main += `<line x1="${X(mm)}" x2="${X(mm)}" y1="90" y2="${90 - h}" stroke="#f6efff" stroke-width="0.8"/>`;
     if (mm % 10 === 0) main += `<text x="${X(mm)}" y="50" fill="#f6efff" font-size="15" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${mm}</text>`;
   }
   for (let k = 0; k <= 20; k++) {
     const x = X(v + 1.95 * k), h = k % 2 === 0 ? 24 : 14;
-    vern += `<line x1="${x}" x2="${x}" y1="92" y2="${92 + h}" stroke="#ffd23f" stroke-width="1.5"/>`;
+    vern += `<line x1="${x}" x2="${x}" y1="90" y2="${90 + h}" stroke="#ffd23f" stroke-width="0.8"/>`;
     if (k % 2 === 0) vern += `<text x="${x}" y="134" fill="#ffd23f" font-size="13" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${k / 2}</text>`;
   }
-  return `<svg viewBox="0 0 760 150" style="width:100%;height:auto;display:block" role="img" aria-label="Vernier caliper scale">
+  return `<svg viewBox="0 0 760 150" style="width:100%;height:auto;display:block;max-width:none" role="img" aria-label="Vernier caliper scale">
     <rect x="10" y="30" width="740" height="62" fill="#2a1d4d" stroke="#000" stroke-width="2"/>
     <rect x="${X(v) - 14}" y="92" width="${1.95 * 20 * s + 28}" height="50" rx="4" fill="#3b2468" stroke="#000" stroke-width="2"/>
     <text x="14" y="24" fill="#c3b2e6" font-size="12" font-family="Atkinson Hyperlegible, sans-serif">main scale (mm)</text>
@@ -2465,7 +2473,8 @@ function debugMenu() {
     ['Teardown: put back together (already taken apart; tests tools, questions and torque)', JOBS.map(j => [j.title, () => jump('teardown', () => {
       startJob(j.id); busy.off = new Set(j.parts); busy.phase = 'on';
       busy.log.push({ html: '<b>Test menu: already taken apart.</b> Rebuild: the last part off is the first part back on.' }); drawJob(); })])],
-    ['Measure', [['Start a measuring round', () => jump('measure', () => { measureStart(); $('#mgo').click(); })]]],
+    ['Measure', [['Start a measuring round', () => jump('measure', () => { measureStart(); $('#mgo').click(); })],
+      ['Vernier caliper reading', () => jump('measure', () => { measureStart(); $('#mgo').click(); busy.i = 3; measureTask(); })]]],
     ['Diagnose: practice case', E.CASES.map(cs => [cs.title, () => jump('diagnose', () => startCase(cs.id, 'practice'))])],
     ['Certification', [
       ['Start screen, ready (asks for the code)', () => jump('cert', () => { fillAll(); S.cert = { status: 'none', cases: [], results: {} }; certHome(); })],
