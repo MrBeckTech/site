@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booklet #1 Answer Key | Science 1206</title>
+<meta name="tw-titlecard" content="MOTION · PART 1|ANSWER KEY|CHECK YOUR WORK.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0; --line:#3a2463;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73;
+  --radius:6px; --focus:#5df2a4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1060px;margin:0 auto;padding:8px 14px 28px}
+.keyhead{text-align:center;padding:16px 18px;margin:0 0 14px}
+.kicker{margin:0 0 8px;color:var(--ink2);font-size:15px}
+.keyhead h1{margin:0 0 10px;font:400 clamp(14px,2.2vw,20px)/1.6 'Press Start 2P','Courier New',monospace;color:var(--gold);text-shadow:3px 3px 0 #000}
+.badge{display:inline-block;font:400 9px/1 'Press Start 2P','Courier New',monospace;background:var(--mint);color:var(--bg);border:3px solid #000;padding:6px 9px}
+.howto{max-width:72ch;margin:10px auto 0;text-align:left}
+.card.key{padding:14px 18px;margin:0 0 16px}
+.ktitle{margin:0 0 8px;font:400 12px/1.7 'Press Start 2P','Courier New',monospace;color:var(--mint);text-shadow:2px 2px 0 #000}
+.ktitle .dim{color:var(--ink2);text-shadow:none}
+.kh{color:var(--sky);margin:14px 0 4px;font-size:17px}
+p{margin:6px 0}
+sub,sup{font-size:.68em;line-height:0}
+.st{font-size:.72em;color:var(--ink2);margin-left:1px}
+.eqn{white-space:nowrap}
+.ar{color:var(--gold);font-weight:700}
+.answer{color:var(--gold);font-weight:700}
+.dim{color:var(--ink2);font-weight:400}
+.sm{font-size:.92em}
+.note{background:var(--panel);border:3px solid #000;border-left:6px solid var(--sky);border-radius:4px;padding:9px 13px;margin:10px 0 2px;font-size:15px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cols{display:flex;gap:24px;flex-wrap:wrap}.cols>div{flex:1 1 300px}
+ol,ul{margin:4px 0;padding-left:24px} li{margin:3px 0}
+.eqlist{list-style:none;padding-left:0}.eqlist li{margin:6px 0;font-size:17px}
+
+/* conservation of mass: formulas in a row, masses underneath, one work step per line, an answer bar */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.mcard{background:var(--panel);border:3px solid #000;border-radius:4px;padding:9px 13px;break-inside:avoid}
+.mcard.wide{margin:10px 0 0}
+.lab{font:400 11px/1.6 'Press Start 2P','Courier New',monospace;color:var(--gold);margin-bottom:4px}
+.qtext{color:var(--ink2);margin-bottom:4px}
+table.eq{border-collapse:collapse;margin:2px 0 8px}
+table.eq td{border:none;padding:2px 8px;text-align:center}
+table.eq td.f{font-size:19px;font-weight:700}
+table.eq td.op{font-size:19px;color:var(--ink2)}
+table.eq td.m{font-size:15px;border-top:2px solid var(--line);white-space:nowrap}
+.miss{color:var(--coral);font-weight:700;font-size:1.1em}
+.work{line-height:1.65}
+.ans{margin-top:7px;background:#123a2c;border:2px solid #000;border-left:6px solid var(--mint);color:var(--ink);padding:5px 10px;font-weight:700}
+
+/* tables */
+.tw{width:100%;overflow-x:auto;margin:8px 0}
+table.kt{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000;font-size:15.5px}
+table.kt th{background:#2a1850;color:var(--mint);text-align:left;padding:6px 10px;border:1px solid var(--line)}
+table.kt td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
+table.kt tr:nth-child(even) td{background:#1d1238}
+table.kt td:first-child{color:var(--gold);font-weight:700;width:44px}
+@media (max-width:720px){.mgrid{grid-template-columns:1fr}}
+
+@media print{
+  html,body{background:#fff;color:#000;font-size:12px}
+  .card.key,.keyhead{background:#fff!important;border:1px solid #999!important;box-shadow:none!important}
+  .keyhead h1,.ktitle,.lab,.answer,.ar{color:#000;text-shadow:none}
+  .kicker,.dim,.qtext,.st,table.eq td.op{color:#333}
+  .kh{color:#1e3a8a}
+  .badge{background:#fff}
+  .mcard,.note,table.kt{background:#fff;border-color:#999}
+  table.kt th{background:#eee;color:#000}
+  table.kt tr:nth-child(even) td{background:#fafafa}
+  .ans{background:#e2f3f1;color:#000;border-color:#999}
+  .miss{color:#b91c1c}
+}.vec{display:inline-block;position:relative;padding-top:.2em;line-height:1;font-style:italic}
+.vec::before{content:"";position:absolute;left:.02em;right:.1em;top:.07em;border-top:.075em solid currentColor}
+.vec::after{content:"";position:absolute;right:.04em;top:-.015em;width:.18em;height:.18em;border-top:.075em solid currentColor;border-right:.075em solid currentColor;transform:rotate(45deg)}
+.sc{font-style:italic}
+.watch{background:#2a1a0c;border:3px solid #000;border-left:6px solid var(--warm,#ff9a4d);border-radius:4px;padding:9px 13px;margin:10px 0 2px}
+.watch .wt{font:400 10px/1.6 'Press Start 2P','Courier New',monospace;color:#ff9a4d;margin:0 0 4px}
+@media print{.watch{background:#fff;border-color:#999}.watch .wt{color:#000}}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head><body>
+<main class="app">
+<header class="card keyhead">
+  <p class="kicker">Queen Elizabeth Regional High School · Science 1206 · Unit 3: Motion (Part 1)</p>
+  <h1>BOOKLET #1 ANSWER KEY</h1>
+  <span class="badge">COMPLETE ANSWERS</span>
+  <p class="note howto"><b>How to use this key:</b> try every question yourself first, then check. Calculations show one step per line, so you can find the exact step where your answer went a different way. Remember units, and directions for vectors.</p>
+</header>
+<section class="card key"><h2 class="ktitle">1. CONVENTIONS AND BOOKLET FIXES</h2>
+<p>Every answer follows the sig-fig rules from class (Science 1206 Scientific Conventions, Appendix A).</p>
+<ul>
+<li><b>Rounding:</b> 5 or more rounds up. Round only at the final step, carrying the full calculator value between steps.</li>
+<li><b>Adding and subtracting:</b> round to the least precise place value. For decimals, that means the fewest decimal places. For whole numbers ending in zero (320), it means the last significant digit (tens).</li>
+<li><b>Multiplying and dividing:</b> use the fewest significant figures. Trailing zeros with no decimal point are not significant (90 has 1 SF, 1050 has 3 SF).</li>
+<li><b>Exact numbers</b> (counts, 60 s/min, 3600 s/h, 1000 m/km, 3.6) never limit sig figs.</li>
+<li><b>Percent error</b> = |theoretical − empirical| ÷ theoretical × 100%. Where the rules cut an answer down to 1 SF, the calculator value is shown too.</li>
+<li><b>Directions:</b> north, east, right and up are positive.</li>
+</ul>
+<div class="watch"><p class="wt">WATCH OUT: FIX THESE IN YOUR BOOKLET</p><ol>
+<li><b>Percent error formula picture:</b> the bottom of the fraction says "empirical". Cross it out and write "theoretical".</li>
+<li><b>Worksheet #7 Q10</b> is missing the first move, "12 steps north" (textbook p. 205 #8). Both versions are answered below.</li>
+<li><b>Worksheet #7 Q8</b> asks for the displacement "from" one walker "and" the other. Read it as the displacement <i>from</i> the walker who went west <i>to</i> the walker who went east.</li>
+<li><b>Review Test Q8(a)</b> has two values with two digits: 28 students and 33 km. The 28 students is an exact count, so 33 km is the cleanest answer.</li>
+<li><b>Review Test Q12</b> says "to drive to Clarenville to St. John's". Read it as "from Clarenville to St. John's".</li>
+<li><b>Worksheet #1 (n) "6.6 (repeating) m"</b> is not a real measurement: a repeating decimal has unlimited digits. A measurement like 6.60 m (3 SF) would work.</li>
+<li><b>Motion units table:</b> the "Derived units" column lists km and h. They are not derived units: km is the metre with a prefix, and h is another unit of time. m/s and km/h are the real derived units.</li>
+</ol></div>
+</section>
+<section class="card key"><h2 class="ktitle">2. WORKSHEET #1: SIGNIFICANT DIGITS AND ROUNDING</h2>
+<p><span class="answer">Q1. Number of significant digits</span></p>
+<div class="tw"><table class="kt"><tr><th>Part</th><th>Measurement</th><th>SF</th><th>Why</th></tr><tr><td>a</td><td>2235 kg</td><td>4</td><td>all non-zero</td></tr><tr><td>b</td><td>204 m</td><td>3</td><td>middle zero counts</td></tr><tr><td>c</td><td>00.024 g</td><td>2</td><td>leading zeros don't count</td></tr><tr><td>d</td><td>476900.0 mm</td><td>7</td><td>decimal point, so all trailing zeros count</td></tr><tr><td>e</td><td>320.00 cm</td><td>5</td><td>decimal point, so trailing zeros count</td></tr><tr><td>f</td><td>760.90 km</td><td>5</td><td>middle and trailing zeros count</td></tr><tr><td>g</td><td>10500 seconds</td><td>3</td><td>no decimal point, so the trailing zeros don't count</td></tr><tr><td>h</td><td>0.0720 miles</td><td>3</td><td>leading zeros no, trailing zero yes</td></tr><tr><td>i</td><td>35.00 m/s</td><td>4</td><td>trailing zeros with a decimal point</td></tr><tr><td>j</td><td>0.012345 m/s<sup>2</sup></td><td>5</td><td>leading zeros don't count</td></tr><tr><td>k</td><td>0.5 km</td><td>1</td><td>leading zero doesn't count</td></tr><tr><td>l</td><td>5 km</td><td>1</td><td>one digit</td></tr><tr><td>m</td><td>10500.0 seconds</td><td>6</td><td>decimal point, so all zeros count</td></tr><tr><td>n</td><td>6.6 (repeating) m</td><td>unlimited</td><td>see booklet fix #6</td></tr></table></div>
+<p><span class="answer">Q2. Sample numbers</span> (any correct number is fine): (a) 3 SF: 4.56 (b) 1 SF: 0.007 (c) 4 SF: 12.30 (d) 6 SF: 1.00250 (e) 2 SF: 0.0045 (f) 7 SF: 3.141593 (g) 5 SF: 20 004 (h) 8 SF: 1.0000000</p>
+<p><span class="answer">Q3. Round to the number of SF.</span> Where a whole number ends in zeros that aren't significant, the scientific notation is the unambiguous form.</p>
+<div class="tw"><table class="kt"><tr><th>Value</th><th>5 SF</th><th>4 SF</th><th>3 SF</th><th>2 SF</th><th>1 SF</th></tr><tr><td>Ex: 125</td><td>125.00</td><td>125.0</td><td>125</td><td>130</td><td>100</td></tr><tr><td>a) 53658</td><td>53658</td><td>53660 (5.366 × 10<sup>4</sup>)</td><td>53700 (5.37 × 10<sup>4</sup>)</td><td>54000 (5.4 × 10<sup>4</sup>)</td><td>50000 (5 × 10<sup>4</sup>)</td></tr><tr><td>b) 4754</td><td>4754.0</td><td>4754</td><td>4750 (4.75 × 10<sup>3</sup>)</td><td>4800 (4.8 × 10<sup>3</sup>)</td><td>5000 (5 × 10<sup>3</sup>)</td></tr><tr><td>c) 278</td><td>278.00</td><td>278.0</td><td>278</td><td>280 (2.8 × 10<sup>2</sup>)</td><td>300 (3 × 10<sup>2</sup>)</td></tr><tr><td>d) 43</td><td>43.000</td><td>43.00</td><td>43.0</td><td>43</td><td>40 (4 × 10<sup>1</sup>)</td></tr><tr><td>e) 8</td><td>8.0000</td><td>8.000</td><td>8.00</td><td>8.0</td><td>8</td></tr><tr><td>f) 0.3</td><td>0.30000</td><td>0.3000</td><td>0.300</td><td>0.30</td><td>0.3</td></tr><tr><td>g) 0.76</td><td>0.76000</td><td>0.7600</td><td>0.760</td><td>0.76</td><td>0.8</td></tr><tr><td>h) 0.055</td><td>0.055000</td><td>0.05500</td><td>0.0550</td><td>0.055</td><td>0.06</td></tr><tr><td>i) 0.0304</td><td>0.030400</td><td>0.03040</td><td>0.0304</td><td>0.030</td><td>0.03</td></tr></table></div>
+</section>
+<section class="card key"><h2 class="ktitle">3. WORKSHEET #2: ADDING AND SUBTRACTING</h2>
+<p>The answer is rounded to the fewest decimal places (d.p.) in the question.</p>
+<div class="tw"><table class="kt"><tr><th>#</th><th>Question</th><th>Calculator</th><th>Least precise</th><th>Answer</th></tr><tr><td>1</td><td>95.62 − 1.558</td><td>94.062</td><td>2 d.p.</td><td><span class="answer">94.06</span></td></tr><tr><td>2</td><td>95.7 − 8.524</td><td>87.176</td><td>1 d.p.</td><td><span class="answer">87.2</span></td></tr><tr><td>3</td><td>8.9 + 7.23 + 76.3722</td><td>92.5022</td><td>1 d.p.</td><td><span class="answer">92.5</span></td></tr><tr><td>4</td><td>71.89 + 39.9 + 39.363</td><td>151.153</td><td>1 d.p.</td><td><span class="answer">151.2</span></td></tr><tr><td>5</td><td>12.1718 + 77.95 + 9.1279</td><td>99.2497</td><td>2 d.p.</td><td><span class="answer">99.25</span></td></tr><tr><td>6</td><td>6.5812 + 3.5</td><td>10.0812</td><td>1 d.p.</td><td><span class="answer">10.1</span></td></tr><tr><td>7</td><td>2.5885 + 43.796</td><td>46.3845</td><td>3 d.p.</td><td><span class="answer">46.385</span></td></tr><tr><td>8</td><td>6.922 + 24.233</td><td>31.155</td><td>3 d.p.</td><td><span class="answer">31.155</span></td></tr><tr><td>9</td><td>2.916 + 57.698</td><td>60.614</td><td>3 d.p.</td><td><span class="answer">60.614</span></td></tr><tr><td>10</td><td>5.1 − 3.4722</td><td>1.6278</td><td>1 d.p.</td><td><span class="answer">1.6</span></td></tr><tr><td>11</td><td>68.67 + 46.4411</td><td>115.1111</td><td>2 d.p.</td><td><span class="answer">115.11</span></td></tr><tr><td>12</td><td>61.557 + 2.54 + 8.5</td><td>72.597</td><td>1 d.p.</td><td><span class="answer">72.6</span></td></tr><tr><td>13</td><td>12.4122 + 27.56 + 53.753</td><td>93.7252</td><td>2 d.p.</td><td><span class="answer">93.73</span></td></tr><tr><td>14</td><td>76.3 − 3.3234</td><td>72.9766</td><td>1 d.p.</td><td><span class="answer">73.0</span></td></tr><tr><td>15</td><td>6.849 + 78.3</td><td>85.149</td><td>1 d.p.</td><td><span class="answer">85.1</span></td></tr><tr><td>16</td><td>9.9242 + 2.123 + 81.9</td><td>93.9472</td><td>1 d.p.</td><td><span class="answer">93.9</span></td></tr><tr><td>17</td><td>97.6995 − 8.3</td><td>89.3995</td><td>1 d.p.</td><td><span class="answer">89.4</span></td></tr><tr><td>18</td><td>56.685 + 6.6348 + 5.344</td><td>68.6638</td><td>3 d.p.</td><td><span class="answer">68.664</span></td></tr><tr><td>19</td><td>81.285 − 9.47 + 2.9</td><td>74.715</td><td>1 d.p.</td><td><span class="answer">74.7</span></td></tr><tr><td>20</td><td>78.800600 + 9.20702</td><td>88.00762</td><td>5 d.p.</td><td><span class="answer">88.00762</span></td></tr><tr><td>21</td><td>8.006 + 99</td><td>107.006</td><td>0 d.p. (ones)</td><td><span class="answer">107</span></td></tr><tr><td>22</td><td>−78.86 − 9.272</td><td>−88.132</td><td>2 d.p.</td><td><span class="answer">−88.13</span></td></tr><tr><td>23</td><td>78.86 − 78.86</td><td>0</td><td>2 d.p.</td><td><span class="answer">0.00</span></td></tr></table></div>
+<p>#14: keep the zero in 73.0, because it shows 1 decimal place. #23: write 0.00, because the answer is still known to 2 decimal places.</p>
+</section>
+<section class="card key"><h2 class="ktitle">4. WORKSHEET #3: MULTIPLYING AND DIVIDING</h2>
+<p>The answer has the fewest significant figures (SF) in the question. Whole numbers with trailing zeros and no decimal point (90, 940, 60, 520, 800, 1000, 40) count only their non-zero digits.</p>
+<div class="tw"><table class="kt"><tr><th>#</th><th>Question</th><th>Calculator</th><th>Fewest SF</th><th>Answer</th></tr><tr><td>1</td><td>8.7 × 13.348</td><td>116.1276</td><td>2 (8.7)</td><td><span class="answer">1.2 × 10<sup>2</sup></span> (120)</td></tr><tr><td>2</td><td>0.9 × 9.69</td><td>8.721</td><td>1 (0.9)</td><td><span class="answer">9</span></td></tr><tr><td>3</td><td>701 ÷ 16.7</td><td>41.976…</td><td>3</td><td><span class="answer">42.0</span></td></tr><tr><td>4</td><td>90 ÷ 2.27</td><td>39.647…</td><td>1 (90)</td><td><span class="answer">4 × 10<sup>1</sup></span> (40)</td></tr><tr><td>5</td><td>3 × 4.870</td><td>14.61</td><td>1 (3)</td><td><span class="answer">1 × 10<sup>1</sup></span> (10)</td></tr><tr><td>6</td><td>9.168 × 0.83 × 940</td><td>7152.87…</td><td>2 (0.83, 940)</td><td><span class="answer">7.2 × 10<sup>3</sup></span></td></tr><tr><td>7</td><td>87.4 × 60 × 520</td><td>2 726 880</td><td>1 (60)</td><td><span class="answer">3 × 10<sup>6</sup></span></td></tr><tr><td>8</td><td>22.87 × 0.0036</td><td>0.082332</td><td>2 (0.0036)</td><td><span class="answer">0.082</span></td></tr><tr><td>9</td><td>107 ÷ 12.531</td><td>8.5388…</td><td>3 (107)</td><td><span class="answer">8.54</span></td></tr><tr><td>10</td><td>1050 ÷ 3.37</td><td>311.57…</td><td>3</td><td><span class="answer">312</span></td></tr><tr><td>11</td><td>60 ÷ 45.95</td><td>1.3058…</td><td>1 (60)</td><td><span class="answer">1</span></td></tr><tr><td>12</td><td>800 ÷ 1.582</td><td>505.69…</td><td>1 (800)</td><td><span class="answer">5 × 10<sup>2</sup></span> (500)</td></tr><tr><td>13</td><td>2 × 40</td><td>80</td><td>1</td><td><span class="answer">8 × 10<sup>1</sup></span> (80)</td></tr><tr><td>14</td><td>0.037 × 17.470</td><td>0.64639</td><td>2 (0.037)</td><td><span class="answer">0.65</span></td></tr><tr><td>15</td><td>1000 ÷ 4.9</td><td>204.08…</td><td>1 (1000)</td><td><span class="answer">2 × 10<sup>2</sup></span> (200)</td></tr><tr><td>16</td><td>0.0048 × 777 × 105</td><td>391.608</td><td>2 (0.0048)</td><td><span class="answer">3.9 × 10<sup>2</sup></span> (390)</td></tr><tr><td>17</td><td>38.3 × 0.05 × 107</td><td>204.905</td><td>1 (0.05)</td><td><span class="answer">2 × 10<sup>2</sup></span> (200)</td></tr><tr><td>18</td><td>1.091 × 0.30000</td><td>0.3273</td><td>4 (1.091)</td><td><span class="answer">0.3273</span></td></tr><tr><td>19</td><td>5.00 × 0.400000</td><td>2</td><td>3 (5.00)</td><td><span class="answer">2.00</span></td></tr><tr><td>20</td><td>10.090 × 0.90000</td><td>9.081</td><td>5 (both)</td><td><span class="answer">9.0810</span></td></tr><tr><td>21</td><td>5030.090 ÷ 9.055</td><td>555.504…</td><td>4 (9.055)</td><td><span class="answer">555.5</span></td></tr><tr><td>22</td><td>(5.0 ÷ 0.090) × 129</td><td>7166.67…</td><td>2</td><td><span class="answer">7.2 × 10<sup>3</sup></span></td></tr><tr><td>23</td><td>(10.09 × 0.2) ÷ 525</td><td>0.0038438…</td><td>1 (0.2)</td><td><span class="answer">0.004</span> (4 × 10<sup>−3</sup>)</td></tr></table></div>
+<p>#5 and #13: if the 3 or the 2 is a counted (exact) number, it doesn't limit the answer: #5 becomes 14.61 and #13 stays 80 (1 SF from the 40). #20: 9.0810 keeps its trailing zero because the answer has 5 SF.</p>
+</section>
+<section class="card key"><h2 class="ktitle">5. WORKSHEET #4: UNIT CONVERSIONS AND SCIENTIFIC NOTATION</h2>
+<p>The conversion factors are exact, so each answer keeps the sig figs of the given value.</p>
+<p><span class="answer">Q1. Distance</span></p>
+<div class="tw"><table class="kt"><tr><th>Part</th><th>Question</th><th>Work</th><th>Answer</th></tr><tr><td>a</td><td>2.45 km → m</td><td>2.45 × 1000</td><td><span class="answer">2450 m</span> (2.45 × 10<sup>3</sup> m)</td></tr><tr><td>b</td><td>756 mm → km</td><td>756 ÷ 1000 ÷ 1000</td><td><span class="answer">0.000756 km</span> (7.56 × 10<sup>−4</sup> km)</td></tr><tr><td>c</td><td>5.4 km → cm</td><td>5.4 × 1000 × 100</td><td><span class="answer">540 000 cm</span> (5.4 × 10<sup>5</sup> cm)</td></tr><tr><td>d</td><td>44.2 km → m</td><td>44.2 × 1000</td><td><span class="answer">44 200 m</span> (4.42 × 10<sup>4</sup> m)</td></tr><tr><td>e</td><td>185 cm → m</td><td>185 ÷ 100</td><td><span class="answer">1.85 m</span></td></tr><tr><td>f</td><td>165 m → km</td><td>165 ÷ 1000</td><td><span class="answer">0.165 km</span></td></tr><tr><td>g</td><td>185 cm → km</td><td>185 ÷ 100 ÷ 1000</td><td><span class="answer">0.00185 km</span> (1.85 × 10<sup>−3</sup> km)</td></tr><tr><td>h</td><td>3.28 m → km</td><td>3.28 ÷ 1000</td><td><span class="answer">0.00328 km</span> (3.28 × 10<sup>−3</sup> km)</td></tr></table></div>
+<p><span class="answer">Q2. Time</span></p>
+<div class="tw"><table class="kt"><tr><th>Part</th><th>Question</th><th>Work</th><th>Answer</th></tr><tr><td>a</td><td>3.45 min → s</td><td>3.45 × 60</td><td><span class="answer">207 s</span></td></tr><tr><td>b</td><td>3 min 45 s → s</td><td>3 × 60 + 45</td><td><span class="answer">225 s</span></td></tr><tr><td>c</td><td>5.20 h → min</td><td>5.20 × 60</td><td><span class="answer">312 min</span></td></tr><tr><td>d</td><td>5465 s → min</td><td>5465 ÷ 60 = 91.083…</td><td><span class="answer">91.08 min</span></td></tr><tr><td>e</td><td>6463 s → h</td><td>6463 ÷ 3600 = 1.7953…</td><td><span class="answer">1.795 h</span></td></tr></table></div>
+<p><span class="answer">Q3. To scientific notation:</span> (a) 4.543 × 10<sup>2</sup> m (b) 3.4 × 10<sup>−4</sup> m (c) 8.51 × 10<sup>−1</sup> s (d) 3.05 × 10<sup>2</sup> km (e) 9 × 10<sup>−6</sup> m (f) 8 × 10<sup>9</sup> mm</p>
+<p><span class="answer">Q4. To decimal form:</span> (a) 0.00035 m (b) 2600 m (c) 0.018 m (d) 740 000 m</p>
+<p><span class="answer">Q5. Calculations</span></p>
+<ul><li><span class="answer">(a)</span> 2.340 × 10<sup>2</sup> m + 1.000 × 10<sup>3</sup> m = 234.0 m + 1000 m = 1234.0 m. 1.000 × 10<sup>3</sup> m is known only to the ones place, so the answer is <span class="answer">1.234 × 10<sup>3</sup> m</span>.</li><li><span class="answer">(b)</span> 51.20 km + 0.32 km = 51.52 km. Both have 2 d.p., so the answer is <span class="answer">5.152 × 10<sup>1</sup> km</span>.</li><li><span class="answer">(c)</span> 2.45 h × 1.10 × 10<sup>2</sup> km/h = 269.5 km. Both values have 3 SF, so 269.5 rounds up to <span class="answer">2.70 × 10<sup>2</sup> km</span>.</li><li><span class="answer">(d)</span> 7.7 m ÷ 0.021 s = 366.67… m/s. Both values have 2 SF, so the answer is <span class="answer">3.7 × 10<sup>2</sup> m/s</span>.</li></ul>
+</section>
+<section class="card key"><h2 class="ktitle">6. WORKSHEET #5: TYPES OF ERROR</h2>
+<div class="tw"><table class="kt"><tr><th>#</th><th>Situation</th><th>Error type</th><th>Clue</th></tr><tr><td>1</td><td>Thermometer always reads 2°C too high</td><td><span class="answer">Systematic</span></td><td>always, same amount</td></tr><tr><td>2</td><td>Copper sulfate heated too quickly, sometimes bits jump out</td><td><span class="answer">Random</span></td><td>sometimes, unpredictable</td></tr><tr><td>3</td><td>Not at eye level with the measuring jug</td><td><span class="answer">Parallax</span></td><td>viewing angle</td></tr><tr><td>4</td><td>Sudden gust of cold wind from a door</td><td><span class="answer">Random</span></td><td>sudden, one-time</td></tr><tr><td>5</td><td>Watch always 5 minutes slow</td><td><span class="answer">Systematic</span></td><td>always</td></tr><tr><td>6</td><td>Faulty darts keep hitting double 20</td><td><span class="answer">Systematic</span></td><td>same wrong spot every time</td></tr><tr><td>7</td><td>Good darts land all over the board</td><td><span class="answer">Random</span></td><td>scattered</td></tr><tr><td>8</td><td>Viewing the dartboard from the side</td><td><span class="answer">Parallax</span></td><td>viewing angle</td></tr><tr><td>9</td><td>Metre ruler with the first 5 mm snapped off</td><td><span class="answer">Systematic</span></td><td>every reading off by 5 mm</td></tr><tr><td>10</td><td>Not at eye level with the thermometer</td><td><span class="answer">Parallax</span></td><td>viewing angle</td></tr><tr><td>11</td><td>Ticker timer momentarily glitches</td><td><span class="answer">Random</span></td><td>momentary</td></tr><tr><td>12</td><td>Tomato plant experiment stopped too soon</td><td><span class="answer">Systematic</span></td><td>method flaw: height always too low</td></tr><tr><td>13</td><td>One temperature reading 30 s late</td><td><span class="answer">Random</span></td><td>one-off timing slip</td></tr><tr><td>14</td><td>Stopwatch always started 0.2 s late</td><td><span class="answer">Systematic</span></td><td>always, same amount</td></tr><tr><td>15</td><td>Sugar mixed into the salt sample</td><td><span class="answer">Systematic</span></td><td>the contamination affects every measurement</td></tr></table></div>
+<p>#2 and #12 are the judgment calls. In #2, bits jumping out always lowers the mass, so some teachers mark it systematic; "sometimes" makes random the expected answer. In #12, the method always gives a value that is too low, which makes it systematic.</p>
+</section>
+<section class="card key"><h2 class="ktitle">7. WORKSHEET #6: PERCENT ERROR</h2>
+<p>The formula is % error = |theoretical − empirical| ÷ theoretical × 100%. The difference sets the sig figs, because it comes from a subtraction and so follows the decimal-place rule.</p>
+<div class="tw"><table class="kt"><tr><th>#</th><th>Theoretical (accepted)</th><th>Empirical (measured)</th><th>Work</th><th>Calculator</th><th>Answer (sig-fig rules)</th></tr><tr><td>1</td><td>18.750 °C</td><td>19.5 °C</td><td>0.750 ÷ 18.750 × 100</td><td>4.00%</td><td><span class="answer">4%</span> (difference has 1 d.p.: 0.8, 1 SF)</td></tr><tr><td>2</td><td>9.81 m/s<sup>2</sup></td><td>11 m/s<sup>2</sup></td><td>1.19 ÷ 9.81 × 100</td><td>12.1%</td><td><span class="answer">1 × 10<sup>1</sup> %</span> (11 is known only to the ones place, so the difference is 1 with 1 SF)</td></tr><tr><td>3</td><td>650.0 mL</td><td>625 mL</td><td>25.0 ÷ 650.0 × 100</td><td>3.85%</td><td><span class="answer">3.8%</span> (difference 25, 2 SF)</td></tr><tr><td>4</td><td>12 in (nominal, exact)</td><td>11.75 in</td><td>0.25 ÷ 12 × 100</td><td>2.08%</td><td><span class="answer">2.1%</span> (difference 0.25, 2 SF)</td></tr><tr><td>5</td><td>2 h = 120 min (nominal)</td><td>115 min</td><td>5 ÷ 120 × 100</td><td>4.17%</td><td><span class="answer">4%</span> (difference 5, 1 SF)</td></tr></table></div>
+<p>The answer column follows the Science 1206 Scientific Conventions (Appendix A, "mixed operations"): the subtraction rule first, then the division rule, rounding only at the end. Accept only answers that divide by the theoretical value.</p>
+</section>
+<section class="card key"><h2 class="ktitle">8. WORKSHEET #7: SCALARS, VECTORS, DISTANCE AND DISPLACEMENT</h2>
+<p><span class="answer">Q1.</span> (a) vector (b) scalar (c) scalar (d) vector (e) scalar (f) vector (g) scalar (h) vector</p>
+<p><span class="answer">Q2.</span> A speedometer shows a <span class="answer">scalar</span> (speed). It gives only how fast, with no direction.</p>
+<p><span class="answer">Q3.</span> <span class="answer">No.</span> Displacement is the straight-line distance from start to finish, the shortest possible path, so it can never be more than the total distance. The two are equal only when the object moves in a straight line without turning back.</p>
+<div class="tw"><table class="kt"><tr><th>Q</th><th>Signs (N, E, right = +)</th><th>Distance</th><th>Displacement</th></tr><tr><td>4</td><td>+725 m, −812 m</td><td>725 + 812 = <span class="answer">1537 m</span></td><td>+725 − 812 = −87 m → <span class="answer">87 m [S]</span></td></tr><tr><td>5</td><td>+15 m, −8 m</td><td>15 + 8 = <span class="answer">23 m</span></td><td>+15 − 8 = <span class="answer">7 m [right]</span></td></tr><tr><td>6</td><td>−12 m, +14 m, +6 m</td><td>12 + 14 + 6 = <span class="answer">32 m</span></td><td>−12 + 14 + 6 = <span class="answer">8 m [E]</span></td></tr><tr><td>7</td><td>first +66 m, final −14 m</td><td>66 + 80 = <span class="answer">146 m</span> (b)</td><td>second move = −14 − (+66) = −80 m → <span class="answer">80 m [W]</span> (a)</td></tr><tr><td>8</td><td>west walker −1.4 km, east walker +0.45 km</td><td>not asked</td><td>east walker − west walker = 0.45 − (−1.4) = +1.85 km → <span class="answer">1.9 km [E]</span> (1 d.p. from 1.4)</td></tr><tr><td>9</td><td>42 km [S], 531 km [W]</td><td>42 + 531 = <span class="answer">573 km</span></td><td>not asked</td></tr><tr><td>10, with "12 steps north"</td><td>+12, +15, −35, −11, +16</td><td>12 + 15 + 35 + 11 + 16 = <span class="answer">89 m</span></td><td>12 + 15 − 35 − 11 + 16 = −3 m → <span class="answer">3 m [S]</span></td></tr><tr><td>10, as printed (no 12)</td><td>+15, −35, −11, +16</td><td><span class="answer">77 m</span></td><td>−15 m → <span class="answer">15 m [S]</span></td></tr></table></div>
+<p>Q7 check: 66 m [E] then 80 m [W] leaves the ball 14 m west of the start. Q9 needs only distance: the two legs simply add, because the direction change doesn't matter for distance.</p>
+</section>
+<section class="card key"><h2 class="ktitle">9. WORKSHEET #8: SPEED AND AVERAGE SPEED</h2>
+<p><span class="answer">Q1. Skateboarder</span> (65 m left in 22 s, then 34 m right in 11 s; total t = 33 s)</p>
+<ul><li>(a) d = 65 + 34 = <span class="answer">99 m</span>; <span class="sc">v</span><sub>ave</sub> = 99 m ÷ 33 s = <span class="answer">3.0 m/s</span></li><li>(b) Δ<span class="vec">d</span> = −65 + 34 = −31 m → <span class="answer">31 m [left]</span>; <span class="vec">v</span><sub>ave</sub> = 31 m [left] ÷ 33 s = 0.939… → <span class="answer">0.94 m/s [left]</span></li></ul>
+<p><span class="answer">Q2. Spider</span> (15 cm N in 5.0 s, 12 cm S in 2.0 s, 21 cm N in 4.5 s; total t = 11.5 s)</p>
+<ul><li>(a) Δ<span class="vec">d</span> = +15 − 12 + 21 = <span class="answer">24 cm [N]</span></li><li>(b) d = 15 + 12 + 21 = <span class="answer">48 cm</span></li><li>(c) <span class="sc">v</span><sub>ave</sub> = 48 cm ÷ 11.5 s = 4.17… → <span class="answer">4.2 cm/s</span></li><li>(d) t = d ÷ <span class="sc">v</span><sub>ave</sub> = 52 cm ÷ 4.1739 cm/s = 12.46 s → <span class="answer">12 s</span> (use the unrounded speed)</li><li>(e) <span class="vec">v</span><sub>ave</sub> = 24 cm [N] ÷ 11.5 s = 2.09… → <span class="answer">2.1 cm/s [N]</span></li></ul>
+<p><span class="answer">Q3. Toy rocket</span> (leg 1: 15 m/s × 5.0 s = 75 m [N]; leg 2: 12 m/s × 3.0 s = 36 m [S]; total t = 8.0 s)</p>
+<ul><li>(a) d = 75 + 36 = <span class="answer">111 m</span></li><li>(b) Δ<span class="vec">d</span> = +75 − 36 = <span class="answer">39 m [N]</span></li><li>(c) <span class="vec">v</span><sub>ave</sub> = 39 m [N] ÷ 8.0 s = 4.875 → <span class="answer">4.9 m/s [N]</span></li><li>(d) <span class="sc">v</span><sub>ave</sub> = 111 m ÷ 8.0 s = 13.875 → <span class="answer">14 m/s</span></li></ul>
+<p><span class="answer">Q4. Ball</span> (leg 1: 44 cm/min × 0.50 min = 22 cm [right]; leg 2: 25 cm/min × 0.75 min = 18.75 cm [left]; total t = 1.25 min)</p>
+<ul><li>(a) Δ<span class="vec">d</span> = 22 − 18.75 = 3.25 cm → <span class="answer">3 cm [right]</span> (both legs are known only to the ones place, so the difference is too; calculator 3.25 cm)</li><li>(b) d = 22 + 18.75 = 40.75 → <span class="answer">41 cm</span></li><li>(c) <span class="vec">v</span><sub>ave</sub> = 3.25 cm [right] ÷ 1.25 min = 2.6 cm/min → <span class="answer">3 cm/min [right]</span> (the 3 cm displacement has 1 SF; round only at the end)</li><li>(d) <span class="sc">v</span><sub>ave</sub> = 40.75 cm ÷ 1.25 min = 32.6 → <span class="answer">33 cm/min</span></li></ul>
+</section>
+<section class="card key"><h2 class="ktitle">10. PHYSICS REVIEW TEST #1</h2>
+<p><span class="answer">Matching:</span> (a) speed (b) velocity (c) parallax error (d) uniform motion (e) significant figures (f) scientific notation (g) base unit (h) distance (i) scalar (j) displacement (k) reference point</p>
+<p><span class="answer">Q1. Conversions:</span> (a) 8.395 km (b) 453.3 mm (c) 2330 m (2.33 × 10<sup>3</sup> m) (d) 2.10 × 10<sup>2</sup> s (e) 3 × 60 + 50 = 230 s (f) 234 ÷ 60 = 3.90 min (g) 2.3 × 3600 = 8280 → 8.3 × 10<sup>3</sup> s (h) 5344 ÷ 3600 = 1.484 h (i) 55 ÷ 3.6 = 15.28 → 15 m/s (j) 4.5 × 3.6 = 16.2 → 16 km/h</p>
+<p><span class="answer">Q2. Scientific notation:</span> (a) 4.6 × 10<sup>−3</sup> (b) 4.002 × 10<sup>3</sup> (c) 5.6 × 10<sup>−7</sup> (d) 9.87654 × 10<sup>5</sup> (e) 3.3 × 10<sup>−2</sup> (f) 3.3 × 10<sup>1</sup></p>
+<p><span class="answer">Q3. Decimal form:</span> (a) 0.0046 (b) 330 (c) 16 600 (d) 0.084</p>
+<p><span class="answer">Q4. Sig figs:</span> (a) 0.03020 m → 4 (b) 2.00 × 10<sup>−4</sup> m → 3 (c) 5.50 s → 3 (d) 1.0 × 10<sup>4</sup> m → 2 (e) 0.0060 km → 2 (f) 3400 s → 2</p>
+<p><span class="answer">Q5. Rounding:</span> (a) 3.4 km (b) 3.5 km (the 5 rounds up) (c) 9 cm (d) 4.00 cm (e) 590 m (5.9 × 10<sup>2</sup> m)</p>
+<p><span class="answer">Q6. Calculations:</span> (a) 4.08 − 2.3 = 1.78 → <span class="answer">1.8 cm</span> (1 d.p.) (b) 6.73 + 2 = 8.73 → <span class="answer">9 km</span> (0 d.p.) (c) 24 × 3.30 = 79.2 → <span class="answer">79 m</span> (2 SF) (d) 145.1 ÷ 1.55 = 93.61 → <span class="answer">93.6 km/h</span> (3 SF)</p>
+<p><span class="answer">Q7.</span> Sig figs show how precise a measurement is: every certain digit plus one estimated digit. In calculations they stop the answer from claiming more precision than the measurements it came from.</p>
+<p><span class="answer">Q8.</span> (a) 33 km (28 students also has 2 digits, but it is an exact count; see booklet fix #4) (b) 0.4 m (c) the speed of light, 3.00 × 10<sup>8</sup> m/s (d) 300 000 000 m/s (e) 4 × 10<sup>−1</sup> m</p>
+<p><span class="answer">Q9.</span> (a) d = v × t (b) t = d ÷ v</p>
+<div class="tw"><table class="kt"><tr><th>Q</th><th>Given</th><th>Work</th><th>Answer</th></tr><tr><td>10</td><td>d = 65 km, t = 45 min = 0.75 h</td><td>v = 65 ÷ 0.75 = 86.67</td><td><span class="answer">87 km/h</span></td></tr><tr><td>11</td><td>v = 96.0 km/h, t = 1.50 h</td><td>d = 96.0 × 1.50 = 144</td><td><span class="answer">144 km</span></td></tr><tr><td>12</td><td>d = 189 km, v = 102 km/h</td><td>t = 189 ÷ 102 = 1.853</td><td><span class="answer">1.85 h</span> (about 1 h 51 min)</td></tr><tr><td>13a</td><td>Jack 42 min, George 33 min</td><td>42 ÷ 60, 33 ÷ 60</td><td><span class="answer">0.70 h</span> and <span class="answer">0.55 h</span></td></tr><tr><td>13b</td><td>Jack 24.5 km, George 26.2 km</td><td>24.5 ÷ 0.70 = 35.0; 26.2 ÷ 0.55 = 47.6</td><td>Jack <span class="answer">35 km/h</span>, George <span class="answer">48 km/h</span></td></tr><tr><td>13c (i)</td><td>d = 33.4 km at Jack's speed</td><td>33.4 ÷ 35.0 = 0.954</td><td><span class="answer">0.95 h</span></td></tr><tr><td>13c (ii)</td><td>0.954 h</td><td>0.954 × 60 = 57.3 min</td><td><span class="answer">0 h 57 min</span></td></tr><tr><td>13d</td><td>George, 1 h 30 min = 1.5 h</td><td>47.64 × 1.5 = 71.45</td><td><span class="answer">71 km</span></td></tr><tr><td>13e</td><td>Jack, d = 50.0 km</td><td>50.0 ÷ 35.0 = 1.4286 h × 3600</td><td><span class="answer">5.1 × 10<sup>3</sup> s</span> (5143 s)</td></tr><tr><td>14a</td><td>v = 0.15 m/s, t = 30.0 s</td><td>d = 0.15 × 30.0</td><td><span class="answer">4.5 m</span></td></tr><tr><td>14b</td><td>track = 4.5 m</td><td>4.5 ÷ 4.5</td><td><span class="answer">1.0 time around</span></td></tr><tr><td>14c</td><td>one full lap</td><td>start = finish</td><td><span class="answer">0 m</span>: it ends where it started</td></tr><tr><td>14d</td><td>compare (a) and (c)</td><td></td><td><span class="answer">No.</span> Distance (4.5 m) counts the whole path; displacement (0 m) counts only the change in position.</td></tr><tr><td>15a</td><td>72 m [E] in 12 s, 125 m [W] in 17 s</td><td>72 + 125</td><td><span class="answer">197 m</span></td></tr><tr><td>15b</td><td></td><td>+72 − 125 = −53</td><td><span class="answer">53 m [W]</span></td></tr><tr><td>15c</td><td>t = 29 s</td><td>197 ÷ 29 = 6.79</td><td><span class="answer">6.8 m/s</span></td></tr><tr><td>15d</td><td></td><td>53 ÷ 29 = 1.83</td><td><span class="answer">1.8 m/s [W]</span></td></tr><tr><td>16a</td><td>105 cm/s × 8.20 s = 861 cm [right]; 103 cm/s × 4.80 s = 494.4 cm [left]</td><td>861 + 494.4 = 1355.4</td><td><span class="answer">1355 cm</span> (adding: both legs known to the ones place)</td></tr><tr><td>16b</td><td></td><td>861 − 494.4 = 366.6</td><td><span class="answer">367 cm [right]</span></td></tr><tr><td>16c</td><td>t = 8.20 + 4.80 = 13.00 s</td><td>1355.4 ÷ 13.00 = 104.26</td><td><span class="answer">104.3 cm/s</span> (1355 has 4 SF and 13.00 has 4 SF)</td></tr><tr><td>16d</td><td></td><td>366.6 ÷ 13.00 = 28.2</td><td><span class="answer">28.2 cm/s [right]</span> (367 has 3 SF)</td></tr></table></div>
+<p>Q13: use unrounded times and speeds in each later step (0.70 h, 35.0 km/h, 47.636 km/h), then round only the final answer.</p>
+</section>
+</main>
+</body></html>

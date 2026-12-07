@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 Part 1 Review | Science 1206</title>
+<meta name="tw-titlecard" content="MOTION · TEST #1|REVIEW|GET READY.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --warm:#ff9a4d;
+  --radius:6px; --focus:#5df2a4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1000px;margin:0 auto;padding:8px 12px 26px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.lead{flex-basis:100%;margin:2px 0 0;font-size:.95rem}
+.card{padding:12px 16px;margin:0 0 12px}
+.part{font-family:'Press Start 2P','Courier New',monospace;font-size:11px;line-height:1.6;color:#1b1030;background:var(--gold);display:inline-block;padding:6px 10px;border:3px solid #000;box-shadow:4px 4px 0 #000;margin:4px 0 10px;font-weight:400}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:0 0 6px;font-weight:400}
+[hidden]{display:none!important}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.2em;line-height:1;font-style:italic}
+.vec::before{content:"";position:absolute;left:.02em;right:.1em;top:.07em;border-top:.075em solid currentColor}
+.vec::after{content:"";position:absolute;right:.04em;top:-.015em;width:.18em;height:.18em;border-top:.075em solid currentColor;border-right:.075em solid currentColor;transform:rotate(45deg)}
+.sc{font-style:italic}
+
+.plain p{margin:4px 0;max-width:76ch}
+.btn,.segbtn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn.small{padding:4px 9px;min-height:32px;font-size:.9rem}
+.segbtn{text-align:left;font-size:.95rem;padding:6px 10px;min-height:36px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.links{margin:8px 0 0;font-size:.92rem}
+
+/* progress bar */
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:0 0 6px}
+.prog .bar{height:16px;border:3px solid #000;border-radius:4px;background:var(--panel);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.prog .txt{font-size:.85rem;color:var(--ink2);margin-top:2px}
+
+/* part 1 */
+.vocab{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000}
+.vocab th{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;font-weight:400;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:2px solid #3a2463}
+.vocab td{padding:6px 8px;border-bottom:1px solid #2a1850;vertical-align:top}
+.vocab td.c{font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold);width:44px}
+.vocab td.t{width:230px}
+.vocab .term{font-weight:700;color:var(--mint)}
+
+/* part 2 */
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.concepts section{background:var(--panel);border:3px solid #000;border-radius:4px;padding:8px 12px}
+.concepts h3{margin:0 0 4px;font-size:1rem;color:var(--sky)}
+.concepts ul{margin:0;padding-left:1.1rem}
+.concepts li{margin:3px 0;font-size:.94rem}
+.concepts a{font-size:.85rem}
+
+/* study guide */
+.sg{margin:0;padding-left:0;list-style:none}
+.sg li{margin:4px 0;padding:6px 0;border-bottom:1px solid #2a1850}
+.sg .lbl{display:inline-block;min-width:124px;font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.sg .idea{font-size:.85rem;color:var(--ink2);margin-left:6px}
+.sg .st2{font-size:.85rem;color:var(--ink2);margin-left:6px}
+.sg li.all .st2{color:var(--mint)}
+.sg li .btn{margin-left:8px}
+.sg .flag{display:block;margin:4px 0 0 124px;font-size:.88rem;color:var(--warm)}
+
+/* part 3 */
+.q{background:var(--panel);border:3px solid #000;border-left:6px solid #3a2463;border-radius:4px;padding:9px 12px;margin:0 0 10px}
+.q.done{border-left-color:var(--mint)}
+.q .num{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--gold);display:block;margin-bottom:3px}
+.q .num .sec{color:var(--ink2)}
+.q .stem{font-weight:700;margin:0 0 6px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px}
+.q .fb{margin-top:6px;font-size:.95rem}
+.q .fb.good{color:var(--mint)} .q .fb.bad{color:#ffb3bd}
+.q .fb .why{color:var(--ink)}
+.q .fb .hint{display:block;color:var(--ink2);margin-top:3px}
+.ansin input{width:220px;height:38px;font:400 24px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;border:2px solid var(--rim);border-radius:3px;padding:0 8px}
+.ansin .tip{font-size:.82rem;color:var(--ink2)}
+
+/* end card: '90s anime episode ending */
+.endcard{position:fixed;inset:0;z-index:9998;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;cursor:pointer;overflow:hidden}
+.endcard .stripes{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(-28deg,transparent 0 46px,rgba(255,210,63,.9) 46px 58px,transparent 58px 120px,rgba(255,93,115,.85) 120px 128px,transparent 128px 190px,rgba(106,211,255,.8) 190px 196px);
+  opacity:.22;animation:slide 6s linear infinite}
+@keyframes slide{to{transform:translateX(190px)}}
+.endcard .k{font:400 clamp(10px,1.4vw,14px)/1.6 'Press Start 2P','Courier New',monospace;color:var(--gold);position:relative;letter-spacing:.06em}
+.endcard .big{font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.92;position:relative;transform-origin:left;transform:scaleX(.72);white-space:nowrap}
+.endcard .l1{font-size:clamp(40px,8vw,96px)}
+.endcard .l2{font-size:clamp(52px,11vw,132px);color:var(--gold)}
+.endcard .sub{position:relative;font:italic 700 clamp(14px,2vw,22px)/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--sky);margin-top:14px}
+.endcard .close{position:absolute;right:18px;bottom:14px;font-size:13px;color:#888}
+.endcard .in{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.endcard .in.d2{animation-delay:.25s} .endcard .in.d3{animation-delay:.5s} .endcard .in.d4{animation-delay:.8s}
+@keyframes pop{from{opacity:0;transform:translateX(-40px) scaleX(.72)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.endcard .stripes,.endcard .in{animation:none}}
+.foot{margin:12px 4px 0;font-size:.82rem}
+@media print{.prog,.acts,.endcard{display:none!important}}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div id="app" class="app">
+  <header class="hd">
+    <h1>Unit 3 Part 1 Review</h1>
+    <span class="pill">SCIENCE 1206 · UNIT 3</span>
+    <p class="lead">Measurement, error, distance and displacement, speed and velocity. Get ready for Test #1.</p>
+  </header>
+
+  <div class="card plain">
+    <h2 class="wtitle">IN PLAIN WORDS</h2>
+    <p>This page has four parts. <b>Part 1</b> is the key words from Physics Review Test #1. <b>Part 2</b> is the big ideas, short and simple. The <b>study guide</b> shows which practice questions match each question on Review Test #1. <b>Part 3</b> is practice questions that check your answers.</p>
+    <p>Answer every question in Part 3 correctly to finish. Wrong answers are fine: each one tells you what to fix, so try again. Type number answers with their unit (and a direction for vectors), like <b>12.5 m/s [E]</b>. For scientific notation, type <b>4.0 x 10^2</b>.</p>
+  </div>
+
+  <div class="prog" aria-live="polite"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt"></div></div>
+
+  <section class="card" aria-labelledby="p1">
+    <h2 class="part" id="p1">PART 1: KEY WORDS</h2>
+    <p style="margin:0 0 8px">These are the terms in the box at the top of Physics Review Test #1. Read each meaning. Say the word to yourself, then tap to check.</p>
+    <table class="vocab" id="vocab"></table>
+    <p class="links" id="vlinks"></p>
+  </section>
+
+  <section class="card" aria-labelledby="p2">
+    <h2 class="part" id="p2">PART 2: BIG IDEAS</h2>
+    <p style="margin:0 0 8px">One window for each item on the Save Point slide ("Ready for Test #1?"). Each one links to the page that practises it.</p>
+    <div class="concepts" id="concepts"></div>
+  </section>
+
+  <section class="card" aria-labelledby="sgh">
+    <h2 class="part" id="sgh">STUDY GUIDE: REVIEW TEST #1</h2>
+    <p style="margin:0 0 8px">Each question on Physics Review Test #1 (in your booklet), the big idea it tests, and the practice questions in Part 3 that use the same skill with new numbers. The answers to the booklet's own questions are on the <span id="keylink">Booklet #1 Answer Key</span> page.</p>
+    <ul class="sg" id="sgList"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="p3">
+    <h2 class="part" id="p3">PART 3: PRACTICE QUESTIONS</h2>
+    <div id="questions"></div>
+    <div class="acts"><button class="btn small" type="button" id="resetAll">Clear my answers</button></div>
+  </section>
+  <p class="foot">Science 1206 · Unit 3 Motion, Part 1 (Booklet #1) · NL Science 10, Sections 5.1 to 5.3. Your answers are saved on this device only.</p>
+</div>
+<div id="endcard" class="endcard" role="dialog" aria-modal="true" aria-label="Review complete" hidden tabindex="-1">
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="k in">UNIT 3 · PART 1 · REVIEW COMPLETE</div>
+  <div class="big l1 in d2">SEE YOU</div>
+  <div class="big l2 in d3">NEXT CLASS...</div>
+  <div class="sub in d4">You answered every question. Good luck on Test #1!</div>
+  <div class="close">click or press Esc to close</div>
+</div>
+
+<!--meas:start-->
+<script id="meas-core">
+/* MEAS: measurement maths for the Motion pages. Pure functions, no DOM.
+   Canonical copy: shared/meas-core.js. tools/inline-meas.mjs copies it into each page between
+   the meas start and end comment markers, and tools/test-meas.mjs tests it in Node.
+   (Never write the markers themselves in this file: the inliner would stop at them.)
+   All arithmetic is exact decimal (BigInt digits × a power of ten), never floats, so 0.0305 to 2 SF is 0.031.
+   Conventions: NL Science 1206 Appendix A (see docs/motion-part1-plan.md §2.1). */
+const MEAS = (() => {
+  'use strict';
+  const B = BigInt, TEN = 10n;
+  const pow10 = k => TEN ** B(k);
+  const absB = n => n < 0n ? -n : n;
+
+  /* ---------- exact decimals: { n: BigInt, e: int } means n × 10^e ---------- */
+  const D = (n, e) => ({ n: B(n), e });
+  const isZero = d => d.n === 0n;
+  const digitsOf = d => absB(d.n).toString();
+  // exponent of the most significant digit (0.0072 -> -3, 1500 -> 3)
+  const msd = d => isZero(d) ? -Infinity : digitsOf(d).length - 1 + d.e;
+  function align(a, b) { const e = Math.min(a.e, b.e); return [a.n * pow10(a.e - e), b.n * pow10(b.e - e), e]; }
+  const add = (a, b) => { const [x, y, e] = align(a, b); return D(x + y, e); };
+  const sub = (a, b) => { const [x, y, e] = align(a, b); return D(x - y, e); };
+  const mul = (a, b) => D(a.n * b.n, a.e + b.e);
+  const neg = a => D(-a.n, a.e);
+  const absD = a => D(absB(a.n), a.e);
+  const cmp = (a, b) => { const [x, y] = align(a, b); return x < y ? -1 : x > y ? 1 : 0; };
+  const eq = (a, b) => cmp(a, b) === 0;
+  // Division to 40 significant digits (truncated). .inexact marks a quotient that did not end.
+  function div(a, b) {
+    if (b.n === 0n) throw new Error('divide by zero');
+    const k = Math.max(0, 40 - (digitsOf(a).length - digitsOf(b).length));
+    const num = a.n * pow10(k), q = num / b.n;
+    const out = D(q, a.e - b.e - k);
+    out.inexact = num % b.n !== 0n;
+    return out;
+  }
+  // Round to the place 10^p, half away from zero ("5 or more, let it soar")
+  function roundAt(d, p) {
+    if (d.e >= p) return D(d.n * pow10(d.e - p), p);
+    const k = pow10(p - d.e), a = absB(d.n);
+    let q = a / k; if ((a % k) * 2n >= k) q += 1n;
+    return D(d.n < 0n ? -q : q, p);
+  }
+  // Strip trailing zeros from n (same value, shortest form)
+  function trim(d) { let { n, e } = d; if (n === 0n) return D(0n, 0); while (n % TEN === 0n) { n /= TEN; e++; } return D(n, e); }
+
+  // Plain decimal string of n × 10^e, showing digits down to 10^e
+  function plainStr(d) {
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    if (d.e >= 0) return sign + (d.n === 0n ? '0' : s + '0'.repeat(d.e));
+    const k = -d.e, pad = s.padStart(k + 1, '0');
+    return sign + pad.slice(0, pad.length - k) + '.' + pad.slice(pad.length - k);
+  }
+  // Scientific-notation string with every digit of n shown: "3.20 × 10^3"
+  function sciStr(d) {
+    if (isZero(d)) return plainStr(d);
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    return `${sign}${s[0]}${s.length > 1 ? '.' + s.slice(1) : ''} × 10^${msd(d)}`;
+  }
+  // Calculator display: up to 9 significant digits, "…" when digits were cut off
+  function calcStr(d) {
+    const t = trim(d);
+    if (isZero(t)) return '0';
+    const s = digitsOf(t);
+    if (s.length <= 9 && !d.inexact) return plainStr(t);
+    return plainStr(trim(D(t.n / pow10(s.length - 9), t.e + s.length - 9))) + '…';
+  }
+
+  /* ---------- reading what a student typed ---------- */
+  const SUPS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
+  const DIRS = {
+    e: ['EW', 1, 'E'], east: ['EW', 1, 'E'], w: ['EW', -1, 'W'], west: ['EW', -1, 'W'],
+    n: ['NS', 1, 'N'], north: ['NS', 1, 'N'], s: ['NS', -1, 'S'], south: ['NS', -1, 'S'],
+    right: ['LR', 1, 'right'], left: ['LR', -1, 'left'], up: ['UD', 1, 'up'], down: ['UD', -1, 'down'],
+    forward: ['FB', 1, 'forward'], forwards: ['FB', 1, 'forward'], backward: ['FB', -1, 'backward'], backwards: ['FB', -1, 'backward']
+  };
+  const UNITS = {
+    mm: 'mm', millimetre: 'mm', millimetres: 'mm', millimeter: 'mm', millimeters: 'mm',
+    cm: 'cm', centimetre: 'cm', centimetres: 'cm', centimeter: 'cm', centimeters: 'cm',
+    m: 'm', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
+    km: 'km', kilometre: 'km', kilometres: 'km', kilometer: 'km', kilometers: 'km',
+    s: 's', sec: 's', secs: 's', second: 's', seconds: 's',
+    min: 'min', mins: 'min', minute: 'min', minutes: 'min',
+    h: 'h', hr: 'h', hrs: 'h', hour: 'h', hours: 'h',
+    'm/s': 'm/s', 'km/h': 'km/h', 'km/hr': 'km/h', kph: 'km/h',
+    g: 'g', kg: 'kg', '%': '%', step: 'steps', steps: 'steps', lap: 'laps', laps: 'laps'
+  };
+  const normUnit = u => { const k = u.replace(/\s+/g, ''); return UNITS[k] || UNITS[k.toLowerCase()] || k; };
+
+  // The number part of a string: mantissa text, exponent, and what is left over
+  const NUM = /^([+-]?)\s*(\d{1,3}(?:[   ,]\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)(?:\s*(?:[x×X*]\s*10\s*(?:\^|\*\*)?\s*\(?\s*([+-]?\d+)\s*\)?|[eE]([+-]?\d+)))?/;
+
+  function parse(str) {
+    let s = String(str == null ? '' : str).trim()
+      .replace(/[−–—]/g, '-')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUPS[c]).join(''))
+      .replace(/\^\^/g, '^');
+    const out = { raw: String(str == null ? '' : str), ok: false };
+    // direction: anything in [ ] wins; otherwise a trailing direction word
+    let dir = null;
+    const br = s.match(/\[\s*([^\]]*?)\s*\]/);
+    if (br) {
+      const w = br[1].toLowerCase();
+      if (!DIRS[w]) { out.error = 'dir'; out.dirText = br[1]; return out; }
+      dir = DIRS[w]; s = (s.slice(0, br.index) + ' ' + s.slice(br.index + br[0].length)).trim();
+    }
+    const m = s.match(NUM);
+    if (!m) { out.error = 'nan'; return out; }
+    let rest = s.slice(m[0].length).trim();
+    if (!dir) {
+      const words = rest.split(/\s+/);
+      const last = words[words.length - 1] || '', lw = last.toLowerCase();
+      // single letters N/E/S/W only count as a direction after a unit ("5.0 m S"), so "4.0 s" stays seconds
+      if (DIRS[lw] && (lw.length > 1 || (words.length > 1 && /^[NESW]$/.test(last)))) { dir = DIRS[lw]; words.pop(); rest = words.join(' '); }
+    }
+    if (/\d/.test(rest.replace(/[²³]|\^\s*-?\d/g, ''))) { out.error = 'nan'; return out; }
+    const mant = m[2].replace(/[   ,]/g, '');
+    const exp = m[3] != null ? +m[3] : m[4] != null ? +m[4] : 0;
+    const sci = m[3] != null || m[4] != null;
+    const hasPoint = mant.includes('.');
+    const digs = mant.replace('.', '').replace(/^0+(?=\d)/, '') || '0';
+    const decimals = hasPoint ? mant.length - mant.indexOf('.') - 1 : 0;
+    const sign = m[1] === '-' ? -1 : 1;
+    const val = D(B(digs) * B(sign), exp - decimals);
+    return Object.assign(out, {
+      ok: true, sign, explicitSign: !!m[1], mant, exp, sci, hasPoint, decimals,
+      value: val, sf: sigFigs(mant), lsd: lsdOf(mant) + exp,
+      unit: rest ? normUnit(rest) : '', dir: dir ? { axis: dir[0], sgn: dir[1], label: dir[2] } : null
+    });
+  }
+  // Exact value of a numeric string (no units)
+  const val = x => typeof x === 'object' ? x : parse(x).value;
+
+  /* ---------- counting sig figs (rule numbers from the slides: 1, 2A, 2B, 2C) ---------- */
+  function breakdown(input) {
+    const p = typeof input === 'string' ? parse(input) : input;
+    const mant = p.mant, hasPoint = mant.includes('.');
+    const chars = [...mant];
+    const isD = c => /\d/.test(c);
+    const firstNZ = chars.findIndex(c => /[1-9]/.test(c));
+    let lastNZ = -1; chars.forEach((c, i) => { if (/[1-9]/.test(c)) lastNZ = i; });
+    return chars.map((c, i) => {
+      if (!isD(c)) return { ch: c, counts: null, rule: '', why: 'decimal point' };
+      if (c !== '0') return { ch: c, counts: true, rule: '1', why: 'Non-zero digits always count.' };
+      if (firstNZ < 0) return hasPoint
+        ? { ch: c, counts: false, rule: '2B', why: 'A zero with no non-zero digit before it is a placeholder.' }
+        : { ch: c, counts: true, rule: '', why: 'The number zero.' };
+      if (i < firstNZ) return { ch: c, counts: false, rule: '2B', why: 'Leading zero: in front of the first non-zero digit, so it is only a placeholder.' };
+      if (i < lastNZ) return { ch: c, counts: true, rule: '2A', why: 'Middle zero: between non-zero digits, so it counts.' };
+      return hasPoint
+        ? { ch: c, counts: true, rule: '2C', why: 'Trailing zero with a decimal point, so it counts.' }
+        : { ch: c, counts: false, rule: '2C', why: 'Trailing zero with no decimal point, so it does not count.' };
+    });
+  }
+  // Count SF from the mantissa string (rule 2). "1500" -> 2, "1500." -> 4, "0.0072" -> 2.
+  function sigFigs(str) {
+    const p = /^[\d.]+$/.test(str) ? { mant: str } : parse(str);
+    if (!p.mant) return NaN;
+    const n = breakdown(p).filter(x => x.counts).length;
+    return n;
+  }
+  // Exponent of the last significant digit of a mantissa string (before any × 10^)
+  function lsdOf(mant) {
+    if (mant.includes('.')) return -(mant.length - mant.indexOf('.') - 1);
+    if (/^0+$/.test(mant)) return 0;
+    return mant.length - mant.replace(/0+$/, '').length;
+  }
+
+  /* ---------- rounding and formatting ---------- */
+  // A rounded result: shows the plain form when it shows the right number of SF, else scientific notation
+  function result(d, p, sf) {
+    const r = roundAt(d, p);
+    const plain = plainStr(r), sci = sciStr(r);
+    const sfShown = isZero(r) ? 0 : sigFigs(plain.replace('-', ''));
+    const best = isZero(r) || sfShown === sf ? plain : sci;
+    return { value: r, place: p, sf, plain, sci, best, plainOK: best === plain };
+  }
+  // Round to n sig figs. 3468 -> "3500"; 99.96 to 3 SF -> "1.00 × 10^2"; 0.0305 to 2 SF -> "0.031"
+  function roundSF(x, n) {
+    const d = val(x);
+    if (isZero(d)) return result(d, 0, 1);
+    let p = msd(d) - n + 1;
+    let r = roundAt(d, p);
+    if (msd(r) > msd(d)) p++; // 9.96 -> 10.0: the rounded number gained a digit
+    return result(d, p, n);
+  }
+  // Round to the place 10^p (p = -2 means hundredths)
+  function roundPlace(x, p) {
+    const d = val(x), r = roundAt(d, p);
+    return result(d, p, isZero(r) ? 0 : msd(r) - p + 1);
+  }
+
+  const PLACE = { 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths',
+    '-4': 'ten-thousandths', '-5': 'hundred-thousandths', '-6': 'millionths' };
+  const placeName = p => PLACE[p] || `10^${p} place`;
+
+  /* ---------- the two calculation rules ---------- */
+  // terms: [{ v: '25.5' }, { op: '+', v: '34.270' }, ...] or a string "25.5 + 34.270"
+  function terms(x, ops) {
+    if (Array.isArray(x)) return x.map((t, i) => typeof t === 'string' ? { op: i ? ops[0] : null, v: t } : t);
+    const s = String(x).replace(/[−–]/g, '-').replace(/[()]/g, ' ');
+    const out = []; const re = new RegExp(`\\s*([${ops.join('').replace('-', '\\-')}])?\\s*(-?[\\d.]+(?:\\s*×\\s*10\\^-?\\d+)?)`, 'g');
+    let m; while ((m = re.exec(s))) {
+      if (!m[2]) break;
+      // a minus in front of the first number is its sign, not an operation
+      out.push(out.length ? { op: m[1] || ops[0], v: m[2] } : { op: null, v: (m[1] === '-' ? '-' : '') + m[2] });
+    }
+    return out;
+  }
+  // Adding and subtracting: round to the least precise place (fewest decimal places)
+  function addSub(x) {
+    const ts = terms(x, ['+', '-']).map(t => Object.assign({}, t, { p: parse(t.v) }));
+    let sum = D(0n, 0);
+    ts.forEach((t, i) => { sum = i && t.op === '-' ? sub(sum, t.p.value) : add(sum, t.p.value); });
+    const place = Math.max(...ts.map(t => t.p.lsd));
+    const least = ts.findIndex(t => t.p.lsd === place);
+    return Object.assign(roundPlace(sum, place), {
+      exact: sum, calc: calcStr(sum), placeName: placeName(place), least,
+      terms: ts.map(t => ({ op: t.op, v: t.v, place: t.p.lsd, decimals: Math.max(0, -t.p.lsd), placeName: placeName(t.p.lsd) }))
+    });
+  }
+  // Multiplying and dividing: round to the fewest SF. Terms marked exact (counted numbers, 3.6, 1000 ...) don't count.
+  function mulDiv(x, exactFlags) {
+    const ts = terms(x, ['×', '÷', '*', '/', 'x']).map((t, i) => Object.assign({}, t, { p: parse(t.v), exact: t.exact || !!(exactFlags && exactFlags[i]) }));
+    let r = D(1n, 0), inexact = false;
+    ts.forEach((t, i) => {
+      if (i && /[÷/]/.test(t.op)) { r = div(r, t.p.value); inexact = inexact || r.inexact; r = trim(r); r.inexact = inexact; }
+      else { r = mul(r, t.p.value); r.inexact = inexact; }
+    });
+    const counted = ts.filter(t => !t.exact);
+    const sf = counted.length ? Math.min(...counted.map(t => t.p.sf)) : Infinity;
+    // every number exact: nothing limits the answer, so keep it as it is
+    const res = sf === Infinity ? result(trim(r), trim(r).e, digitsOf(trim(r)).length) : roundSF(r, sf);
+    return Object.assign(res, {
+      exact: r, calc: calcStr(r), least: ts.findIndex(t => !t.exact && t.p.sf === sf),
+      terms: ts.map(t => ({ op: t.op, v: t.v, sf: t.p.sf, exact: t.exact }))
+    });
+  }
+
+  /* ---------- scientific notation and units ---------- */
+  function toSci(x, n) { const r = roundSF(x, n); return Object.assign(r, { best: r.sci }); }
+  function fromSci(x) { const p = parse(x); return { plain: plainStr(p.value), sf: p.sf, value: p.value }; }
+  // Exact conversion factors to base units, as fractions [num, den]
+  const FACT = { mm: [1n, 1000n], cm: [1n, 100n], m: [1n, 1n], km: [1000n, 1n], s: [1n, 1n], min: [60n, 1n], h: [3600n, 1n],
+    'm/s': [1n, 1n], 'km/h': [1000n, 3600n] };
+  const KIND = { mm: 'L', cm: 'L', m: 'L', km: 'L', s: 'T', min: 'T', h: 'T', 'm/s': 'V', 'km/h': 'V' };
+  function convert(x, from, to) {
+    const p = parse(x);
+    if (!FACT[from] || !FACT[to] || KIND[from] !== KIND[to]) throw new Error(`can't convert ${from} to ${to}`);
+    const [a, b] = FACT[from], [c, d] = FACT[to];
+    const r = div(mul(p.value, D(a * d, 0)), D(b * c, 0));
+    return Object.assign(roundSF(r, p.sf), { exact: r, calc: calcStr(r), from, to });
+  }
+  // Percent error = |theoretical − empirical| ÷ theoretical × 100%. Subtraction rule, then division rule; round only at the end.
+  // opts.theoExact: the theoretical value is exact (a label or nominal size, like a 12 inch record), so it limits nothing.
+  function pctError(theo, emp, opts) {
+    const t = parse(theo), e = parse(emp), tx = !!(opts && opts.theoExact);
+    const diff = absD(sub(t.value, e.value));
+    const place = tx ? e.lsd : Math.max(t.lsd, e.lsd);
+    const dr = roundAt(diff, place);
+    if (isZero(dr)) return Object.assign(result(D(0n, 0), 0, 1), { diff, diffPlace: place, diffSF: 0, steps: [] });
+    const diffSF = msd(dr) - place + 1;
+    const sf = tx ? diffSF : Math.min(diffSF, t.sf);
+    const q = mul(div(diff, t.value), D(100n, 0));
+    const res = roundSF(q, sf);
+    return Object.assign(res, {
+      diff, diffShown: plainStr(dr), diffCalc: calcStr(diff), diffPlace: place, diffSF, theoSF: tx ? Infinity : t.sf, theoExact: tx, exact: q, calc: calcStr(q),
+      steps: [
+        `|${theo} − ${emp}| = ${calcStr(diff)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
+        `${calcStr(diff)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
+        `Fewest SF: the difference has ${diffSF}, ${theo} has ${tx ? 'no limit (exact)' : t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
+      ]
+    });
+  }
+
+  /* ---------- grading: the shared feedback ladder ---------- */
+  // expected: { answer: '330', exact?: '332.5', rule: 'addsub' | 'muldiv' | 'sf' (default), unit?: 'm',
+  //             vector?: true, scalar?: true }   For a vector, answer carries its direction: '8 m [W]' or '-8'.
+  function grade(student, expected) {
+    const s = parse(student);
+    const want = parse(expected.answer);
+    if (!s.ok) return { level: 'nan', ok: false, msg: s.error === 'dir' ? `"${s.dirText}" isn't a direction. Use [N], [S], [E], [W], left, right, up or down.` : `Type a number, like ${expected.example || '97.8 m'}.` };
+    if (expected.unit && s.unit !== expected.unit) {
+      return { level: 'unit', ok: false, hint: true, msg: s.unit
+        ? `Check the unit. This answer is in ${expected.unit}, not ${s.unit}.`
+        : `Add the unit (${expected.unit}). Every final answer needs one.` };
+    }
+    if (!expected.unit && s.unit && s.unit !== '%') return { level: 'unit', ok: false, hint: true, msg: `This answer has no unit. Leave "${s.unit}" off.` };
+    const mag = absD(s.value), wantMag = absD(want.value);
+    const precise = expected.rule === 'addsub' ? 'place' : 'sf';
+    const sameP = precise === 'place' ? s.lsd === want.lsd : s.sf === want.sf;
+    if (!eq(mag, wantMag)) {
+      // Right value, wrong rounding? (unrounded calculator value, or rounded to the wrong precision)
+      const ex = expected.exact != null ? absD(val(String(expected.exact))) : null;
+      if (ex && (eq(mag, ex) || eq(roundAt(ex, s.lsd), mag))) return sfMsg(s, want, expected, eq(mag, ex));
+      return { level: 'value', ok: false, msg: 'Not yet. Check your working one step at a time.' };
+    }
+    if (!sameP) return sfMsg(s, want, expected, false);
+    if (expected.scalar && s.dir) return { level: 'scalar', ok: false, msg: 'That is a scalar. Leave the direction off.' };
+    if (expected.vector) {
+      const wantSigned = want.dir ? want.sign * want.dir.sgn : want.sign;
+      if (!s.dir && !(want.dir == null && s.explicitSign)) return { level: 'nodir', ok: false, msg: "That's a speed or a distance. Velocity and displacement need a direction." };
+      if (s.dir && want.dir && s.dir.axis !== want.dir.axis) return { level: 'dir', ok: false, msg: `Use the same kind of direction as the question (${want.dir.label}).` };
+      const got = s.sign * (s.dir ? s.dir.sgn : 1);
+      if (!isZero(want.value) && got !== wantSigned) return { level: 'dir', ok: false, msg: 'Check the sign. A negative answer means the negative direction ([W], [S], left or down).' };
+    }
+    return { level: 'correct', ok: true, msg: '✓ Correct.' };
+  }
+  function sfMsg(s, want, expected, unrounded) {
+    if (expected.rule === 'addsub') {
+      const d = n => n <= 0 ? `${-n} decimal place${n === -1 ? '' : 's'}` : `the ${placeName(n)} place`;
+      return { level: 'sf', ok: false, msg: unrounded
+        ? `That's the calculator answer. Adding or subtracting: round to the least precise measurement (${d(want.lsd)}).`
+        : `Right idea, wrong rounding. Adding or subtracting: round to the least precise measurement, which is ${d(want.lsd)}. Yours shows ${d(s.lsd)}.` };
+    }
+    if (!s.sci && !s.hasPoint && s.sf < want.sf && eq(absD(s.value), absD(want.value))) {
+      // 45 → 45.0 can be shown with a decimal point; 900 → 9.0 × 10^2 needs scientific notation
+      const plainFix = !want.sci && want.hasPoint;
+      const fix = plainFix ? want.mant : sciStr(roundAt(want.value, want.lsd));
+      return { level: 'sf', ok: false, msg: `${s.mant} has only ${s.sf} sig fig${s.sf === 1 ? '' : 's'}. Write ${fix}${expected.unit ? ' ' + expected.unit : ''} to show ${want.sf}.`, sciNeeded: !plainFix };
+    }
+    const why = expected.rule === 'muldiv' ? 'Multiplying or dividing: the answer gets the fewest sig figs of the measurements.' : 'Count the sig figs again.';
+    return { level: 'sf', ok: false, msg: unrounded
+      ? `That's the calculator answer. ${why} That means ${want.sf} SF.`
+      : `Right idea, wrong rounding. ${why} The answer needs ${want.sf} SF; yours has ${s.sf}.` };
+  }
+
+  return { parse, sigFigs, breakdown, lsdOf, roundSF, roundPlace, addSub, mulDiv, toSci, fromSci, convert, pctError, grade,
+    placeName, plainStr, sciStr, calcStr, msd, D, add, sub, mul, div, roundAt, eq, trim };
+})();
+if (typeof module !== 'undefined') module.exports = MEAS;
+</script>
+<!--meas:end-->
+<script id="rv-core">
+/* The review's content and checking: no DOM, so tools/test-part1-review.mjs can run it in Node with MEAS.
+   Every number answer is worked out by MEAS (the slides' rules), never typed in by hand. */
+const RV = (() => {
+'use strict';
+const M = MEAS;
+const V = s => `<span class="vec">${s}</span>`;
+const VAVE = '<span class="sc">v</span><sub>ave</sub>', VVAVE = V('v') + '<sub>ave</sub>', DD = 'Δ' + V('d');
+
+/* ---------- Part 1: the 27 terms on Physics Review Test #1, with the booklet-note meanings (same as the Study Set) ---------- */
+const VOCAB = [
+  ['science', 'Tries to understand the natural world: to answer questions about how and why things happen.'],
+  ['technology', 'Solves practical problems and meets human needs by designing and building products and processes.'],
+  ['physics', 'The study of matter, energy, motion and force, and how they interact.'],
+  ['qualitative description', 'A description using words and qualities that you observe with your senses. No numbers or measurements.'],
+  ['quantitative description', 'A description using numbers, made by measuring or counting. Includes a number and a unit.'],
+  ['accuracy', 'How close a measurement is to the actual (true or accepted) value.'],
+  ['precision', 'How close repeated measurements are to each other.'],
+  ['significant figures', 'The digits in a measurement that are known with certainty, plus one final estimated (uncertain) digit.'],
+  ['certainty', 'How sure we are of a measurement. The more significant figures a measurement has, the higher this is (and its precision).'],
+  ['scientific notation', 'Writes a number as a coefficient (at least 1 and less than 10) multiplied by a power of 10. Useful for very large or very small numbers.'],
+  ['base unit', 'A basic unit that all other units are built from. Ex: metre (m), second (s), kilogram (kg).'],
+  ['derived unit', 'A unit made by combining base units. Ex: m/s is metres ÷ seconds.'],
+  ['distance', 'The length of the path taken by an object. A scalar: no direction. Symbol <span class="sc">d</span>.'],
+  ['time', 'The duration (interval) between two events. SI unit: the second (s).'],
+  ['speed', 'The distance travelled per unit of time. A scalar: no direction.'],
+  ['velocity', 'The change in position (displacement) divided by the change in time. A vector: it needs a direction.'],
+  ['position', 'An object\'s location relative to a reference point: how far, and in what direction.'],
+  ['displacement', 'The length of the straight-line path from an object\'s starting position to its final position, with direction (the change in position).'],
+  ['reference point', 'A stationary (not moving) point used to describe the position of an object. Usually called the origin, or 0.'],
+  ['random error', 'An unpredictable difference between measured and true values; readings are sometimes too high, sometimes too low.'],
+  ['systematic error', 'A consistent difference: readings are always off in the same direction by about the same amount.'],
+  ['parallax error', 'An error from reading a scale at an angle instead of straight on.'],
+  ['percent error', 'How far an empirical (measured) value is from the theoretical (accepted) value, as a percentage of the theoretical value.'],
+  ['scalar', 'A quantity with a number (magnitude) and a unit only. No direction.'],
+  ['vector', 'A quantity with a number (magnitude), a unit AND a direction.'],
+  ['uniform motion', 'Motion at a constant speed in a straight line (a constant velocity): the object travels equal distances in equal time intervals.'],
+  ['instantaneous velocity', 'How fast an object is moving, and in what direction, at one particular moment (instant) in time.']
+];
+
+/* ---------- Part 2: the 15 Save Point items (slide 95). [title, points, page, page label] ---------- */
+const CONCEPTS = [
+  ['1. Science vs. technology (S or T)', [
+    'Science tries to understand the natural world: how and why things happen. Technology solves practical problems by designing and building.',
+    'Look for the verb. Design, build, modify, improve, increase or make safer → technological problem (T).',
+    'What is the effect of…, how does…, why… → scientific question (S).'], 'motion/part1-crash-course/#lesson-1', 'Crash Course, Lesson 1'],
+  ['2. Qualitative vs. quantitative', [
+    'Qualitative = qualities: words from your senses, no numbers. "Sam runs faster than Jack."',
+    'Quantitative = quantity: a number and a unit, from measuring or counting. "Sam runs at 2.0 m/s."'], 'motion/part1-crash-course/#lesson-1', 'Crash Course, Lesson 1'],
+  ['3. Accuracy vs. precision', [
+    'Accuracy: how close a measurement is to the true (accepted) value. Precision: how close repeated measurements are to each other.',
+    'Darts: accurate = near the bullseye. Precise = darts close together. You can be precise without being accurate.',
+    'Improve precision: use a finer scale (a mm ruler, not a cm ruler) and record every certain digit plus one estimated digit.',
+    'Improve accuracy: repeat at least 3 times and average, zero or calibrate the instrument, and read scales at eye level.'], 'motion/part1-crash-course/#lesson-2', 'Crash Course, Lesson 2'],
+  ['4. Count sig figs and round', [
+    'Sig figs are every certain digit plus one estimated digit. A calculator can\'t make your ruler better.',
+    'Non-zero digits count. Middle zeros count. Leading zeros never count. Trailing zeros count only with a decimal point: 1500 has 2, 14.0 has 3.',
+    'In scientific notation every digit of the coefficient counts: 1.50 × 10^3 has 3.',
+    'Rounding: 5 or more, round up. 4 or less, leave it. Keep placeholder zeros: 3468 to 2 SF is 3500.'], 'motion/sig-fig-practice/', 'Sig Fig Practice'],
+  ['5. The + − rule and the × ÷ rule', [
+    'Adding or subtracting: round to the least precise place (the fewest decimal places). 25.5 + 34.270 = 59.77 → 59.8.',
+    'A whole number ending in zero is known only to its last non-zero digit: 320 + 12.5 = 332.5 → 330.',
+    'Multiplying or dividing: keep the fewest sig figs. 68.2 × 3.8 = 259.16 → 260 (2 SF).',
+    'Exact numbers (counted things, 60, 1000, 3600, 3.6) never limit sig figs. Round only at the end.'], 'motion/sig-fig-practice/', 'Sig Fig Practice'],
+  ['6. Scientific notation (both ways)', [
+    'A coefficient that is at least 1 and less than 10, times a power of 10: 4.7 × 10^4.',
+    'Count how many places the decimal moves. Big number → positive exponent. Number less than 1 → negative exponent.',
+    '47 × 10^3 is not proper scientific notation: the front number must be at least 1 and less than 10.',
+    'It also shows sig figs: 400 with 2 SF is written 4.0 × 10^2.'], 'motion/sci-notation/', 'Scientific Notation Practice'],
+  ['7. Convert distance, time, km/h ↔ m/s', [
+    '1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm, 1 min = 60 s, 1 h = 60 min = 3600 s.',
+    'Big unit → small unit: multiply (you need more of the small unit). Small → big: divide.',
+    'km/h → m/s: ÷ 3.6. m/s → km/h: × 3.6. The m/s number is always the smaller one.',
+    'The factors are exact, so the answer keeps the sig figs of the value you started with.'], 'motion/unit-conversions/', 'Unit Conversions Practice'],
+  ['8. Random, systematic and parallax error', [
+    'Random: unpredictable, sometimes too high, sometimes too low. Fix: repeat and average. It hurts precision.',
+    'Systematic: always off the same way by about the same amount. Fix: zero or calibrate. Repeating does NOT fix it. It hurts accuracy.',
+    'Parallax: reading a scale at an angle. Fix: read straight on, at eye level.',
+    'Clue words: always, every time, consistently → systematic. Sometimes, suddenly, all over → random.'], 'motion/part1-crash-course/#lesson-6', 'Crash Course, Lesson 6'],
+  ['9. Percent error (divide by theoretical)', [
+    '% error = |theoretical − empirical| ÷ theoretical × 100%. Theoretical = the accepted value. Empirical = what you measured.',
+    'Always divide by the theoretical value. (The booklet\'s picture has empirical on the bottom: cross it out.)',
+    'Subtract first. The difference follows the + − rule, then the division follows the × ÷ rule: |9.81 − 9.72| = 0.09 (1 SF) → 0.9%.'], 'motion/percent-error/', 'Percent Error Practice'],
+  ['10. Scalar vs. vector', [
+    'Scalar: a number and a unit only (distance, time, speed). Vector: a number, a unit AND a direction (position, displacement, velocity).',
+    'Directions go in square brackets: 125 km [E]. Up, right, [N] and [E] are positive; down, left, [S] and [W] are negative.',
+    'A sign on a vector is a direction: −3.0 km [N] = 3.0 km [S].'], 'motion/describing-motion/', 'Describing Motion'],
+  ['11. Position, distance, displacement', [
+    'Position (' + V('d') + '): where something is compared with a reference point (the origin, 0), with a direction.',
+    'Distance (<span class="sc">d</span>): every step of the path. Add them all and ignore direction. Never negative.',
+    'Displacement (' + DD + ' = ' + V('d') + '<sub>2</sub> − ' + V('d') + '<sub>1</sub>): straight from start to finish, with a direction. Turn directions into signs, add, then turn the sign back into a direction.',
+    'End where you started and the displacement is 0, however far you went.'], 'motion/describing-motion/', 'Describing Motion'],
+  ['12. Uniform motion', [
+    'Constant speed in a straight line: equal distances in equal time intervals.',
+    'No speeding up, no slowing down and no turning. A car going around a curve at a steady 50 km/h is not uniform motion: its direction changes.'], 'motion/uniform-motion/', 'Uniform Motion Practice'],
+  ['13. ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span> (and rearranged)', [
+    VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span>, so <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span> and <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.',
+    'The units must match. Minutes with km/h? Convert first.',
+    'G.R.A.S.S.: Given, Required, Analysis (formula first), Solution, Statement (unit and sig figs).'], 'motion/uniform-motion/', 'Uniform Motion Practice'],
+  ['14. Average speed vs. average velocity', [
+    'Average speed = total distance ÷ total time. A scalar.',
+    'Average velocity (' + VVAVE + ' = ' + DD + ' ÷ Δ<span class="sc">t</span>) = displacement ÷ time. A vector: it needs a direction.',
+    'Two-part trip: find each part\'s distance (<span class="sc">d</span> = <span class="sc">v</span> × <span class="sc">t</span>) first, then use the totals.',
+    'Average speed is not the average of the speeds: 60 km at 60 km/h, then 60 km at 30 km/h, is 120 km ÷ 3.0 h = 40 km/h, not 45.'], 'motion/uniform-motion/', 'Uniform Motion Practice'],
+  ['15. Instantaneous vs. average', [
+    'One moment → instantaneous (a speedometer, a radar gun). A whole trip or time period → average.',
+    'Direction given → velocity. No direction → speed.',
+    'With a constant velocity, the instantaneous velocity equals the average velocity.'], 'motion/uniform-motion/', 'Uniform Motion Practice']
+];
+
+/* ---------- Part 3: practice questions ---------- */
+const Q = [];
+const best = r => r.best;
+const exactOf = r => M.plainStr(M.trim(r.exact));
+// a signed result back to a direction: '-5' with ['E', 'W'] -> '5 m [W]'
+const withDir = (s, unit, pos, neg) => s.startsWith('-') ? `${s.slice(1)} ${unit} [${neg}]` : `${s} ${unit} [${pos}]`;
+function mc(id, sec, q, opts, k, why) { Q.push({ id, kind: 'mc', sec, q, opts, k, why }); }
+function sf(id, value, shown, k, why) { Q.push({ id, kind: 'sf', sec: 'Sig figs', q: `How many significant figures are in <b>${shown}</b>?`, value, k: M.sigFigs(value), stated: k, why }); }
+// a typed answer. exp is what MEAS.grade checks against; work is shown once it is right; hint after a wrong value
+function num(id, sec, q, exp, work, hint, extra) { Q.push(Object.assign({ id, kind: 'num', sec, q, exp, work, hint }, extra || {})); }
+
+// 1-3 Science and technology, qualitative and quantitative
+const ST = ['Scientific question (S)', 'Technological problem (T)'];
+mc('st1', 'Science & technology', 'S or T? "How can a snowmobile be modified to use less fuel?"', ST, 1, '"Modified" and "use less fuel" mean making a product work better: a technological problem.');
+mc('st2', 'Science & technology', 'S or T? "What is the effect of tire pressure on how far a bike rolls?"', ST, 0, '"What is the effect of…" asks to understand how nature works: a scientific question.');
+mc('ql1', 'Descriptions', 'Which description is quantitative?', ['The puck slid a long way.', 'The puck slid 14.2 m.', 'The puck was black and cold.', 'The puck moved faster than the stick.'], 1,
+  '14.2 m is a number with a unit, made by measuring. The others describe qualities with words.');
+// 4-5 accuracy and precision
+mc('ap1', 'Accuracy & precision', 'A 50.0 g mass is weighed four times: 46.1 g, 46.0 g, 46.2 g and 46.1 g. These readings are…', ['accurate and precise', 'precise but not accurate', 'accurate but not precise', 'neither accurate nor precise'], 1,
+  'The readings are close to each other (precise) but all about 4 g below the true 50.0 g (not accurate). That pattern points to a systematic error.');
+mc('ap2', 'Accuracy & precision', 'Which change makes a length measurement more precise?', ['Measure it three times', 'Use a ruler marked in mm instead of one marked only in cm', 'Measure in km instead of m', 'Round the answer to fewer digits'], 1,
+  'A finer scale lets you record more digits you can trust. (Repeating and averaging improves accuracy.)');
+// 6-9 sig figs: count, purpose, exact numbers
+sf('sf1', '0.04050', '0.04050 m', 4, 'The 0.0 in front are leading zeros (they don\'t count). 4 counts, the 0 between 4 and 5 is a middle zero (counts), 5 counts, and the last 0 is a trailing zero with a decimal point (counts): 4 SF.');
+sf('sf2', '72000', '72 000 s', 2, 'No decimal point, so the trailing zeros are only placeholders. Only the 7 and 2 count: 2 SF.');
+sf('sf3', '3.010 × 10^4', '3.010 × 10^4 km', 4, 'In scientific notation every digit of the coefficient counts: 3, 0, 1, 0 → 4 SF.');
+mc('sf4', 'Sig figs', 'Why do we use significant figures?', ['To make numbers shorter', 'To show how precise a measurement is, so a calculation never claims more precision than the measurements', 'Because calculators can\'t show many digits', 'To make every answer a whole number'], 1,
+  'Sig figs are the digits you actually measured. A calculator answer gets rounded so it is no more precise than the measurements it came from.');
+mc('sf5', 'Sig figs', 'In 1 min = 60 s, why doesn\'t the 60 limit the sig figs of an answer?', ['60 has 2 SF, so it always limits', 'It is a defined (exact) number, so it has unlimited sig figs', 'Because 60 ends in a zero', 'Only measured numbers bigger than 100 count'], 1,
+  'Defined conversion factors and counted numbers are exact. Only measurements limit sig figs.');
+// 10-12 rounding
+{ const r = M.roundSF('6.4753', 3);
+  num('rd1', 'Rounding', 'Round <b>6.4753 km</b> to 3 significant figures.', { answer: best(r) + ' km', unit: 'km', example: '2.35 km' },
+    'Count 3 SF: 6.47|53. The next digit is 5, so round up: 6.48 km.', 'Count 3 significant digits from the first non-zero digit, then look at the very next digit.'); }
+{ const r = M.roundSF('0.08362', 2);
+  num('rd2', 'Rounding', 'Round <b>0.08362 s</b> to 2 significant figures.', { answer: best(r) + ' s', unit: 's', example: '0.091 s' },
+    'Start at the 8 (leading zeros don\'t count): 0.083|62. The next digit is 6, so round up: 0.084 s. Keep the zeros in front.', 'Leading zeros don\'t count, but keep them as placeholders.'); }
+{ const r = M.roundSF('46820', 2);
+  num('rd3', 'Rounding', 'Round <b>46 820 m</b> to 2 significant figures.', { answer: best(r) + ' m', unit: 'm', example: '52 000 m' },
+    '46|820: the next digit is 8, so round up to 47, and fill the dropped places with zeros: 47 000 m (or 4.7 × 10^4 m).', 'Keep 2 digits, round, then fill the dropped places with placeholder zeros so the number stays the same size.'); }
+// 13-16 calculations
+{ const r = M.addSub('450 + 23.6');
+  num('ca1', 'Calculations', 'Add, with the right sig figs: <b>450 m + 23.6 m</b>', { answer: best(r) + ' m', exact: exactOf(r), unit: 'm', rule: 'addsub', example: '380 m' },
+    '450 + 23.6 = 473.6. 450 is known only to the tens place (its 0 isn\'t significant), so round to the tens: 470 m.', 'Adding: round to the least precise place. Which place is the last significant digit of 450?'); }
+{ const r = M.addSub('15.62 - 3.4');
+  num('ca2', 'Calculations', 'Subtract, with the right sig figs: <b>15.62 cm − 3.4 cm</b>', { answer: best(r) + ' cm', exact: exactOf(r), unit: 'cm', rule: 'addsub', example: '9.8 cm' },
+    '15.62 − 3.4 = 12.22. 3.4 has the fewest decimal places (1), so round to tenths: 12.2 cm.', 'Subtracting: count decimal places, not sig figs.'); }
+{ const r = M.mulDiv('25.0 × 16');
+  num('ca3', 'Calculations', 'A cart moves at 25.0 m/s for 16 s. Multiply to find the distance, with the right sig figs: <b>25.0 m/s × 16 s</b>', { answer: best(r) + ' m', exact: exactOf(r), unit: 'm', rule: 'muldiv', example: '3.0 x 10^2 m' },
+    '25.0 × 16 = 400. 16 has 2 SF, so the answer needs 2 SF. Plain 400 shows only 1, so write 4.0 × 10^2 m.', 'Multiplying: keep the fewest sig figs. Then check that your answer actually shows that many.'); }
+{ const r = M.mulDiv('98.4 ÷ 1.2');
+  num('ca4', 'Calculations', 'Divide, with the right sig figs: <b>98.4 km ÷ 1.2 h</b>', { answer: best(r) + ' km/h', exact: exactOf(r), unit: 'km/h', rule: 'muldiv', example: '64 km/h' },
+    '98.4 ÷ 1.2 = 82. 1.2 has 2 SF (fewer than 98.4\'s 3), so 82 km/h.', 'Dividing: count sig figs, not decimal places.'); }
+// 17-19 scientific notation
+{ const r = M.toSci('0.000720', 3);
+  num('sn1', 'Scientific notation', 'Write <b>0.000720 m</b> in scientific notation.', { answer: best(r) + ' m', unit: 'm', example: '3.1 x 10^-5 m' },
+    'Move the decimal 4 places right to get 7.20, so the exponent is −4: 7.20 × 10^-4 m. The trailing 0 is significant, so keep it.', 'Put the decimal after the first non-zero digit and count how far it moved. Keep every significant digit.', { form: 'sci' }); }
+{ const r = M.toSci('58300', 3);
+  num('sn2', 'Scientific notation', 'Write <b>58 300 s</b> in scientific notation.', { answer: best(r) + ' s', unit: 's', example: '2.46 x 10^5 s' },
+    '58 300 has 3 SF (no decimal point, so the end zeros don\'t count). Move the decimal 4 places left: 5.83 × 10^4 s.', 'Count the sig figs first; only those go in the coefficient.', { form: 'sci' }); }
+{ const r = M.fromSci('2.07 × 10^-3');
+  num('sn3', 'Scientific notation', 'Write <b>2.07 × 10^-3 km</b> in decimal form.', { answer: r.plain + ' km', unit: 'km', example: '0.0315 km' },
+    'A negative exponent means a small number: move the decimal 3 places left. 2.07 → 0.00207 km.', 'Negative exponent → the number is less than 1, so the decimal moves left.', { form: 'plain' }); }
+// 20-23 conversions
+{ const r = M.convert('6420', 'm', 'km');
+  num('cv1', 'Conversions', 'Convert <b>6420 m</b> to km.', { answer: best(r) + ' km', exact: exactOf(r), unit: 'km', rule: 'muldiv', example: '3.75 km' },
+    '6420 m × 1 km / 1000 m = 6.42 km. 6420 has 3 SF and 1000 is exact, so 3 SF. km is the bigger unit, so the number got smaller ✓', '1 km = 1000 m. Small unit → big unit: divide.'); }
+{ const r = M.convert('2.75', 'h', 's');
+  num('cv2', 'Conversions', 'Convert <b>2.75 h</b> to seconds.', { answer: best(r) + ' s', exact: exactOf(r), unit: 's', rule: 'muldiv', example: '1.25 x 10^4 s' },
+    '2.75 h × 3600 s / 1 h = 9900 s. 2.75 has 3 SF, but 9900 shows only 2, so write 9.90 × 10^3 s.', '1 h = 3600 s. Big unit → small unit: multiply.'); }
+{ const r = M.convert('72.0', 'km/h', 'm/s');
+  num('cv3', 'Conversions', 'Convert <b>72.0 km/h</b> to m/s.', { answer: best(r) + ' m/s', exact: exactOf(r), unit: 'm/s', rule: 'muldiv', example: '12.5 m/s' },
+    '72.0 ÷ 3.6 = 20 m/s. 3.6 is exact, so keep the 3 SF of 72.0: 20.0 m/s. The m/s number is smaller ✓', 'km/h → m/s: divide by 3.6.'); }
+{ const r = M.convert('15.0', 'm/s', 'km/h');
+  num('cv4', 'Conversions', 'Convert <b>15.0 m/s</b> to km/h.', { answer: best(r) + ' km/h', exact: exactOf(r), unit: 'km/h', rule: 'muldiv', example: '81.0 km/h' },
+    '15.0 × 3.6 = 54 km/h. Keep the 3 SF of 15.0: 54.0 km/h. The km/h number is bigger ✓', 'm/s → km/h: multiply by 3.6.'); }
+// 24-26 error types
+const ERR = ['Random error', 'Systematic error', 'Parallax error'];
+mc('er1', 'Error', 'A balance always reads 0.3 g too high, even with nothing on it. What type of error is this?', ERR, 1,
+  '"Always", by the same amount and in the same direction → systematic. Fix it by zeroing (taring) the balance.');
+mc('er2', 'Error', 'Timing a falling ball, your stopwatch presses are sometimes a little early and sometimes a little late. What type of error is this?', ERR, 0,
+  'Sometimes too high, sometimes too low → random. Repeat the trial and average.');
+mc('er3', 'Error', 'You read the water level in a graduated cylinder while looking down at it from above. What type of error is this?', ERR, 2,
+  'Reading a scale at an angle → parallax. Read it at eye level, looking straight at the scale.');
+// 27 percent error, with the divide-by-empirical trap
+{ const r = M.pctError('343', '331'), trap = M.pctError('331', '343');
+  num('pe1', 'Percent error', 'The accepted speed of sound in a room is 343 m/s. Your class measures 331 m/s. What is the percent error?', { answer: best(r) + '%', exact: exactOf(r), unit: '%', rule: 'muldiv', example: '2.4%' },
+    '|343 − 331| = 12 (2 SF). 12 ÷ 343 × 100% = 3.498…% → 3.5% (2 SF).', '% error = |theoretical − empirical| ÷ theoretical × 100%. Which value is theoretical?',
+    { traps: [{ answer: best(trap), exact: exactOf(trap), msg: 'You divided by the empirical (measured) value. Always divide by the theoretical (accepted) value: 343.' }] }); }
+// 28-30 scalars, vectors, displacement
+mc('vs1', 'Scalar or vector', 'Which of these is a vector?', ['12 km/h', '30 s', '8.0 m [N]', '45 kg'], 2,
+  'Only 8.0 m [N] has a direction in square brackets. The others are scalars.');
+{ const d = M.addSub('14 + 25 + 6'), dd = M.addSub('14 - 25 + 6');
+  num('dp1', 'Distance & displacement', 'A dog runs 14 m [E], then 25 m [W], then 6 m [E]. What total <b>distance</b> does it run?', { answer: best(d) + ' m', unit: 'm', scalar: true, rule: 'addsub', example: '30 m' },
+    'Distance ignores direction: 14 + 25 + 6 = 45 m.', 'Distance: add every part of the path, ignoring direction.');
+  num('dp2', 'Distance & displacement', 'Same dog: 14 m [E], then 25 m [W], then 6 m [E]. What is its <b>displacement</b>?', { answer: withDir(best(dd), 'm', 'E', 'W'), unit: 'm', vector: true, rule: 'addsub', example: '9 m [E]' },
+    'Signs: +14, −25, +6. Add: (+14) + (−25) + (+6) = −5 m. Negative means west: ' + DD + ' = 5 m [W].', 'Turn each direction into a sign (E +, W −), add, then turn the sign back into a direction.'); }
+mc('dp3', 'Distance & displacement', 'A go-kart does 3 laps of a 400 m track and stops exactly where it started. What is its displacement?', ['1200 m', '400 m', '0 m', '3 laps'], 2,
+  'It ends where it started, so final position − initial position = 0. Its distance is 1200 m, but its displacement is 0 m.');
+// 31-32 uniform motion, rearranging
+mc('um1', 'Uniform motion', 'Which of these is uniform motion?', ['A car going around a curve at a steady 60 km/h', 'A puck sliding in a straight line at a constant 4.0 m/s', 'A bus slowing down for a stop', 'A ball dropped from a window'], 1,
+  'Uniform motion is a constant speed in a straight line. The curve changes direction, the bus slows down and the ball speeds up.');
+mc('um2', 'Rearranging', 'Rearrange ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span> to find <span class="sc">t</span>.', ['<span class="sc">t</span> = <span class="sc">d</span> × ' + VAVE, '<span class="sc">t</span> = ' + VAVE + ' ÷ <span class="sc">d</span>', '<span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE, '<span class="sc">t</span> = <span class="sc">d</span> − ' + VAVE], 2,
+  'Multiply both sides by <span class="sc">t</span> to get <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span>, then divide both sides by ' + VAVE + ': <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.');
+// 33-36 G.R.A.S.S. problems
+{ const r = M.mulDiv([{ v: '38' }, { op: '÷', v: '25' }, { op: '×', v: '60', exact: true }]);
+  num('gr1', 'Average speed', 'A snowmobile travels 38 km in 25 min. What is its average speed in <b>km/h</b>?', { answer: best(r) + ' km/h', exact: exactOf(r), unit: 'km/h', rule: 'muldiv', example: '75 km/h' },
+    'Units don\'t match, so convert: 25 min ÷ 60 = 0.41666… h. ' + VAVE + ' = 38 km ÷ 0.41666… h = 91.2 km/h → 91 km/h (38 and 25 have 2 SF).', 'The answer is in km/h, so the time must be in hours first: minutes ÷ 60.'); }
+{ const r = M.mulDiv('34.5 ÷ 23.0');
+  num('gr2', 'Average speed', 'How long does it take a boat to travel 34.5 km at an average speed of 23.0 km/h?', { answer: best(r) + ' h', exact: exactOf(r), unit: 'h', rule: 'muldiv', example: '2.25 h' },
+    '<span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + ' = 34.5 km ÷ 23.0 km/h = 1.5 h. Both have 3 SF, so write 1.50 h.', 'Rearrange: <span class="sc">t</span> = <span class="sc">d</span> ÷ ' + VAVE + '.'); }
+{ const r = M.mulDiv([{ v: '6.5' }, { op: '×', v: '12.0' }, { op: '×', v: '60', exact: true }]);
+  num('gr3', 'Average speed', 'A cyclist rides at an average speed of 6.5 m/s for 12.0 min. How far does she ride, in <b>metres</b>?', { answer: best(r) + ' m', exact: exactOf(r), unit: 'm', rule: 'muldiv', example: '3.2 x 10^3 m' },
+    'Units don\'t match (m/s and min), so convert: 12.0 min × 60 = 720 s. <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span> = 6.5 m/s × 720 s = 4680 m → 4700 m, or 4.7 × 10^3 m (6.5 has 2 SF).', 'Convert minutes to seconds first (× 60), then use <span class="sc">d</span> = ' + VAVE + ' × <span class="sc">t</span>.'); }
+mc('gr4', 'Average speed', 'You drive 40 km at 80 km/h, then 40 km at 40 km/h. What is your average speed for the whole trip?', ['60 km/h', 'about 53 km/h', '120 km/h', '40 km/h'], 1,
+  'Total distance ÷ total time: the first part takes 0.5 h and the second 1.0 h, so 80 km ÷ 1.5 h ≈ 53 km/h. 60 km/h is the average of the speeds, which is a trap: you spent longer going slowly.');
+// 37-40 a two-part trip: average speed vs average velocity
+{ const d = M.addSub('127 + 85'), dd = M.addSub('127 - 85'), t = M.addSub('24.0 + 18.0');
+  const v = M.mulDiv(`${best(d)} ÷ ${best(t)}`), vv = M.mulDiv(`${best(dd)} ÷ ${best(t)}`);
+  const trip = 'A runner goes 127 m [N] in 24.0 s, then turns and runs 85 m [S] in 18.0 s.';
+  num('tr1', 'Speed vs velocity', trip + ' What is the total <b>distance</b>?', { answer: best(d) + ' m', unit: 'm', scalar: true, rule: 'addsub', example: '200 m' },
+    '127 + 85 = 212 m.', 'Distance ignores direction: add both parts.', { trip: true });
+  num('tr2', 'Speed vs velocity', trip + ' What is the <b>displacement</b>?', { answer: withDir(best(dd), 'm', 'N', 'S'), unit: 'm', vector: true, rule: 'addsub', example: '20 m [N]' },
+    '(+127) + (−85) = +42 m, so ' + DD + ' = 42 m [N].', 'N is +, S is −. Add with signs, then turn the sign back into a direction.', { trip: true });
+  num('tr3', 'Speed vs velocity', trip + ' What is the <b>average speed</b>?', { answer: best(v) + ' m/s', exact: exactOf(v), unit: 'm/s', scalar: true, rule: 'muldiv', example: '3.25 m/s' },
+    'Total time = 24.0 + 18.0 = 42.0 s. ' + VAVE + ' = 212 m ÷ 42.0 s = 5.047… → 5.05 m/s (212 and 42.0 have 3 SF).', 'Average speed = total distance ÷ total time.', { trip: true });
+  num('tr4', 'Speed vs velocity', trip + ' What is the <b>average velocity</b>?', { answer: withDir(best(vv), 'm/s', 'N', 'S'), exact: exactOf(vv), unit: 'm/s', vector: true, rule: 'muldiv', example: '2.0 m/s [N]' },
+    VVAVE + ' = ' + DD + ' ÷ Δ<span class="sc">t</span> = 42 m [N] ÷ 42.0 s = 1.0 m/s [N]. 42 has only 2 SF (both legs are known to the ones place), so 2 SF.', 'Average velocity = displacement ÷ total time, with a direction.', { trip: true }); }
+// 41-43 instantaneous or average
+const IA = ['Instantaneous speed', 'Instantaneous velocity', 'Average speed', 'Average velocity'];
+mc('ia1', 'Instantaneous or average', 'A speed camera clocks a truck at 92 km/h.', IA, 0, 'One moment (the camera\'s reading) and no direction → instantaneous speed.');
+mc('ia2', 'Instantaneous or average', 'At 2:15 p.m. a plane\'s instruments show 820 km/h [W].', IA, 1, 'One moment, with a direction → instantaneous velocity.');
+mc('ia3', 'Instantaneous or average', 'A hiker covers 14 km of trail in 4.0 h.', IA, 2, 'A whole trip and no direction → average speed.');
+
+/* Study guide: each Review Test #1 question, the big idea it tests (Part 2 numbers) and the practice questions */
+const SG = [
+  ['Matching', 'Matching the terms', [], 'Part 1 (key words)', ''],
+  ['Q1', 'Convert to the wanted unit', ['cv1', 'cv2', 'cv3', 'cv4'], '7', ''],
+  ['Q2', 'Write in scientific notation', ['sn1', 'sn2'], '6', ''],
+  ['Q3', 'Write in decimal form', ['sn3'], '6', ''],
+  ['Q4', 'Count significant figures', ['sf1', 'sf2', 'sf3'], '4', ''],
+  ['Q5', 'Round to a number of sig figs', ['rd1', 'rd2', 'rd3'], '4', ''],
+  ['Q6', 'Calculate with units and sig figs', ['ca1', 'ca2', 'ca3', 'ca4'], '5', ''],
+  ['Q7', 'Why we use significant figures', ['sf4'], '4', ''],
+  ['Q8', 'Sig figs, leading zeros and scientific notation', ['sf1', 'sf5', 'sn1'], '4, 5, 6', 'Q8(a) has two values with two significant digits (the students and the distance). The number of students is an exact count, so the distance is the cleanest answer.'],
+  ['Q9', 'Rearrange ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span>', ['um2'], '13', ''],
+  ['Q10 to Q12', 'Average speed, distance and time', ['gr1', 'gr2', 'gr3'], '13', 'Q12 says "to drive to Clarenville to St. John\'s". Read it as "from Clarenville to St. John\'s".'],
+  ['Q13', 'Convert minutes to hours, then use ' + VAVE + ' = <span class="sc">d</span> ÷ <span class="sc">t</span> in several steps', ['gr1', 'gr2', 'gr3'], '7, 13', ''],
+  ['Q14', 'Distance and displacement on a closed track', ['dp3', 'um1', 'gr3'], '11, 12', ''],
+  ['Q15, Q16', 'Two-part trips: distance, displacement, average speed and average velocity', ['dp1', 'dp2', 'tr1', 'tr2', 'tr3', 'tr4', 'gr4'], '11, 14', ''],
+  ['Save Point', 'Science vs. technology, descriptions, accuracy and precision, errors, percent error, instantaneous vs. average (on the test even where Review Test #1 has no question for them)', ['st1', 'st2', 'ql1', 'ap1', 'ap2', 'er1', 'er2', 'er3', 'pe1', 'vs1', 'ia1', 'ia2', 'ia3'], '1, 2, 3, 8, 9, 10, 15', '']
+];
+
+/* ---------- checking an answer: { ok, msg, hint? } ---------- */
+const fmtNum = s => String(s).replace(/×\s*10\^(-?\d+)/g, (m, e) => `× 10<sup>${e.replace('-', '−')}</sup>`);
+function check(q, raw) {
+  raw = String(raw == null ? '' : raw).trim();
+  if (q.kind === 'mc') { const ok = +raw === q.k; return { ok, msg: ok ? 'Right ✓' : 'Not quite.', why: q.why }; }
+  if (q.kind === 'sf') {
+    if (!/^\d+$/.test(raw)) return { ok: false, msg: 'Type a whole number, like 3.' };
+    const ok = +raw === q.k;
+    return ok ? { ok, msg: 'Right ✓', why: q.why } : { ok, msg: 'Not yet.', hint: 'Non-zero digits count. Middle zeros count. Leading zeros never count. Trailing zeros count only with a decimal point.' };
+  }
+  if (!raw) return { ok: false, msg: `Type your answer with its unit, like ${q.exp.example}.` };
+  const g = M.grade(raw, q.exp);
+  if (!g.ok && g.level === 'value' && q.traps) {
+    for (const t of q.traps) {
+      const tg = M.grade(raw, Object.assign({}, q.exp, { answer: t.answer + (q.exp.unit === '%' ? '%' : ''), exact: t.exact }));
+      if (tg.level !== 'value' && tg.level !== 'nan') return { ok: false, msg: t.msg };
+    }
+  }
+  if (!g.ok) return { ok: false, msg: g.msg, hint: g.level === 'value' ? q.hint : '' };
+  const p = M.parse(raw);
+  if (q.form === 'sci') {
+    if (!p.sci) return { ok: false, msg: 'Right value. Now write it in scientific notation, like 4.5 x 10^3.' };
+    const c = parseFloat(p.mant);
+    if (!(c >= 1 && c < 10)) return { ok: false, msg: `${p.mant} × 10^${p.exp} isn't proper scientific notation: the front number must be at least 1 and less than 10.` };
+  }
+  if (q.form === 'plain' && p.sci) return { ok: false, msg: 'Right value. Now write it in decimal form (no × 10).' };
+  return { ok: true, msg: 'Right ✓', why: q.work };
+}
+const answerOf = q => q.kind === 'mc' ? q.opts[q.k] : q.kind === 'sf' ? String(q.k) : q.exp.answer;
+
+const out = { VOCAB, CONCEPTS, Q, SG, check, answerOf, fmtNum, V };
+if (typeof module !== 'undefined') module.exports = out;
+return out;
+})();
+</script>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SITE = 'https://mrbecktech.github.io/site/courses/science-1206/';
+const { VOCAB, CONCEPTS, Q, SG, check, fmtNum } = RV;
+const T = s => fmtNum(s);   // the page's own strings may hold HTML; student text is always escaped first
+
+/* Progress: this device only */
+const KEY = 'motion-p1-review:v1';
+let store = { done: {}, shown: false };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const link = (path, label) => `<a href="${SITE}${path}" target="_blank" rel="noopener">${label} ↗</a>`;
+
+/* ================= PART 1: key words ================= */
+function renderVocab() {
+  const seen = store.vocab || {};
+  $('#vocab').innerHTML = `<thead><tr><th scope="col">#</th><th scope="col">MEANING</th><th scope="col">WORD</th></tr></thead><tbody>${VOCAB.map(([w, d], i) =>
+    `<tr><td class="c">${i + 1}</td><td>${d}</td><td class="t">${seen[i] ? `<span class="term">${esc(w)}</span>` : `<button class="btn small" type="button" data-v="${i}" aria-label="Show word ${i + 1}">Tap to check</button>`}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="3"><button class="btn small" type="button" id="vAll">Show all words</button> <button class="btn small" type="button" id="vHide">Hide all words</button></td></tr></tfoot>`;
+  $('#vocab').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+    const i = b.dataset.v; (store.vocab = store.vocab || {})[i] = true; save(); renderVocab();
+    const row = $('#vocab tbody').children[i]; if (row) { const n = row.nextElementSibling && row.nextElementSibling.querySelector('button'); if (n) n.focus({ preventScroll: true }); }
+  }));
+  $('#vAll').addEventListener('click', () => { store.vocab = Object.fromEntries(VOCAB.map((_, i) => [i, true])); save(); renderVocab(); $('#vAll').focus(); });
+  $('#vHide').addEventListener('click', () => { store.vocab = {}; save(); renderVocab(); $('#vHide').focus(); });
+}
+$('#vlinks').innerHTML = `Practise these words: ${link('study-sets/?set=motion-p1', 'Study Set')} · ${link('quiz-rush/?set=motion-p1', 'Quiz Rush')}`;
+$('#keylink').innerHTML = link('motion/part1-answer-key/', 'Booklet #1 Answer Key');
+
+/* ================= PART 2: big ideas ================= */
+$('#concepts').innerHTML = CONCEPTS.map(([t, pts, path, label]) => `<section><h3>${T(t)}</h3><ul>${pts.map(p => `<li>${T(p)}</li>`).join('')}</ul>
+  ${link(path, 'Practise: ' + label)}</section>`).join('');
+
+/* ================= PART 3: practice questions ================= */
+const SG_OF = {}; SG.forEach(([lbl, , ids]) => ids.forEach(id => { (SG_OF[id] = SG_OF[id] || []).includes(lbl) || SG_OF[id].push(lbl); }));
+const state = {};   // feedback this visit
+function renderQs() {
+  $('#questions').innerHTML = Q.map((q, n) => qHTML(q, n)).join('');
+  Q.forEach(q => wire(q.id));
+  renderProgress();
+}
+function wire(id) {
+  const box = document.querySelector(`.q[data-id="${id}"]`);
+  box.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => answer(id, b.dataset.v)));
+  box.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => answer(id)));
+  box.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); answer(id); } }));
+}
+function qHTML(q, n) {
+  const done = store.done[q.id], fb = state[q.id] || (done ? { ok: true, msg: 'Done ✓', why: q.kind === 'mc' ? q.why : q.kind === 'sf' ? q.why : q.work } : null);
+  let body;
+  if (q.kind === 'mc') body = `<p class="stem">${T(q.q)}</p><div class="opts" role="group" aria-label="Answers">${q.opts.map((o, i) => `<button class="segbtn" type="button" data-v="${i}">${T(o)}</button>`).join('')}</div>`;
+  else {
+    const val = fb && fb.val != null ? fb.val : done ? RV.answerOf(q).replace(/×/g, 'x') : '';
+    const ph = q.kind === 'sf' ? 'e.g. 3' : 'e.g. ' + q.exp.example;
+    body = `<p class="stem">${T(q.q)}</p><div class="acts ansin"><input aria-label="Your answer" autocomplete="off" spellcheck="false" placeholder="${esc(ph)}" value="${esc(val)}"><button class="btn primary small" type="button" data-check="1">Check ✓</button>${q.kind === 'num' && q.form === 'sci' ? '<span class="tip">type × as x, like 4.5 x 10^3</span>' : ''}</div>`;
+  }
+  const where = SG_OF[q.id] ? ' · REVIEW TEST ' + SG_OF[q.id].filter(l => l !== 'Save Point').join(', ').toUpperCase() : '';
+  return `<div class="q ${done ? 'done' : ''}" data-id="${q.id}" id="q-${q.id}"><span class="num">QUESTION ${n + 1} <span class="sec">· ${esc(q.sec.toUpperCase())}${where.endsWith('TEST ') ? '' : where}</span></span>${body}
+    <div class="fb ${fb ? (fb.ok ? 'good' : 'bad') : ''}" aria-live="polite">${fb ? `<b>${T(esc(fb.msg))}</b>${fb.why ? ` <span class="why">${T(fb.why)}</span>` : ''}${fb.hint ? `<span class="hint">Hint: ${T(fb.hint)}</span>` : ''}${!fb.ok && q.kind === 'mc' ? ' Try again.' : ''}` : ''}</div></div>`;
+}
+function answer(id, v) {
+  const q = Q.find(x => x.id === id), box = document.querySelector(`.q[data-id="${id}"]`);
+  const input = box.querySelector('input'), raw = q.kind === 'mc' ? v : input.value;
+  const r = check(q, raw);
+  state[id] = Object.assign({}, r, { val: q.kind === 'mc' ? null : raw });
+  if (r.ok && !store.done[id]) { store.done[id] = true; save(); }
+  box.outerHTML = qHTML(q, Q.indexOf(q));
+  wire(id);
+  const nb = document.querySelector(`.q[data-id="${id}"]`);
+  const f = q.kind === 'mc' ? nb.querySelector(`[data-v="${v}"]`) : r.ok ? nb.querySelector('[data-check]') : nb.querySelector('input');
+  if (f) f.focus({ preventScroll: true });
+  renderProgress();
+}
+function renderChecklist() {
+  $('#sgList').innerHTML = SG.map(([lbl, t, ids, idea, flag]) => {
+    const d = ids.filter(id => store.done[id]).length, next = ids.find(id => !store.done[id]);
+    const ideaTxt = /^\d/.test(idea) ? `Big idea ${idea}` : idea;
+    const status = ids.length ? `<span class="st2">${d === ids.length ? '✓ all ' + ids.length + ' done' : d + ' of ' + ids.length + ' done'}</span>` : '';
+    const go = ids.length ? (next ? `<button class="btn small" type="button" data-go="${next}">Practise ▶</button>` : '') : `<button class="btn small" type="button" data-top="p1">Key words ▶</button>`;
+    return `<li class="${ids.length && d === ids.length ? 'all' : ''}"><span class="lbl">${esc(lbl)}</span>${T(t)}<span class="idea">(${ideaTxt})</span>${status}${go}${flag ? `<span class="flag">⚠ Booklet note: ${T(flag)}</span>` : ''}</li>`;
+  }).join('');
+  $('#sgList').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+    const el = $('#q-' + b.dataset.go); el.scrollIntoView({ block: 'center' }); const f = el.querySelector('button, input'); if (f) f.focus({ preventScroll: true });
+  }));
+  $('#sgList').querySelectorAll('[data-top]').forEach(b => b.addEventListener('click', () => {
+    const el = $('#' + b.dataset.top); el.scrollIntoView({ block: 'start' }); const f = $('#vocab button'); if (f) f.focus({ preventScroll: true });
+  }));
+}
+function renderProgress() {
+  renderChecklist();
+  const n = Q.filter(q => store.done[q.id]).length;
+  $('#progBar').style.width = (100 * n / Q.length) + '%';
+  $('#progTxt').textContent = n === Q.length ? `All ${Q.length} questions done!` : `Part 3: ${n} of ${Q.length} questions done`;
+  if (n === Q.length && !store.shown) { store.shown = true; save(); showEnd(); }
+}
+
+/* ================= the end card ================= */
+let endFrom = null;
+function showEnd() {
+  const e = $('#endcard'); endFrom = document.activeElement; e.hidden = false;
+  e.querySelectorAll('.in').forEach(x => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
+  e.focus();
+}
+function hideEnd() { $('#endcard').hidden = true; if (endFrom && endFrom.focus) endFrom.focus(); }
+$('#endcard').addEventListener('click', hideEnd);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#endcard').hidden) hideEnd(); });
+$('#resetAll').addEventListener('click', () => { store.done = {}; store.shown = false; save(); Object.keys(state).forEach(k => delete state[k]); renderQs(); });
+
+renderVocab(); renderQs();
+if (/[?&]debug\b/.test(location.search)) window.__rv = RV;
+})();
+</script>
+</body></html>
