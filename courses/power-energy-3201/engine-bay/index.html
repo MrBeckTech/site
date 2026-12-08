@@ -373,7 +373,7 @@ a{color:var(--tw-sky)}
 <nav class="eb-tabs" id="tabs"></nav>
 <main class="eb-main" id="app"></main>
 <div class="eb-banner" id="banner"></div>
-<dialog id="specDialog"><span class="label">Spec card</span><h3 id="specTitle" style="margin-top:0">GX-style 212 cc OHV</h3><table class="spec" id="specTable"></table>
+<dialog id="specDialog"><span class="label">Spec card</span><h3 id="specTitle" style="margin-top:0">Pro-Point 212 cc OHV</h3><table class="spec" id="specTable"></table>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" onclick="specDialog.close()">Close</button></div></dialog>
 <input type="file" id="fileInput" accept=".peng,.txt" class="hidden">
 <div id="endcard" class="endcard" role="dialog" aria-modal="true" aria-label="Certification complete" hidden tabindex="-1">
@@ -476,22 +476,34 @@ a{color:var(--tw-sky)}
 <script>
 // cases-gx.js — diagnosis cases for the GX-style 212 cc OHV horizontal-shaft engine
 // (Pro-Point 212 cc; Predator and Honda GX200 are the same type. The lab Powerfist is 79 cc, with different specs).
-// TEACHER: every number here is editable. All are from the Pro-Point 212 manual except the coil air gap (Honda GX200 value;
-// the manual doesn't give one) and compression (measured on the lab engines).
+// TEACHER: every number here is editable. All are from the Pro-Point 212 manual except the two in NOT_IN_MANUAL.
 window.ENGINE_GX = {
   id: 'gx212',
   name: 'GX-style 212 cc OHV (horizontal shaft)',
 
+  // The spec card. Everything in SPEC is copied from the Pro-Point 212 owner's manual (Princess Auto 9541772,
+  // Specifications p. 29, Appendix B bolt torque p. 30, oil p. 15-16), with torques in ft-lb first (Mr. Beck's shop unit) and the manual's N·m in brackets.
+  // NOT_IN_MANUAL holds the two numbers the manual doesn't give; the spec card shows them separately with their source.
   SPEC: {
-    plugGap: '0.70–0.80 mm (0.028–0.031 in)',
-    valveIntake: '0.10–0.15 mm (cold)',
-    valveExhaust: '0.15–0.20 mm (cold)',
-    oil: 'SAE 10W-30, 0.58 L (about 0.6 L), filled to the edge of the filler neck',
-    // Based on readings from our lab engines (new ones included): about 40–60 psi, some a little higher.
-    airGap: '0.2–0.6 mm between coil and flywheel magnet',
-    torque: 'Flywheel nut 63 ft-lb · Cylinder head bolts 26 ft-lb · Crankcase cover bolts 21 ft-lb · Spark plug 13–16 ft-lb, aim for 15 · Connecting rod bolts 10 ft-lb · Rocker arm lock nuts 7 ft-lb',
+    plugGap: '0.7–0.8 mm (0.028–0.031 in.)',
+    plugTorque: '13–16 ft-lb, aim for 15 (manual: 18–22 N·m)',
+    valveIntake: '0.10–0.15 mm (0.0039–0.0059 in.)',
+    valveExhaust: '0.15–0.20 mm (0.0059–0.0078 in.)',
+    oil: 'SAE 10W-30, 0.58 L (0.51 qt). Check with the engine level: the oil must be between the marks on the dipstick.',
+    torque: 'Flywheel nut 63 ft-lb (85 N·m) · Cylinder head bolts 26 ft-lb (35 N·m) · Crankcase bolts 21 ft-lb (28 N·m) · Rocker arm stud 18 ft-lb (24 N·m) · Connecting rod bolts 10 ft-lb (13 N·m) · Rocker arm shaft lock nut 7 ft-lb (10 N·m)',
+    compressionRatio: '9.0:1',
+    shaft: 'Output shaft 3/4 in (19.05 mm) diameter, 2-1/2 in long, 5/16-24 UNF bolt thread',
+    // Not in the manual (see NOT_IN_MANUAL):
+    wearLimits: 'Valve spring free length: standard 30.5, replace under 29.0 · Valve stem: intake 5.468–5.480, replace under 5.318; exhaust 5.425–5.440, replace under 5.275 · Cam lobe height, intake: 27.500–27.900, replace under 27.450 (all mm)',
+    airGap: '0.2–0.6 mm between the coil and the flywheel magnet',
     compression: 'about 40–65 psi on a gauge when pulled by hand (the automatic compression release keeps cranking readings low)',
   },
+  NOT_IN_MANUAL: {
+    wearLimits: 'The Pro-Point manual gives no wear limits. These are Honda’s GX200 limits (shop manual, Maintenance standards, p. 2-4 and 2-5); the 212 uses the same design of valves, springs and camshaft.',
+    airGap: 'The Pro-Point manual does not list it. This is the usual figure for this type of engine (Honda GX200 shop manual).',
+    compression: 'The manual gives only the compression ratio. This range is what we measured on our lab engines.',
+  },
+
 
   // Every test a student can run. "normal" is the result on a healthy engine.
   // Each result has an explanation so the student learns what the reading MEANS.
@@ -1104,7 +1116,7 @@ window.PARTS = {
     off: 'Opening the fill cap lets air in so the oil drains fast.' },
   drainplug: { name: 'Oil drain plug', sys: 'Lubrication', tool: 'socket', under: ['dipstick'], ext: true,
     off: 'Drain into a pan. Used oil goes to recycling, never down the drain.',
-    check: { q: 'After the rebuild, fill the oil with:', a: ['SAE 10W-30, about 0.6 L, to the edge of the filler neck', 'Any amount of any oil', 'Gasoline'], c: 0, why: 'Right oil and right amount. Too little starves the parts; too much churns it into foam.' } },
+    check: { q: 'After the rebuild, fill the oil with:', a: ['SAE 10W-30, 0.58 L, to between the marks on the dipstick', 'Any amount of any oil', 'Gasoline'], c: 0, why: 'Right oil and right amount. Too little starves the parts; too much churns it into foam.' } },
   oilalert: { name: 'Oil alert switch', sys: 'Lubrication', tool: 'socket', under: ['casecover'], ext: false,
     off: 'It is bolted inside the crankcase, so the cover has to come off first. The float inside drops when oil is low and grounds the ignition.' },
 
@@ -1841,6 +1853,183 @@ window.EngineSVG = (function () {
 
 </script>
 <script>
+// CALIPER BENCH: a digital caliper drawn to scale. Students zero it, open the jaws, put an engine part in,
+// slide the jaw onto it, record the screen, then decide keep or replace against the wear limit.
+// Wear limits: Honda GX120/160/200 shop manual, Maintenance standards, GX200 (pages 2-4 and 2-5).
+// The Pro-Point manual gives none; the 212's valves, springs and camshaft are the same design as the GX200's.
+// Output shaft 3/4 in: Pro-Point 212 manual, Specifications p. 29.
+window.CaliperBench = (() => {
+  const S = 4.2, X0 = 120, JMAX = 125;              // px per mm, x of the fixed jaw's inner face, widest opening (mm)
+  const r2 = v => Math.round(v * 100) / 100, f2 = v => v.toFixed(2);
+  const rnd = (a, b) => r2(a + Math.random() * (b - a));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const PARTS = {
+    spring: { name: 'Valve spring', what: 'free length (end to end, not squeezed)', std: '30.5 mm', limit: 29.0, good: [29.4, 30.6], worn: [27.8, 28.7], draw: 'spring',
+      wornWhy: 'A spring that has sagged pushes the valve shut with less force, so the valve can float (bounce) at high rpm.' },
+    stemIn: { name: 'Intake valve', what: 'stem diameter, where it slides in the guide', std: '5.468–5.480 mm', limit: 5.318, good: [5.40, 5.48], worn: [5.20, 5.27], draw: 'valve',
+      wornWhy: 'A worn stem rattles in its guide: the valve seats crooked and oil gets sucked down the guide.' },
+    stemEx: { name: 'Exhaust valve', what: 'stem diameter, where it slides in the guide', std: '5.425–5.440 mm', limit: 5.275, good: [5.36, 5.44], worn: [5.16, 5.23], draw: 'valve',
+      wornWhy: 'A worn stem rattles in its guide: the valve seats crooked, leaks compression and runs hot.' },
+    camIn: { name: 'Camshaft, intake lobe', what: 'lobe height (heel to tip)', std: '27.500–27.900 mm', limit: 27.45, good: [27.55, 27.90], worn: [27.10, 27.38], draw: 'cam',
+      wornWhy: 'A worn lobe opens the valve less, so less air-fuel gets in and the engine loses power.' },
+    shaft: { name: 'Output shaft', what: 'diameter, to pick a clutch that fits', size: 19.05, draw: 'shaft' },
+  };
+  const lim = P => P.limit.toFixed(Math.round(P.limit * 1000) % 100 ? 3 : 1);
+  const CLUTCH = [['5/8 in', 15.88], ['3/4 in', 19.05], ['1 in', 25.4]];
+
+  function newRound() {
+    const pickOne = a => a[Math.floor(Math.random() * a.length)];
+    return ['spring', pickOne(['stemIn', 'stemEx']), pickOne(['camIn', 'shaft'])].map(id => {
+      const p = PARTS[id];
+      return { id, size: p.size ?? rnd(...(Math.random() < 0.5 ? p.worn : p.good)) };
+    });
+  }
+
+  // ---------- drawing ----------
+  function partSVG(draw, size) {
+    const L = size * S, x = X0, y0 = 122, y1 = 226, steel = '#b8bfc9', dark = '#6d7480';
+    if (draw === 'spring') {
+      const n = 7, step = L / n; let d = `M${x} ${y0 + 8} L${x} ${y1 - 8}`;
+      for (let i = 0; i < n; i++) { const a = x + i * step; d += ` M${a} ${y1 - 8} L${a + step / 2} ${y0 + 8} L${a + step} ${y1 - 8}`; }
+      return `<path d="${d} M${x + L} ${y0 + 8} L${x + L} ${y1 - 8}" stroke="${steel}" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="${d}" stroke="${dark}" stroke-width="1" fill="none"/>`;
+    }
+    if (draw === 'valve') {
+      const cx = x + L / 2, hw = 13 * S;
+      return `<rect x="${x}" y="104" width="${L}" height="146" fill="${steel}" stroke="${dark}"/>
+        <rect x="${x}" y="110" width="${L}" height="4" fill="${dark}"/><rect x="${x}" y="118" width="${L}" height="4" fill="${dark}"/>
+        <path d="M${x} 250 L${cx - hw} 266 L${cx - hw} 272 L${cx + hw} 272 L${cx + hw} 266 L${x + L} 250 Z" fill="${steel}" stroke="${dark}"/>`;
+    }
+    if (draw === 'cam') {
+      const rb = 11 * S, lift = L - 2 * rb, cx = x + rb, cy = 174; let pts = [];
+      for (let a = 0; a < 360; a += 4) { const t = a * Math.PI / 180, c = Math.max(0, Math.cos(t)); const r = rb + lift * Math.pow(c, 3);
+        pts.push(`${(cx + r * Math.cos(t)).toFixed(1)},${(cy + r * Math.sin(t)).toFixed(1)}`); }
+      return `<polygon points="${pts.join(' ')}" fill="${steel}" stroke="${dark}" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${6 * S}" fill="${dark}"/>`;
+    }
+    // shaft: side view, with the keyway
+    return `<rect x="${x}" y="112" width="${L}" height="128" fill="${steel}" stroke="${dark}"/>
+      <rect x="${x + L / 2 - 2.4 * S}" y="112" width="${4.8 * S}" height="70" fill="${dark}"/>
+      <line x1="${x}" y1="236" x2="${x + L}" y2="236" stroke="${dark}"/>`;
+  }
+  function svg(st) {
+    const J = X0 + st.j * S, disp = display(st);
+    let ticks = '';
+    for (let mm = 0; mm <= 150; mm++) {
+      const tx = X0 + mm * S, h = mm % 10 === 0 ? 11 : mm % 5 === 0 ? 7 : 4;
+      ticks += `<line x1="${tx}" x2="${tx}" y1="70" y2="${70 + h}" stroke="#222" stroke-width="0.8"/>`;
+      if (mm % 10 === 0) ticks += `<text x="${tx}" y="93" font-size="9" fill="#222" text-anchor="middle" font-family="sans-serif">${mm}</text>`;
+    }
+    const part = st.cur ? partSVG(PARTS[st.cur.id].draw, st.cur.size) : '';
+    return `<svg viewBox="0 0 800 280" style="width:100%;height:auto;display:block;touch-action:none;user-select:none" role="img" aria-label="Digital caliper">
+      <rect x="40" y="68" width="750" height="28" fill="#d5dae1" stroke="#333"/>${ticks}
+      <polygon points="40,52 ${X0},52 ${X0},228 ${X0 - 22},250 ${X0 - 46},112 40,112" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
+      <polygon points="${X0 - 22},52 ${X0},52 ${X0},20 ${X0 - 8},14 ${X0 - 22},30" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
+      ${part}
+      <g id="cbSlide" style="cursor:grab">
+        <polygon points="${J},52 ${J + 22},52 ${J + 22},30 ${J + 8},14 ${J},20" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
+        <polygon points="${J},104 ${J + 46},104 ${J + 22},250 ${J},228" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
+        <rect x="${J - 2}" y="48" width="${J + 200 > 798 ? 798 - J : 200}" height="62" rx="8" fill="#2b2f36" stroke="#000" stroke-width="1.5"/>
+        <rect x="${J + 36}" y="55" width="132" height="34" rx="3" fill="#b7c4a3" stroke="#000"/>
+        <text x="${J + 40}" y="65" font-size="8" fill="#1d2416" font-family="sans-serif">${st.unit}</text>
+        <text x="${J + 162}" y="84" font-size="26" fill="#1d2416" text-anchor="end" font-family="VT323, 'Courier New', monospace">${disp}</text>
+        <rect x="${J + 40}" y="93" width="38" height="13" rx="6" fill="#c33" data-act="zero"/><text x="${J + 59}" y="103" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif" data-act="zero">ZERO</text>
+        <rect x="${J + 86}" y="93" width="38" height="13" rx="6" fill="#555" data-act="unit"/><text x="${J + 105}" y="103" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif" data-act="unit">mm/in</text>
+        <circle cx="${J + 14}" cy="116" r="9" fill="#8a9099" stroke="#333"/>
+      </g></svg>`;
+  }
+  const display = st => { const mm = st.j - st.zero; return st.unit === 'mm' ? f2(mm) : (mm / 25.4).toFixed(3); };
+
+  // ---------- the task ----------
+  function start(root, head, onDone) {
+    const st = { parts: newRound(), cur: null, j: 0, zero: Math.random() < 0.7 ? -rnd(0.06, 0.28) : 0, unit: 'mm', stage: 'pick', oks: [], log: [] };
+    const contact = () => st.cur && Math.abs(st.j - st.cur.size) < 0.005;
+    const setJ = v => { st.j = r2(Math.min(JMAX, Math.max(st.cur ? st.cur.size : 0, v))); paint(); };
+    function panel() {
+      if (st.stage === 'decide') {
+        const P = PARTS[st.cur.id];
+        if (st.cur.id === 'shaft') return `<div class="callout"><b>The customer needs a centrifugal clutch for this engine.</b> Clutches are sold by bore size. Which one fits this shaft? (Tip: press <b>mm/in</b> to read inches.)</div>
+          <div class="row">${CLUTCH.map(([n, mm], i) => `<button class="btn" data-d="${i}">${n} bore (${f2(mm)} mm)</button>`).join('')}</div>`;
+        return `<div class="callout"><b>${esc(P.name)}: ${esc(P.what)}.</b> Standard ${esc(P.std)}. <b>Service limit: replace if under ${lim(P)} mm.</b></div>
+          <div class="row"><button class="btn" data-d="keep">Keep it: within the limit</button><button class="btn" data-d="replace">Replace it: worn past the limit</button></div>`;
+      }
+      if (st.stage === 'measure') return `<div class="callout">Measure the <b>${esc(PARTS[st.cur.id].what)}</b>: slide the jaw until it just touches the part, then record what the screen shows.</div>
+        <div class="row"><div class="eb-spacer"></div><button class="btn primary" id="cbRec">Record the reading</button></div>`;
+      const left = st.parts.filter(p => !p.done);
+      return `<p class="muted" style="margin:0 0 6px">Parts on the bench: open the jaws wider than the part, then pick it up.</p>
+        <div class="row">${left.map(p => `<button class="btn" data-part="${p.id}">${esc(PARTS[p.id].name)}<br><span style="font-size:12px;font-weight:normal">${esc(PARTS[p.id].what)}</span></button>`).join('')}</div>`;
+    }
+    function paint() {
+      root.innerHTML = `<div class="win" style="max-width:900px;margin:0 auto">${head}<h2>Caliper bench</h2>
+        <div class="callout"><b>Using a digital caliper:</b> (1) Close the jaws. The screen must read 0.00; if it doesn't, press <b>ZERO</b>, and only ever zero with the jaws closed. (2) Open the jaws and put the part in. (3) Slide the jaw until it just touches, square to the part, not squeezed. (4) Record the screen and compare it to the limit.
+          <span class="muted">A caliper reads to 0.01 mm; for a reading right at a limit, a shop double-checks with a micrometer.</span></div>
+        <div class="gaugebox" id="cbBox">${svg(st)}</div>
+        <div style="margin-top:8px">${panel()}</div>
+        <div class="row" style="margin-top:8px;align-items:center"><span class="muted">Slide the jaw (or drag it):</span>
+          <button class="btn" data-mv="-10">◀◀ 10 mm</button><button class="btn" data-mv="-1">◀ 1 mm</button><button class="btn" data-mv="-0.1">◀ 0.1</button>
+          <button class="btn" data-mv="0.1">0.1 ▶</button><button class="btn" data-mv="1">1 mm ▶</button><button class="btn" data-mv="10">10 mm ▶▶</button>
+          <div class="eb-spacer"></div><button class="btn" data-act="zero">ZERO</button><button class="btn" data-act="unit">mm/in</button></div>
+        ${st.log.map(l => `<div class="callout ${l.ok ? 'good' : 'bad'}">${l.html}</div>`).join('')}</div>`;
+      wire();
+    }
+    function wire() {
+      root.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => setJ(st.j + +b.dataset.mv));
+      root.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.stopPropagation();
+        if (b.dataset.act === 'zero') st.zero = st.j; else st.unit = st.unit === 'mm' ? 'in' : 'mm'; paint(); });
+      root.querySelectorAll('[data-part]').forEach(b => b.onclick = () => {
+        const p = st.parts.find(q => q.id === b.dataset.part);
+        if (st.j < p.size + 0.5) { alert('Open the jaws wider than the part first.'); return; }
+        st.cur = p; st.stage = 'measure'; paint(); });
+      const rec = root.querySelector('#cbRec'); if (rec) rec.onclick = record;
+      root.querySelectorAll('[data-d]').forEach(b => b.onclick = () => decide(b.dataset.d));
+      // drag the slider
+      const g = root.querySelector('#cbSlide');
+      g.addEventListener('pointerdown', e => {
+        if (e.target.dataset.act) return;
+        const toX = ev => { const svgEl = root.querySelector('#cbBox svg'), pt = svgEl.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svgEl.getScreenCTM().inverse()).x; };
+        const grab = toX(e) - (X0 + st.j * S);
+        const move = ev => { st.j = r2(Math.min(JMAX, Math.max(st.cur ? st.cur.size : 0, (toX(ev) - grab - X0) / S)));
+          root.querySelector('#cbBox').innerHTML = svg(st); };
+        const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); paint(); };
+        window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+      });
+    }
+    function record() {
+      const P = PARTS[st.cur.id], shown = r2(st.j - st.zero), ok = Math.abs(shown - st.cur.size) < 0.005;
+      let why = '';
+      if (!ok && Math.abs(st.zero) > 0.004) why = st.zero < 0
+        ? ` The caliper wasn't zeroed: closed, it read ${f2(-st.zero)} mm, so every reading came out ${f2(-st.zero)} mm too big. Close the jaws and press ZERO before measuring.`
+        : ` ZERO was pressed with the jaws open ${f2(st.zero)} mm, so readings came out ${f2(st.zero)} mm too small. Only zero with the jaws closed.`;
+      else if (!ok && !contact()) why = ` The jaw wasn't touching the part: there was a ${f2(st.j - st.cur.size)} mm gap.`;
+      st.cur.rec = { shown, ok };
+      st.log.unshift({ ok, html: `${ok ? '✔' : '✘'} <b>${esc(P.name)}</b>: you recorded ${f2(shown)} mm${ok ? '.' : `; the real size is ${f2(st.cur.size)} mm.${why}`}` });
+      st.stage = 'decide'; paint();
+    }
+    function decide(d) {
+      const P = PARTS[st.cur.id], size = st.cur.size;
+      let ok, html;
+      if (st.cur.id === 'shaft') {
+        ok = +d === 1; html = `${ok ? '✔' : '✘'} Clutch: the shaft is ${f2(size)} mm = ${(size / 25.4).toFixed(3)} in, so it takes a <b>3/4 in</b> bore clutch (the Pro-Point manual lists the shaft as 3/4 in).`;
+      } else {
+        const worn = size < P.limit; ok = (d === 'replace') === worn;
+        html = `${ok ? '✔' : '✘'} ${esc(P.name)}: ${f2(size)} mm is ${worn ? 'under' : 'not under'} the ${lim(P)} mm limit, so <b>${worn ? 'replace it' : 'keep it'}</b>. ${worn ? esc(P.wornWhy) : ''}`;
+      }
+      st.log.unshift({ ok, html }); st.oks.push(st.cur.rec.ok, ok);
+      st.cur.done = true; st.cur = null; st.stage = 'pick';
+      if (st.parts.every(p => p.done)) {
+        const msg = 'Caliper bench: ' + st.parts.map(p => `${PARTS[p.id].name} ${f2(p.size)} mm (you recorded ${f2(p.rec.shown)})`).join('; ') + '.';
+        paint(); root.querySelectorAll('[data-mv], [data-act], [data-part]').forEach(b => b.disabled = true);
+        return onDone(st.oks, msg);
+      }
+      paint();
+    }
+    paint();
+    return st;
+  }
+  return { start, PARTS, partSVG }; // partSVG: used by the test menu checks
+})();
+
+</script>
+<script>
 // ENGINE BAY — main app. Data lives in data-*.js; save format in pengsave.js.
 (function () {
 const E = window.ENGINE_GX;
@@ -1920,8 +2109,11 @@ function go(t) {
   window.scrollTo(0, 0);
 }
 function openSpec() {
-  const L = { plugGap: 'Spark plug gap', valveIntake: 'Valve clearance: intake', valveExhaust: 'Valve clearance: exhaust', oil: 'Oil', compression: 'Compression (hand pull)', airGap: 'Coil air gap', torque: 'Torque' };
-  $('#specTable').innerHTML = Object.entries(E.SPEC).map(([k, v]) => `<tr><td>${L[k] || k}</td><td>${esc(v)}</td></tr>`).join('');
+  const L = { plugGap: 'Spark plug gap', plugTorque: 'Spark plug torque', valveIntake: 'Intake valve clearance', valveExhaust: 'Exhaust valve clearance', oil: 'Oil', torque: 'Bolt torque', compressionRatio: 'Compression ratio', shaft: 'Output shaft', wearLimits: 'Wear limits (caliper bench)', compression: 'Compression gauge reading (hand pull)', airGap: 'Coil air gap' };
+  const X = E.NOT_IN_MANUAL || {}, row = ([k, v]) => `<tr><td>${L[k] || k}</td><td>${esc(v)}${X[k] ? `<div class="muted" style="font-size:13px">${esc(X[k])}</div>` : ''}</td></tr>`, all = Object.entries(E.SPEC);
+  $('#specTable').innerHTML = `<tr><td colspan="2" class="muted" style="font-size:13px">From the Pro-Point 212 cc owner's manual (Princess Auto 9541772): Specifications p. 29, Bolt torque p. 30.</td></tr>`
+    + all.filter(([k]) => !X[k]).map(row).join('')
+    + (all.some(([k]) => X[k]) ? `<tr><td colspan="2"><b>Not in the manual</b></td></tr>` + all.filter(([k]) => X[k]).map(row).join('') : '');
   $('#specDialog').showModal();
 }
 window.ebSpec = openSpec;
@@ -2218,15 +2410,14 @@ const PLUG_BLADES = range(0.5, 1.0, 0.05), BLADES = [0.05, 0.08, 0.10, 0.12, 0.1
 function measureStart() {
   app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto"><span class="label">Measure</span><h2>Four measuring jobs</h2>
     <p>Each round gives you new readings. For each one, take the measurement, write it down, then decide whether it is in spec.</p>
-    <div class="callout">1. Spark plug gap with a feeler gauge<br>2. Valve clearance (intake and exhaust) with a feeler gauge<br>3. Two readings on a vernier caliper<br>4. A compression gauge reading</div>
+    <div class="callout">1. Spark plug gap with a feeler gauge<br>2. Valve clearance (intake and exhaust) with a feeler gauge<br>3. Caliper bench: measure engine parts with a digital caliper and decide keep or replace<br>4. A compression gauge reading</div>
     <div class="row"><span class="readout"><span class="k">Best</span><span class="v">${S.measure.best != null ? S.measure.best + '%' : '–'}</span></span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button><button class="btn primary" id="mgo">Start a round</button></div></div>`;
   $('#mgo').onclick = () => {
     busy = { kind: 'measure', i: 0, pts: 0, max: 0, res: [], tasks: [
       { k: 'plug', v: pick(range(0.6, 0.95, 0.05)) },
       { k: 'valve', side: 'intake', v: pick([0.05, 0.08, 0.10, 0.12, 0.12, 0.15, 0.18, 0.20]) },
       { k: 'valve', side: 'exhaust', v: pick([0.08, 0.10, 0.12, 0.15, 0.18, 0.18, 0.20, 0.22, 0.25]) },
-      { k: 'caliper', v: +(Math.round((10 + Math.random() * 50) * 20) / 20).toFixed(2) },
-      { k: 'caliper', v: +(Math.round((10 + Math.random() * 50) * 20) / 20).toFixed(2) },
+      { k: 'bench' },
       { k: 'comp', v: Math.random() < .5 ? 40 + Math.round(Math.random() * 22) : 12 + Math.round(Math.random() * 20) },
     ] };
     measureTask();
@@ -2240,51 +2431,37 @@ function measureTask() {
   const head = `<div class="row"><span class="label" style="margin:0">Task ${B.i + 1} of ${B.tasks.length}</span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button></div>`;
   if (T.k === 'plug' || T.k === 'valve') {
     const plug = T.k === 'plug', set = plug ? PLUG_BLADES : BLADES;
+    const [lo, hi] = plug ? [0.7, 0.8] : T.side === 'intake' ? [0.10, 0.15] : [0.15, 0.20], f = x => x.toFixed(2);
+    // The three verdicts, with the limits on the buttons so "too tight" can't be read backwards.
+    const J = plug ? [
+      { btn: `In spec (${f(lo)}–${f(hi)} mm): leave it`, name: 'in spec', why: 'inside the spec, so leave it' },
+      { btn: `Too narrow (under ${f(lo)} mm): open the gap`, name: 'too narrow', why: `under ${f(lo)} mm, so the gap is too narrow: gently bend the side electrode away to open it` },
+      { btn: `Too wide (over ${f(hi)} mm): close the gap`, name: 'too wide', why: `over ${f(hi)} mm, so the gap is too wide: gently tap the side electrode in to close it` },
+    ] : [
+      { btn: `In spec (${f(lo)}–${f(hi)} mm): leave it`, name: 'in spec', why: 'inside the spec, so leave it' },
+      { btn: `Too tight (under ${f(lo)} mm): open the clearance`, name: 'too tight', why: `under ${f(lo)} mm, so the clearance is too small (too tight): loosen the lock nut and back off the pivot nut to open it` },
+      { btn: `Too loose (over ${f(hi)} mm): close the clearance`, name: 'too loose', why: `over ${f(hi)} mm, so the clearance is too big (too loose): loosen the lock nut and turn the pivot nut down to close it` },
+    ];
     const specTxt = plug ? E.SPEC.plugGap : (T.side === 'intake' ? E.SPEC.valveIntake : E.SPEC.valveExhaust);
     html = `${head}<h2>${plug ? 'Spark plug gap' : `Valve clearance: ${T.side}`}</h2>
       <p class="muted">${plug ? 'Slide feeler gauge blades between the centre and side electrodes. The right blade slides through with a slight drag. Too thin slides through loose. Too thick won\'t go in.' : 'Piston at TDC on compression. Slide blades between the rocker arm and the valve stem. The right blade slides with a slight drag.'}</p>
       <div class="gaugebox"><div class="blades">${set.map(w => `<button class="btn" data-w="${w}">${w.toFixed(2)}</button>`).join('')}</div><div id="feel" class="callout">Pick a blade to try.</div></div>
       <label class="f">Your reading (mm)</label><select id="rd"><option value="">Choose…</option>${set.map(w => `<option>${w.toFixed(2)}</option>`).join('')}</select>
       <label class="f">Spec: ${esc(specTxt)}. What should you do?</label>
-      ${judgeBtns(plug ? ['In spec: leave it', 'Too narrow: open the gap', 'Too wide: close the gap'] : ['In spec: leave it', 'Too tight: loosen it', 'Too loose: tighten it'])}`;
+      ${judgeBtns(J.map(j => j.btn))}`;
     app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto">${html}</div>`;
     app().querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
       const w = +b.dataset.w; tries.push(w);
       $('#feel').innerHTML = `<span class="vt" style="font-size:24px;color:var(--eb-mint)">${w.toFixed(2)} mm</span>: ` + (Math.abs(w - T.v) < 1e-6 ? 'slides through with a slight drag. That\'s the reading.' : w < T.v ? 'slides through loose, with no drag. The gap is bigger than this.' : 'won\'t fit. The gap is smaller than this.');
     });
-    const [lo, hi] = plug ? [0.7, 0.8] : T.side === 'intake' ? [0.10, 0.15] : [0.15, 0.20];
     const correctJ = T.v < lo - 1e-6 ? 1 : T.v > hi + 1e-6 ? 2 : 0;
     app().querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
       const rd = $('#rd').value; if (!rd) { alert('Choose your reading first.'); return; }
-      measureScore([+rd === T.v, +b.dataset.j === correctJ], `${plug ? 'Plug gap' : 'Valve ' + T.side}: actual ${T.v.toFixed(2)} mm, you read ${rd}. ${['In spec', plug ? 'Too narrow' : 'Too tight', plug ? 'Too wide' : 'Too loose'][correctJ]}.`, { tries: tries.length });
+      const okR = +rd === T.v, okJ = +b.dataset.j === correctJ;
+      measureScore([okR, okJ], `${plug ? 'Plug gap' : (T.side === 'intake' ? 'Intake valve' : 'Exhaust valve')}: ${okR ? '✔' : '✘'} reading ${f(T.v)} mm${okR ? '' : ` (you read ${rd})`}. ${okJ ? '✔' : '✘'} ${okJ ? '' : `You chose "${J[+b.dataset.j].name}". `}The spec is ${f(lo)}–${f(hi)} mm and ${f(T.v)} mm is ${J[correctJ].why}.`, { tries: tries.length });
     });
-  } else if (T.k === 'caliper') {
-    const R = caliperParts(T.v);
-    app().innerHTML = `<div class="win" style="max-width:860px;margin:0 auto">${head}<h2>Read the vernier caliper</h2>
-      <div class="callout"><b>What the vernier is for:</b> the white main scale only shows whole millimetres. The yellow <b>0</b> line is where the jaws are, and it usually sits <i>between</i> two millimetre lines. The yellow vernier lines are spaced a little closer than the white ones (1.95 mm apart instead of 2 mm), so each yellow line is 0.05 mm closer to lining up than the one before. The <b>one</b> yellow line that lines up exactly with a white line tells you how far past the millimetre line the 0 is.</div>
-      <div class="gaugebox" id="calbox" style="overflow-x:auto">${caliperSVG(T.v)}</div>
-      <div class="row" style="margin-top:8px;align-items:center"><span class="muted">Magnify, then scroll sideways to check each yellow line:</span>${[1, 2, 3].map(z => `<button class="btn" data-z="${z}">${z}×</button>`).join('')}</div>
-      <label class="f"><b>Step 1 · Whole millimetres.</b> Find the yellow 0, then the last white line at or <i>before</i> it. Count from the nearest number (long lines are every 10 mm, medium lines are the 5s).</label>
-      <input id="cw" inputmode="numeric" placeholder="e.g. 26">
-      <label class="f"><b>Step 2 · The extra.</b> Find the one yellow line that lines up exactly with a white line. A numbered yellow line is that many tenths (7 = 0.70 mm); the short line just after it adds 0.05 (0.75 mm). If the 0 itself lines up, the extra is 0.00 (the 10 at the far end lines up too, which means the same thing).</label>
-      <input id="ce" inputmode="decimal" placeholder="e.g. 0.75">
-      <div class="callout" id="csum" style="margin-top:10px"><b>Step 3 · Add them:</b> <span id="csumv">fill in steps 1 and 2</span></div>
-      <div class="row" style="margin-top:12px"><div class="eb-spacer"></div><button class="btn primary" id="sub">Record it</button></div></div>`;
-    const zoom = z => { const box = $('#calbox'), svg = box.querySelector('svg');
-      svg.style.width = z * 100 + '%';
-      app().querySelectorAll('[data-z]').forEach(b => b.classList.toggle('primary', +b.dataset.z === z));
-      box.scrollLeft = 0; };
-    app().querySelectorAll('[data-z]').forEach(b => b.onclick = () => zoom(+b.dataset.z));
-    zoom(2);
-    const num = id => parseFloat($(id).value.replace(',', '.'));
-    const sum = () => { const w = num('#cw'), e = num('#ce');
-      $('#csumv').textContent = isNaN(w) || isNaN(e) ? 'fill in steps 1 and 2' : `${w} + ${e.toFixed(2)} = ${(w + e).toFixed(2)} mm`; };
-    $('#cw').oninput = sum; $('#ce').oninput = sum;
-    $('#sub').onclick = () => { const w = num('#cw'), e = num('#ce');
-      if (isNaN(w) || isNaN(e)) { alert('Fill in step 1 and step 2 first.'); return; }
-      const okW = Math.abs(w - R.whole) < 0.001, okE = Math.abs(e - R.extra) < 0.001;
-      $('#calbox').innerHTML = caliperSVG(T.v, true); zoom(1);
-      measureScore([okW, okE], `Caliper: ${okW ? '✔' : '✘'} whole mm is ${R.whole}${okW ? '' : ` (you put ${w})`}. ${okE ? '✔' : '✘'} ${R.lineName} lines up, so the extra is ${R.extra.toFixed(2)}${okE ? '' : ` (you put ${e.toFixed(2)})`}. Reading: ${R.whole} + ${R.extra.toFixed(2)} = ${T.v.toFixed(2)} mm. The orange and green marks on the scale show where.`); };
+  } else if (T.k === 'bench') {
+    CaliperBench.start(app(), head, (oks, msg) => measureScore(oks, msg));
   } else if (T.k === 'comp') {
     app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto">${head}<h2>Compression gauge</h2>
       <p class="muted">The gauge was screwed into the plug hole with the throttle open, and the rope pulled five times. Read the needle: small lines are every 5 psi.</p>
@@ -2317,42 +2494,6 @@ function measureDone() {
     <div style="text-align:left">${B.res.map(r => `<div class="callout ${r.ok.every(Boolean) ? 'good' : 'bad'}">${esc(r.msg)}</div>`).join('')}</div>
     <div class="row" style="justify-content:center"><button class="btn primary" onclick="ebSave()">Save my file</button><button class="btn" id="again">New round</button></div></div>`;
   $('#again').onclick = () => go('measure');
-}
-// Whole mm, the matching vernier step k (0-19), its value and name, and where it is drawn.
-function caliperParts(v) {
-  const whole = Math.floor(v + 1e-9), k = Math.round((v - whole) * 20), start = Math.floor(v / 10) * 10 - 2;
-  return { whole, k, extra: k * 0.05, start, xMatch: 30 + (v + 1.95 * k - start) * 12,
-    lineName: k === 0 ? 'the 0 (and the 10)' : k % 2 === 0 ? `the yellow ${k / 2}` : `the short yellow line just after ${(k - 1) / 2}` };
-}
-function caliperSVG(v, show) {
-  // The window always starts just before the tens mark below v, so a numbered line sits left of the vernier's 0.
-  const s = 12, start = caliperParts(v).start, X = mm => 30 + (mm - start) * s;
-  let main = '', vern = '';
-  for (let mm = start; mm <= start + 58; mm++) {
-    const h = mm % 10 === 0 ? 30 : mm % 5 === 0 ? 22 : 14;
-    main += `<line x1="${X(mm)}" x2="${X(mm)}" y1="90" y2="${90 - h}" stroke="#f6efff" stroke-width="0.8"/>`;
-    if (mm % 10 === 0) main += `<text x="${X(mm)}" y="50" fill="#f6efff" font-size="15" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${mm}</text>`;
-  }
-  for (let k = 0; k <= 20; k++) {
-    const x = X(v + 1.95 * k), h = k % 2 === 0 ? 24 : 14;
-    vern += `<line x1="${x}" x2="${x}" y1="90" y2="${90 + h}" stroke="#ffd23f" stroke-width="0.8"/>`;
-    if (k % 2 === 0) vern += `<text x="${x}" y="134" fill="#ffd23f" font-size="13" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${k / 2}</text>`;
-  }
-  return `<svg viewBox="0 -22 760 190" style="width:100%;height:auto;display:block;max-width:none" role="img" aria-label="Vernier caliper scale">
-    <rect x="10" y="30" width="740" height="62" fill="#2a1d4d" stroke="#000" stroke-width="2"/>
-    <rect x="${X(v) - 14}" y="92" width="${1.95 * 20 * s + 28}" height="50" rx="4" fill="#3b2468" stroke="#000" stroke-width="2"/>
-    <text x="14" y="24" fill="#c3b2e6" font-size="12" font-family="Atkinson Hyperlegible, sans-serif">main scale (mm)</text>
-    ${main}${vern}${show ? caliperMarks(v, X) : ''}</svg>`;
-}
-// Answer marks drawn after "Record it": orange = the whole-mm line before the 0, green = the pair that lines up.
-function caliperMarks(v, X) {
-  const R = caliperParts(v), F = 'font-family="Atkinson Hyperlegible, sans-serif" font-weight="bold" text-anchor="middle"';
-  const hit = k => { const x = X(v + 1.95 * k); return `<line x1="${x}" x2="${x}" y1="56" y2="118" stroke="#3ddc84" stroke-width="3"/>`; };
-  return `<line x1="${X(R.whole)}" x2="${X(R.whole)}" y1="56" y2="90" stroke="#ff9f1c" stroke-width="3"/>
-    <text x="${X(R.whole)}" y="-6" fill="#ff9f1c" font-size="13" ${F}>${R.whole} mm</text>
-    <line x1="${X(v)}" x2="${X(v)}" y1="90" y2="118" stroke="#ff9f1c" stroke-width="3"/>
-    ${hit(R.k)}${R.k === 0 ? hit(20) : ''}
-    <text x="${R.xMatch}" y="160" fill="#3ddc84" font-size="13" ${F}>lines up: +${R.extra.toFixed(2)} mm</text>`;
 }
 function dialSVG(v) {
   const cx = 160, cy = 160, R = 130, max = 200, A = p => (-225 + 270 * p / max) * Math.PI / 180;
@@ -2526,7 +2667,7 @@ function debugMenu() {
       startJob(j.id); busy.off = new Set(j.parts); busy.phase = 'on';
       busy.log.push({ html: '<b>Test menu: already taken apart.</b> Rebuild: the last part off is the first part back on.' }); drawJob(); })])],
     ['Measure', [['Start a measuring round', () => jump('measure', () => { measureStart(); $('#mgo').click(); })],
-      ['Vernier caliper reading', () => jump('measure', () => { measureStart(); $('#mgo').click(); busy.i = 3; measureTask(); })]]],
+      ['Caliper bench', () => jump('measure', () => { measureStart(); $('#mgo').click(); busy.i = 3; measureTask(); })]]],
     ['Diagnose: practice case', E.CASES.map(cs => [cs.title, () => jump('diagnose', () => startCase(cs.id, 'practice'))])],
     ['Certification', [
       ['Start screen, ready (asks for the code)', () => jump('cert', () => { fillAll(); S.cert = { status: 'none', cases: [], results: {} }; certHome(); })],
