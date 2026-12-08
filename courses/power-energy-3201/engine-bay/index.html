@@ -147,6 +147,13 @@ body { margin: 0; background-color: var(--eb-night); color: var(--eb-ink); font-
 /* Diagnose: a picture of each reading (diag-figs.js) */
 .log .entry .reading { display: flex; gap: 12px; align-items: center; }
 .dfig { flex: 0 0 120px; width: 120px; height: 83px; background: #120a22; border: 2px solid #000; border-radius: 4px; }
+
+/* Misclick guard: a selected choice waits for a second click (lockIn in app.js). */
+.btn.armed { position: relative; box-shadow: 0 0 0 3px var(--eb-gold); }
+.btn.armed::after { content: 'Click again to lock in'; position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px);
+  white-space: nowrap; font: 700 11px/1 'Atkinson Hyperlegible', sans-serif; letter-spacing: 0; text-transform: none;
+  background: var(--eb-gold); color: #1b1030; padding: 3px 7px; border-radius: 4px; pointer-events: none; z-index: 5; }
+.engine-svg .part.armed { filter: drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 6px #ffd23f); }
 </style>
 <!--twilight:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1980,7 +1987,7 @@ window.CaliperBench = (() => {
         if (st.j < p.size + 0.5) { alert('Open the jaws wider than the part first.'); return; }
         st.cur = p; st.stage = 'measure'; paint(); });
       const rec = root.querySelector('#cbRec'); if (rec) rec.onclick = record;
-      root.querySelectorAll('[data-d]').forEach(b => b.onclick = () => decide(b.dataset.d));
+      root.querySelectorAll('[data-d]').forEach(b => b.onclick = () => (window.ebLockIn || ((_, fn) => fn()))(b, () => decide(b.dataset.d)));
       // drag the slider
       const g = root.querySelector('#cbSlide');
       g.addEventListener('pointerdown', e => {
@@ -2316,12 +2323,16 @@ function drawJob(flash) {
     <div class="win"><span class="label">${rebuild ? 'Rebuild · parts tray' : 'Teardown · parts on the engine'}</span>${(B.log[B.log.length - 1] || {}).hint ? `<div class="callout" style="border-left-color:var(--eb-gold)">${B.log[B.log.length - 1].html}</div>` : ''}${panel}</div>
   </div>`;
   $('#jback').onclick = () => go('teardown');
-  app().querySelectorAll('[data-p]').forEach(b => b.onclick = () => choosePart(b.dataset.p));
-  if (!rebuild && !B.step) app().querySelectorAll('.engine-svg .part:not(.faded)').forEach(g => g.onclick = () => choosePart(g.dataset.part));
+  // A part can be selected from the list or the drawing; both show the selection, and either one locks it in.
+  const armPart = id => { const b = app().querySelector(`[data-p="${id}"]`); if (!b) return;
+    lockIn(b, () => choosePart(id));
+    app().querySelectorAll('.engine-svg .part').forEach(g => g.classList.toggle('armed', g.dataset.part === id && b.classList.contains('armed'))); };
+  app().querySelectorAll('[data-p]').forEach(b => b.onclick = () => armPart(b.dataset.p));
+  if (!rebuild && !B.step) app().querySelectorAll('.engine-svg .part:not(.faded)').forEach(g => g.onclick = () => armPart(g.dataset.part));
   app().querySelectorAll('[data-view]').forEach(b => b.onclick = () => { B.view = b.dataset.view; B.pinned = true; drawJob(); });
-  app().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => chooseTool(b.dataset.tool));
-  app().querySelectorAll('[data-tq]').forEach(b => b.onclick = () => chooseTorque(+b.dataset.tq));
-  app().querySelectorAll('[data-ck]').forEach(b => b.onclick = () => chooseCheck(+b.dataset.ck));
+  app().querySelectorAll('[data-tool]').forEach(b => b.onclick = () => lockIn(b, () => chooseTool(b.dataset.tool)));
+  app().querySelectorAll('[data-tq]').forEach(b => b.onclick = () => lockIn(b, () => chooseTorque(+b.dataset.tq)));
+  app().querySelectorAll('[data-ck]').forEach(b => b.onclick = () => lockIn(b, () => chooseCheck(+b.dataset.ck)));
   const c = $('#cancelStep'); if (c) c.onclick = () => { B.step = null; drawJob(); };
   $('#hint').onclick = () => { B.hints++; B.log.push({ hint: true, html: '💡 ' + teardownHint() }); drawJob(); };
 }
@@ -2343,6 +2354,14 @@ function teardownHint() {
   return rebuild ? `Try the <b>${esc(p.name)}</b> next: everything that goes underneath it is already back on. (Last off, first on.)`
     : `Try the <b>${esc(p.name)}</b> next: nothing is in its way now.`;
 }
+// Misclick guard (Mr. Beck, 2026-12-08): a choice that can cost points needs two clicks on the same button.
+// The first only selects it (gold ring + "Click again to lock in"); clicking another choice just moves the selection.
+function lockIn(btn, fn) {
+  if (btn.classList.contains('armed')) return fn();
+  app().querySelectorAll('.armed').forEach(b => b.classList.remove('armed'));
+  btn.classList.add('armed');
+}
+window.ebLockIn = lockIn;
 function err(html, flash) { busy.errors++; busy.log.push({ bad: true, html }); drawJob(flash); }
 function choosePart(id) {
   const B = busy, job = B.job, p = PARTS[id];
@@ -2455,11 +2474,11 @@ function measureTask() {
       $('#feel').innerHTML = `<span class="vt" style="font-size:24px;color:var(--eb-mint)">${w.toFixed(2)} mm</span>: ` + (Math.abs(w - T.v) < 1e-6 ? 'slides through with a slight drag. That\'s the reading.' : w < T.v ? 'slides through loose, with no drag. The gap is bigger than this.' : 'won\'t fit. The gap is smaller than this.');
     });
     const correctJ = T.v < lo - 1e-6 ? 1 : T.v > hi + 1e-6 ? 2 : 0;
-    app().querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
+    app().querySelectorAll('[data-j]').forEach(b => b.onclick = () => lockIn(b, () => {
       const rd = $('#rd').value; if (!rd) { alert('Choose your reading first.'); return; }
       const okR = +rd === T.v, okJ = +b.dataset.j === correctJ;
       measureScore([okR, okJ], `${plug ? 'Plug gap' : (T.side === 'intake' ? 'Intake valve' : 'Exhaust valve')}: ${okR ? '✔' : '✘'} reading ${f(T.v)} mm${okR ? '' : ` (you read ${rd})`}. ${okJ ? '✔' : '✘'} ${okJ ? '' : `You chose "${J[+b.dataset.j].name}". `}The spec is ${f(lo)}–${f(hi)} mm and ${f(T.v)} mm is ${J[correctJ].why}.`, { tries: tries.length });
-    });
+    }));
   } else if (T.k === 'bench') {
     CaliperBench.start(app(), head, (oks, msg) => measureScore(oks, msg));
   } else if (T.k === 'comp') {
@@ -2469,11 +2488,11 @@ function measureTask() {
       <label class="f">Your reading (psi)</label><input id="rd" inputmode="numeric" placeholder="e.g. 55">
       <label class="f">Spec: ${esc(E.SPEC.compression)}. Verdict?</label>
       ${judgeBtns(['Healthy: compression is fine', 'Low: find the leak (valves, rings, gasket)'])}</div>`;
-    app().querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
+    app().querySelectorAll('[data-j]').forEach(b => b.onclick = () => lockIn(b, () => {
       const x = parseFloat($('#rd').value); if (isNaN(x)) { alert('Type your reading first.'); return; }
       const healthy = T.v >= 40;
       measureScore([Math.abs(x - T.v) <= 3, (+b.dataset.j === 0) === healthy], `Compression: actual ${T.v} psi, you read ${x}. ${healthy ? 'Healthy.' : 'Low.'}`);
-    });
+    }));
   }
 }
 function measureScore(oks, msg, extra) {
@@ -2557,9 +2576,9 @@ function drawCase() {
       <div class="win"><span class="label">Tests</span>${tests}</div></div>
     <div><div class="win log"><span class="label">Shop log</span>${log}</div>${action}</div></div>`;
   const cb = $('#cback'); if (cb) cb.onclick = () => go('diagnose');
-  app().querySelectorAll('[data-test]').forEach(b => b.onclick = () => { if (!R.tests.includes(b.dataset.test)) { R.tests.push(b.dataset.test); drawCase(); } });
-  app().querySelectorAll('[data-fault]').forEach(b => b.onclick = () => { if (b.dataset.fault === cs.fault) R.stage = 'repair'; else R.wrongFaults.push(b.dataset.fault); drawCase(); });
-  app().querySelectorAll('[data-repair]').forEach(b => b.onclick = () => { if (b.dataset.repair === cs.repair) R.stage = 'explain'; else R.wrongRepairs.push(b.dataset.repair); drawCase(); });
+  app().querySelectorAll('[data-test]').forEach(b => b.onclick = () => { if (R.tests.includes(b.dataset.test)) return; lockIn(b, () => { R.tests.push(b.dataset.test); drawCase(); }); });
+  app().querySelectorAll('[data-fault]').forEach(b => b.onclick = () => lockIn(b, () => { if (b.dataset.fault === cs.fault) R.stage = 'repair'; else R.wrongFaults.push(b.dataset.fault); drawCase(); }));
+  app().querySelectorAll('[data-repair]').forEach(b => b.onclick = () => lockIn(b, () => { if (b.dataset.repair === cs.repair) R.stage = 'explain'; else R.wrongRepairs.push(b.dataset.repair); drawCase(); }));
   const td = $('#toDiag'); if (td) td.onclick = () => { R.stage = 'fault'; drawCase(); };
   const bt = $('#backTest'); if (bt) bt.onclick = () => { R.stage = 'test'; drawCase(); };
   const fin = $('#finish'); if (fin) fin.onclick = () => { const why = $('#why').value.trim(); if (why.length < 25) { alert('Write a proper explanation (at least one full sentence).'); return; } finishCase(why); };
