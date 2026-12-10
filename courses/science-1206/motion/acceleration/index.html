@@ -455,13 +455,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Acceleration Practice</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Acceleration is how fast velocity changes. Watch it happen, sort what is and isn't accelerating, then solve problems with G.R.A.S.S.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Velocity is how fast and which way. <b>Acceleration</b> is how fast the velocity changes.</p>
-    <p>2 m/s² means the velocity changes by 2 m/s <b>every second</b>. Speeding up, slowing down and turning are all acceleration. Uniform motion has zero acceleration.</p>
+    <p><b>Acceleration</b> = how fast the velocity changes.</p>
+    <p>2 m/s² = the velocity changes by 2 m/s <b>every second</b>.</p>
+    <p>Speeding up, slowing down and turning are all acceleration.</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -485,7 +485,7 @@ a{color:var(--tw-sky)}
               <div class="seg" id="movSeg" role="group" aria-label="Which motion"></div>
               <button class="btn primary" type="button" id="playBtn">Play ▶</button>
             </div>
-            <p class="typehelp">A dot is dropped every second. <span class="key v">Blue arrow</span>: velocity. <span class="key a">Orange arrow</span>: acceleration.</p>
+            <p class="typehelp">One dot per second. <span class="key v">Blue</span> = velocity. <span class="key a">Orange</span> = acceleration.</p>
             <div class="ladder" id="ladder" aria-label="Velocity each second"></div>
           </div>
           <div>
@@ -519,7 +519,7 @@ a{color:var(--tw-sky)}
           <span id="sortScore" class="score"></span>
           <button class="btn small" type="button" id="sortAgain">Shuffle and start again</button>
         </div>
-        <p class="typehelp" style="margin:0 0 8px">Ask: does the velocity change? Faster → speeding up. Slower → slowing down. Same speed, new direction → changing direction. Same speed AND same direction → not accelerating.</p>
+        <p class="typehelp" style="margin:0 0 8px">Does the velocity change? If not → not accelerating.</p>
         <div class="cards" id="cards"></div>
         <div class="acts"><button class="btn primary" type="button" id="toSteps">Next: solve problems ▶</button></div>
       </section>
@@ -530,60 +530,36 @@ a{color:var(--tw-sky)}
     <section class="card">
       <h2 class="wtitle">WHAT IS ACCELERATION?</h2>
       <p><b>Acceleration</b> – the rate at which velocity changes: the change in velocity divided by the change in time.</p>
-      <p>Velocity is a vector, so acceleration is a vector too: it has a size AND a direction.</p>
-      <p>An object accelerates whenever its velocity changes: speeding up, slowing down, or changing direction. Uniform motion = zero acceleration.</p>
+      <p>Speeding up, slowing down or changing direction. Uniform motion = zero acceleration.</p>
+      <p>It is a vector: the answer needs a direction.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">THE FORMULA</h2>
-      <div class="ex"><p class="vt"><span class="vec">a</span><sub>ave</sub> = Δ<span class="vec">v</span> ÷ Δ<span class="sc">t</span></p><p class="vt">= (<span class="vec">v</span><sub>2</sub> − <span class="vec">v</span><sub>1</sub>) ÷ Δ<span class="sc">t</span></p></div>
-      <p><span class="vec">v</span><sub>1</sub> = initial velocity, <span class="vec">v</span><sub>2</sub> = final velocity, Δ<span class="sc">t</span> = time interval.</p>
-      <p>"From rest" means <span class="vec">v</span><sub>1</sub> = 0. "Comes to a stop" means <span class="vec">v</span><sub>2</sub> = 0.</p>
-    </section>
-    <section class="card">
-      <h2 class="wtitle">THE UNIT: m/s²</h2>
-      <p>(m/s) ÷ s = m/s², "metres per second, per second".</p>
-      <p>2 m/s² = the velocity goes up by 2 m/s every second:</p>
-      <p class="vt wrap">0 → 2 → 4 → 6 → 8 m/s</p>
-      <p>Type it as <kbd>m/s2</kbd> or <kbd>m/s^2</kbd>.</p>
+      <div class="ex"><p class="vt"><span class="vec">a</span><sub>ave</sub> = (<span class="vec">v</span><sub>2</sub> − <span class="vec">v</span><sub>1</sub>) ÷ Δ<span class="sc">t</span></p></div>
+      <p><span class="vec">v</span><sub>1</sub> = initial velocity, <span class="vec">v</span><sub>2</sub> = final velocity</p>
+      <p>"From rest" → <span class="vec">v</span><sub>1</sub> = 0. "To a stop" → <span class="vec">v</span><sub>2</sub> = 0.</p>
+      <p>Unit: <b>m/s²</b></p>
     </section>
     <section class="card watch">
-      <h2 class="wtitle">WATCH OUT: CONVERT FIRST</h2>
-      <p>To get m/s², the velocity must be in <b>m/s</b> and the time in <b>s</b>. Convert both before you divide.</p>
-      <ul><li>km/h → m/s: divide by 3.6 (1 km/h = 1000 m ÷ 3600 s)</li><li>min → s: multiply by 60</li></ul>
-      <p>3.6 and 60 are exact, so they never limit the sig figs.</p>
+      <h2 class="wtitle">CONVERT FIRST</h2>
+      <p>Velocity in <b>m/s</b>, time in <b>s</b>.</p>
+      <ul><li>km/h → m/s: ÷ 3.6</li><li>min → s: × 60</li></ul>
     </section>
     <section class="card">
-      <h2 class="wtitle">WHICH WAY DOES IT POINT?</h2>
-      <ul>
-        <li><b>Speeding up:</b> the acceleration points the same way as the motion. A car pulls away from a light: you feel pushed back into your seat.</li>
-        <li><b>Slowing down:</b> the acceleration points opposite to the motion. The driver brakes: the seat belt pushes you backward.</li>
-        <li><b>Constant velocity:</b> zero acceleration. On a smooth, straight highway you can hardly tell you are moving.</li>
-      </ul>
-      <p>In the working, pick one direction as +. A negative answer means the other direction.</p>
+      <h2 class="wtitle">DIRECTION</h2>
+      <ul><li>Speeding up → same direction as the motion</li><li>Slowing down → opposite to the motion</li></ul>
+      <p>A negative answer means the opposite direction.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">SIG FIGS</h2>
       <ul>
-        <li><b>Δv = v₂ − v₁</b> is a subtraction: it keeps the place value of the less precise velocity (8.3 − 1.8 = 6.5).</li>
-        <li>The 0 in "from rest" or "to a stop" is exact, so Δv keeps the other velocity's sig figs.</li>
-        <li><b>Δv ÷ Δt</b> is a division: the fewest sig figs.</li>
-        <li>Round only at the end.</li>
+        <li>v<sub>2</sub> − v<sub>1</sub>: fewest decimal places</li>
+        <li>÷ Δt: fewest sig figs</li>
+        <li>0 (from rest / to a stop), 3.6 and 60 are exact</li>
       </ul>
-    </section>
-    <section class="card wide">
-      <h2 class="wtitle">G.R.A.S.S., WITH THE SKIER FROM THE SLIDES</h2>
-      <p>A skier is moving at 1.8 m/s [down] near the top of a hill. 4.2 s later she is travelling at 8.3 m/s [down]. What is her average acceleration?</p>
-      <ul>
-        <li><b>Given:</b> <span class="vec">v</span><sub>1</sub> = 1.8 m/s [down], <span class="vec">v</span><sub>2</sub> = 8.3 m/s [down], Δ<span class="sc">t</span> = 4.2 s</li>
-        <li><b>Required:</b> <span class="vec">a</span><sub>ave</sub> = ?</li>
-        <li><b>Analysis:</b> <span class="vec">a</span><sub>ave</sub> = (<span class="vec">v</span><sub>2</sub> − <span class="vec">v</span><sub>1</sub>) ÷ Δ<span class="sc">t</span></li>
-        <li><b>Solution:</b> (8.3 − 1.8) m/s ÷ 4.2 s = 6.5 ÷ 4.2 = 1.547… m/s²</li>
-        <li><b>Statement:</b> <span class="vec">a</span><sub>ave</sub> = 1.5 m/s² [down] (6.5 and 4.2 have 2 SF)</li>
-      </ul>
-      <p>She is speeding up, so the answer is in the same direction as her motion.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Acceleration (slides) · NL Science 10, Section 6.1. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Textbook 6.1. Progress is saved on this device only.</p>
 </div>
 <!--meas:start-->
 <script id="meas-core">
@@ -999,23 +975,19 @@ const AC = (() => {
   }
   const vLab = (q, v) => v.rest ? v.word : `${v.m} ${q.vu} [${v.d}]`;
   const vVal = (q, v, sym) => v.rest ? `${sym} = 0 (${v.word})` : `${sym} = ${v.m} ${q.vu} [${v.d}]`;
+  // e.g. "6.5 (2 SF) and 4.2 (2 SF) → 2 SF"
   function sfNote(q) {
-    const tPart = `${q.t} has ${q.tSF} SF`;
-    let dvPart;
-    if (q.v1.rest || q.v2.rest) { const m = q.v1.rest ? q.v2.m : q.v1.m; dvPart = `${m} has ${P(m).sf} SF (the 0 ${(q.v1.rest ? q.v1 : q.v2).word} is exact)`; }
-    else dvPart = `${DV} = ${q.dvR.plain.replace('-', '−')} ${q.vu} is known to the ${M.placeName(q.dvPlace)} place, so it has ${q.dvSF} SF`;
-    const ex = [q.kmh ? '3.6' : '', q.min ? '60' : ''].filter(Boolean);
-    return `${dvPart}; ${tPart}${ex.length ? `; ${ex.join(' and ')} ${ex.length > 1 ? 'are' : 'is'} exact` : ''} → ${q.sf} SF`;
+    const dv = q.v1.rest || q.v2.rest ? (q.v1.rest ? q.v2.m : q.v1.m) : q.dvR.plain.replace('-', '');
+    return `${dv} (${q.dvSF} SF) and ${q.t} (${q.tSF} SF) → ${q.sf} SF`;
   }
-  const dirWhy = q => q.reverses
-    ? `It turned around, so ${DV} points the way it ended up going: [${q.dir}].`
-    : q.speeding ? `It is speeding up, so the acceleration points the same way it is moving: [${q.dir}].`
-      : `It is slowing down, so the acceleration points opposite to the way it is moving: [${q.dir}]. (With [${q.pos}] as +, the answer came out negative, and − means [${q.negd}].)`;
+  const dirWhy = q => q.reverses ? `${DV} points the way it ended up going: [${q.dir}].`
+    : q.speeding ? `Speeding up → same direction as the motion: [${q.dir}].`
+      : `Slowing down → opposite to the motion: [${q.dir}].`;
 
   function parts(q, mode) {
     const final = { k: 'x', kind: 'final', what: 'Acceleration', answer: q.answer, exact: q.exact, traps: q.traps,
       prompt: mode === 'challenge' ? `${AA} =` : `<b>S</b>tatement: ${AA} =`,
-      done: `${AA} = ${numS(q.answer)} (${sfNote(q)}). ${dirWhy(q)}` };
+      done: `${AA} = ${numS(q.answer)}. ${dirWhy(q)}` };
     if (mode === 'challenge') return [final];
     const items = [{ label: vLab(q, q.v1), want: 'v1' }, { label: vLab(q, q.v2), want: 'v2' }, { label: `${q.t} ${q.tu}`, want: 't' }];
     const ps = [
@@ -1023,19 +995,19 @@ const AC = (() => {
         opts: [{ k: 'v1', html: V1 }, { k: 'v2', html: V2 }, { k: 't', html: DT }],
         done: `Given: ${vVal(q, q.v1, V1)}, ${vVal(q, q.v2, V2)}, ${DT} = ${q.t} ${q.tu}` },
       { k: 'r', kind: 'pick', prompt: '<b>R</b>equired: what are you finding?', opts: [`${V2} = ?`, `${DT} = ?`, `${AA} = ?`], ans: 2,
-        why: 'The question asks for the average acceleration. The velocities and the time are given.', done: `Required: ${AA} = ?` },
+        why: 'The question asks for the acceleration.', done: `Required: ${AA} = ?` },
       { k: 'a', kind: 'pick', prompt: '<b>A</b>nalysis: which formula?', ans: 0,
         opts: [FORM, `${AA} = (${V1} − ${V2}) ÷ ${DT}`, `${AA} = (${V2} + ${V1}) ÷ ${DT}`, `${AA} = ${DT} ÷ (${V2} − ${V1})`],
-        why: `Acceleration is the change in velocity divided by the time. A change is always final − initial: ${V2} − ${V1}.`,
-        done: `Analysis: ${FORM}${q.kmh || q.min ? '. The units must be m/s and s, so convert first.' : ' (m/s and s: the units already match)'}` }
+        why: `Change in velocity ÷ time. A change is final − initial: ${V2} − ${V1}.`,
+        done: `Analysis: ${FORM}${q.kmh || q.min ? '. Convert first.' : ''}` }
     ];
     q.convV.forEach((v, i) => {
       const x = M.div(P(v.m).value, P('3.6').value), w = v === q.v1 ? V1 : V2;
       ps.push({ k: 'cv' + i, kind: 'conv', prompt: `Convert ${w}: ${v.m} km/h = ? m/s`, exact: x, unit: 'm/s', from: v.m, f: '3.6', op: '÷',
-        done: `${v.m} km/h ÷ 3.6 = ${calc(x)} m/s [${v.d}] (keep all the digits; 3.6 is exact)` });
+        done: `${v.m} ÷ 3.6 = ${calc(x)} m/s` });
     });
     if (q.min) ps.push({ k: 'ct', kind: 'conv', prompt: `Convert ${DT}: ${q.t} min = ? s`, exact: q.ts, unit: 's', from: q.t, f: '60', op: '×',
-      done: `${q.t} min × 60 = ${plain(q.ts)} s (60 is exact)` });
+      done: `${q.t} × 60 = ${plain(q.ts)} s` });
     ps.push({ k: 'dv', kind: 'dv', prompt: `Change in velocity: ${DV} = ${V2} − ${V1} =`, exact: q.dv,
       done: `${DV} = ${dvWork(q)}` });
     ps.push({ k: 's', kind: 'calc', prompt: '<b>S</b>olution: divide by the time. What does the calculator show?', exact: abs(q.a), sf: q.sf, traps: q.traps,
@@ -1045,23 +1017,21 @@ const AC = (() => {
   }
   function dvWork(q) {
     const sh = (v, x) => v.rest ? '0' : `(${q.kmh ? calc(x) : signed(x)})`;
-    return `${sh(q.v2, q.m2)} − ${sh(q.v1, q.m1)} = ${calc(q.dv)} m/s${q.dv.n < 0n ? `, which means ${calc(abs(q.dv))} m/s [${q.negd}]` : ` [${q.pos}]`}`;
+    return `${sh(q.v2, q.m2)} − ${sh(q.v1, q.m1)} = ${calc(q.dv)} m/s`;
   }
 
   /* ================= worked steps (the help column) ================= */
   function STEPS(q) {
     const out = [
-      `<p><b>G</b>iven: the first velocity is ${V1}, the later one is ${V2}.</p><p class="vt">${vVal(q, q.v1, V1)}</p><p class="vt">${vVal(q, q.v2, V2)}</p><p class="vt">${DT} = ${q.t} ${q.tu}</p>
-       ${q.v1.rest || q.v2.rest ? `<p>"${(q.v1.rest ? q.v1 : q.v2).word}" means that velocity is 0. It is an exact number.</p>` : ''}`,
+      `<p><b>G</b>iven:</p><p class="vt">${vVal(q, q.v1, V1)}</p><p class="vt">${vVal(q, q.v2, V2)}</p><p class="vt">${DT} = ${q.t} ${q.tu}</p>`,
       `<p><b>R</b>equired:</p><p class="vt">${AA} = ?</p>`,
-      `<p><b>A</b>nalysis:</p><p class="vt">${FORM}</p><p>Pick a direction to be +. Take <b>[${q.pos}] = +</b>${q.reverses ? '' : ' (the way it is moving)'}, so [${q.negd}] = −.</p>
-       ${q.kmh || q.min ? `<p>To get ${MS2}, the velocity must be in m/s and the time in s.</p>` : ''}`
+      `<p><b>A</b>nalysis:</p><p class="vt">${FORM}</p><p>[${q.pos}] = +, [${q.negd}] = −</p>`
     ];
-    if (q.kmh || q.min) out.push(`<p><b>Convert first.</b></p>${q.convV.map(v => `<p class="vt">${v.m} km/h ÷ 3.6 = ${calc(M.div(P(v.m).value, P('3.6').value))} m/s</p>`).join('')}
-      ${q.min ? `<p class="vt">${q.t} min × 60 = ${plain(q.ts)} s</p>` : ''}${q.kmh ? '<p>Why 3.6? 1 km/h = 1000 m ÷ 3600 s, and 3600 ÷ 1000 = 3.6. Keep all the digits.</p>' : ''}`);
-    out.push(`<p><b>Change in velocity:</b> final − initial, with signs.</p><p class="vt wrap">${DV} = ${dvWork(q)}</p>`);
+    if (q.kmh || q.min) out.push(`<p><b>Convert first:</b></p>${q.convV.map(v => `<p class="vt">${v.m} km/h ÷ 3.6 = ${calc(M.div(P(v.m).value, P('3.6').value))} m/s</p>`).join('')}
+      ${q.min ? `<p class="vt">${q.t} min × 60 = ${plain(q.ts)} s</p>` : ''}`);
+    out.push(`<p><b>Change in velocity</b> (final − initial):</p><p class="vt wrap">${DV} = ${dvWork(q)}</p>`);
     out.push(`<p><b>S</b>olution:</p><p class="vt wrap">${AA} = ${numS(calc(q.dv))} ÷ ${plain(q.ts)} = ${calc(q.a)} ${MS2}</p>`);
-    out.push(`<p><b>S</b>tatement: round, and write the unit and the direction.</p><p class="vt">${AA} = ${numS(q.answer)}</p><p>${sfNote(q)}.</p><p>${dirWhy(q)}</p>${q.note ? `<p>${q.note}</p>` : ''}`);
+    out.push(`<p><b>S</b>tatement:</p><p class="vt">${AA} = ${numS(q.answer)}</p><p>${sfNote(q)}</p><p>${dirWhy(q)}</p>${q.note ? `<p>${q.note}</p>` : ''}`);
     return out;
   }
 
@@ -1086,7 +1056,7 @@ const AC = (() => {
       text: 'A truck travelling at 90.0 km/h [S] slows to a stop in 12.5 s. What is its average acceleration?' }),
     mk({ src: 'Stretch: the bounce', v1: { m: '6.0', d: 'down' }, v2: { m: '4.0', d: 'up' }, t: '0.050', pos: 'up',
       text: 'A ball hits the floor moving at 6.0 m/s [down] and bounces up at 4.0 m/s [up]. It touches the floor for 0.050 s. What is its average acceleration while it touches the floor?',
-      note: 'The ball turned around, so its velocity changed by 10.0 m/s, more than either speed.' })
+      note: 'It turned around, so Δv (10.0 m/s) is bigger than either speed.' })
   ];
 
   /* ================= random questions ================= */
@@ -1166,19 +1136,19 @@ const AC = (() => {
       const bad = part.items.findIndex((it, i) => sel[i] !== it.want);
       if (bad < 0) return { ok: true };
       const it = part.items[bad];
-      if (it.want === 't') return { ok: false, msg: `${it.label} is a time (the unit is a time unit), so it is ${DT}.` };
-      if (/rest/.test(it.label)) return { ok: false, msg: `"From rest" tells you the velocity at the START: ${V1} = 0.` };
-      if (/stop/.test(it.label)) return { ok: false, msg: `"To a stop" tells you the velocity at the END: ${V2} = 0.` };
-      return { ok: false, msg: `${V1} is the velocity at the start; ${V2} is the velocity later on. Read the question in order: which comes first?` };
+      if (it.want === 't') return { ok: false, msg: `${it.label} is a time: ${DT}.` };
+      if (/rest/.test(it.label)) return { ok: false, msg: `"From rest" = the START: ${V1} = 0.` };
+      if (/stop/.test(it.label)) return { ok: false, msg: `"To a stop" = the END: ${V2} = 0.` };
+      return { ok: false, msg: `${V1} = at the start. ${V2} = later.` };
     }
     const r = clean(raw), p = P(r);
     if (!p.ok) return { hint: true, msg: p.error === 'dir' ? `"${p.dirText}" isn't a direction. Use [N], [S], [E], [W], left, right, up or down.` : `Type a number${part.kind === 'final' ? ', the unit and the direction, like 2.5 m/s² [E]' : ''}.` };
     if (part.kind === 'conv') {
       if (p.unit && p.unit !== part.unit) return { hint: true, msg: `Give it in ${part.unit}.` };
       if (calcOK(abs(p.value), part.exact, p, 3)) return { ok: true };
-      if (M.eq(M.roundAt(part.exact, p.lsd), abs(p.value))) return { hint: true, msg: 'Keep more digits (at least 3 or 4). You round only in the Statement.' };
+      if (M.eq(M.roundAt(part.exact, p.lsd), abs(p.value))) return { hint: true, msg: 'Keep more digits. Don\'t round yet.' };
       const wrongWay = part.op === '÷' ? M.mul(P(part.from).value, P(part.f).value) : M.div(P(part.from).value, P(part.f).value);
-      if (M.eq(M.roundAt(wrongWay, p.lsd), abs(p.value))) return { ok: false, msg: part.op === '÷' ? 'A metre per second is faster than a kilometre per hour, so the number of m/s is SMALLER: divide by 3.6.' : 'There are 60 s in every minute, so the number of seconds is BIGGER: multiply by 60.' };
+      if (M.eq(M.roundAt(wrongWay, p.lsd), abs(p.value))) return { ok: false, msg: part.op === '÷' ? 'Divide by 3.6, don\'t multiply.' : 'Multiply by 60, don\'t divide.' };
       return { ok: false, msg: part.op === '÷' ? 'km/h to m/s: divide by 3.6.' : 'min to s: multiply by 60.' };
     }
     if (part.kind === 'dv') {
@@ -1194,15 +1164,15 @@ const AC = (() => {
       }
       const wantS = part.exact.n < 0n ? -1 : 1;
       if (ss.s !== wantS && !isZ(part.exact)) return { ok: false, msg: wantS < 0
-        ? `Check the sign. It ends up slower in the [${q.pos}] direction, so ${V2} − ${V1} is negative: write −${calc(want)} m/s, or ${calc(want)} m/s [${q.negd}].`
-        : `Check the sign. ${V2} − ${V1} comes out positive here: [${q.pos}].` };
+        ? `Check the sign. It slows down, so ${V2} − ${V1} is negative.`
+        : `Check the sign. ${V2} − ${V1} is positive here.` };
       return { ok: true };
     }
     if (part.kind === 'calc') {
       if (p.unit && p.unit !== 'm/s^2') return { hint: true, msg: `Check the unit: acceleration is in ${MS2}.` };
       const mag = abs(p.value);
       if (calcOK(mag, part.exact, p, part.sf + 1)) return { ok: true };
-      if (M.eq(M.roundAt(part.exact, p.lsd), mag)) return { hint: true, msg: 'That is already rounded. Write down what the calculator shows first (at least 3 or 4 digits); you round in the Statement.' };
+      if (M.eq(M.roundAt(part.exact, p.lsd), mag)) return { hint: true, msg: 'Don\'t round yet. Write what the calculator shows.' };
       const t = trapHit(part.traps, p); if (t) return { ok: false, msg: t.msg };
       return { ok: false, msg: `Not yet. Divide your ${DV} by ${DT} (in seconds).` };
     }
@@ -1211,46 +1181,44 @@ const AC = (() => {
     if (p.dir && p.dir.label !== q.pos && p.dir.label !== q.negd) return { ok: false, msg: `This question uses [${q.pos}] and [${q.negd}], so the answer needs one of those.` };
     // the calculator's answer, not rounded yet (as on the slides: 1.547…)
     if (p.unit === 'm/s^2' && p.sf > q.sf && calcOK(abs(p.value), abs(q.a), p, q.sf + 1) && !M.eq(abs(p.value), q.aR.value))
-      return { ok: false, msg: `That's the calculator answer. Now round it: dividing gives the fewest sig figs (${q.sf} SF here).` };
+      return { ok: false, msg: `Now round it to ${q.sf} sig figs.` };
     const g = M.grade(r, { answer: q.answer, exact: part.exact, unit: 'm/s^2', rule: 'muldiv', vector: true, example: `2.5 ${MS2} [${q.pos}]` });
     if (g.ok) return { ok: true };
-    if (g.level === 'unit') return { hint: true, msg: p.unit === 'm/s' ? `Acceleration is in ${MS2} (metres per second, per second), not m/s. Type m/s2 or m/s^2.` : msg2(g.msg) + ' Type m/s2 or m/s^2.' };
+    if (g.level === 'unit') return { hint: true, msg: `The unit is ${MS2}. Type m/s2.` };
     if (g.hint || g.level === 'nan') return { hint: true, msg: msg2(g.msg) };
     if (g.level === 'value') { const t = trapHit(part.traps, p); if (t) return { ok: false, msg: t.msg }; return { ok: false, msg: 'Not yet. Check your working one step at a time.' }; }
-    if (g.level === 'nodir') return { ok: false, msg: `Acceleration is a vector, so it needs a direction, like ${numS(q.mag)} ${MS2} [${q.pos}] or [${q.negd}].` };
+    if (g.level === 'nodir') return { ok: false, msg: `Add a direction: [${q.pos}] or [${q.negd}].` };
     if (g.level === 'dir') return { ok: false, msg: q.reverses ? `Check the direction: which way does ${DV} point?` : q.speeding
-      ? 'Check the direction. It is speeding up, so the acceleration points the same way it is moving.'
-      : 'Check the direction. It is slowing down, so the acceleration points OPPOSITE to the way it is moving.' };
-    return { ok: false, msg: msg2(g.msg).replace(/^Right idea, wrong rounding\. /, 'Right number, wrong sig figs. ') };
+      ? 'Check the direction. Speeding up → same direction as the motion.'
+      : 'Check the direction. Slowing down → OPPOSITE to the motion.' };
+    return { ok: false, msg: g.sciNeeded ? msg2(g.msg) : `Right number, wrong sig figs. Round to ${q.sf} SF.` };
   }
 
   /* ================= is it accelerating? ================= */
   // [what it says, 'up' | 'down' | 'turn' | 'none', source, explanation (optional)]
   const DECK = [
-    ['A car pulls away from a red light', 'up', 'Textbook 6.1', 'You feel pushed back into the seat: the car\'s velocity is growing.'],
-    ['A car brakes suddenly to miss a moose', 'down', 'Textbook 6.1', 'You feel thrown forward: the car is slowing down, so the acceleration points backward.'],
-    ['A car on a flat, straight highway with the cruise control on', 'none', 'Textbook 6.1', 'Constant speed in a straight line is uniform motion: zero acceleration. You can\'t even feel it moving.'],
+    ['A car pulls away from a red light', 'up', 'Textbook 6.1', 'It gets faster.'],
+    ['A car brakes suddenly to miss a moose', 'down', 'Textbook 6.1', 'It gets slower.'],
+    ['A car on a flat, straight highway with the cruise control on', 'none', 'Textbook 6.1', 'Same speed, straight line: uniform motion.'],
     ['A skier going faster and faster down a hill', 'up', 'Slides'],
     ['A jet goes from rest to 750 km/h [N]', 'up', 'Slides'],
     ['A hockey puck slides to a stop', 'down', 'Practice'],
-    ['A ball thrown straight up, on its way up', 'down', 'Practice', 'It slows down on the way up (gravity pulls it down), until it stops at the top.'],
-    ['A rock dropped from a wharf, falling', 'up', 'Practice', 'A falling object gets faster every second.'],
-    ['A car drives around a roundabout at a steady 30 km/h', 'turn', 'Practice', 'The speed stays the same, but the direction keeps changing, so the velocity changes.'],
+    ['A ball thrown straight up, on its way up', 'down', 'Practice', 'It slows down until it stops at the top.'],
+    ['A rock dropped from a wharf, falling', 'up', 'Practice', 'It falls faster every second.'],
+    ['A car drives around a roundabout at a steady 30 km/h', 'turn', 'Practice', 'Same speed, but the direction keeps changing.'],
     ['A runner rounds the curve of the track at a steady pace', 'turn', 'Practice'],
     ['A Ferris wheel seat turning at a steady speed', 'turn', 'Practice'],
     ['A plane flies at a steady 900 km/h [E] in a straight line', 'none', 'Practice'],
-    ['A parked car', 'none', 'Practice', 'Its velocity is 0 and stays 0. No change in velocity means no acceleration.'],
+    ['A parked car', 'none', 'Practice', 'Its velocity stays 0: no change.'],
     ['A bowling ball rolls at a steady 3.0 m/s down a straight lane', 'none', 'Practice'],
     ['A cyclist coasts up a hill, getting slower', 'down', 'Practice'],
     ['Velocity changes from 12 m/s [E] to 4.0 m/s [E]', 'down', 'Practice'],
     ['Velocity changes from 4.0 m/s [N] to 12 m/s [N]', 'up', 'Practice'],
-    ['A satellite circles Earth at a steady speed', 'turn', 'Practice', 'Steady speed, but its direction changes all the way around: it is always accelerating.']
+    ['A satellite circles Earth at a steady speed', 'turn', 'Practice', 'Its direction changes all the way around.']
   ];
   const CHOICES = [['up', 'Speeding up'], ['down', 'Slowing down'], ['turn', 'Changing direction'], ['none', 'Not accelerating']];
   function whyCard(c) {
-    const rule = { up: 'The speed increases: the acceleration points the same way it moves.', down: 'The speed decreases: the acceleration points opposite to the way it moves.',
-      turn: 'The direction changes, so the velocity changes, even at a steady speed. That is acceleration.', none: 'The velocity does not change (same speed, same direction): zero acceleration.' }[c[1]];
-    return c[3] ? `${c[3]} ${rule}` : rule;
+    return c[3] || { up: 'It gets faster.', down: 'It gets slower.', turn: 'Its direction changes, so its velocity changes.', none: 'Same speed, same direction: zero acceleration.' }[c[1]];
   }
 
   return { V, SC, V1, V2, DV, DT, AA, FORM, MS2, BANK, mk, gen, parts, checkPart, STEPS, DECK, CHOICES, whyCard, numS, clean };
@@ -1278,13 +1246,13 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } c
 // Positions in metres along the path over 5 s; v(t) in m/s; a in m/s² (along the motion: + same way, − opposite).
 const MOV = {
   steady: { label: 'Steady', x: t => 4 * t, v: () => 4, a: 0,
-    say: ['ZERO ACCELERATION', 'Same speed, same direction: the velocity never changes, so Δv = 0 every second and the acceleration is 0. This is uniform motion. The dots are evenly spaced.'] },
+    say: ['ZERO ACCELERATION', 'The velocity never changes → acceleration = 0. This is uniform motion.'] },
   up: { label: 'Speeding up', x: t => t * t, v: t => 2 * t, a: 2,
-    say: ['ACCELERATING: SPEEDING UP', 'The velocity goes up by 2 m/s every second (0, 2, 4, 6, 8, 10 m/s), so the acceleration is 2 m/s² [E]. The spaces between the dots get bigger. The acceleration points the same way as the motion.'] },
+    say: ['SPEEDING UP', '+2 m/s every second → 2 m/s² [E], the same direction as the motion.'] },
   down: { label: 'Slowing down', x: t => 10 * t - t * t, v: t => 10 - 2 * t, a: -2,
-    say: ['ACCELERATING: SLOWING DOWN', 'The velocity goes DOWN by 2 m/s every second (10, 8, 6, 4, 2, 0 m/s). Δv = −2 m/s each second, so the acceleration is 2 m/s² [W]: opposite to the motion. Slowing down is still acceleration.'] },
+    say: ['SLOWING DOWN', '−2 m/s every second → 2 m/s² [W], opposite to the motion. Slowing down is still acceleration.'] },
   turn: { label: 'Turning', x: t => 4 * t, v: () => 4, turn: true,
-    say: ['ACCELERATING: CHANGING DIRECTION', 'The speed stays 4 m/s, but the direction keeps changing, so the velocity changes. That is acceleration, even at a steady speed. Here it points toward the centre of the turn.'] }
+    say: ['CHANGING DIRECTION', 'Same speed, but the direction changes → the velocity changes → it is accelerating.'] }
 };
 const WS = { m: 'up', t: 0, raf: null, done: false };
 const PX = 26, X0 = 40, Y0 = 150, R = 20 / Math.PI, CX = 410, CY = 262;
@@ -1398,10 +1366,10 @@ function renderBar() {
   bar.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => { S.rand = null; S.idx = +b.dataset.i; loadQ(); }));
   $('#randBtn').addEventListener('click', () => { S.rand = AC.gen(); loadQ(); focusInput(); });
 }
-const helpFor = part => part.kind === 'calc' ? 'Type the calculator\'s answer, before rounding. The unit is optional here.'
-  : part.kind === 'conv' ? 'Keep at least 3 or 4 digits. Don\'t round yet.'
-  : part.kind === 'dv' ? 'Type the number with its sign (like −15.0), or the size and a direction (15.0 m/s [W]). The unit is optional.'
-  : 'Type the number, the unit and the direction, like 1.5 m/s2 [down]. Type m/s² as m/s2 or m/s^2, and × 10² as x10^2.';
+const helpFor = part => part.kind === 'calc' ? 'The calculator answer. Don\'t round yet.'
+  : part.kind === 'conv' ? 'Don\'t round yet.'
+  : part.kind === 'dv' ? 'Use a sign (−15.0) or a direction (15.0 m/s [W]).'
+  : 'Like this: 1.5 m/s2 [down]';
 function renderQ() {
   const box = $('#qbox'), q = S.q;
   if (!q) {
@@ -1464,8 +1432,8 @@ function doCheck(k, val) {
   if (S.stage >= ps.length) {
     S.solved = true; S.help = 99;
     if (!S.rand) { store.solved[q.id] = true; save(); }
-    S.fb = { kind: 'good', tag: 'ALL DONE ✓', msg: part.done };
-  } else S.fb = { kind: 'good', tag: 'CORRECT ✓', msg: part.done };
+    S.fb = { kind: 'good', tag: 'ALL DONE ✓', msg: '' };
+  } else S.fb = { kind: 'good', tag: 'CORRECT ✓', msg: '' };
   render();
   const n = S.solved ? $('#next') : (document.querySelector(`#in_${ps[S.stage].k}`) || document.querySelector(`[data-pick="${ps[S.stage].k}"], [data-tag="${ps[S.stage].k}"]`));
   if (n) n.focus();
@@ -1490,7 +1458,7 @@ function doCheckAll() {
   const wrong = res.filter(([, r]) => !r.ok);
   if (!wrong.length) {
     S.solved = true; S.help = 99; const pts = Math.max(0, 4 - S.tries); S.ch.score += pts;
-    S.fb = { kind: 'good', tag: 'CORRECT! ✓', msg: ps.map(p => p.done).join('<br>'), pts };
+    S.fb = { kind: 'good', tag: 'CORRECT! ✓', msg: '', pts };
   } else if (S.tries >= 3) {
     S.solved = true; S.help = 99; S.fb = { kind: 'bad', out: true, msg: wrong.map(([, r]) => r.msg).join('<br>') };
     ps.forEach(p => { if (!S.okp[p.k]) S.input[p.k] = p.answer; });
@@ -1502,8 +1470,8 @@ function challengeIntro() {
   const ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / 30</span></p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · ACCELERATION</span><p>10 new questions: speeding up, slowing down, from rest and to a stop. Some need km/h or minutes converted first. No step-by-step help this time.</p>
-    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+  return `<div class="say"><span class="tag">CHALLENGE · ACCELERATION</span><p>10 questions. No step help.</p>
+    <p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
 function startChallenge() {
@@ -1525,9 +1493,9 @@ function renderCoach() {
   if (!q) { box.innerHTML = ''; return; }
   let h = '';
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
-  else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
+  else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span>${fb.msg ? `<p>${fb.msg}</p>` : ''}${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
   else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
-      ${fb.out ? '<p>The answer is filled in above. See the steps.</p>' : ''}${!fb.out && S.tab !== 'challenge' ? '<p>A step is open on the right.</p>' : ''}</div>`;
+</div>`;
   const acts = [];
   if (S.solved) {
     if (S.tab === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === S.ch.list.length - 1 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1563,8 +1531,8 @@ function renderHelp() {
   const shown = S.tab === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.tab === 'challenge'
-      ? '<div class="helpwait">Work it out on paper with G.R.A.S.S. The steps show up after you get it right, or after 3 tries.</div>'
-      : '<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>';
+      ? '<div class="helpwait">The steps show after you answer.</div>'
+      : '<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>';
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;
@@ -1580,7 +1548,7 @@ function renderSort() {
   $('#cards').innerHTML = SV.order.map(i => {
     const c = DECK[i], a = SV.ans[i];
     const btn = ([k, name], j) => `<button class="btn ${a ? (c[1] === k ? 'right' : a.pick === j ? 'wrong' : '') : ''}" type="button" data-c="${i}" data-j="${j}" ${a ? 'disabled' : ''}>${name}</button>`;
-    return `<div class="svc ${a ? (a.ok ? 'good' : 'bad') : ''}"><p class="m4">${esc(c[0])}</p><p class="c">${esc(c[2])}</p>
+    return `<div class="svc ${a ? (a.ok ? 'good' : 'bad') : ''}"><p class="m4">${esc(c[0])}</p>
       <div class="b" role="group" aria-label="${esc(c[0])}">${AC.CHOICES.map(btn).join('')}</div>
       ${a ? `<p class="why">${a.ok ? '✓' : '✗ Not quite.'} ${esc(AC.whyCard(c))}</p>` : ''}</div>`;
   }).join('');
