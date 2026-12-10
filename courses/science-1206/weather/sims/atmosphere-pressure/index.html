@@ -408,7 +408,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -419,7 +419,7 @@ G.Sim=(cfg)=>{
 Sim({
   title:'Layers of the Atmosphere and Air Pressure',
   tag:'Section 1.1 · Activity 1-1B · Figure 1.8',
-  lead:'Rise from sea level to the edge of space. Drag the marker up the atmosphere and watch temperature, pressure and air density change.',
+  lead:'Drag the marker up. Watch temperature, pressure and air density change.',
   source:'Based on Science 1206, Chapter 1, pages 12, 17 and 19 (Earth’s spheres, atmospheric pressure, Figure 1.8). Pressure and density values are approximate standard-atmosphere figures.',
   alt:'Vertical diagram of the atmosphere from 0 to 140 kilometres with a draggable marker and graphs of temperature, pressure and density against altitude.',
   notice:[

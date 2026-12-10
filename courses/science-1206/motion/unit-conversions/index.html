@@ -381,13 +381,12 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Unit Conversions Practice</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Convert distance, time and speed with unit analysis, and keep the right number of sig figs.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Unit conversions multiply by a fraction that equals 1, so the amount stays the same and only the unit changes. 1 km and 1000 m are the same distance, so 1 km over 1000 m is just 1.</p>
-    <p>The conversion numbers (1000, 100, 60, 3600, 3.6) are exact, so the answer keeps the sig figs of the measurement you started with.</p>
+    <p>Multiply by a fraction that equals 1 (1 km / 1000 m) → same amount, new unit.</p>
+    <p>Conversion numbers (1000, 100, 60, 3600, 3.6) are exact → keep the measurement's sig figs.</p>
     <button class="btn primary go" id="goBtn" type="button">Start practising ▶</button>
   </details>
 
@@ -431,8 +430,8 @@ a{color:var(--tw-sky)}
           <tr><td>Speed</td><td><i>v</i></td><td>the distance travelled per unit of time</td><td>m/s (derived from m and s)</td><td>km/h, cm/s</td></tr>
         </tbody>
       </table>
-      <p>In physics we use the SI system (International System of Units). The SI unit for distance is the metre (m), for time the second (s), and for speed metres per second (m/s). Most formulas work best when everything is in SI units.</p>
-      <p><b>Base unit:</b> a basic unit that all other units are built from, like the metre (m) and the second (s). <b>Derived unit:</b> a unit made by combining base units: m/s is metres ÷ seconds. km, cm and mm are not new units: they are the metre with a prefix (kilo = 1000, centi = 1/100, milli = 1/1000).</p>
+      <p>SI units (International System of Units): metre (m), second (s), metres per second (m/s).</p>
+      <p><b>Base unit:</b> a basic unit all others are built from (m, s). <b>Derived unit:</b> made by combining base units (m/s = metres ÷ seconds). km, cm, mm are the metre with a prefix (kilo = 1000, centi = 1/100, milli = 1/1000).</p>
     </section>
     <section class="card">
       <h2 class="wtitle">CONVERSIONS TO KNOW</h2>
@@ -440,17 +439,16 @@ a{color:var(--tw-sky)}
       <div class="ladder" aria-label="km times 1000 is m, m times 100 is cm, cm times 10 is mm"><b>km</b><span>× 1000 →</span><b>m</b><span>× 100 →</span><b>cm</b><span>× 10 →</span><b>mm</b></div>
       <p><b>Time:</b> 1 min = 60 s · 1 h = 60 min · 1 h = 3600 s</p>
       <p><b>Speed:</b> km/h → m/s: ÷ 3.6 · m/s → km/h: × 3.6</p>
-      <p>Big unit → small unit: <b>multiply</b> (you need MORE of the small unit). Small unit → big unit: <b>divide</b>.</p>
-      <p>All of these are exact, so they never limit sig figs.</p>
+      <p>Big unit → small unit: <b>multiply</b>. Small unit → big unit: <b>divide</b>.</p>
+      <p>All exact → they never limit sig figs.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">UNIT ANALYSIS: HOW IT WORKS</h2>
-      <p>A conversion fraction equals 1 because its top and bottom are the same length (1 km and 1000 m are the same distance). Multiplying by 1 changes the unit, not the amount.</p>
       <ol>
-        <li>Write the measurement you are given, with its unit.</li>
-        <li>Multiply by a fraction with the unit you want to get rid of on the bottom and the unit you want on top.</li>
-        <li>Cancel the unit that is on the top and the bottom. Then multiply the tops and divide by the bottoms.</li>
-        <li>Check: does it make sense? km is a bigger unit than m, so the number in km should be smaller.</li>
+        <li>Write the measurement, with its unit.</li>
+        <li>Multiply by a fraction: unit to get rid of on the bottom, unit you want on top.</li>
+        <li>Cancel units on top and bottom. Multiply the tops, divide by the bottoms.</li>
+        <li>Check: km is bigger than m → the km number is smaller.</li>
       </ol>
       <div class="chain small" id="exChain"></div>
     </section>
@@ -458,16 +456,16 @@ a{color:var(--tw-sky)}
       <h2 class="wtitle">WHERE DOES 3.6 COME FROM?</h2>
       <p>Convert 1 km/h to m/s with unit analysis:</p>
       <div class="chain small" id="speedChain"></div>
-      <p>1 km/h is the same as 1 ÷ 3.6 m/s, so km/h → m/s means divide by 3.6. Sanity check: the m/s number is always smaller than the km/h number. A highway speed of 100 km/h is only about 28 m/s. If your m/s answer is bigger, you multiplied when you should have divided.</p>
+      <p>km/h → m/s: <b>÷ 3.6</b>. m/s → km/h: <b>× 3.6</b>. The m/s number is always smaller (100 km/h ≈ 28 m/s).</p>
     </section>
     <section class="card">
       <h2 class="wtitle">SIG FIGS IN CONVERSIONS</h2>
-      <p>Sig figs don't change in a conversion, because 100 and 1000 are exact: 381 m (3 SF) = 38 100 cm = 3.81 × 10<sup>4</sup> cm (still 3 SF).</p>
+      <p>Sig figs don't change (100 and 1000 are exact): 381 m (3 SF) = 3.81 × 10<sup>4</sup> cm (3 SF).</p>
       <p>Round only at the end: 1.4 h × 60 × 60 = 5040 s. 1.4 has 2 SF → 5.0 × 10<sup>3</sup> s.</p>
-      <div class="ex"><p><b>Watch out:</b> 12.5 m/s × 3.6 = 45 on the calculator, but 12.5 has 3 SF, so the answer must show 3 SF: 45.0 km/h. The zero is not extra; it tells the reader how precise the answer is.</p></div>
+      <div class="ex"><p><b>Watch out:</b> 12.5 m/s × 3.6 = 45 on the calculator. 12.5 has 3 SF → <b>45.0 km/h</b>.</p></div>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Motion units, Conversions and Worksheet #4 (questions 1 and 2). Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #1 and Worksheet #4 (1 and 2). Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 <!--meas:start-->
@@ -1055,7 +1053,7 @@ function boxedAnswer() {
   if (!c) return '';
   return c + (e && b.kind !== 'num' ? ` x 10^${e}` : '') + (b.unit === true ? ' ' + (v.u || '').trim() : b.unit ? ' ' + b.unit : '');
 }
-const EXP_HELP = 'Front number in the first box, the exponent in the small raised box. A negative exponent gets a minus sign, like -4.';
+const EXP_HELP = 'Front number in the big box, exponent in the small raised box (like -4).';
 function renderQ() {
   const box = $('#qbox'), q = S.q;
   if (!q) {
@@ -1066,7 +1064,7 @@ function renderQ() {
   let body = '';
   if (q.t === 'units') body = unitsBody(q);
   else if (q.t === 'speed') body = speedBody(q);
-  else if (q.t === 'combo') body = answerBox('Answer:', 'sci', true, EXP_HELP + ' Type the unit in the last box.');
+  else if (q.t === 'combo') body = answerBox('Answer:', 'sci', true, EXP_HELP + ' Unit in the last box.');
   box.innerHTML = questionHTML(q) + body;
   wireQ(box);
 }
@@ -1089,9 +1087,9 @@ function unitsBody(q) {
   const prev = S.justAdded ? chainState(q, S.chain.slice(0, -1)).x : st.x;
   S.justAdded = false;
   let msg, cls = '';
-  if (!S.chain.length) msg = `Pick a fraction. Put the unit you want to get rid of (${q.from}) on the bottom and the unit you want (${q.to}) on top.`;
-  else if (st.done) { msg = `✓ Only ${q.to} is left. Multiply the tops and divide by the bottoms: ${exprOf(q.v, S.chain)} = ${MEAS.calcStr(st.val)}. Now round it.`; cls = 'ok'; }
-  else if (!st.lastCancelled) { const t = S.chain[S.chain.length - 1]; msg = `${t.bu} isn't on top, so it can't cancel. Press Undo and pick a fraction with ${st.tops.map(o => o.u).filter(u => u !== q.to).join(' or ') || st.tops[0].u} on the bottom.`; cls = 'warn'; }
+  if (!S.chain.length) msg = `Pick a fraction: ${q.from} on the bottom, ${q.to} on top.`;
+  else if (st.done) { msg = `✓ Only ${q.to} is left: ${exprOf(q.v, S.chain)} = ${MEAS.calcStr(st.val)}. Now round it.`; cls = 'ok'; }
+  else if (!st.lastCancelled) { const t = S.chain[S.chain.length - 1]; msg = `${t.bu} isn't on top → it can't cancel. Undo, then pick a fraction with ${st.tops.map(o => o.u).filter(u => u !== q.to).join(' or ') || st.tops[0].u} on the bottom.`; cls = 'warn'; }
   else msg = `Units left: ${unitsLeft(st)}. Keep going until only ${q.to} is left.`;
   const tiles = TILES[KIND[q.from]];
   let h = `<div class="chain" aria-label="Your conversion">${chainHTML(q, S.chain, st, prev, true)}${S.chain.length ? '' : '<span class="op">×</span><span class="empty">pick a fraction ↓</span>'}</div>
@@ -1102,7 +1100,7 @@ function unitsBody(q) {
     h += `<div class="acts"><button class="btn small" type="button" id="undo" ${S.chain.length ? '' : 'disabled'}>↶ Undo</button><button class="btn small" type="button" id="clear" ${S.chain.length ? '' : 'disabled'}>Clear</button></div>`;
   }
   if (st.done) h += `<div class="calc"><span class="k">CALCULATOR</span><span class="v">${num(MEAS.calcStr(st.val))}</span></div>` +
-    answerBox('Rounded answer:', 'opt', true, 'Type the unit in the last box. The small raised box is only for scientific notation (like 3.81 × 10<sup>4</sup>): leave it empty for an ordinary number.');
+    answerBox('Rounded answer:', 'opt', true, 'Unit in the last box. Raised box only for scientific notation.');
   return h;
 }
 function addTile(key) {
@@ -1118,13 +1116,13 @@ function speedBody(q) {
   let h = `<p class="qtext" style="margin-top:10px">Which way?</p><div class="choices" role="group" aria-label="Multiply or divide by 3.6">
     ${['×', '÷'].map(o => `<button class="btn ${S.op === o ? 'picked' : ''}" type="button" data-op="${o}" ${S.op || S.solved ? 'disabled' : ''}>${o} 3.6</button>`).join('')}</div>`;
   if (S.op) h += `<div class="calc"><span class="k">CALCULATOR</span><span class="v">${q.v} ${q.op} 3.6 = ${num(MEAS.calcStr(q.r.exact))}</span></div>` +
-    answerBox('Rounded answer:', 'opt', true, `Type the unit (${q.to}) in the last box. Leave the small raised box empty unless you need scientific notation.`);
+    answerBox('Rounded answer:', 'opt', true, `Unit (${q.to}) in the last box. Raised box only for scientific notation.`);
   return h;
 }
 function pickOp(op) {
   const q = S.q; if (!q || S.solved || S.op) return;
   if (op === q.op) { S.op = op; S.fb = null; render(); focusInput(); return; }
-  finish({ ok: false, msg: `${q.from} → ${q.to} means ${q.op} 3.6. ${q.to === 'm/s' ? 'The m/s number is always smaller than the km/h number.' : 'The km/h number is always bigger than the m/s number.'}` });
+  finish({ ok: false, msg: `${q.from} → ${q.to} means ${q.op} 3.6. ${q.to === 'm/s' ? 'The m/s number is always smaller.' : 'The km/h number is always bigger.'}` });
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
@@ -1133,8 +1131,8 @@ function challengeIntro() {
   const best = store.best[S.topic], ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / ${maxScore()}</span></p>
     <p>Best on this device: <b>${best || 0}</b> / ${maxScore()}.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · ${TOPIC_NAME[S.topic].toUpperCase()}</span><p>10 new questions. No step-by-step help this time.</p>
-    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+  return `<div class="say"><span class="tag">CHALLENGE · ${TOPIC_NAME[S.topic].toUpperCase()}</span><p>10 questions. No step help.</p>
+    <p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>
     <p>Best on this device: <b>${best || 0}</b> / ${maxScore()}.</p></div>
     <div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
@@ -1160,7 +1158,7 @@ function doCheck() {
   const q = S.q; if (!q || S.solved) return;
   const raw = boxedAnswer();
   if (!raw) { S.fb = { kind: 'hint', msg: 'Type your answer first.' }; renderCoach(); return; }
-  if (S.box && S.box.kind === 'sci' && !(S.input.e || '').trim()) { S.fb = { kind: 'hint', msg: "Fill in the exponent box too (the small raised box). Use 0 if the decimal point didn't move." }; renderCoach(); return; }
+  if (S.box && S.box.kind === 'sci' && !(S.input.e || '').trim()) { S.fb = { kind: 'hint', msg: "Fill in the small raised exponent box too (0 if the decimal didn't move)." }; renderCoach(); return; }
   finish(check(q, raw));
 }
 function finish(res) {
@@ -1199,14 +1197,14 @@ function checkConv(q, raw) {
   if (p.ok && g.level === 'value') {
     const v = flt(q.v), ev = flt(r.exact), wrong = v * v / ev;
     if (Math.abs(flt(p.value) - wrong) <= 0.06 * wrong) return { ok: false, msg: q.t === 'speed'
-      ? `The number went the wrong way. ${q.from} → ${q.to} means ${q.op} 3.6: the m/s number is always smaller than the km/h number.`
+      ? `The number went the wrong way. ${q.from} → ${q.to} means ${q.op} 3.6.`
       : `The number went the wrong way. ${sizeCheck(q.from, q.to)}.` };
   }
   if (g.level === 'sf') {
-    if (g.msg.startsWith(p.mant + ' has only')) return { ok: false, msg: `${num(grp(p.mant))} has only ${sfWord(p.sf)}. ${q.v} has ${sfWord(sfIn)}, so the answer must show ${sfIn}: ${num(grp(r.best))} ${q.to}.` };
-    return { ok: false, msg: `${MEAS.eq(p.value, MEAS.trim(r.exact)) ? "That's the calculator answer. " : ''}The conversion factors are exact, so the answer keeps the sig figs of the measurement: ${q.v} has ${sfWord(sfIn)}.` };
+    if (g.msg.startsWith(p.mant + ' has only')) return { ok: false, msg: `${num(grp(p.mant))} has only ${sfWord(p.sf)}. ${q.v} has ${sfWord(sfIn)}, → show ${sfIn}: ${num(grp(r.best))} ${q.to}.` };
+    return { ok: false, msg: `${MEAS.eq(p.value, MEAS.trim(r.exact)) ? "That's the calculator answer. " : ''}Conversion factors are exact → keep the measurement's sig figs: ${q.v} has ${sfWord(sfIn)}.` };
   }
-  return { ok: false, msg: 'Not yet. Check the fractions and the calculator answer, then round to the sig figs of the measurement.' };
+  return { ok: false, msg: 'Not yet. Check the fractions, then round to the measurement\'s sig figs.' };
 }
 function checkCombo(q, raw) {
   const r = q.r, exact = MEAS.plainStr(MEAS.trim(q.c.exact));
@@ -1214,16 +1212,16 @@ function checkCombo(q, raw) {
   const p = MEAS.parse(raw);
   if (g.level === 'unit' || g.level === 'nan') return g;
   if (g.ok) {
-    if (!p.sci) return { hint: true, msg: "Right value. Step 3: write it in scientific notation, with the exponent in the small raised box." };
-    if (!isProper(p)) return { ok: false, msg: `Right value, but ${num(p.mant)} × 10<sup>${num(String(p.exp))}</sup> is NOT proper scientific notation. The coefficient must be at least 1 and less than 10.` };
+    if (!p.sci) return { hint: true, msg: "Right value. Step 3: write it in scientific notation." };
+    if (!isProper(p)) return { ok: false, msg: `Right value, but ${num(p.mant)} × 10<sup>${num(String(p.exp))}</sup> is NOT proper scientific notation. The front number must be at least 1 and less than 10.` };
     return { ok: true, msg: `${num(grp(q.v))} ${q.from} = ${num(grp(MEAS.calcStr(q.c.exact)))} ${q.to} → 2 SF → ${num(r.sci)} ${q.to}.` };
   }
   if (p.ok && g.level === 'value') {
     const v = flt(q.v), ev = flt(q.c.exact), wrong = v * v / ev;
     if (Math.abs(flt(p.value) - wrong) <= 0.06 * wrong) return { ok: false, msg: `The number went the wrong way. ${q.t === 'combo' && q.from.includes('/') ? (q.to === 'm/s' ? 'km/h → m/s means ÷ 3.6' : 'm/s → km/h means × 3.6') : sizeCheck(q.from, q.to)}.` };
   }
-  if (g.level === 'sf') return { ok: false, msg: `Right idea. This exercise rounds every answer to 2 SF: one digit before the decimal, one after. Look at the digit right after the 2nd sig fig: 5 or more → round up; 4 or less → leave it.` };
-  if (p.ok && p.sci && p.sf === 2 && p.exp === expOf(r.sci)) return { ok: false, msg: 'Check the rounding. Look at the digit right after the 2nd sig fig: 5 or more → round up; 4 or less → leave it.' };
+  if (g.level === 'sf') return { ok: false, msg: `Right idea. Round to 2 SF (like 4.7). Next digit 5 or more → round up; 4 or less → leave it.` };
+  if (p.ok && p.sci && p.sf === 2 && p.exp === expOf(r.sci)) return { ok: false, msg: 'Check the rounding. Next digit 5 or more → round up; 4 or less → leave it.' };
   return { ok: false, msg: 'Not yet. Step 1: convert. Step 2: round to 2 SF. Step 3: write it in scientific notation.' };
 }
 /* ---------- coach (feedback under the question) ---------- */
@@ -1234,8 +1232,7 @@ function renderCoach() {
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
   else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">CORRECT! ✓</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
   else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
-      ${fb.out ? `<p>The answer is <b>${answerText(q)}</b>. See the steps.</p>` : ''}
-      ${!fb.out && S.mode === 'guided' ? '<p>One more step is open on the right.</p>' : ''}</div>`;
+      ${fb.out ? `<p>The answer is <b>${answerText(q)}</b>.</p>` : ''}</div>`;
   const acts = [];
   if (S.solved) {
     if (S.mode === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1274,8 +1271,8 @@ function renderHelp() {
   const shown = S.mode === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.mode === 'challenge'
-      ? `<div class="helpwait">Work it out on paper. The steps show up after you get it right, or after 3 tries.</div>`
-      : `<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>`;
+      ? `<div class="helpwait">The steps show after you answer.</div>`
+      : `<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>`;
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;
@@ -1332,7 +1329,7 @@ const STEPS = {
       `<p>Calculate: <span class="vt">${q.v} ${q.op} 3.6 = ${num(MEAS.calcStr(q.r.exact))} ${q.to}</span></p>`,
       `<p>Sig figs: ${q.v} has ${sfWord(sfIn)} (3.6 is ${T('exact', 'exact')}): <span class="vt">${cv.html}</span> → ${roundLine(cv, sfIn)} → <span class="vt">${num(q.r.best)} ${q.to}</span></p>
         ${cv.empty && q.r.best !== MEAS.calcStr(q.r.exact) ? `<p>The calculator shows ${num(MEAS.calcStr(q.r.exact))}, but the answer must show ${sfWord(sfIn)}: ${num(q.r.best)}.</p>` : ''}`,
-      `<p>Check: ${num(q.r.best)} is ${toMs ? 'smaller' : 'bigger'} than ${q.v} ✓ (the m/s number is always smaller than the km/h number)</p>`
+      `<p>Check: ${num(q.r.best)} is ${toMs ? 'smaller' : 'bigger'} than ${q.v} ✓ (m/s is always the smaller number)</p>`
     ];
   },
   combo(q) {
@@ -1351,7 +1348,7 @@ const STEPS = {
 (function exampleChains() {
   const q = { v: '9812', from: 'm', to: 'km' }, path = pathTiles('m', 'km'), st = chainState(q, path);
   $('#exChain').innerHTML = chainHTML(q, path, st, st.x, true);
-  $('#exChain').insertAdjacentHTML('afterend', '<p>m is on the top and the bottom, so it cancels (shown in red), leaving km. 9812 ÷ 1000 = 9.812 km.</p>');
+  $('#exChain').insertAdjacentHTML('afterend', '<p>m cancels (red), leaving km. 9812 ÷ 1000 = 9.812 km.</p>');
   const u = (t, x) => `<span class="u ${x ? 'x old' : ''}">${t}</span>`;
   $('#speedChain').innerHTML = `<span class="fr"><span class="tp">1 ${u('km', 1)}</span><span class="bt">1 ${u('h', 1)}</span></span><span class="op">×</span>
     <span class="fr"><span class="tp">1000 m</span><span class="bt">1 ${u('km', 1)}</span></span><span class="op">×</span>

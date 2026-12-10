@@ -316,14 +316,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Acids and Bases Test Bench</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
-    <p class="lead">Test everyday liquids with indicators, find the pH, and sort acids, bases and salts.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Acids and bases are two opposite teams. In water, acids bring <b>H<sup>+</sup></b> (hydrogen ions). Bases bring <b>OH<sup>−</sup></b> (hydroxide ions).</p>
-    <p>The <b>pH scale</b> is a "sour-to-slippery" ruler from 0 to 14, with 7 in the middle. Below 7 is acidic (like sour lemon juice). 7 is neutral (pure water). Above 7 is basic (like slippery soap).</p>
-    <p>We never taste or touch chemicals to test them. We use <b>indicators</b> instead: they change colour.</p>
+    <p>In water: acids → <b>H<sup>+</sup></b> (hydrogen ions). Bases → <b>OH<sup>−</sup></b> (hydroxide ions).</p>
+    <p><b>pH scale</b> 0–14: below 7 acidic (lemon juice), 7 neutral (pure water), above 7 basic (soap).</p>
+    <p>Never taste or touch: <b>indicators</b> change colour instead.</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -357,20 +356,20 @@ a{color:var(--tw-sky)}
 
     <section class="card" id="propsTab" aria-label="Properties card">
       <h2 class="wtitle mint">PROPERTIES CARD</h2>
-      <p style="margin:0 0 6px;font-size:.92rem">This fills in as you discover things. Test acids and bases to unlock each box.</p>
+      <p style="margin:0 0 6px;font-size:.92rem">Test acids and bases to unlock each box.</p>
       <table class="props" id="props"></table>
-      <div class="say bad"><span class="tag">LAB SAFETY</span><p><b>Never taste or touch anything in the lab.</b> We know how acids taste only from safe foods, like lemons and vinegar. Strong acids and strong bases can burn your skin and eyes.</p></div>
+      <div class="say bad"><span class="tag">LAB SAFETY</span><p><b>Never taste or touch anything in the lab.</b> Strong acids and bases burn skin and eyes. (Tastes come from safe foods only.)</p></div>
     </section>
 
     <section class="card" id="toolTab" hidden aria-label="Pick the tool">
       <h2 class="wtitle mint">PICK THE TOOL</h2>
-      <p style="margin:0 0 6px">Which test is best for each job? Different jobs need different tools.</p>
+      <p style="margin:0 0 6px">Which test is best for each job?</p>
       <div id="toolBox"></div>
     </section>
 
     <section class="card" id="x10Tab" hidden aria-label="pH scale explorer">
       <h2 class="wtitle mint">EACH STEP IS ×10</h2>
-      <p style="margin:0 0 6px">Going down one pH step means 10 times more H<sup>+</sup>, so 10 times more acidic. Pick two pH values to compare.</p>
+      <p style="margin:0 0 6px">One pH step down → 10 times more H<sup>+</sup> (10 times more acidic).</p>
       <div class="scale"><svg id="scaleSvg" viewBox="0 0 760 150" role="img" aria-label="pH scale"></svg></div>
       <div class="x10">
         <div><label for="pa"><span>First pH</span><output id="paOut"></output></label><input type="range" id="pa" min="0" max="14" step="1" value="2"></div>
@@ -385,7 +384,7 @@ a{color:var(--tw-sky)}
         <span>Right on the first try: <span class="score" id="aScore">0</span> of <span class="score" id="aTotal">0</span></span>
       </div>
       <div class="say"><span class="tag">THE RULES</span>
-        <p><b>H first</b> (like HCl) → <b>acid</b>. <b>Metal + OH</b> (like NaOH) → <b>base</b>. <b>Metal + another ion</b> (like NaCl) → <b>salt</b>. Water and other molecular compounds (like CH<sub>4</sub>) are none of these.</p></div>
+        <p><b>H first</b> (like HCl) → <b>acid</b>. <b>Metal + OH</b> (like NaOH) → <b>base</b>. <b>Metal + another ion</b> (like NaCl) → <b>salt</b>. Water and molecular compounds (like CH<sub>4</sub>) → none.</p></div>
       <div class="absq"><div class="f" id="aF"></div><div class="n" id="aN"></div></div>
       <div class="four" role="group" aria-label="Your answer" id="aPick"></div>
       <div id="aFb" aria-live="polite"></div>
@@ -404,16 +403,16 @@ a{color:var(--tw-sky)}
     </section>
     <section class="card">
       <h2 class="wtitle">WHY BOTH CONDUCT</h2>
-      <p>Acids and bases both make ions in water: H<sup>+</sup> or OH<sup>−</sup>. Ions carry electric charge, so the solutions conduct electricity.</p>
-      <p>Salt water conducts too, because salt makes ions. Distilled water has almost no ions, so it barely conducts.</p>
+      <p>Acids and bases make ions in water (H<sup>+</sup> or OH<sup>−</sup>). Ions carry charge → they conduct electricity.</p>
+      <p>Salt water makes ions too → conducts. Distilled water → almost no ions → barely conducts.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">REMEMBER</h2>
-      <p>The pH values here are <b>approximate</b>. Real lemon juice, for example, can be anywhere from about 2 to 2.6.</p>
+      <p>pH values here are <b>approximate</b> (real lemon juice: about 2 to 2.6).</p>
       <p><b>Most</b> acids react with metals like magnesium, giving off hydrogen gas. <b>Most</b> bases don't.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 2 Chemical Reactions · NL Science 10, Section 4.2. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 2 · Textbook 4.2. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
@@ -675,8 +674,8 @@ function testNote(s, t) {
   if (t === 'blue' && CHEM.litmusBlue(s.pH) === 'blue' && s.pH < 7) return `<p>Weak acids near pH 5–7 may not change litmus. Try universal indicator or a pH meter.</p>`;
   if (t === 'red' && CHEM.litmusRed(s.pH) === 'red' && s.pH > 7) return `<p>A weak base close to 7 may not change litmus. Try universal indicator or a pH meter.</p>`;
   if (t === 'mg' && CHEM.magnesium(s.pH) === 'none' && s.pH > 7) return `<p>Most bases don't react with metals like magnesium.</p>`;
-  if (t === 'mg' && CHEM.magnesium(s.pH) !== 'none') return `<p>Most acids react with metals like magnesium. The bubbles are hydrogen gas.</p>`;
-  if (t === 'cond') return `<p>Acids and bases make ${T('ions', 'ion')} in water, so they ${T('conduct', 'conduct')}. Weak ones make fewer ions, so the bulb is dimmer.${s.id === 'sea' ? ' Seawater is full of salt ions, so it conducts well even though it is only slightly basic.' : ''}</p>`;
+  if (t === 'mg' && CHEM.magnesium(s.pH) !== 'none') return `<p>Most acids react with metals like magnesium → hydrogen gas bubbles.</p>`;
+  if (t === 'cond') return `<p>Acids and bases make ${T('ions', 'ion')} in water → they ${T('conduct', 'conduct')}. Weak ones → fewer ions → dimmer.${s.id === 'sea' ? ' Seawater is full of salt ions → conducts well.' : ''}</p>`;
   return '';
 }
 function renderIdForm(s) {
@@ -699,7 +698,7 @@ function checkId(s) {
   let fb;
   if (!B.guess) fb = 'Choose acid, neutral or base first.';
   else if (isNaN(est)) fb = 'Type a pH number from 0 to 14.';
-  else if (B.guess !== k) fb = done.length ? `Not yet. Look at your results again: ${done.slice(0, 2).map(t => `${TN[t]} ${result(s, t).word}`).join('; ')}. Below 7 is acidic, 7 is neutral, above 7 is basic.` : 'Run some tests first! Universal indicator or a pH meter is a good start.';
+  else if (B.guess !== k) fb = done.length ? `Not yet. Look at your results again: ${done.slice(0, 2).map(t => `${TN[t]} ${result(s, t).word}`).join('; ')}. Below 7 acidic, 7 neutral, above 7 basic.` : 'Run some tests first (try universal indicator or the pH meter).';
   else if (Math.abs(est - s.pH) > 1) fb = `Right team! But the pH is further off. ${done.includes('meter') ? 'Check the pH meter reading.' : done.includes('uni') ? 'Check the universal indicator colour again.' : 'Try universal indicator or the pH meter for the number.'}`;
   if (fb) { B.idFb = `<div class="say bad"><p>${fb}</p></div>`; renderIdForm(s); return; }
   store.ids[s.id + ':' + s.pH] = true; save(); B.idFb = ''; B.guess = null; B.guessPH = '';
@@ -743,15 +742,15 @@ function renderProps() {
 const TOOLS = [['litmus', 'Litmus paper'], ['paper', 'pH paper / universal indicator'], ['meter', 'pH meter'], ['phen', 'Phenolphthalein']];
 const JOBS = [
   { q: 'A liquid spilled on the lab bench. You need a quick answer: is it an acid or a base?', best: ['litmus'], ok: ['paper'],
-    why: 'Litmus is quick and cheap, and it gives a clear yes or no: red for acid, blue for base. pH paper works too, but you only need to know acid or base.' },
+    why: 'Litmus is quick and cheap: red for acid, blue for base. pH paper works too.' },
   { q: 'Your fish tank should stay between pH 6.5 and 7.5. Is it OK?', best: ['paper', 'meter'],
-    why: 'You need a number, not just "acid or base". pH paper gives an approximate pH. A pH meter gives the exact value.' },
+    why: 'You need a number. pH paper → approximate. pH meter → exact.' },
   { q: 'A farmer wants to know the pH of the soil before planting blueberries.', best: ['paper', 'meter'],
-    why: 'Soil pH needs a number. Mix the soil with distilled water and use pH paper, or a pH meter for the exact value.' },
+    why: 'Soil pH needs a number: soil + distilled water, then pH paper or a pH meter.' },
   { q: 'A lab report asks for the pH to one decimal place, like 8.3.', best: ['meter'],
     why: 'Only a pH meter gives the exact value. Indicator colours only give a rough number.' },
   { q: 'You want a colourless liquid to turn bright pink only if it is basic.', best: ['phen'],
-    why: 'Phenolphthalein is colourless in acids and neutral solutions and turns pink above about pH 8.2.' }
+    why: 'Phenolphthalein: colourless in acid or neutral, pink above about pH 8.2.' }
 ];
 function renderTools() {
   $('#toolBox').innerHTML = JOBS.map((j, i) => {

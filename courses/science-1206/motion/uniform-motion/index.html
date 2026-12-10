@@ -449,13 +449,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Uniform Motion Practice</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Uniform motion, average speed and average velocity. Watch motion that is and isn't uniform, then solve the booklet questions with G.R.A.S.S.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Speed is how fast. Velocity is how fast <b>and which way</b>. Average speed is your whole trip: total distance ÷ total time.</p>
-    <p>Uniform motion means the same speed in a straight line: equal distances in equal times. Speeding up, slowing down or turning is not uniform.</p>
+    <p>Speed → how fast. Velocity → how fast <b>and which way</b>.</p>
+    <p>Average speed → total distance ÷ total time.</p>
+    <p>Uniform motion → same speed, straight line. Speeding up, slowing down or turning → not uniform.</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -479,7 +479,7 @@ a{color:var(--tw-sky)}
               <div class="seg" id="movSeg" role="group" aria-label="Which motion"></div>
               <button class="btn primary" type="button" id="playBtn">Play ▶</button>
             </div>
-            <p class="typehelp">A dot is dropped every second. Equal spaces mean equal distances in equal times.</p>
+            <p class="typehelp">A dot every second. Equal spaces → equal distances in equal times.</p>
           </div>
           <div>
             <div class="read tm"><span class="k">TIME</span><div class="v" id="rT"></div></div>
@@ -512,7 +512,7 @@ a{color:var(--tw-sky)}
           <span id="sortScore" class="score"></span>
           <button class="btn small" type="button" id="sortAgain">Shuffle and start again</button>
         </div>
-        <p class="typehelp" style="margin:0 0 8px">One moment → instantaneous. A whole trip or time period → average. Direction given → velocity. No direction → speed.</p>
+        <p class="typehelp" style="margin:0 0 8px">One moment → instantaneous. Whole trip → average. Direction → velocity. No direction → speed.</p>
         <div class="cards" id="cards"></div>
       </section>
     </div>
@@ -523,8 +523,7 @@ a{color:var(--tw-sky)}
       <h2 class="wtitle">UNIFORM MOTION</h2>
       <p><b>Uniform motion:</b> motion at a constant speed in a straight line (a constant velocity): the object travels equal distances in equal time intervals.</p>
       <p>Example: a rolling ball on a flat surface.</p>
-      <ol><li>Speed is constant (same distance every second).</li><li>Velocity is constant (same speed AND same direction).</li></ol>
-      <p>A car going around a curve at a steady 50 km/h is <b>not</b> uniform motion: its direction changes.</p>
+      <p>A car on a curve at a steady 50 km/h is <b>not</b> uniform: its direction changes.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">SPEED AND AVERAGE SPEED</h2>
@@ -535,15 +534,15 @@ a{color:var(--tw-sky)}
     </section>
     <section class="card watch">
       <h2 class="wtitle">WATCH OUT</h2>
-      <p>Average speed is NOT the average of the speeds. Drive 60 km at 60 km/h (1.0 h), then 60 km at 30 km/h (2.0 h):</p>
+      <p>Average speed is NOT the average of the speeds. 60 km at 60 km/h (1.0 h), then 60 km at 30 km/h (2.0 h):</p>
       <p class="vt wrap"><span class="sc">v</span><sub>ave</sub> = 120 km ÷ 3.0 h = 40 km/h</p>
-      <p>not (60 + 30) ÷ 2 = 45 km/h. You spent more time going slowly, so the slow part counts more.</p>
+      <p>not (60 + 30) ÷ 2 = 45 km/h. More time was spent going slowly.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">SOLVING THE EQUATION</h2>
       <ul>
-        <li>The units must be consistent. If they are not (km and m, or min and s), convert first.</li>
-        <li>Report the final answer with the correct sig figs AND units.</li>
+        <li>Units must match (km and m? min and s?) → convert first.</li>
+        <li>Final answer: correct sig figs AND units.</li>
         <li>Rearrange with algebra (the triangle is only a check):</li>
       </ul>
       <div class="ex"><p class="vt"><span class="sc">d</span> = <span class="sc">v</span><sub>ave</sub> × <span class="sc">t</span></p><p class="vt"><span class="sc">t</span> = <span class="sc">d</span> ÷ <span class="sc">v</span><sub>ave</sub></p></div>
@@ -551,13 +550,12 @@ a{color:var(--tw-sky)}
     <section class="card">
       <h2 class="wtitle">HOW TO SET UP EVERY PROBLEM: G.R.A.S.S.</h2>
       <ul>
-        <li><b>Given:</b> list what you know, with symbols and units (d = 18 m, t = 3.4 s)</li>
+        <li><b>Given:</b> what you know, with symbols and units (d = 18 m, t = 3.4 s)</li>
         <li><b>Required:</b> what are you finding? (<span class="sc">v</span><sub>ave</sub> = ?)</li>
-        <li><b>Analysis:</b> write the formula first (rearrange it if needed); check the units match</li>
-        <li><b>Solution:</b> substitute the numbers and calculate (units in the working are optional)</li>
-        <li><b>Statement:</b> final answer ALWAYS has a unit, correct sig figs (and direction for vectors)</li>
+        <li><b>Analysis:</b> the formula (rearranged if needed); units match?</li>
+        <li><b>Solution:</b> substitute and calculate</li>
+        <li><b>Statement:</b> answer with a unit, correct sig figs (and a direction for vectors)</li>
       </ul>
-      <p>Most lost marks come from skipping Given (mixing up d and t) or Statement (no units or sig figs).</p>
     </section>
     <section class="card wide">
       <h2 class="wtitle">AVERAGE SPEED VS AVERAGE VELOCITY</h2>
@@ -570,22 +568,17 @@ a{color:var(--tw-sky)}
           <tr><td>Formula</td><td><span class="sc">v</span><sub>ave</sub> = <span class="sc">d</span> ÷ <span class="sc">t</span></td><td><span class="vec">v</span><sub>ave</sub> = Δ<span class="vec">d</span> ÷ Δ<span class="sc">t</span></td></tr>
         </tbody>
       </table></div>
-      <p>Same trip, same time, but different top numbers: speed divides the whole path; velocity divides the straight-line change in position. Velocity's answer needs a direction.</p>
+      <p>Speed uses the whole path. Velocity uses the straight-line change in position, and needs a direction.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">TYPES OF VELOCITY</h2>
       <p><b>Average velocity:</b> the change in position (displacement) divided by the change in time. A vector.</p>
       <p><b>Instantaneous velocity:</b> the velocity of an object at one particular moment (instant) in time.</p>
       <p>If an object has a constant velocity, its instantaneous velocity equals its average velocity.</p>
-      <p>A speedometer shows instantaneous <b>speed</b> (no direction). Add the direction you're driving ("80 km/h [N]") and you have instantaneous velocity.</p>
-    </section>
-    <section class="card">
-      <h2 class="wtitle">BONUS · COMING IN PART 2</h2>
-      <p><b>Acceleration</b> is how fast velocity changes, in m/s². Speeding up, slowing down and turning are all acceleration.</p>
-      <p>Uniform motion has zero acceleration.</p>
+      <p>A speedometer shows instantaneous <b>speed</b>. Add a direction (80 km/h [N]) → instantaneous velocity.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Uniform Motion and Worksheet #8 · NL Science 10, Sections 5.2 and 5.3. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #1 and Worksheet #8 · Textbook 5.2 and 5.3. Progress is saved on this device only.</p>
 </div>
 <!--meas:start-->
 <script id="meas-core">
@@ -994,11 +987,11 @@ const UM = (() => {
       { k: 'g', kind: 'tag', prompt: '<b>G</b>iven: what is each number? Tag it with its symbol.', items: keys.map(k => ({ label: lab(k), want: k })),
         opts: ['d', 't', 'v'].map(k => ({ k, html: sym[k] })), done: `Given: ${keys.map(k => `${sym[k]} = ${lab(k)}`).join(', ')}` },
       { k: 'r', kind: 'pick', prompt: '<b>R</b>equired: what are you finding?', opts: ['d', 't', 'v'].map(k => `${sym[k]} = ?`), ans: ['d', 't', 'v'].indexOf(q.find),
-        why: `The question asks for the ${(vec ? NAMEV : NAME)[q.find]}${q.find === 'v' ? '' : ''}. The other two are given.`, done: `Required: ${sym[q.find]} = ?` },
+        why: `The question asks for the ${(vec ? NAMEV : NAME)[q.find]}.`, done: `Required: ${sym[q.find]} = ?` },
       { k: 'a', kind: 'pick', prompt: '<b>A</b>nalysis: which formula?', opts: ['v', 'd', 't'].map(k => form[k]), ans: ['v', 'd', 't'].indexOf(q.find),
-        why: `Pick the one with ${sym[q.find]} alone on the left. Start from ${form.v} and rearrange: ${form[q.find]}.`, done: `Analysis: ${form[q.find]}${cf ? '. The units don\'t match, so convert first.' : ' (the units match)'}` }
+        why: `Pick the one with ${sym[q.find]} alone on the left (rearrange): ${form[q.find]}.`, done: `Analysis: ${form[q.find]}${cf ? '. Units don\'t match → convert first.' : ''}` }
     ];
-    if (cf) ps.push({ k: 'c', kind: 'conv', prompt: `The units don't match (${u.v} and ${cf.from}). Convert first: ${q.g[cf.k]} ${cf.from} = ? ${cf.to}`,
+    if (cf) ps.push({ k: 'c', kind: 'conv', prompt: `Units don't match (${u.v} and ${cf.from}). Convert: ${q.g[cf.k]} ${cf.from} = ? ${cf.to}`,
       answer: q.convAns, val: q.convVal, unit: cf.to, from: cf.from, f: cf.f,
       done: `${q.g[cf.k]} ${cf.from} × ${cf.f} ${cf.to}/${cf.from} = ${numS(q.convAns)} (${cf.f} is exact)` });
     ps.push({ k: 's', kind: 'calc', prompt: '<b>S</b>olution: substitute and calculate. What does the calculator show?', exact: q.r.exact, sf: q.sf, traps: q.traps,
@@ -1057,22 +1050,22 @@ const UM = (() => {
     const steps = mode !== 'challenge';
     const P_ = {
       dist: { k: 'dist', kind: 'final', what: 'Distance', answer: q.ans.dist, exact: plain(q.dist), unit: q.du, rule: 'addsub', scalar: true, example: `99 ${q.du}`,
-        prompt: `${tag('dist')}Total distance: ${SC('d')} =`, traps: [{ v: abs(q.sum), msg: 'That is the size of the displacement. Distance adds every leg and ignores direction.' }],
+        prompt: `${tag('dist')}Total distance: ${SC('d')} =`, traps: [{ v: abs(q.sum), msg: 'That is the displacement. Distance adds every leg, no signs.' }],
         done: `${SC('d')} = ${legSum(false)} = ${numS(plain(q.dist))} ${q.du}${M.eq(q.distR.value, q.dist) ? '' : ` → ${numS(q.ans.dist)}`}` },
       disp: { k: 'disp', kind: 'final', what: 'Displacement', answer: q.ans.disp, exact: plain(abs(q.sum)), unit: q.du, rule: 'addsub', vector: true, ax: q.ax,
         example: `31 ${q.du} [${ax.n}]`, prompt: `${tag('disp')}Displacement: ${DD} =`,
-        traps: M.eq(abs(q.sum), q.dist) ? [] : [{ v: q.dist, msg: `That is the distance. For displacement, give each leg a sign ([${ax.p}] = +, [${ax.n}] = −), then add.` }],
+        traps: M.eq(abs(q.sum), q.dist) ? [] : [{ v: q.dist, msg: `That is the distance. For displacement: [${ax.p}] = +, [${ax.n}] = −, then add.` }],
         done: `${DD} = ${legSum(true)} = ${numS(M.plainStr(q.sum).replace('-', '−'))} ${q.du} → ${numS(q.ans.disp)}` },
       time: { k: 'time', kind: 'final', what: 'Total time', answer: q.ans.time, exact: plain(q.time), unit: q.tu, rule: 'addsub', scalar: true, example: `33 ${q.tu}`,
         prompt: `${tag('time')}Total time: ${DT} =`, done: `${DT} = ${tSum} = ${numS(q.ans.time)}` },
       speed: { k: 'speed', kind: 'final', what: 'Average speed', answer: q.ans.speed, exact: plain(q.speedX), unit: q.vu, rule: 'muldiv', scalar: true, example: `3.0 ${q.vu}`,
         prompt: `${tag('speed')}Average speed: ${SA} =`,
-        traps: [{ v: q.meanV, minSF: 1, msg: 'That is the average of the speeds. Average speed is the TOTAL distance ÷ the TOTAL time.' },
-          { v: q.velX, minSF: 2, msg: `That used the displacement. Average speed uses the distance: ${SA} = ${SC('d')} ÷ ${SC('t')}.` }],
+        traps: [{ v: q.meanV, minSF: 1, msg: 'That is the average of the speeds. Use TOTAL distance ÷ TOTAL time.' },
+          { v: q.velX, minSF: 2, msg: `That used the displacement. Speed uses the distance: ${SA} = ${SC('d')} ÷ ${SC('t')}.` }],
         done: `${SA} = ${SC('d')} ÷ ${SC('t')} = ${numS(plain(q.dist))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.speedX)} → ${numS(q.ans.speed)} (${q.distR.sf} and ${q.timeR.sf} SF → ${q.speedR.sf})` },
       vel: { k: 'vel', kind: 'final', what: 'Average velocity', answer: q.ans.vel, exact: plain(q.velX), unit: q.vu, rule: 'muldiv', vector: true, ax: q.ax,
         example: `0.94 ${q.vu} [${ax.n}]`, prompt: `${tag('vel')}Average velocity: ${VA} =`,
-        traps: [{ v: q.speedX, minSF: 2, msg: `That is the average speed: it used the distance. Velocity uses the displacement: ${VA} = ${DD} ÷ ${DT}.` }],
+        traps: [{ v: q.speedX, minSF: 2, msg: `That is the average speed. Velocity uses the displacement: ${VA} = ${DD} ÷ ${DT}.` }],
         done: `${VA} = ${DD} ÷ ${DT} = ${numS(plain(abs(q.sum)))} ${q.du} [${q.dir}] ÷ ${numS(plain(q.time))} ${q.tu} = ${M.calcStr(q.velX)} → ${numS(q.ans.vel)} (${q.sumR.sf} and ${q.timeR.sf} SF → ${q.velR.sf})` }
     };
     let keys = q.ask.slice();
@@ -1085,7 +1078,7 @@ const UM = (() => {
     }
     const legs = steps ? q.L.filter(l => l.fromV).map(l => ({ k: 'leg' + l.i, kind: 'final', what: `Leg ${l.i + 1} distance`, answer: `${l.dR.best} ${q.du}`, exact: plain(l.d), unit: q.du,
       rule: 'muldiv', scalar: true, lenientSF: true, example: `75 ${q.du}`, prompt: `Leg ${l.i + 1}: ${SC('d')} = ${SC('v')} × ${SC('t')} = ${l.v} × ${l.t} =`,
-      done: `Leg ${l.i + 1}: ${l.v} ${q.vu} × ${l.t} ${q.tu} = ${numS(plain(l.d))} ${q.du} (keep it unrounded for the next steps)` })) : [];
+      done: `Leg ${l.i + 1}: ${l.v} ${q.vu} × ${l.t} ${q.tu} = ${numS(plain(l.d))} ${q.du} (keep unrounded)` })) : [];
     return [...legs, ...keys.map(k => P_[k]), ...(q.extraParts || [])];
   }
 
@@ -1110,34 +1103,34 @@ const UM = (() => {
       text: 'Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. What is its average velocity?',
       parts: [
         { k: 'gaps', kind: 'count', ans: 6, prompt: 'How many gaps (spaces between posts) are there from post 5 to post 11?',
-          traps: [[7, 'That counts the posts. Count the spaces between them: 11 − 5 = 6 gaps.'], [16, 'Subtract, don\'t add: from post 5 to post 11 is 11 − 5 gaps.']], done: 'Gaps, not posts: 11 − 5 = 6 gaps.' },
+          traps: [[7, 'That counts the posts. Count the spaces: 11 − 5 = 6.'], [16, 'Subtract, don\'t add: 11 − 5.']], done: 'Gaps, not posts: 11 − 5 = 6 gaps.' },
         { k: 'disp', kind: 'final', what: 'Displacement', answer: '15 m [W]', exact: '15', unit: 'm', rule: 'muldiv', vector: true, ax: 'EW', example: '15 m [W]',
-          prompt: `Displacement: ${DD} =`, done: `${DD} = 6 × 2.5 m = 15 m [W] (6 is a count, so it is exact)` },
+          prompt: `Displacement: ${DD} =`, done: `${DD} = 6 × 2.5 m = 15 m [W] (6 is a count → exact)` },
         { k: 'time', kind: 'final', what: 'Time', answer: '2.5 s', exact: '2.5', unit: 's', rule: 'addsub', scalar: true, example: '2.5 s',
-          prompt: `Time: ${DT} =`, traps: [{ v: M.D(115n, -1), msg: '11.5 s is when it passed post 11. The time between the posts is 11.5 s − 9.0 s.' }], done: `${DT} = 11.5 s − 9.0 s = 2.5 s` },
+          prompt: `Time: ${DT} =`, traps: [{ v: M.D(115n, -1), msg: '11.5 s is when it passed post 11. Time = 11.5 s − 9.0 s.' }], done: `${DT} = 11.5 s − 9.0 s = 2.5 s` },
         { k: 'vel', kind: 'final', what: 'Average velocity', answer: '6.0 m/s [W]', exact: '6', unit: 'm/s', rule: 'muldiv', vector: true, ax: 'EW', example: '6.0 m/s [W]',
           prompt: `Average velocity: ${VA} =`, done: `${VA} = ${DD} ÷ ${DT} = 15 m [W] ÷ 2.5 s = 6 → 6.0 m/s [W] (15 and 2.5 both have 2 SF)` }
       ],
       steps: [
-        `<p><b>Gaps, not posts.</b> From post 5 to post 11 the goat runs past 11 − 5 = <b>6 gaps</b>. (Count them: 5→6, 6→7, 7→8, 8→9, 9→10, 10→11.)</p>`,
-        `<p><b>Displacement:</b> 6 gaps × 2.5 m, running west.</p><p class="vt">${DD} = 6 × 2.5 m = 15 m [W]</p><p>6 is a count, so it is exact: only 2.5 limits the sig figs.</p>`,
+        `<p><b>Gaps, not posts.</b> From post 5 to post 11 the goat runs past 11 − 5 = <b>6 gaps</b>.</p>`,
+        `<p><b>Displacement:</b> 6 gaps × 2.5 m, running west.</p><p class="vt">${DD} = 6 × 2.5 m = 15 m [W]</p><p>6 is a count → exact.</p>`,
         `<p><b>Time:</b> subtract the two clock readings.</p><p class="vt">${DT} = 11.5 s − 9.0 s = 2.5 s</p>`,
-        `<p class="vt">${VA} = ${DD} ÷ ${DT}</p><p class="vt">= 15 m [W] ÷ 2.5 s = 6.0 m/s [W]</p><p>Both have 2 SF, so the answer has 2: 6.0, not 6.</p>`
+        `<p class="vt">${VA} = ${DD} ÷ ${DT}</p><p class="vt">= 15 m [W] ÷ 2.5 s = 6.0 m/s [W]</p><p>Both have 2 SF → 6.0, not 6.</p>`
       ] }),
     mkSpecial({ src: 'Slides: watch out', unit: 'km/h',
       text: 'You drive 60 km at 60 km/h, then another 60 km at 30 km/h. What is your average speed for the whole trip?',
-      note: 'The slides keep these as 1.0 h, 2.0 h and 40 km/h, so this one checks the number and the unit only.',
+      note: 'Answers as on the slides: 1.0 h, 2.0 h, 40 km/h.',
       parts: [
         { k: 't1', kind: 'val', answer: '1.0 h', value: '1', unit: 'h', prompt: 'Time for the first 60 km: t = d ÷ v =', done: 't = 60 km ÷ 60 km/h = 1.0 h' },
         { k: 't2', kind: 'val', answer: '2.0 h', value: '2', unit: 'h', prompt: 'Time for the second 60 km:', done: 't = 60 km ÷ 30 km/h = 2.0 h' },
         { k: 'speed', kind: 'val', answer: '40 km/h', value: '40', unit: 'km/h', prompt: `Average speed for the whole trip: ${SA} =`,
-          traps: [['45', 'That is (60 + 30) ÷ 2: the average of the speeds. Average speed is the TOTAL distance ÷ the TOTAL time.']],
-          done: `${SA} = total ${SC('d')} ÷ total ${SC('t')} = 120 km ÷ 3.0 h = 40 km/h. You spent more time going slowly, so the slow part counts more.` }
+          traps: [['45', 'That is the average of the speeds. Use TOTAL distance ÷ TOTAL time.']],
+          done: `${SA} = total ${SC('d')} ÷ total ${SC('t')} = 120 km ÷ 3.0 h = 40 km/h` }
       ],
       steps: [
         `<p><b>Find each leg's time:</b> ${SC('t')} = ${SC('d')} ÷ ${SA}</p><p class="vt">60 ÷ 60 = 1.0 h</p><p class="vt">60 ÷ 30 = 2.0 h</p>`,
         `<p><b>Totals:</b></p><p class="vt">${SC('d')} = 60 + 60 = 120 km</p><p class="vt">${SC('t')} = 1.0 + 2.0 = 3.0 h</p>`,
-        `<p class="vt">${SA} = 120 km ÷ 3.0 h = 40 km/h</p><p>Not 45 km/h! You drove slowly for twice as long, so the slow part counts more.</p>`
+        `<p class="vt">${SA} = 120 km ÷ 3.0 h = 40 km/h</p><p>Not 45 km/h: the slow part took twice as long.</p>`
       ] }),
     mkTrip({ src: 'Worksheet #8 · 1', ax: 'LR', du: 'm', tu: 's', vu: 'm/s', legs: [{ d: '65', t: '22', s: -1 }, { d: '34', t: '11', s: 1 }], labels: { dist: '(a)', speed: '(a)', disp: '(b)', vel: '(b)' },
       text: 'A skateboarder cruises 65 m to the left in 22 seconds. She then turns instantly, and moves 34 m to the right in 11 seconds. (a) Determine the total distance and her average speed. (b) Determine her displacement and her average velocity.' }),
@@ -1147,13 +1140,13 @@ const UM = (() => {
       extra: q => [{ k: 't52', kind: 'final', what: 'Time', unit: 's', rule: 'muldiv', scalar: true, example: '12 s', prompt: `(d) Time for 52 cm: ${SC('t')} = ${SC('d')} ÷ ${SA} =`,
         exact: plain(M.div(M.mul(M.D(52n, 0), q.time), q.dist)),
         answer: `${M.roundSF(M.div(M.mul(M.D(52n, 0), q.time), q.dist), Math.min(2, q.speedR.sf)).best} s`,
-        done: `${SC('t')} = 52 cm ÷ ${M.calcStr(q.speedX)} cm/s = ${M.calcStr(M.div(M.mul(M.D(52n, 0), q.time), q.dist))} → 12 s. Use the unrounded speed; 52 and the speed both have 2 SF.` }] }),
+        done: `${SC('t')} = 52 cm ÷ ${M.calcStr(q.speedX)} cm/s = ${M.calcStr(M.div(M.mul(M.D(52n, 0), q.time), q.dist))} → 12 s. Use the unrounded speed. 2 SF.` }] }),
     mkTrip({ src: 'Worksheet #8 · 3', ax: 'NS', du: 'm', tu: 's', vu: 'm/s', legs: [{ v: '15', t: '5.0', s: 1 }, { v: '12', t: '3.0', s: -1 }], ask: ['dist', 'disp', 'vel', 'speed'],
       labels: { dist: '(a)', disp: '(b)', vel: '(c)', speed: '(d)' },
       text: 'A toy rocket at take-off has a velocity of 15 m/s [N] for 5.0 s. The engine suddenly stops, and the rocket starts falling toward the earth at a velocity of 12 m/s [S] for 3.0 s. Determine the rocket\'s (a) total distance, (b) displacement, (c) average velocity and (d) average speed.' }),
     mkTrip({ src: 'Worksheet #8 · 4', ax: 'LR', du: 'cm', tu: 'min', vu: 'cm/min', legs: [{ v: '44', t: '0.50', s: 1 }, { v: '25', t: '0.75', s: -1 }], ask: ['disp', 'dist', 'vel', 'speed'],
       labels: { disp: '(a)', dist: '(b)', vel: '(c)', speed: '(d)' },
-      note: 'Each leg is known only to the ones place (22 cm and 19 cm), so the displacement is 3 cm, and the velocity has 1 sig fig.',
+      note: 'Legs to the ones place (22 cm, 19 cm) → displacement 3 cm → 1 SF.',
       text: 'A ball rolls at 44 cm/min to the right for 0.50 minutes. It then rolls at a velocity of 25 cm/min left for 0.75 minutes. What is the ball\'s (a) displacement, (b) total distance, (c) average velocity and (d) average speed?' })
   ];
 
@@ -1238,7 +1231,7 @@ const UM = (() => {
       if (bad < 0) return { ok: true };
       const it = part.items[bad], unit = it.label.split(' ')[1];
       const kind = { d: 'a distance unit', t: 'a time unit', v: 'a speed unit (distance ÷ time)' }[it.want];
-      return { ok: false, msg: `Look at the unit: ${unit} is ${kind}, so ${it.label} is ${it.want === 'd' ? (q.vec ? 'the displacement' : 'the distance') : it.want === 't' ? 'the time' : (q.vec ? 'the velocity' : 'the speed')}.` };
+      return { ok: false, msg: `${unit} is ${kind}, so ${it.label} is ${it.want === 'd' ? (q.vec ? 'the displacement' : 'the distance') : it.want === 't' ? 'the time' : (q.vec ? 'the velocity' : 'the speed')}.` };
     }
     const r = clean(raw), p = P(r);
     if (part.kind === 'count') {
@@ -1252,7 +1245,7 @@ const UM = (() => {
       if (p.unit && p.unit !== part.unit) return { hint: true, msg: `Give it in ${part.unit}.` };
       if (M.eq(abs(p.value), part.val)) return p.unit ? { ok: true } : { hint: true, msg: `Add the unit (${part.unit}).` };
       const div = M.div(P(q.g[q.conv.k]).value, P(part.f).value);
-      if (M.eq(M.roundAt(div, p.lsd), abs(p.value))) return { ok: false, msg: `There are ${part.f} ${part.unit} in every ${part.from}, so the number of ${part.unit} is bigger: multiply by ${part.f}.` };
+      if (M.eq(M.roundAt(div, p.lsd), abs(p.value))) return { ok: false, msg: `More ${part.unit} than ${part.from} → multiply by ${part.f}.` };
       return { ok: false, msg: `Multiply by the conversion: 1 ${part.from} = ${part.f} ${part.unit}.` };
     }
     if (part.kind === 'calc') {
@@ -1261,7 +1254,7 @@ const UM = (() => {
       // what the calculator shows: the exact value, rounded or cut off, with more digits than the final answer
       const off = M.roundAt(M.sub(mag, part.exact), p.lsd), near = off.n >= -1n && off.n <= 1n;
       if (M.eq(mag, M.trim(part.exact)) || (p.sf > part.sf && near)) return { ok: true };
-      if (M.eq(M.roundAt(part.exact, p.lsd), mag)) return { hint: true, msg: 'That is already rounded. Write down what the calculator shows first (at least 3 or 4 digits); you round in the Statement.' };
+      if (M.eq(M.roundAt(part.exact, p.lsd), mag)) return { hint: true, msg: 'That is already rounded. Type what the calculator shows; round in the Statement.' };
       const t = trapHit(part.traps, p); if (t) return { ok: false, msg: trapMsg(t) };
       return { ok: false, msg: `Not yet. Substitute into ${q.vec ? FORMV[q.find] : FORM[q.find]} and calculate.` };
     }
@@ -1273,16 +1266,16 @@ const UM = (() => {
       return { ok: false, msg: t ? t[1] : 'Not yet. Check your working one step at a time.' };
     }
     // final answers
-    if (part.scalar && p.sign < 0) return { ok: false, msg: `${part.what} is never negative here. It is a scalar: no direction, no sign.` };
+    if (part.scalar && p.sign < 0) return { ok: false, msg: `${part.what} is never negative here (a scalar: no sign).` };
     if (part.vector && p.dir && part.ax && p.dir.axis !== part.ax) return { ok: false, msg: `This question uses [${AX[part.ax].p}] and [${AX[part.ax].n}], so the answer needs one of those.` };
     const g = M.grade(r, { answer: part.answer, exact: part.exact, unit: part.unit, rule: part.rule, vector: !!part.vector, scalar: !!part.scalar, example: part.example });
     if (g.ok) return { ok: true };
     if (g.level === 'sf' && part.lenientSF) return { ok: true };
     if (g.hint || g.level === 'nan') return { hint: true, msg: g.msg };
     if (g.level === 'value') { const t = trapHit(part.traps, p); if (t) return { ok: false, msg: trapMsg(t) }; }
-    if (g.level === 'scalar') return { ok: false, msg: `${part.what} is a scalar, so it has no direction. Leave the [ ] off.` };
-    if (g.level === 'nodir') return { ok: false, msg: `${part.what} is a vector, so it needs a direction, like ${numS(part.example)}.` };
-    if (g.level === 'dir') return { ok: false, msg: 'Check the direction. The direction comes from the displacement: which way did it end up from the start?' };
+    if (g.level === 'scalar') return { ok: false, msg: `${part.what} is a scalar → no direction. Leave the [ ] off.` };
+    if (g.level === 'nodir') return { ok: false, msg: `${part.what} is a vector → it needs a direction, like ${numS(part.example)}.` };
+    if (g.level === 'dir') return { ok: false, msg: 'Check the direction: which way did it end up from the start?' };
     if (g.level === 'value') return { ok: false, msg: 'Not yet. Check your working one step at a time.' };
     return { ok: false, msg: g.msg.replace(/^Right idea, wrong rounding\. /, 'Right number, wrong sig figs. ') };
   }
@@ -1299,22 +1292,22 @@ const UM = (() => {
       const vec = !!q.vec, sym = vec ? SYMV : SYM, form = vec ? FORMV : FORM, cf = q.conv, u = q.u;
       const lab = k => `${q.g[k]} ${u[k]}${vec && k !== 't' ? ` [${q.dir}]` : ''}`;
       const out = [
-        `<p><b>G</b>iven: read each unit to see what each number is.</p>${Object.keys(q.g).map(k => `<p class="vt">${sym[k]} = ${lab(k)}</p>`).join('')}`,
+        `<p><b>G</b>iven: the unit tells you what each number is.</p>${Object.keys(q.g).map(k => `<p class="vt">${sym[k]} = ${lab(k)}</p>`).join('')}`,
         `<p><b>R</b>equired:</p><p class="vt">${sym[q.find]} = ?</p>`,
-        `<p><b>A</b>nalysis: formula first.</p><p class="vt">${form[q.find]}</p><p>Start from ${form.v}${q.find === 'v' ? '.' : ` and rearrange: ${q.find === 'd' ? `multiply both sides by ${vec ? DT : SC('t')}` : `divide both sides of ${form.d} by ${vec ? VA : SA}`}.`}</p>`
+        `<p><b>A</b>nalysis: formula first.</p><p class="vt">${form[q.find]}</p><p>${q.find === 'v' ? '' : `From ${form.v}: ${q.find === 'd' ? `× both sides by ${vec ? DT : SC('t')}` : `÷ both sides of ${form.d} by ${vec ? VA : SA}`}.`}</p>`
       ];
-      if (cf) out.push(`<p><b>Check the units.</b> ${u.v} and ${cf.from} don't match, so convert first:</p><p class="vt">${q.g[cf.k]} ${cf.from} × ${cf.f} = ${numS(q.convAns)}</p>`);
+      if (cf) out.push(`<p><b>Check the units.</b> ${u.v} and ${cf.from} don't match → convert:</p><p class="vt">${q.g[cf.k]} ${cf.from} × ${cf.f} = ${numS(q.convAns)}</p>`);
       out.push(`<p><b>S</b>olution: substitute and calculate.</p><p class="vt wrap">${sym[q.find]} = ${subst(q)} = ${M.calcStr(q.r.exact)}</p>`);
       out.push(`<p><b>S</b>tatement: round, and write the unit${vec ? ' and the direction' : ''}.</p><p class="vt">${sym[q.find]} = ${numS(q.answer)}</p><p>${sfNote(q)}.</p>${q.note ? `<p>${q.note}</p>` : ''}`);
       return out;
     }
     const ax = AX[q.ax], u = q.du;
     const out = [`<p><b>Picture it.</b> [${ax.p}] = +, [${ax.n}] = −.</p><p>${q.L.map(l => `Leg ${l.i + 1}: ${l.fromV ? `${l.v} ${q.vu} × ${l.t} ${q.tu} = ${numS(plain(l.d))} ${u}` : `${l.dShow} ${u}`} [${l.s > 0 ? ax.p : ax.n}] in ${l.t} ${q.tu}`).join('<br>')}</p>
-      ${q.L.some(l => l.fromV) ? `<p>Each leg's distance is v × t. Keep the unrounded value; the leg's sig figs (${q.L.filter(l => l.fromV).map(l => `${l.dR.best} ${u}`).join(', ')}) set its place value.</p>` : ''}`];
-    out.push(`<p><b>Distance</b> (no signs) and <b>displacement</b> (with signs):</p><p class="vt wrap">${SC('d')} = ${numS(plain(q.dist))} → ${numS(q.ans.dist)}</p><p class="vt wrap">${DD} = ${numS(M.plainStr(q.sum).replace('-', '−'))} → ${numS(q.ans.disp)}</p><p>Adding: round to the least precise place (${M.placeName(q.place)}).</p>`);
+      ${q.L.some(l => l.fromV) ? `<p>Each leg = v × t, kept unrounded; its sig figs (${q.L.filter(l => l.fromV).map(l => `${l.dR.best} ${u}`).join(', ')}) set its place.</p>` : ''}`];
+    out.push(`<p><b>Distance</b> (no signs) and <b>displacement</b> (with signs):</p><p class="vt wrap">${SC('d')} = ${numS(plain(q.dist))} → ${numS(q.ans.dist)}</p><p class="vt wrap">${DD} = ${numS(M.plainStr(q.sum).replace('-', '−'))} → ${numS(q.ans.disp)}</p><p>Adding → least precise place (${M.placeName(q.place)}).</p>`);
     out.push(`<p><b>Total time:</b></p><p class="vt">${DT} = ${q.L.map(l => l.t).join(' + ')} = ${numS(q.ans.time)}</p>`);
     out.push(`<p><b>Average speed</b> uses the distance:</p><p class="vt wrap">${SA} = ${numS(plain(q.dist))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.speedX)} → ${numS(q.ans.speed)}</p>
-      <p><b>Average velocity</b> uses the displacement, and keeps its direction:</p><p class="vt wrap">${VA} = ${numS(plain(abs(q.sum)))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.velX)} → ${numS(q.ans.vel)}</p><p>Dividing: the fewest sig figs.${q.note ? ' ' + q.note : ''}</p>`);
+      <p><b>Average velocity</b> uses the displacement, and keeps its direction:</p><p class="vt wrap">${VA} = ${numS(plain(abs(q.sum)))} ÷ ${numS(plain(q.time))} = ${M.calcStr(q.velX)} → ${numS(q.ans.vel)}</p><p>Dividing → fewest sig figs.${q.note ? ' ' + q.note : ''}</p>`);
     return out;
   }
 
@@ -1369,13 +1362,13 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } c
 // Positions in metres along the path, over 5 s. Each one goes 10 m in total.
 const MOV = {
   uni: { label: 'Steady', x: t => 2 * t, sp: () => 2,
-    say: ['UNIFORM ✓', 'Equal spaces: 2 m every second, in a straight line. The speedometer and the trip computer agree the whole time. This is uniform motion.'] },
+    say: ['UNIFORM ✓', 'Equal spaces: 2 m every second, in a straight line. Both meters agree.'] },
   up: { label: 'Speeding up', x: t => 0.4 * t * t, sp: t => 0.8 * t,
-    say: ['NOT UNIFORM', 'The spaces get bigger: more distance every second. The speed keeps changing, so the speedometer and the trip computer don\'t agree.'] },
+    say: ['NOT UNIFORM', 'Spaces get bigger → the speed keeps changing.'] },
   down: { label: 'Slowing down', x: t => 3 * t - 0.2 * t * t, sp: t => 3 - 0.4 * t,
-    say: ['NOT UNIFORM', 'The spaces get smaller: less distance every second. The speed keeps changing, so this is not uniform motion.'] },
+    say: ['NOT UNIFORM', 'Spaces get smaller → the speed keeps changing.'] },
   curve: { label: 'Around a curve', x: t => 2 * t, sp: () => 2, curve: true,
-    say: ['NOT UNIFORM', 'Equal spaces, so the speed is a steady 2 m/s, but the direction keeps changing. The velocity changes, so this is not uniform motion.'] }
+    say: ['NOT UNIFORM', 'Steady 2 m/s, but the direction keeps changing → the velocity changes.'] }
 };
 const WS = { m: 'uni', t: 0, raf: null, done: false };
 const R = 10 / Math.PI, PX = 70, CX = 410, CY = 262;
@@ -1472,10 +1465,10 @@ function renderBar() {
   bar.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => { S.rand = null; S.idx = +b.dataset.i; loadQ(); }));
   $('#randBtn').addEventListener('click', () => { S.rand = UM.gen(); loadQ(); focusInput(); });
 }
-const helpFor = part => part.kind === 'calc' ? 'Type the calculator\'s answer, before rounding. The unit is optional here.'
-  : part.kind === 'conv' ? 'Type the number and the unit.' : part.kind === 'count' ? 'Type a whole number.'
-  : part.vector ? 'Type the number, the unit and the direction, like 0.61 m/s [E]. "0.61 m/s east" works too.'
-  : 'Type the number and the unit, like 5.3 m/s. Type × 10² as x10^2.';
+const helpFor = part => part.kind === 'calc' ? 'The calculator answer, before rounding.'
+  : part.kind === 'conv' ? 'Number and unit.' : part.kind === 'count' ? 'A whole number.'
+  : part.vector ? 'Like this: 0.61 m/s [E]'
+  : 'Like this: 5.3 m/s (× 10² → x10^2)';
 function renderQ() {
   const box = $('#qbox'), q = S.q;
   if (!q) {
@@ -1577,8 +1570,8 @@ function challengeIntro() {
   const ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / 30</span></p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · SPEED AND VELOCITY</span><p>10 new questions: some find a speed, a distance or a time; some are two-part trips that need the average speed and the average velocity. No step-by-step help this time.</p>
-    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+  return `<div class="say"><span class="tag">CHALLENGE · SPEED AND VELOCITY</span><p>10 questions. No step help.</p>
+    <p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
 function startChallenge() {
@@ -1600,8 +1593,7 @@ function renderCoach() {
   let h = '';
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
   else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
-  else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
-      ${fb.out ? '<p>The answers are filled in above. See the steps.</p>' : ''}${!fb.out && S.tab !== 'challenge' ? '<p>A step is open on the right.</p>' : ''}</div>`;
+  else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p></div>`;
   const acts = [];
   if (S.solved) {
     if (S.tab === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1637,8 +1629,8 @@ function renderHelp() {
   const shown = S.tab === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.tab === 'challenge'
-      ? '<div class="helpwait">Work it out on paper with G.R.A.S.S. The steps show up after you get it right, or after 3 tries.</div>'
-      : '<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>';
+      ? '<div class="helpwait">The steps show after you answer.</div>'
+      : '<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>';
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;

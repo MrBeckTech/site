@@ -593,7 +593,7 @@ VIEWS.home = {
         <div class="bot e1 f">N<sub>2</sub></div><div class="bot e2 f">O<sub>4</sub></div>
         <div class="lbl">2 nitrogen atoms</div><div class="lbl">4 oxygen atoms</div>
       </div>
-      <p class="lede">In a molecular compound, the name counts the atoms. Each prefix in the name becomes a small number in the formula. Learn the rules, then practise going both ways.</p>
+      <p class="lede">In a molecular compound, each prefix → a small number in the formula.</p>
     </section>
     <h2 style="margin:24px 0 10px">Work through these in order</h2>
     <div class="cards">${mods.map(k => `<button type="button" class="card" data-act="go" data-v="${k}"><span class="row"><span class="num">${k.slice(1)}</span><h3>${VIEWS[k].title}</h3></span><span class="small">${blurbs[k]}</span>${P.done[k] ? `<span class="done">✓ ${P.done[k]} done</span>` : ''}</button>`).join('')}</div>
@@ -644,7 +644,7 @@ VIEWS.m1 = {
     }
     return `
     <div class="head"><div><div class="eyebrow">Step 1</div><h2>Ionic or molecular?</h2>
-      <p class="lede">Prefixes are only for molecular compounds, so first check what kind of compound you have. Look for a metal.</p></div>
+      <p class="lede">Prefixes are only for molecular compounds. First: is there a metal?</p></div>
       <span class="small tally">Streak: <b>${M1.streak}</b></span></div>
     <div class="bench">
       <div class="panel stack">
@@ -711,7 +711,7 @@ VIEWS.m2 = {
     }
     return `
     <div class="head"><div><div class="eyebrow">Step 2</div><h2>The prefixes</h2>
-      <p class="lede">Each prefix is a number. Learn all ten. The memory hooks are everyday words that use the same prefix.</p></div>
+      <p class="lede">Learn all ten prefixes. Memory hooks: everyday words with the same prefix.</p></div>
       <button type="button" class="btn small" data-act="m2hide" aria-pressed="${M2.hide}">${M2.hide ? 'Show prefixes' : 'Cover the prefixes'}</button></div>
     <div class="ptable panel">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<div class="pcell${M2.hide ? ' hid' : ''}"><span class="k">${n}</span><b>${PREF[n]}-</b><small>${HOOK[n]}</small></div>`).join('')}</div>
     <div class="bench" style="margin-top:18px">
@@ -795,7 +795,7 @@ VIEWS.m3 = {
     const st = M3.steps[M3.step], finished = M3.step >= M3.steps.length;
     return `
     <div class="head"><div><div class="eyebrow">Step 3 · guided</div><h2>Formula → name</h2>
-      <p class="lede">Build the name one piece at a time. Teal is the first element, purple is the second, and yellow shows the numbers and prefixes.</p></div>
+      <p class="lede">Build the name one piece at a time. Teal = first element, purple = second, yellow = prefixes.</p></div>
       <span class="small tally">Names built: <b>${P.done.m3 || 0}</b></span></div>
     <div class="bench">
       <div class="panel stack">
@@ -886,7 +886,7 @@ VIEWS.m4 = {
     const strip = `<div class="namestrip" aria-live="polite"><span class="f">${p.s1 ? `<span class="e1">${s1}${p.n1 && n1 > 1 ? `<sub>${n1}</sub>` : ''}</span>` : '<span class="slot">&nbsp;</span>'}${p.s2 ? `<span class="e2">${s2}${p.n2 && n2 > 1 ? `<sub>${n2}</sub>` : ''}</span>` : '<span class="slot">&nbsp;</span>'}</span></div>`;
     return `
     <div class="head"><div><div class="eyebrow">Step 4 · guided</div><h2>Name → formula</h2>
-      <p class="lede">Each word gives you one element. The prefix tells you how many. Molecular compounds have no charges, so there is no criss-cross: just read the prefixes.</p></div>
+      <p class="lede">Each word → one element. The prefix → how many. No charges, no criss-cross.</p></div>
       <span class="small tally">Formulas built: <b>${P.done.m4 || 0}</b></span></div>
     <div class="bench">
       <div class="panel stack">
@@ -1001,7 +1001,7 @@ VIEWS.m5 = {
     if (!M5.set) {
       return `
       <div class="head"><div><div class="eyebrow">Step 5</div><h2>Practice</h2>
-        <p class="lede">Type your own answers. You get feedback on each mistake, and you can try again. Your score counts answers that were right the first time.</p></div></div>
+        <p class="lede">Type your answers. Score = right on the first try.</p></div></div>
       <div class="cards">${Object.keys(SETS).map(k => `<button type="button" class="card" data-act="m5start" data-v="${k}"><h3>${SETS[k].title}</h3><span class="small">${SETS[k].n} questions${k.startsWith('slide') ? ', same as the class slides' : k === 'mixed' ? ', new every time' : ', from Step 6'}</span>${P.best[k] !== undefined ? `<span class="done">Best: ${P.best[k]}/${SETS[k].n}</span>` : ''}</button>`).join('')}</div>
       <div style="margin-top:16px">${whyHTML(['states', 'caps', 'subscript'], 'Tips before you start')}</div>`;
     }
@@ -1079,7 +1079,7 @@ VIEWS.m6 = {
         <div class="panel stack">
           <h3>Seven elements that come in pairs</h3>
           <div class="els">${DIATOMIC.map(([f, n, st]) => `<div class="ebox non-metal"><div class="sym f">${f.replace(/2$/, '<sub>2</sub>')}</div><div class="nm">${n}</div><div class="small">${st}</div></div>`).join('')}</div>
-          <p class="small">To remember them, take the symbols H, O, F, Br, I, N, Cl and say “HOFBrINCl” (“hof-brinkle”) OR Honklebrif(HONClBrIF). When you see “oxygen gas” or “nitrogen gas”, write O₂ or N₂.</p>
+          <p class="small">Remember <b>HONClBrIF</b>. “Oxygen gas” → O₂, “nitrogen gas” → N₂.</p>
           ${whyHTML(['diatomic', 'common', 'ozone'])}
         </div>
       </div>

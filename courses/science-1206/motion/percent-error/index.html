@@ -373,13 +373,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Percent Error Practice</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Find the theoretical and empirical values, subtract, divide by the theoretical value, and keep the right number of sig figs.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Percent error is your mistake as a percent of the true value. Subtract to find how far off you were, divide by the true (theoretical) value, then multiply by 100%.</p>
-    <p>The true value is the one we trust, so it always goes on the bottom. Percent error is never negative: it tells you how far off you were, not which way. 9.72 and 9.90 are both 0.9% away from 9.81.</p>
+    <p>Percent error → how far off you were, as a percent of the true value.</p>
+    <p>Subtract → divide by the true (theoretical) value → × 100%.</p>
+    <p>Never negative: 9.72 and 9.90 are both 0.9% away from 9.81.</p>
     <button class="btn primary go" id="goBtn" type="button">Start practising ▶</button>
   </details>
 
@@ -419,7 +419,7 @@ a{color:var(--tw-sky)}
         <li><b>Empirical</b> = the experimental value you measured.</li>
         <li><b>| |</b> = absolute value: make the difference positive.</li>
       </ul>
-      <div class="say warm watch"><span class="tag">WATCH OUT</span><p>Divide by the THEORETICAL value, not the empirical (measured) value. The formula picture in the booklet has empirical on the bottom. Cross it out and write theoretical.</p></div>
+      <div class="say warm watch"><span class="tag">WATCH OUT</span><p>Divide by the THEORETICAL value. The booklet's formula picture has empirical on the bottom: cross it out and write theoretical.</p></div>
     </section>
     <section class="card wide">
       <h2 class="wtitle">WHY DIVIDE BY THEORETICAL?</h2>
@@ -431,27 +431,26 @@ a{color:var(--tw-sky)}
           <tr><td>B</td><td>12.0 cm</td><td>2.0 ÷ 10.0 × 100 = 20%</td><td>2.0 ÷ 12.0 × 100 = 17%</td></tr>
         </tbody>
       </table></div>
-      <p>Both students made the same size mistake, so they should get the same percent error. Only dividing by the theoretical value does that. Dividing by the measured value would give the student who guessed high a better score, which makes no sense.</p>
+      <p>Same size mistake → same percent error. Only dividing by the theoretical value does that.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">SIG FIGS IN PERCENT ERROR</h2>
-      <p>Two rules, in this order. Round only at the end.</p>
       <ol>
-        <li><b>Subtract first.</b> The difference keeps the place of the least precise value (fewest decimal places).</li>
-        <li><b>Then divide.</b> The answer gets the fewest sig figs of the difference and the theoretical value. 100 is exact, so it never limits.</li>
+        <li><b>Subtract first.</b> Keep the least precise place (fewest decimal places).</li>
+        <li><b>Then divide.</b> Fewest sig figs of the difference and the theoretical value (100 is exact). Round only at the end.</li>
       </ol>
-      <div class="ex"><p><b>Example 1:</b> 9.81 − 9.72 = 0.09. Two decimal places, but 0.09 has only 1 sig fig. 0.09 ÷ 9.81 × 100% = 0.917…% → <b>0.9%</b></p></div>
+      <div class="ex"><p><b>Example 1:</b> 9.81 − 9.72 = 0.09 (1 sig fig). 0.09 ÷ 9.81 × 100% = 0.917…% → <b>0.9%</b></p></div>
       <div class="ex"><p><b>Example 2:</b> 80.0 − 75.0 = 5.0 (2 sig figs). 5.0 ÷ 80.0 × 100% = 6.25% → <b>6.3%</b></p></div>
     </section>
     <section class="card">
       <h2 class="wtitle">WHICH VALUE IS WHICH?</h2>
-      <p><b>Theoretical</b> clue words: accepted, actual, true, reference book, textbook, theoretical, supposed to, the label or case says.</p>
-      <p><b>Empirical</b> clue words: measures, finds, gets, obtains, times, reads. It is the value someone got in an experiment.</p>
-      <p><b>Calculator tip:</b> always do the subtraction before dividing. Use brackets: <kbd>(</kbd> 80.0 − 75.0 <kbd>)</kbd> ÷ 80.0 × 100. Without brackets, the calculator divides first and gives a wrong answer.</p>
-      <p><b>Exact values:</b> a label size (a 12″ record, a 2 hour movie) is exact, so it never limits sig figs. Only the measurement does.</p>
+      <p><b>Theoretical</b> clues: accepted, actual, true, reference book, textbook, supposed to, the label says.</p>
+      <p><b>Empirical</b> clues: measures, finds, gets, obtains, times, reads.</p>
+      <p><b>Calculator:</b> use brackets so it subtracts first: <kbd>(</kbd> 80.0 − 75.0 <kbd>)</kbd> ÷ 80.0 × 100</p>
+      <p><b>Exact:</b> a label size (12″ record, 2 hour movie) never limits sig figs.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Percent Error examples and Worksheet #6. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #1 and Worksheet #6. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 <!--meas:start-->
@@ -865,10 +864,10 @@ const BANK = [
   mk({ src: 'Worksheet #6 · 3', theo: '650.0', emp: '625', unit: 'mL',
     text: 'Faith follows a recipe which is {T:supposed to produce} 650.0 mL of smoothie. She makes the recipe but {E:obtains} only 625 mL.' }),
   mk({ src: 'Worksheet #6 · 4', theo: '12', emp: '11.75', unit: '″', theoExact: true,
-    note: '12″ is the size the record is sold as (a label size), so it is exact. It does not limit sig figs: only the measurement 11.75″ does.',
+    note: '12″ is a label size → exact. Only 11.75″ limits sig figs.',
     text: 'Emma has an old school vinyl {T:12″ record}. She {E:measures} it and finds it actually to be 11.75″.' }),
   mk({ src: 'Worksheet #6 · 5', theo: '120', emp: '115', unit: 'min', theoExact: true, tShow: '2 h = 120 min',
-    note: 'Change 2 hours to minutes so both values have the same unit: 2 h × 60 = 120 min. The case\'s 2 hours is a label value, so 120 min is exact and does not limit sig figs.',
+    note: 'Same units first: 2 h × 60 = 120 min. A label value → exact.',
     text: 'Amelia\'s {T:DVD case says} the movie is 2 hours long. She watches it and {E:times} it to be only 115 minutes.' }),
   mk({ src: 'Extra', theo: '343', emp: '352', unit: 'm/s',
     text: 'A class {E:measures} the speed of sound with an echo and gets 352 m/s. The {T:accepted} speed of sound in air at 20 °C is 343 m/s. What is the percent error?' }),
@@ -909,16 +908,16 @@ const diffRounded = q => MEAS.parse(q.r.diffShown).value;
 function diffNote(q) {
   const r = q.r, same = MEAS.eq(diffExact(q), diffRounded(q));
   const why = q.theoExact
-    ? `${q.theo} is exact, so the measurement ${q.emp} sets the place: the ${pn(r.diffPlace)} place.`
-    : `${q.theo} goes to the ${pn(lsdOf(q.theo))} place and ${q.emp} to the ${pn(lsdOf(q.emp))} place, so the difference keeps the ${pn(r.diffPlace)} place.`;
+    ? `${q.theo} is exact → ${q.emp} sets the place (${pn(r.diffPlace)}).`
+    : `${q.theo} → ${pn(lsdOf(q.theo))}, ${q.emp} → ${pn(lsdOf(q.emp))} → keep the ${pn(r.diffPlace)}.`;
   return same
     ? `Subtraction rule: ${why} ${num(r.diffShown)} has ${sfWord(r.diffSF)}.`
-    : `Subtraction rule: ${why} The calculator says ${num(r.diffCalc)}, but it is only certain to the ${pn(r.diffPlace)} place (${num(r.diffShown)}), so it counts as ${sfWord(r.diffSF)}. Keep all of ${num(r.diffCalc)} in your calculator and round only at the end.`;
+    : `Subtraction rule: ${why} ${num(r.diffShown)} → ${sfWord(r.diffSF)}. Keep ${num(r.diffCalc)} in the calculator.`;
 }
 // Why the answer has the sig figs it has
 function sfWhy(q) {
   const r = q.r;
-  return `The difference has ${sfWord(r.diffSF)}, ${q.theoExact ? `${q.theo} is ${T('exact', 'exact')}` : `${q.theo} has ${sfWord(r.theoSF)}`}, and 100 is ${T('exact', 'exact')}, so the answer has ${sfWord(r.sf)}.`;
+  return `The difference has ${sfWord(r.diffSF)}, ${q.theoExact ? `${q.theo} is ${T('exact', 'exact')}` : `${q.theo} has ${sfWord(r.theoSF)}`}, 100 is ${T('exact', 'exact')} → ${sfWord(r.sf)}.`;
 }
 
 /* ---------- state ---------- */
@@ -992,19 +991,19 @@ function renderQ() {
       h += `<div class="stage"><p class="qtext"><b>2.</b> Subtract first: ${T('|', 'abs')} theoretical − empirical ${T('|', 'abs')} =</p>
         <div class="ans"><span class="sbox">${inputBox('ansD', 'd', 'num wide', 'The difference').replace('>', ` ${dis}>`)}<span class="ulbl">${esc(q.unit)}</span></span>
         ${dis ? '' : '<button class="btn primary" type="button" id="checkD">Check ✓</button>'}</div>
-        ${S.stage > 1 ? `<p class="note">${diffNote(q)}</p>` : '<p class="typehelp">Type the difference (always positive).</p>'}</div>`;
+        ${S.stage > 1 ? `<p class="note">${diffNote(q)}</p>` : '<p class="typehelp">Always positive.</p>'}</div>`;
     }
   }
   // 3. the percent error
   if (S.stage >= 2) {
     const dis = S.solved ? 'disabled' : '';
-    const lbl = S.tab === 'steps' ? `<p class="qtext"><b>3.</b> Divide by the theoretical value and × 100%. Round only at the end.</p>` : '';
+    const lbl = S.tab === 'steps' ? `<p class="qtext"><b>3.</b> ÷ theoretical × 100%. Round only at the end.</p>` : '';
     // The × 10 box only appears when this answer is written in scientific notation (2.0 × 10¹ %)
     const sci = q.r.best !== q.r.plain;
     h += `<div class="${S.tab === 'steps' ? 'stage' : ''}">${lbl}<div class="ans"><span class="albl">% error =</span><span class="sbox">
       ${inputBox('ans', 'c', 'num', sci ? 'Percent error, front number' : 'Percent error').replace('>', ` ${dis}>`)}${sci ? `<span class="x10">× 10</span>${inputBox('ansE', 'e', 'exp', 'Exponent').replace('>', ` ${dis}>`)}` : ''}<span class="ulbl">%</span></span>
       ${dis ? '' : '<button class="btn primary" type="button" id="check">Check ✓</button>'}</div>
-      <p class="typehelp">Type the number only (the % is already there).${sci ? ' This answer needs scientific notation to show its sig figs: front number in the first box, the exponent in the small raised box.' : ''}</p></div>`;
+      <p class="typehelp">The number only.${sci ? ' Needs scientific notation: exponent in the small raised box.' : ''}</p></div>`;
   }
   box.innerHTML = h;
   box.querySelectorAll('.ans input').forEach(inp => {
@@ -1022,12 +1021,12 @@ function doPick(k) {
   const q = S.q; if (!q || S.solved || S.stage > 0) return;
   if (k === 'T') {
     S.stage = 1;
-    S.fb = { kind: 'good', tag: 'STEP 1 ✓', msg: `${esc(q.tShow)} is the theoretical value: the clue is "${esc(q.tClue)}". ${esc(q.eShow)} is the empirical value: somebody ${esc(q.eClue)} it.` };
+    S.fb = { kind: 'good', tag: 'STEP 1 ✓', msg: `Theoretical: ${esc(q.tShow)} ("${esc(q.tClue)}"). Empirical: ${esc(q.eShow)} ("${esc(q.eClue)}").` };
     render(); const i = $('#ansD'); if (i) i.focus();
     return;
   }
   S.help = Math.max(S.help, 1);
-  S.fb = { kind: 'bad', msg: `${esc(q.eShow)} is what somebody got in the experiment (the clue is "${esc(q.eClue)}"), so it is the empirical value. Look for the accepted, true or expected value: "${esc(q.tClue)}".` };
+  S.fb = { kind: 'bad', msg: `${esc(q.eShow)} is the empirical value ("${esc(q.eClue)}"). The theoretical clue: "${esc(q.tClue)}".` };
   render();
 }
 
@@ -1035,7 +1034,7 @@ function doPick(k) {
 function checkDiff(q, raw) {
   const p = MEAS.parse(raw);
   if (!p.ok) return { hint: true, msg: 'Type a number, like 0.09.' };
-  if (p.sign < 0) return { hint: true, msg: `The bars ${T('| |', 'abs')} mean absolute value: the difference is always positive. Drop the minus sign.` };
+  if (p.sign < 0) return { hint: true, msg: `The bars ${T('| |', 'abs')} mean absolute value: always positive. Drop the minus sign.` };
   if (MEAS.eq(p.value, diffExact(q)) || MEAS.eq(p.value, diffRounded(q))) return { ok: true, msg: `|${num(q.theo)} − ${num(q.emp)}| = ${num(q.r.diffCalc)}. ${diffNote(q)}` };
   const t = MEAS.parse(q.theo).value, e = MEAS.parse(q.emp).value;
   if (MEAS.eq(p.value, MEAS.add(t, e))) return { ok: false, msg: 'You added the two values. Subtract them: theoretical − empirical.' };
@@ -1059,21 +1058,21 @@ function doDiff() {
 function trapOf(q, p) {
   const t = MEAS.parse(q.theo).value, e = MEAS.parse(q.emp).value, d = q.r.diff, H = MEAS.D(100n, 0);
   const near = x => MEAS.eq(MEAS.roundAt(MEAS.trim(x), p.lsd), MEAS.trim(p.value));
-  if (near(MEAS.div(MEAS.mul(d, H), e))) return `You divided by the empirical value (${num(q.emp)}). Always divide by the theoretical value (${num(q.theo)}): it is the true value, so it goes on the bottom.`;
-  if (near(MEAS.div(d, t))) return 'That is the answer as a decimal. Multiply by 100% to make it a percent.';
-  if (near(MEAS.div(MEAS.mul(e, H), t))) return `That is the empirical value as a percent of the theoretical value. Subtract first: |${num(q.theo)} − ${num(q.emp)}|, then divide.`;
+  if (near(MEAS.div(MEAS.mul(d, H), e))) return `You divided by the empirical value (${num(q.emp)}). Divide by the theoretical value (${num(q.theo)}).`;
+  if (near(MEAS.div(d, t))) return 'That is a decimal. Multiply by 100%.';
+  if (near(MEAS.div(MEAS.mul(e, H), t))) return `Subtract first: |${num(q.theo)} − ${num(q.emp)}|, then divide.`;
   const noBrackets = MEAS.sub(t, MEAS.div(MEAS.mul(e, H), t));
-  if (near(noBrackets) || near(MEAS.D(-noBrackets.n, noBrackets.e))) return `Your calculator divided before it subtracted. Use brackets: (${num(q.theo)} − ${num(q.emp)}) ÷ ${num(q.theo)} × 100.`;
+  if (near(noBrackets) || near(MEAS.D(-noBrackets.n, noBrackets.e))) return `The calculator divided first. Use brackets: (${num(q.theo)} − ${num(q.emp)}) ÷ ${num(q.theo)} × 100.`;
   const dr = diffRounded(q);
   if (!MEAS.eq(dr, diffExact(q))) {
-    if (near(MEAS.div(MEAS.mul(dr, H), t))) return `You rounded the difference to ${num(q.r.diffShown)} before dividing. Keep every digit (${num(q.r.diffCalc)}) in your calculator and round only at the end.`;
+    if (near(MEAS.div(MEAS.mul(dr, H), t))) return `You rounded the difference to ${num(q.r.diffShown)} too early. Keep ${num(q.r.diffCalc)}; round only at the end.`;
   }
   return '';
 }
 function checkPct(q, raw) {
   const r = q.r, p = MEAS.parse(raw);
   if (!p.ok) return { level: 'nan', hint: true, msg: 'Type a number, like 6.3.' };
-  if (p.sign < 0) return { hint: true, msg: `Percent error is never negative. The bars ${T('| |', 'abs')} make the difference positive, so drop the minus sign.` };
+  if (p.sign < 0) return { hint: true, msg: `Percent error is never negative: drop the minus sign.` };
   const g = MEAS.grade(raw, { answer: r.best, exact: MEAS.plainStr(MEAS.trim(r.exact)), unit: '%', example: '6.3', rule: 'muldiv' });
   const slide = q.slideNote && r.best !== r.plain ? ` (The slides write it as ${num(r.plain)}%.)` : '';
   if (g.ok) return { ok: true, msg: `${num(r.best)}%. ${sfWhy(q)}${slide}` };
@@ -1090,7 +1089,7 @@ function checkPct(q, raw) {
   if (p.sf > r.sf && gap.n >= 0n && MEAS.msd(gap) < p.lsd) return { ok: false, msg: `That's the calculator answer. ${sfWhy(q)} Yours has ${sfWord(p.sf)}.` };
   const trap = trapOf(q, p);
   if (trap) return { ok: false, msg: trap };
-  return { ok: false, msg: 'Not yet. Subtract first, then divide by the theoretical value, then multiply by 100%.' };
+  return { ok: false, msg: 'Not yet. Subtract → ÷ theoretical → × 100%.' };
 }
 function boxedAnswer() {
   const c = (S.input.c || '').trim().replace(/%\s*$/, ''), e = (S.input.e || '').trim().replace(/\s+/g, '');
@@ -1131,8 +1130,8 @@ function challengeIntro() {
   const ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / 30</span></p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · PERCENT ERROR</span><p>10 new word problems. No step-by-step help this time.</p>
-    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+  return `<div class="say"><span class="tag">CHALLENGE · PERCENT ERROR</span><p>10 questions. No step help.</p>
+    <p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div>
     <div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
@@ -1158,8 +1157,7 @@ function renderCoach() {
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
   else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
   else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
-      ${fb.out ? `<p>The answer is <b>${num(q.r.best)}%</b>. See the steps.</p>` : ''}
-      ${!fb.out && S.tab !== 'challenge' ? '<p>A step is open on the right.</p>' : ''}</div>`;
+      ${fb.out ? `<p>The answer is <b>${num(q.r.best)}%</b>.</p>` : ''}</div>`;
   const acts = [];
   if (S.solved) {
     if (S.tab === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1222,8 +1220,8 @@ function renderHelp() {
   const shown = S.tab === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.tab === 'challenge'
-      ? `<div class="helpwait">Work it out on paper. The steps show up after you get it right, or after 3 tries.</div>`
-      : `<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>`;
+      ? `<div class="helpwait">The steps show after you answer.</div>`
+      : `<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>`;
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;

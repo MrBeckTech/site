@@ -408,7 +408,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -465,7 +465,7 @@ window.Geo={LAND,proj,pathD,fillLand,spline,measure,at,STJOHNS:[-52.7,47.56]};
 Sim({
   title:'Jet Streams',
   tag:'Section 1.2 · Figure 1.17',
-  lead:'Look down on the North Pole. Two fast rivers of air, the polar jet and the subtropical jet, flow west to east high in the atmosphere and steer weather across Canada.',
+  lead:'Two fast rivers of air high up (polar and subtropical jets) flow west to east and steer weather.',
   source:'Based on Science 1206, Chapter 1, page 30 (jet streams, Figure 1.17). Jet positions and speeds are typical values, simplified for the simulation.',
   alt:'View from above the North Pole showing wavy polar and subtropical jet streams, cold polar air, warm air, storms and St. John’s. A side view shows the jets at the top of the troposphere.',
   notice:[

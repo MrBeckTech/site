@@ -407,7 +407,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -418,7 +418,7 @@ G.Sim=(cfg)=>{
 Sim({
   title:'Thunderstorms and Tornadoes',
   tag:'Section 1.2 · Extreme Weather',
-  lead:'Watch a thunderstorm grow, mature and die. Find out why some air keeps rising, how lightning and thunder are linked, and how wind shear can twist a storm into a tornado.',
+  lead:'A thunderstorm grows, matures and dies. Wind shear can twist one into a tornado.',
   source:'Based on Science 1206, Chapter 1, page 34 (thunderstorms and tornadoes, Figure 1.21). Values are typical and simplified. Real tornado strength depends on many factors besides wind shear.',
   alt:'Four views: the three life-cycle stages of a thunderstorm, a temperature graph showing why air rises, a lightning and thunder distance tool, and a diagram of how wind shear forms a tornado.',
   tabs:[['life','Thunderstorm life cycle'],['lift','Why air keeps rising'],['light','Lightning and thunder'],['tor','How a tornado forms']],

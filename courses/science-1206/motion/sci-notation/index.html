@@ -389,13 +389,12 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Scientific Notation Practice</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Write numbers in scientific notation and back again, and type them on a calculator with the EE key.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Scientific notation is a short way to write huge or tiny numbers: the number, then how many places the decimal moved. 47 000 m is 4.7 × 10<sup>4</sup> m: write 4.7, then move the decimal point 4 places.</p>
-    <p>It is also how you show sig figs clearly: 100 cm with 3 sig figs is written 1.00 × 10<sup>2</sup> cm.</p>
+    <p>A short way to write huge or tiny numbers: 47 000 m = 4.7 × 10<sup>4</sup> m (decimal moved 4 places).</p>
+    <p>It also shows sig figs clearly: 100 cm to 3 SF = 1.00 × 10<sup>2</sup> cm.</p>
     <button class="btn primary go" id="goBtn" type="button">Start practising ▶</button>
   </details>
 
@@ -434,9 +433,9 @@ a{color:var(--tw-sky)}
       <table class="rules">
         <thead><tr><th scope="col">SCIENTIFIC NOTATION</th><th scope="col">EXAMPLE</th></tr></thead>
         <tbody>
-          <tr><td>Writes a number as a coefficient between 1 and 10, multiplied by a power of 10. Positive exponent → number 10 or bigger. Negative exponent → number smaller than 1. Exponent 0 → number from 1 to 10.</td>
+          <tr><td>A coefficient (at least 1, less than 10) × a power of 10. Positive exponent → 10 or bigger. Negative → smaller than 1. 0 → from 1 to 10.</td>
             <td class="ex">300 000 000 = 3 × 10<sup>8</sup><br>0.000 000 03 = 3 × 10<sup>−8</sup></td></tr>
-          <tr><td>Useful for very large or very small numbers, and for showing the correct number of significant figures.</td>
+          <tr><td>Shows the correct number of sig figs.</td>
             <td class="ex">100 cm to 3 SF → 1.00 × 10<sup>2</sup> cm<br>100 cm to 2 SF → 1.0 × 10<sup>2</sup> cm<br>100 cm to 1 SF → 1 × 10<sup>2</sup> cm</td></tr>
         </tbody>
       </table>
@@ -447,7 +446,7 @@ a{color:var(--tw-sky)}
           <li><b>Exponent</b> (4): how many places the decimal point moved.</li>
         </ul>
       </div>
-      <div class="ex"><p><b>Watch out:</b> 47 × 10<sup>3</sup> and 0.47 × 10<sup>5</sup> are NOT proper scientific notation. The coefficient must be at least 1 and less than 10.</p></div>
+      <div class="ex"><p><b>Watch out:</b> 47 × 10<sup>3</sup> and 0.47 × 10<sup>5</sup> are NOT proper scientific notation.</p></div>
     </section>
     <section class="card">
       <h2 class="wtitle">HOW TO CONVERT, STEP BY STEP</h2>
@@ -466,12 +465,12 @@ a{color:var(--tw-sky)}
     </section>
     <section class="card">
       <h2 class="wtitle">THE CALCULATOR: EE KEY</h2>
-      <p>Use the <kbd class="ee">EE</kbd> (or ×10<sup>x</sup>) key: 3.2 × 10<sup>3</sup> is typed 3.2 <kbd class="ee">EE</kbd> 3. This keeps the whole number together.</p>
-      <p>If you type 6 ÷ 2 × 10 ^ 3 instead of 6 ÷ 2 <kbd class="ee">EE</kbd> 3, the calculator does 6 ÷ 2 first and then multiplies by 1000, giving 3000 instead of 0.003.</p>
-      <p>For a negative exponent, press the negative key <kbd>(−)</kbd> before the exponent: 8.6 <kbd class="ee">EE</kbd> <kbd>(−)</kbd> 4.</p>
+      <p>Use the <kbd class="ee">EE</kbd> (or ×10<sup>x</sup>) key: 3.2 × 10<sup>3</sup> → 3.2 <kbd class="ee">EE</kbd> 3. It keeps the number together.</p>
+      <p>6 ÷ 2 × 10 ^ 3 → 3000 ✗. &nbsp;6 ÷ 2 <kbd class="ee">EE</kbd> 3 → 0.003 ✓</p>
+      <p>Negative exponent: press <kbd>(−)</kbd> first: 8.6 <kbd class="ee">EE</kbd> <kbd>(−)</kbd> 4.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Scientific Notation and Worksheet #4 (questions 3 to 5). Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #1 and Worksheet #4 (3 to 5). Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 <!--meas:start-->
@@ -1037,7 +1036,7 @@ function boxedAnswer() {
   if (!c) return '';
   return c + (e && b.kind !== 'num' ? ` x 10^${e}` : '') + (b.unit === true ? ' ' + (v.u || '').trim() : b.unit ? ' ' + b.unit : '');
 }
-const EXP_HELP = 'Front number in the first box, the exponent in the small raised box. A negative exponent gets a minus sign, like -4.';
+const EXP_HELP = 'Front number in the big box, exponent in the small raised box (like -4).';
 function renderQ() {
   const box = $('#qbox'), q = S.q;
   if (!q) {
@@ -1073,9 +1072,9 @@ function calcBody(q) {
   let h = `<div class="cwrap"><div class="cpad" role="group" aria-label="Calculator">
     <div class="screen" aria-live="polite"><div class="ex" id="cEx">${showExpr(S.cx.expr)}<span class="cur">_</span></div><div class="res" id="cRes">${S.cx.out}</div></div>
     <div class="keys">${KEYS.map(([k, l, c]) => `<button class="key ${c || ''}" type="button" data-k="${esc(k)}" aria-label="${k === 'E' ? 'EE, times ten to the power' : k === 'n' ? 'negative' : esc(l || k)}">${esc(l || k)}</button>`).join('')}</div></div>
-    <div class="cnote"><p><kbd class="ee">EE</kbd> means "× 10 to the power". It keeps the whole number together.</p>
-      <p><kbd>(−)</kbd> makes a number negative, like the exponent in 10<sup>−4</sup>.</p><p>You can also use your keyboard: E for EE, ^ for power.</p></div></div>`;
-  if (stage2) h += answerBox('Answer:', 'sci', true, EXP_HELP + ' Type the unit in the last box.');
+    <div class="cnote"><p><kbd class="ee">EE</kbd> = "× 10 to the power".</p>
+      <p><kbd>(−)</kbd> = negative, like the exponent in 10<sup>−4</sup>.</p><p>Keyboard: E for EE, ^ for power.</p></div></div>`;
+  if (stage2) h += answerBox('Answer:', 'sci', true, EXP_HELP + ' Unit in the last box.');
   return h;
 }
 function evalCalc(src) {
@@ -1122,28 +1121,28 @@ function calcEquals(k) {
   S.cx.out = v.err ? v.err : num(fmtCalc(v.val));
   const refocus = () => { const b = document.querySelector(`[data-k="${k}"]`); if (b) b.focus(); };
   if (S.solved || S.cx.stage === 2) { refreshScreen(); return; }
-  if (v.err) { refreshScreen(); S.fb = { kind: 'hint', msg: v.err === 'DIVIDE BY 0' ? "You can't divide by 0. Press AC and try again." : "The calculator can't read that. Check that every EE has an exponent after it, and press AC to start again." }; renderCoach(); return; }
+  if (v.err) { refreshScreen(); S.fb = { kind: 'hint', msg: v.err === 'DIVIDE BY 0' ? "You can't divide by 0. Press AC and try again." : "The calculator can't read that. Every EE needs an exponent after it. Press AC." }; renderCoach(); return; }
   const usedEE = S.cx.expr.includes('E');
   if (close(v.val, q.target)) {
-    if (q.kind === 'type' && !usedEE) { refreshScreen(); S.fb = { kind: 'hint', msg: 'Right number, but use the EE key. EE keeps the whole number together, which matters as soon as you divide by it. Press AC and try with EE.' }; renderCoach(); return; }
+    if (q.kind === 'type' && !usedEE) { refreshScreen(); S.fb = { kind: 'hint', msg: 'Right number, but use the EE key. Press AC and try again.' }; renderCoach(); return; }
     if (q.kind === 'ws') {
       S.cx.stage = 2; S.tries = 0; S.help = Math.max(S.help, 1);
-      S.fb = { kind: 'hint', msg: `The calculator says ${num(fmtCalc(v.val))}. That's not the final answer yet: round it with the ${q.rule === 'addsub' ? 'adding and subtracting rule (least precise place)' : 'multiplying and dividing rule (fewest sig figs)'}, then write it in scientific notation.` };
+      S.fb = { kind: 'hint', msg: `The calculator says ${num(fmtCalc(v.val))}. Now round it (${q.rule === 'addsub' ? 'least precise place' : 'fewest sig figs'}) and write it in scientific notation.` };
       render(); focusInput(); return;
     }
-    finish({ ok: true, msg: q.kind === 'type' ? `${num(q.s)} = ${num(fmtCalc(q.target))}. Keys: ${keysFor(q.s)}.` : `${num(q.a)} ÷ ${num(q.b)} = ${num(fmtCalc(q.target))}. EE kept ${num(q.b)} together as one number.` });
+    finish({ ok: true, msg: q.kind === 'type' ? `${num(q.s)} = ${num(fmtCalc(q.target))}. Keys: ${keysFor(q.s)}.` : `${num(q.a)} ÷ ${num(q.b)} = ${num(fmtCalc(q.target))}. EE kept ${num(q.b)} together.` });
     return;
   }
   if (q.trapVal != null && close(v.val, q.trapVal)) {
     const b = q.kind === 'trap' ? q.b : q.expr.split(' ÷ ')[1], a = q.kind === 'trap' ? q.a : q.expr.split(' ÷ ')[0];
     const pb = MEAS.parse(b);
-    return void (finish({ ok: false, msg: `The calculator did ${num(a)} ÷ ${num(pb.mant)} first, then multiplied by 10<sup>${num(String(pb.exp))}</sup>, giving ${num(fmtCalc(q.trapVal))} instead of ${num(fmtCalc(q.target))}. ${num(b)} is one number: type it with EE (${keysFor(b)}) so it stays together.` }), refocus());
+    return void (finish({ ok: false, msg: `The calculator did ${num(a)} ÷ ${num(pb.mant)} first, then multiplied by 10<sup>${num(String(pb.exp))}</sup>, giving ${num(fmtCalc(q.trapVal))} instead of ${num(fmtCalc(q.target))}. Type ${num(b)} with EE: ${keysFor(b)}.` }), refocus());
   }
   if (q.kind === 'type') {
     const p = MEAS.parse(q.s);
     if (close(v.val, flt(p.mant) * Math.pow(10, -p.exp))) return void (finish({ ok: false, msg: `The exponent's sign is backwards. For 10<sup>${num(String(p.exp))}</sup>, ${p.exp < 0 ? 'press (−) before the exponent' : "don't make the exponent negative"}.` }), refocus());
   }
-  finish({ ok: false, msg: `The calculator shows ${num(fmtCalc(v.val))}. Press AC and type it again, one number at a time.` });
+  finish({ ok: false, msg: `The calculator shows ${num(fmtCalc(v.val))}. Press AC and try again.` });
   refocus();
 }
 const keysFor = s => { const p = MEAS.parse(s); if (!p.sci) return esc(p.mant); return `${esc(p.mant)} <kbd class="ee">EE</kbd> ${p.exp < 0 ? '<kbd>(−)</kbd> ' : ''}${Math.abs(p.exp)}`; };
@@ -1165,8 +1164,8 @@ function challengeIntro() {
   const best = store.best[S.topic], ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / ${maxScore()}</span></p>
     <p>Best on this device: <b>${best || 0}</b> / ${maxScore()}.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · ${TOPIC_NAME[S.topic].toUpperCase()}</span><p>10 new questions. No step-by-step help this time.</p>
-    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+  return `<div class="say"><span class="tag">CHALLENGE · ${TOPIC_NAME[S.topic].toUpperCase()}</span><p>10 questions. No step help.</p>
+    <p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>
     <p>Best on this device: <b>${best || 0}</b> / ${maxScore()}.</p></div>
     <div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
@@ -1194,7 +1193,7 @@ function doCheck() {
   const q = S.q; if (!q || S.solved) return;
   const raw = boxedAnswer();
   if (!raw) { S.fb = { kind: 'hint', msg: 'Type your answer first.' }; renderCoach(); return; }
-  if (S.box && S.box.kind === 'sci' && !(S.input.e || '').trim()) { S.fb = { kind: 'hint', msg: "Fill in the exponent box too (the small raised box). Use 0 if the decimal point didn't move." }; renderCoach(); return; }
+  if (S.box && S.box.kind === 'sci' && !(S.input.e || '').trim()) { S.fb = { kind: 'hint', msg: "Fill in the small raised exponent box too (0 if the decimal didn't move)." }; renderCoach(); return; }
   finish(check(q, raw));
 }
 function finish(res) {
@@ -1220,7 +1219,7 @@ function showWorking(q) {
   if (q.t === 'calc' && q.kind === 'ws') S.cx.stage = 2;
 }
 function unitHint(p, unit) {
-  if (unit && p.unit !== unit) return { hint: true, msg: p.unit ? `Check the unit. This answer is in ${unit}, not ${esc(p.unit)}.` : `Add the unit (${unit}). Every final answer needs one.` };
+  if (unit && p.unit !== unit) return { hint: true, msg: p.unit ? `Check the unit. This answer is in ${unit}, not ${esc(p.unit)}.` : `Add the unit (${unit}).` };
   if (!unit && p.unit) return { hint: true, msg: `This number has no unit. Leave "${esc(p.unit)}" off.` };
   return null;
 }
@@ -1233,36 +1232,36 @@ function checkSci(q, raw) {
   const want = MEAS.parse(q.r.sci), ans = num(q.r.sci) + unitSp(q.unit);
   if (!p.sci) {
     if (MEAS.eq(p.value, want.value) && want.exp === 0 && p.sf === want.sf) return { hint: true, msg: `Right number. In scientific notation, show the power of 10 too: ${ans}.` };
-    return { hint: true, msg: "Fill in the exponent box too (the small raised box). Use 0 if the decimal point didn't move." };
+    return { hint: true, msg: "Fill in the small raised exponent box too (0 if the decimal didn't move)." };
   }
-  if (!isProper(p)) return { ok: false, msg: `${num(p.mant)} × 10<sup>${num(String(p.exp))}</sup> is NOT proper scientific notation. The coefficient must be at least 1 and less than 10.` };
+  if (!isProper(p)) return { ok: false, msg: `${num(p.mant)} × 10<sup>${num(String(p.exp))}</sup> is NOT proper scientific notation. The front number must be at least 1 and less than 10.` };
   if (MEAS.eq(p.value, want.value)) {
     if (p.sf === want.sf) return { ok: true, msg: q.fix ? `${num(q.s)} = ${ans}: the same number, now with a proper coefficient.` : `${num(grp(q.s))}${unitSp(q.unit)} = ${ans}.` };
-    if (q.n) return { ok: false, msg: `Right size, but ${num(p.mant)} has ${sfWord(p.sf)}. Round the front number to ${sfWord(q.n)}${q.n === 2 ? ': one digit before the decimal, one after' : ''}.` };
-    return { ok: false, msg: `Right size, but ${num(p.mant)} has ${sfWord(p.sf)}. ${num(grp(q.s))} has ${sfWord(q.k)}, and scientific notation keeps exactly those, so the front number needs ${plural(q.k, 'digit')}.` };
+    if (q.n) return { ok: false, msg: `Right size, but ${num(p.mant)} has ${sfWord(p.sf)}. Round the front number to ${sfWord(q.n)}${q.n === 2 ? ' (like 4.7)' : ''}.` };
+    return { ok: false, msg: `Right size, but ${num(p.mant)} has ${sfWord(p.sf)}. ${num(grp(q.s))} has ${sfWord(q.k)} → the front number needs ${plural(q.k, 'digit')}.` };
   }
   // Rounding carried into a new place (9.97 × 10^-5 → 1.0 × 10^-4) but the exponent wasn't raised.
-  if (q.n && p.exp === want.exp - 1 && +p.mant === +want.mant) return { ok: false, msg: `Close! Rounding made the front number 10, and 10 × 10<sup>${num(String(p.exp))}</sup> = ${num(want.mant)} × 10<sup>${num(String(want.exp))}</sup>. The exponent goes up by 1.` };
+  if (q.n && p.exp === want.exp - 1 && +p.mant === +want.mant) return { ok: false, msg: `Close! Rounding made the front number 10: 10 × 10<sup>${num(String(p.exp))}</sup> = ${num(want.mant)} × 10<sup>${num(String(want.exp))}</sup>.` };
   if (p.exp !== want.exp) {
-    if (p.exp === -want.exp) return { ok: false, msg: `Check the sign of the exponent. ${want.exp > 0 ? 'A number 10 or bigger has a positive exponent.' : 'A number smaller than 1 has a negative exponent.'}` };
-    return { ok: false, msg: 'Count the places again. The decimal point goes right after the first non-zero digit, and the exponent is how many places it moved.' };
+    if (p.exp === -want.exp) return { ok: false, msg: `Check the sign of the exponent. ${want.exp > 0 ? '10 or bigger → positive.' : 'Smaller than 1 → negative.'}` };
+    return { ok: false, msg: 'Count again. Decimal goes after the first non-zero digit; exponent = places moved.' };
   }
-  if (q.n) return { ok: false, msg: `Check the rounding. Look at the digit right after sig fig #${q.n}: 5 or more → round up; 4 or less → leave it.` };
-  if (p.sf !== q.k) return { ok: false, msg: `${num(grp(q.s))} has ${sfWord(q.k)}. Keep every one: the front number needs ${plural(q.k, 'digit')}, with no rounding.` };
-  return { ok: false, msg: 'Not yet. Keep the same digits in the same order: only the decimal point moves.' };
+  if (q.n) return { ok: false, msg: `Check the rounding. Digit after sig fig #${q.n}: 5 or more → round up; 4 or less → leave it.` };
+  if (p.sf !== q.k) return { ok: false, msg: `${num(grp(q.s))} has ${sfWord(q.k)}. Keep every one: ${plural(q.k, 'digit')}, no rounding.` };
+  return { ok: false, msg: 'Not yet. Same digits, same order: only the decimal point moves.' };
 }
 function checkDec(q, raw) {
   const p = MEAS.parse(raw);
   if (!p.ok) return { level: 'nan', msg: 'Type an ordinary number, like 0.0035.' };
   const u = unitHint(p, q.unit); if (u) return u;
-  if (p.sci) return { hint: true, msg: 'Write it as an ordinary number, without the × 10. Move the decimal point instead.' };
+  if (p.sci) return { hint: true, msg: 'Write it without the × 10: move the decimal point instead.' };
   const want = MEAS.parse(q.ans), e = q.p.exp;
   if (MEAS.eq(p.value, want.value)) {
     if (p.sf === want.sf) return { ok: true, msg: `${num(q.s)}${unitSp(q.unit)} = ${num(grp(q.ans))}${unitSp(q.unit)}.` };
-    return { ok: false, msg: `Right size, but ${num(p.mant)} shows ${sfWord(p.sf)}. ${num(q.s)} has ${sfWord(want.sf)}, so don't add zeros after the last digit.` };
+    return { ok: false, msg: `Right size, but ${num(p.mant)} shows ${sfWord(p.sf)}. ${num(q.s)} has ${sfWord(want.sf)}: don't add zeros at the end.` };
   }
-  if (sameDigits(p.value, want.value)) return { ok: false, msg: `Right digits, wrong size. 10<sup>${num(String(e))}</sup> means move the decimal point ${placesWord(Math.abs(e))} ${e > 0 ? 'right (the number gets bigger)' : 'left (the number gets smaller)'}.` };
-  return { ok: false, msg: 'Not yet. Keep the same digits. Only the decimal point moves, and empty places fill with zeros.' };
+  if (sameDigits(p.value, want.value)) return { ok: false, msg: `Right digits, wrong size. 10<sup>${num(String(e))}</sup> means move the decimal point ${placesWord(Math.abs(e))} ${e > 0 ? 'right' : 'left'}.` };
+  return { ok: false, msg: 'Not yet. Same digits; the decimal point moves and empty places fill with zeros.' };
 }
 function checkWs(q, raw) {
   const r = q.r, exact = MEAS.plainStr(MEAS.trim(r.exact));
@@ -1271,8 +1270,8 @@ function checkWs(q, raw) {
   if (g.level === 'unit' || g.level === 'nan') return g;
   if (g.ok) {
     if (!p.sci) return { hint: true, msg: `Right value. The question asks for scientific notation: ${num(r.sci)} ${q.unit}.` };
-    if (!isProper(p)) return { ok: false, msg: `Right value, but ${num(p.mant)} × 10<sup>${num(String(p.exp))}</sup> is NOT proper scientific notation. The coefficient must be at least 1 and less than 10.` };
-    return { ok: true, msg: `${num(r.sci)} ${q.unit}. ${q.rule === 'addsub' ? `Adding: the least precise measurement is known to ${dpWord(r.place)}.` : `Multiplying or dividing: the fewest sig figs is ${r.sf}.`}` };
+    if (!isProper(p)) return { ok: false, msg: `Right value, but ${num(p.mant)} × 10<sup>${num(String(p.exp))}</sup> is NOT proper scientific notation.` };
+    return { ok: true, msg: `${num(r.sci)} ${q.unit}. ${q.rule === 'addsub' ? `Adding → least precise: ${dpWord(r.place)}.` : `Multiplying or dividing → fewest sig figs: ${r.sf}.`}` };
   }
   return { ok: false, msg: g.msg };
 }
@@ -1285,8 +1284,7 @@ function renderCoach() {
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
   else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">CORRECT! ✓</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
   else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
-      ${fb.out ? `<p>The answer is <b>${answerText(q)}</b>. See the steps.</p>` : ''}
-      ${!fb.out && S.mode === 'guided' ? '<p>One more step is open on the right.</p>' : ''}</div>`;
+      ${fb.out ? `<p>The answer is <b>${answerText(q)}</b>.</p>` : ''}</div>`;
   const acts = [];
   if (S.solved) {
     if (S.mode === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1327,8 +1325,8 @@ function renderHelp() {
   const shown = S.mode === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.mode === 'challenge'
-      ? `<div class="helpwait">Work it out on paper. The steps show up after you get it right, or after 3 tries.</div>`
-      : `<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>`;
+      ? `<div class="helpwait">The steps show after you answer.</div>`
+      : `<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>`;
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;
@@ -1381,9 +1379,9 @@ const STEPS = {
       const digits = c.replace('.', ''), oldGap = c.includes('.') ? c.indexOf('.') : c.length, f = digits.search(/[1-9]/);
       const left = k > 0;
       return [
-        `<p>The ${T('coefficient', 'coef')}, ${num(c)}, is not between 1 and 10, so this isn't proper scientific notation.</p>`,
+        `<p>The ${T('coefficient', 'coef')}, ${num(c)}, is not at least 1 and less than 10 → not proper.</p>`,
         `<p>Move its decimal point so it is: <span class="vt">${num(c)} → ${num(nc)}</span> (${placesWord(Math.abs(k))} ${left ? 'left' : 'right'}).</p>${hopRow(digits, oldGap, f + 1)}`,
-        `<p>Moving the decimal ${left ? 'left made the front number smaller' : 'right made the front number bigger'}, so the ${T('exponent', 'exp')} goes ${left ? 'up' : 'down'} by ${Math.abs(k)} to keep the same value: 10<sup>${num(String(q.p.exp))}</sup> → 10<sup>${num(String(q.p.exp + k))}</sup>.</p>
+        `<p>Moving the decimal ${left ? 'left (front number smaller)' : 'right (front number bigger)'} → the ${T('exponent', 'exp')} goes ${left ? 'up' : 'down'} by ${Math.abs(k)}: 10<sup>${num(String(q.p.exp))}</sup> → 10<sup>${num(String(q.p.exp + k))}</sup>.</p>
           <p>Answer: <span class="vt">${ans}</span></p>`
       ];
     }
@@ -1396,12 +1394,12 @@ const STEPS = {
     if (q.n) {
       const cv = cutView(MEAS.parse(coefAll).value, -(q.n - 1));
       s3 = `<p>Round the front number to ${sfWord(q.n)}: <span class="vt">${cv.html}</span> → ${roundLine(cv, q.n)}</p>`;
-      if (expOf(q.r.sci) !== e) s3 += `<p><b>Watch out:</b> ${num(coefAll.includes('.') ? coefAll.replace(/\.?0+$/, '') : coefAll)} rounded up to <b>10</b>. The front number must be less than 10, so move the decimal one more place and the exponent goes up by 1:</p>
+      if (expOf(q.r.sci) !== e) s3 += `<p><b>Watch out:</b> ${num(coefAll.includes('.') ? coefAll.replace(/\.?0+$/, '') : coefAll)} rounded up to <b>10</b>. Move the decimal one more place; the exponent goes up by 1:</p>
         <p class="vt">10 × 10<sup>${num(String(e))}</sup> = ${num(q.r.sci)}</p>
         <p>Check: ${num(q.r.sci)} = ${num(grp(q.r.plain))}, which is ${num(grp(q.s))} rounded. ✔</p>`;
     } else {
       const trailing = !P.includes('.') && /0$/.test(P);
-      s3 = `<p>${num(grp(q.s))} has ${sfWord(q.k)}, so the front number keeps ${plural(q.k, 'digit')}.${trailing ? ` The zeros at the end of ${num(grp(q.s))} are ${T('placeholders', 'placeholder')} (no decimal point), so they are not written in the front number.` : ''}</p>`;
+      s3 = `<p>${num(grp(q.s))} has ${sfWord(q.k)}, so the front number keeps ${plural(q.k, 'digit')}.${trailing ? ` The zeros at the end of ${num(grp(q.s))} are ${T('placeholders', 'placeholder')} (no decimal point), so they are left out.` : ''}</p>`;
     }
     return [
       `<p>Put the decimal after the first non-zero digit: <span class="vt">${esc(coefAll)}</span>${e === 0 ? ' (already there)' : ''}</p>${hopRow(digits, oldGap, newGap)}`,
@@ -1414,7 +1412,7 @@ const STEPS = {
     const f = digits.search(/[1-9]/), len = q.p.mant.replace('.', '').length;
     const added = new Set(); for (let g = 0; g < digits.length; g++) if (g < f || g >= f + len) added.add(g);
     return [
-      `<p>The ${T('exponent', 'exp')} is ${num(String(e))}. ${e > 0 ? 'Positive → the number is 10 or bigger: move the decimal point <b>right</b>.' : 'Negative → the number is smaller than 1: move the decimal point <b>left</b>.'}</p>`,
+      `<p>The ${T('exponent', 'exp')} is ${num(String(e))}. ${e > 0 ? 'Positive → move the decimal <b>right</b>.' : 'Negative → move the decimal <b>left</b>.'}</p>`,
       `<p>Move it ${placesWord(Math.abs(e))} ${e > 0 ? 'right' : 'left'}. Fill the empty places with zeros.</p>${hopRow(digits, f + 1, plainGap, added)}
         <div class="legend"><span style="color:var(--warm)">+0 = zero added to fill a place</span></div>`,
       `<p>Answer: <span class="vt">${num(grp(P))}${unitSp(q.unit)}</span></p>${e > 0 && /0$/.test(P) ? `<p>The zeros at the end are ${T('placeholders', 'placeholder')}: ${num(grp(P))} still has ${sfWord(q.p.sf)}, the same as ${num(q.s)}.</p>` : ''}`
@@ -1425,7 +1423,7 @@ const STEPS = {
       const p = MEAS.parse(q.s);
       return [
         `<p>Type the front number: <b>${esc(p.mant)}</b>.</p>`,
-        `<p>Press <kbd class="ee">EE</kbd>. It means "× 10 to the power", and it keeps the whole number together.</p>`,
+        `<p>Press <kbd class="ee">EE</kbd>.</p>`,
         `<p>Type the exponent: <b>${num(String(p.exp))}</b>.${p.exp < 0 ? ' For a negative exponent, press <kbd>(−)</kbd> first.' : ''} Then press <kbd>=</kbd>.</p><p>Keys: ${keysFor(q.s)} <kbd>=</kbd></p>`
       ];
     }
@@ -1434,7 +1432,7 @@ const STEPS = {
       return [
         `<p>${num(q.b)} is one number. To keep it together, type it with EE: ${keysFor(q.b)}.</p>`,
         `<p>Keys: ${keysFor(q.a)} <kbd>÷</kbd> ${keysFor(q.b)} <kbd>=</kbd> → <b>${num(fmtCalc(q.target))}</b></p>`,
-        `<p><b>Why not × 10 ^ ${num(String(pb.exp))}?</b> The calculator would do ${num(q.a)} ÷ ${esc(pb.mant)} first and then multiply by 10<sup>${num(String(pb.exp))}</sup>, giving ${num(fmtCalc(q.trapVal))}. That is the wrong answer.</p>`
+        `<p><b>Why not × 10 ^ ${num(String(pb.exp))}?</b> The calculator does ${num(q.a)} ÷ ${esc(pb.mant)} first, then × 10<sup>${num(String(pb.exp))}</sup>, giving ${num(fmtCalc(q.trapVal))}. Wrong.</p>`
       ];
     }
     const r = q.r;

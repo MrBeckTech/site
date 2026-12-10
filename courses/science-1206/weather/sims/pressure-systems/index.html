@@ -407,7 +407,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -418,7 +418,7 @@ G.Sim=(cfg)=>{
 Sim({
   title:'High and Low Pressure Systems',
   tag:'Section 1.2 · Figure 1.12',
-  lead:'Wind is air moving from high pressure toward low pressure, and Earth’s rotation bends its path. Drag the H and the L around the map.',
+  lead:'Wind moves from high pressure toward low; Earth’s rotation bends it. Drag the H and the L.',
   source:'Based on Science 1206, Chapter 1, page 27 (high and low pressure systems, Figure 1.12).',
   alt:'Weather map with a draggable high-pressure centre and low-pressure centre, animated wind streamlines, isobars, and cross-sections showing sinking and rising air.',
   notice:[

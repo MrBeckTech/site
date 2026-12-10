@@ -352,14 +352,12 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Words to Balanced Equation</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
-    <p class="lead">Turn a sentence about a reaction into a balanced chemical equation, one small step at a time.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>A <b>word equation</b> tells you about a reaction in a sentence. A <b>chemical equation</b> says the same thing in chemistry shorthand.</p>
-    <p>It is a recipe: <b>what you start with → what you make</b>. The sentence always tells you what is made. You never have to guess.</p>
-    <p>Clue words do the work. "Reacts with" or "and" means <b>+</b>. "Produces", "yields" or "forms" means <b>→</b>.</p>
+    <p><b>Word equation</b> → the reaction in a sentence. <b>Chemical equation</b> → the same thing in formulas.</p>
+    <p>"Reacts with" or "and" → <b>+</b>. "Produces", "yields" or "forms" → <b>→</b>.</p>
     <div class="say hint"><span class="tag">FOUR SMALL STEPS</span>
       <p>1 Find the substances. 2 Write each formula. 3 Build the equation. 4 Balance it.</p></div>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
@@ -388,16 +386,16 @@ a{color:var(--tw-sky)}
       <h2 class="wtitle">FORMULA REMINDERS</h2>
       <p><b>Alone, these come in pairs (HONClBrIF):</b> H<sub>2</sub>, O<sub>2</sub>, N<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub>, F<sub>2</sub>. Phosphorus is P<sub>4</sub> and sulfur is S<sub>8</sub>.</p>
       <p><b>In a compound, the pair is gone.</b> Potassium chloride is KCl, not KCl<sub>2</sub>. Use the charges.</p>
-      <p><b>Roman numerals give the metal's charge.</b> Iron(III) means Fe<sup>3+</sup>. Copper(I) sulfate is Cu<sub>2</sub>SO<sub>4</sub>, because two Cu<sup>+</sup> balance one SO<sub>4</sub><sup>2−</sup>.</p>
+      <p><b>Roman numerals give the metal's charge.</b> Iron(III) → Fe<sup>3+</sup>. Copper(I) sulfate → Cu<sub>2</sub>SO<sub>4</sub> (two Cu<sup>+</sup> balance one SO<sub>4</sub><sup>2−</sup>).</p>
       <p>Need a refresher? <a href="https://mrbecktech.github.io/site/courses/science-1206/chemistry/ionic-compounds/" target="_blank" rel="noopener">Ionic Compounds</a> · <a href="https://mrbecktech.github.io/site/courses/science-1206/chemistry/molecular-naming/" target="_blank" rel="noopener">Naming Molecular Compounds</a></p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 2 Chemical Reactions · NL Science 10, Section 3.3. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 2 · Textbook 3.3. Progress is saved on this device only.</p>
 </div>
 
 <dialog id="lockDlg" aria-labelledby="lockH">
   <h2 id="lockH">🔒 SUBSCRIPTS ARE LOCKED</h2>
-  <p>You wrote these formulas in step 2. Changing a small number now would make a different substance. For example, H<sub>2</sub>O is water but H<sub>2</sub>O<sub>2</sub> is hydrogen peroxide.</p>
+  <p>Change a small number → a different substance (H<sub>2</sub>O is water, H<sub>2</sub>O<sub>2</sub> is hydrogen peroxide).</p>
   <p><b>Change coefficients, never subscripts.</b></p>
   <form method="dialog"><button class="btn primary" type="submit">Got it</button></form>
 </dialog>
@@ -874,7 +872,7 @@ function checkStep1() {
   wrong.forEach(k => S.wrongs.add(k));
   let msg = '';
   if (wrong.length) msg += `<p>${wordMessage(q, toks[+k1(wrong[0])].t)}</p>`;
-  if (missing.length) msg += `<p>${missing.length === 1 ? 'One substance is' : missing.length + ' substances are'} still not underlined. Every name of a chemical counts, even simple ones like oxygen or water.</p>`;
+  if (missing.length) msg += `<p>${missing.length === 1 ? 'One substance is' : missing.length + ' substances are'} still not underlined (oxygen and water count too).</p>`;
   if (S.tries >= 2) msg += `<p><button class="btn small" type="button" id="showMe">Show me</button></p>`;
   S.fb = `<div class="say bad"><span class="tag">NOT YET</span>${msg}</div>`;
   render();
@@ -960,8 +958,7 @@ function render() {
 }
 function step1(q) {
   return `<div class="say"><span class="tag">STEP 1 · FIND THE SUBSTANCES</span>
-      <p>Tap every ${T('substance', 'substance')} in the sentence to underline it: everything you start with and everything you make.</p>
-      <p>Leave out the clue words (like "reacts with") and the state words (like "solid").</p></div>
+      <p>Tap every ${T('substance', 'substance')} to underline it. Skip clue words ("reacts with") and state words ("solid").</p></div>
     ${S.fb}<div class="acts"><button class="btn primary" type="button" id="check1">Check ✓</button></div>`;
 }
 function step2(q) {
@@ -974,7 +971,7 @@ function step2(q) {
         ${S.help[i] ? `<span style="display:block;color:#c3b2e6">${helpText(s, S.help[i])}</span>` : ''}</span>`;
   }).join('');
   return `<div class="say"><span class="tag">STEP 2 · WRITE EACH FORMULA</span>
-      <p>Write the ${T('formula', 'formula')} for each substance. Just type normal numbers, like Al2O3. They turn small by themselves.</p></div>
+      <p>Write each ${T('formula', 'formula')}. Type normal numbers (Al2O3): they turn small by themselves.</p></div>
     <div class="frows">${rows}</div>
     <div class="acts"><button class="btn primary" type="button" id="check2">Check ✓</button></div>`;
 }
@@ -990,8 +987,7 @@ function step3(q) {
   const L = q.subs.map((s, i) => i).filter(i => S.side[i] === 'L'), R = q.subs.map((s, i) => i).filter(i => S.side[i] === 'R');
   const show = i => chem(q.subs[i].f + (S.st[i] ? '(' + S.st[i] + ')' : ''));
   return `<div class="say"><span class="tag">STEP 3 · BUILD THE EQUATION</span>
-      <p>The clue words are marked in the sentence. Put each formula on the left (${T('reactants', 'reactants')}) or the right (${T('products', 'products')}).</p>
-      <p>Then pick its ${T('state', 'state')} from the state words. If the sentence doesn't say, pick "not given".</p></div>
+      <p>Left (${T('reactants', 'reactants')}) or right (${T('products', 'products')})? Then pick its ${T('state', 'state')}, or "not given".</p></div>
     <div class="srows">${rows}</div>
     <div class="skel" aria-label="Your equation so far">${L.length || R.length ? `${L.map(show).join(' + ') || '<span class="q">?</span>'} → ${R.map(show).join(' + ') || '<span class="q">?</span>'}` : '<span class="q">Your equation appears here.</span>'}</div>
     ${S.fb}<div class="acts"><button class="btn primary" type="button" id="check3">Check ✓</button></div>`;
@@ -1005,7 +1001,7 @@ function step4(q) {
   const eqh = e.f.map((_, j) => (j ? `<span class="op ${j === e.nL ? 'arrow' : ''}">${j === e.nL ? '→' : '+'}</span>` : '') + term(j)).join('');
   const hint = S.hint && S.move ? `<div class="say hint"><span class="tag">HINT ${S.hint} OF 3</span>${hintText(S.move, S.hint)}</div>` : '';
   return `<div class="say"><span class="tag">STEP 4 · BALANCE IT</span>
-      <p>Change the ${T('coefficients', 'coefficient')} (the big numbers in front) until every row says ✓. Change coefficients, never subscripts.</p></div>
+      <p>Change the ${T('coefficients', 'coefficient')} until every row says ✓. Never the subscripts.</p></div>
     <div class="eq" id="eq">${eqh}</div>
     <div class="bal"><div>${hint}${S.fb}
       <div class="acts">${S.done4 ? ''
@@ -1019,7 +1015,7 @@ function done(q) {
   const full = e.f.map((_, j) => (S.c[j] > 1 ? S.c[j] : '') + formulaWithState(q, j));
   const eqText = full.slice(0, e.nL).join(' + ') + ' -> ' + full.slice(e.nL).join(' + ');
   return `<div class="final">${chem(eqText)}</div>
-    <div class="say good"><span class="tag">ALL FOUR STEPS DONE ✓</span><p>Every element matches, and these are the smallest whole numbers.</p></div>
+    <div class="say good"><span class="tag">ALL FOUR STEPS DONE ✓</span></div>
     <div class="acts">${S.i < BANK.length - 1 ? '<button class="btn primary" type="button" id="nextQ">Next sentence ▶</button>' : '<p>That was the last sentence. Well done!</p>'}</div>`;
 }
 function hintText(m, level) {
@@ -1099,7 +1095,7 @@ function checkStep3() {
   if (sideWrong >= 0) {
     const s = q.subs[sideWrong];
     msg = S.side[sideWrong] == null ? `Choose a side for ${chem(s.f)}.`
-      : `Look at the clue "${arrow[0]}". It is the arrow (→). Things named before it are reactants (what you start with). Things after it are products (what you make). Where is ${s.n}?`;
+      : `"${arrow[0]}" is the arrow (→). Before it → reactants. After it → products. Where is ${s.n}?`;
   } else {
     const s = q.subs[stWrong], pick = S.st[stWrong];
     msg = pick === undefined ? `Choose a state for ${chem(s.f)}.`
@@ -1129,14 +1125,14 @@ function checkStep4() {
     render(); focusFirst('#nextQ'); return;
   }
   if (r.balanced) {
-    S.fb = `<div class="say warm"><span class="tag">BALANCED, BUT REDUCE IT</span><p>All the atoms match. But every coefficient can be divided by ${r.g}. Use the smallest whole numbers: divide each one by ${r.g}.</p></div>`;
+    S.fb = `<div class="say warm"><span class="tag">BALANCED, BUT REDUCE IT</span><p>All atoms match, but use the smallest whole numbers: divide each one by ${r.g}.</p></div>`;
   } else {
     const m = CHEM.nextMove(e, false, S.c);
     const fF = i => chem(e.f[i]);
     const tryT = m.type === 'lcm' ? `Try a ${m.changes[0][1]} in front of ${fF(m.F)} and a ${m.changes[1][1]} in front of ${fF(m.H)}.`
       : m.type === 'mult' ? `${m.E} can't be fixed with a whole number yet. Try doubling every coefficient first.`
       : `Try a ${m.changes[0][1]} in front of ${fF(m.changes[0][0])}.`;
-    S.fb = `<div class="say bad"><span class="tag">NOT YET</span><p>There ${m.L === 1 ? 'is' : 'are'} <b>${m.L} ${m.E}</b> on the left and <b>${m.R}</b> on the right. Atoms can't appear or vanish, so both sides must match.</p><p>${tryT}</p></div>`;
+    S.fb = `<div class="say bad"><span class="tag">NOT YET</span><p>There ${m.L === 1 ? 'is' : 'are'} <b>${m.L} ${m.E}</b> on the left and <b>${m.R}</b> on the right.</p><p>${tryT}</p></div>`;
   }
   render(); focusFirst('#check4');
 }

@@ -2208,7 +2208,7 @@ function results() {
 
 // ================= LEARN =================
 function learnList() {
-  app().innerHTML = `<div class="win"><span class="label">Learn</span><h2>Engine systems</h2><p class="muted">Read each one, then pass its check (4 out of 5). Each system opens when you pass the one before it. Teardown opens when all ${LEARN.length} are passed.</p>
+  app().innerHTML = `<div class="win"><span class="label">Learn</span><h2>Engine systems</h2><p class="muted">Pass each check (4 out of 5) to open the next system. Teardown opens when all ${LEARN.length} are passed.</p>
     ${LEARN.map((m, i) => { const r = S.learn[m.id] || {}, open = learnOpen(i);
       return `<div class="item" style="${open ? '' : 'opacity:.55'}"><div class="t"><b>${open ? '' : '🔒 '}${esc(m.title)}</b><div class="muted" style="font-size:14px">${open ? `Outcomes ${m.outcomes}${r.best != null ? ` · Best check: ${r.best}/5` : ''}` : `Pass “${esc(LEARN[i - 1].title)}” first`}</div></div>${r.passed ? '<span class="badge good">PASSED</span>' : ''}${open ? `<button class="btn" data-m="${m.id}">${r.best != null ? 'Review' : 'Start'}</button>` : ''}</div>`; }).join('')}</div>`;
   app().querySelectorAll('[data-m]').forEach(b => b.onclick = () => learnPage(b.dataset.m, 0));
@@ -2428,7 +2428,7 @@ const range = (a, b, s) => { const out = []; for (let v = a; v <= b + 1e-9; v +=
 const PLUG_BLADES = range(0.5, 1.0, 0.05), BLADES = [0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.30];
 function measureStart() {
   app().innerHTML = `<div class="win" style="max-width:820px;margin:0 auto"><span class="label">Measure</span><h2>Four measuring jobs</h2>
-    <p>Each round gives you new readings. For each one, take the measurement, write it down, then decide whether it is in spec.</p>
+    <p>Measure, write it down, then decide: in spec or not?</p>
     <div class="callout">1. Spark plug gap with a feeler gauge<br>2. Valve clearance (intake and exhaust) with a feeler gauge<br>3. Caliper bench: measure engine parts with a digital caliper and decide keep or replace<br>4. A compression gauge reading</div>
     <div class="row"><span class="readout"><span class="k">Best</span><span class="v">${S.measure.best != null ? S.measure.best + '%' : '–'}</span></span><div class="eb-spacer"></div><button class="btn" onclick="ebSpec()">Spec card</button><button class="btn primary" id="mgo">Start a round</button></div></div>`;
   $('#mgo').onclick = () => {
@@ -2557,7 +2557,7 @@ function drawCase() {
   const log = R.tests.map((tid, i) => { const t = E.TESTS.find(x => x.id === tid), r = resultFor(cs, tid);
     const fig = window.DIAG_FIG ? DIAG_FIG(tid, r.result) : '';
     return `<div class="entry" style="border-left-color:${sysVar(t.system)}"><div class="name">Test ${i + 1}: ${esc(t.name)}</div><div class="reading">${fig}<div>${esc(r.result)}</div></div>${cert ? '' : `<div class="explain">${esc(r.explain)}</div>`}</div>`; }).join('')
-    || '<p class="muted">Pick a test. Think like a mechanic: start with the system the complaint points to, and with quick, cheap checks.</p>';
+    || '<p class="muted">Pick a test. Start with the system the complaint points to, and with quick, cheap checks.</p>';
   let action = '';
   if (R.stage === 'test') action = `<div class="win"><button class="btn primary" id="toDiag" ${R.tests.length < 2 ? 'disabled' : ''}>I know what's wrong →</button>
       <span class="muted" style="margin-left:10px;font-size:15px">${R.tests.length < 2 ? 'Run at least 2 tests first.' : 'Only diagnose when your tests prove it.'}</span></div>`;

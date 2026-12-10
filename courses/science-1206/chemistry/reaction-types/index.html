@@ -325,14 +325,12 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Reaction Types</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
-    <p class="lead">Five kinds of reactions, five dances. Watch them, sort them, and light a burner.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>A reaction is like a dance floor. The dancers (atoms, or groups of atoms) change partners.</p>
-    <p>There are five dances: <b>pair up</b> (formation), <b>split up</b> (decomposition), <b>cut in</b> (single replacement), and <b>swap partners</b> (double replacement). The fifth is <b>combustion</b>: burning a fuel in oxygen.</p>
-    <p>You can tell which dance it is just by looking at the equation. The equation always shows what is made.</p>
+    <p>A reaction is a dance: atoms change partners.</p>
+    <p><b>Pair up</b> (formation), <b>split up</b> (decomposition), <b>cut in</b> (single replacement), <b>swap partners</b> (double replacement), and <b>combustion</b> (burning a fuel in oxygen).</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -363,7 +361,7 @@ a{color:var(--tw-sky)}
         <h2 class="wtitle mint" style="margin:0">SORT IT</h2>
         <span>Right on the first try: <span class="score" id="sScore">0</span> of <span class="score" id="sTotal">0</span></span>
       </div>
-      <p style="margin:4px 0 8px">What type of reaction is this? The equations are already balanced.</p>
+      <p style="margin:4px 0 8px">What type of reaction is this?</p>
       <div class="sortq" id="sEq"></div>
       <div class="types" role="group" aria-label="Reaction type" id="sPick"></div>
       <div id="sFb" aria-live="polite"></div>
@@ -387,7 +385,7 @@ a{color:var(--tw-sky)}
           </div>
           <table class="prods" id="prods" aria-label="What the flame makes"></table>
           <div class="co" id="co" aria-live="polite"><span class="ppm" id="ppm">0 ppm</span><div><span class="stt" id="coStt"></span><br><small style="color:#c3b2e6">CO detector (simulated reading)</small></div></div>
-          <div class="say warm"><span class="tag">CARBON MONOXIDE (CO)</span><p>CO is colourless, it has no smell, and it is poisonous. You can't see it or smell it, so homes have CO detectors near furnaces and fireplaces.</p></div>
+          <div class="say warm"><span class="tag">CARBON MONOXIDE (CO)</span><p>Colourless, no smell, poisonous → homes have CO detectors.</p></div>
         </div>
       </div>
       <div class="helper" id="helper"></div>
@@ -416,11 +414,11 @@ a{color:var(--tw-sky)}
     </section>
     <section class="card">
       <h2 class="wtitle">WATCH OUT</h2>
-      <p>Not everything that burns is combustion here. S<sub>8</sub> + 8O<sub>2</sub> → 8SO<sub>2</sub> makes one product, so it is <b>formation</b>. Sulfur isn't a hydrocarbon.</p>
-      <p>HCl + KOH → KCl + H<sub>2</sub>O is <b>double replacement</b>. H and K swap partners. (It is also called neutralization.)</p>
+      <p>S<sub>8</sub> + 8O<sub>2</sub> → 8SO<sub>2</sub> burns, but sulfur isn't a hydrocarbon: one product → <b>formation</b>.</p>
+      <p>HCl + KOH → KCl + H<sub>2</sub>O → <b>double replacement</b> (neutralization): H and K swap partners.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 2 Chemical Reactions · NL Science 10, Section 4.1. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 2 · Textbook 4.1. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
@@ -945,17 +943,17 @@ function pickSort(v) {
     renderSort(); $('#sNext').focus(); return;
   }
   // explain using the first flowchart question this choice gets wrong
-  SS.fb = `<div class="say bad"><span class="tag">NOT ${TN[v].toUpperCase()}</span>${trapNote(q, v, false)}<p>Try the flowchart: ask the questions in order and stop at the first "yes".</p></div>`;
+  SS.fb = `<div class="say bad"><span class="tag">NOT ${TN[v].toUpperCase()}</span>${trapNote(q, v, false)}<p>Try the flowchart.</p></div>`;
   renderSort();
   const b = $(`[data-sort="${v}"]`); if (b) b.focus();
 }
 function trapNote(q, v, right) {
   const s = q.l.join('+');
-  if (!right && v === 'combustion' && q.l.includes('O2')) return `<p>It burns in oxygen, but combustion here means a ${T('hydrocarbon', 'hydrocarbon')} + ${chem('O2')} → ${chem('CO2')} + ${chem('H2O')}. ${q.l.find(f => f !== 'O2') ? chem(q.l.find(f => f !== 'O2')) + ' is not a hydrocarbon.' : ''}</p>`;
-  if (s === 'HCl+KOH') return `<p>${right ? 'Good: ' : ''}an acid (HCl) + a base (KOH) is called ${T('neutralization', 'neutralization')}. It is a double replacement: H and K swap partners. It makes a salt (KCl) and water.</p>`;
-  if (s === 'CaO+H2O') return `<p>${right ? 'Good: two' : 'Two'} compounds can still join into one product. One product means formation.</p>`;
-  if (!right && v === 'single' && q.type === 'double') return `<p>Single replacement needs a lone element on each side. Here every substance is a compound.</p>`;
-  if (!right && v === 'double' && q.type === 'single') return `<p>Look for a lone element: ${chem(q.l.find(f => Object.keys(CHEM.atoms(f)).length === 1))} is on its own. That makes it a single replacement, not a swap of two compounds.</p>`;
+  if (!right && v === 'combustion' && q.l.includes('O2')) return `<p>Combustion needs a ${T('hydrocarbon', 'hydrocarbon')} + ${chem('O2')} → ${chem('CO2')} + ${chem('H2O')}. ${q.l.find(f => f !== 'O2') ? chem(q.l.find(f => f !== 'O2')) + ' is not a hydrocarbon.' : ''}</p>`;
+  if (s === 'HCl+KOH') return `<p>${right ? 'Good: ' : ''}an acid (HCl) + a base (KOH) → ${T('neutralization', 'neutralization')}: a double replacement (H and K swap) that makes a salt and water.</p>`;
+  if (s === 'CaO+H2O') return `<p>${right ? 'Good: two' : 'Two'} compounds join into one product → formation.</p>`;
+  if (!right && v === 'single' && q.type === 'double') return `<p>Single replacement needs a lone element on each side. These are all compounds.</p>`;
+  if (!right && v === 'double' && q.type === 'single') return `<p>Look for a lone element: ${chem(q.l.find(f => Object.keys(CHEM.atoms(f)).length === 1))} is on its own → single replacement.</p>`;
   if (!right && v === 'formation' && q.r.length > 1) return `<p>Formation makes only one product. This makes ${q.r.length}.</p>`;
   if (!right && v === 'decomposition' && q.l.length > 1) return `<p>Decomposition starts with only one reactant. This starts with ${q.l.length}.</p>`;
   return '';
@@ -1015,7 +1013,7 @@ function renderBurner() {
   const l = [m.f, 'O2'], r = ['CO2', 'H2O'], c = CHEM.solve(l, r);
   $('#flameLbl').innerHTML = m.k >= 0.999
     ? `Blue flame: <b>complete combustion</b>. ${chem(eqText(l, r, c))}`
-    : `Yellow, sooty flame: <b>${T('incomplete combustion', 'incomplete')}</b>. Not enough ${chem('O2')}, so it also makes CO and ${T('soot', 'soot')}. (You only need to recognise this one. You don't need to balance it.)`;
+    : `Yellow, sooty flame: <b>${T('incomplete combustion', 'incomplete')}</b>. Not enough ${chem('O2')} → also CO and ${T('soot', 'soot')}. (Recognise it; no need to balance it.)`;
 }
 $('#air').addEventListener('input', e => { B.air = +e.target.value; renderBurner(); kick(); });
 
@@ -1070,7 +1068,7 @@ function renderHelper(reset) {
   h += row('hC', `<b>C first.</b> ${chem(f)} has ${x} C. Each ${chem('CO2')} has 1 C. How many ${chem('CO2')}?`, HP.step >= 1);
   if (HP.step >= 1) h += row('hH', `<b>H next.</b> ${chem(f)} has ${y} H. Each ${chem('H2O')} has 2 H. How many ${chem('H2O')}?`, HP.step >= 2);
   if (HP.step >= 2 && !HP.doubled) h += row('hO', `<b>O last.</b> On the right: ${x} × 2 + ${y / 2} × 1 = <b>${nO}</b> O. Each ${chem('O2')} has 2 O. How many ${chem('O2')}?`, HP.step >= 3);
-  if (HP.doubled) h += `<div class="say warm"><span class="tag">DOUBLE EVERYTHING</span><p>${nO} is odd, and ${chem('O2')} only brings O in pairs (an even number), so no number in front of ${chem('O2')} gives ${nO}. Double every coefficient: now there are ${2 * nO} O on the right, which is ${nO} ${chem('O2')}.</p></div>`;
+  if (HP.doubled) h += `<div class="say warm"><span class="tag">DOUBLE EVERYTHING</span><p>${nO} is odd; ${chem('O2')} brings O in pairs. Double every coefficient: ${2 * nO} O on the right = ${nO} ${chem('O2')}.</p></div>`;
   if (HP.step >= 3) h += `<div class="say good"><span class="tag">BALANCED ✓</span><p>${chem(eqText([f, 'O2'], ['CO2', 'H2O'], c))}</p></div>`;
   h += HP.fb;
   $('#helper').innerHTML = h;
@@ -1088,7 +1086,7 @@ function helperCheck(id) {
   if (id === 'hO') {
     if (nO % 2 === 0 && n === nO / 2) { HP.step = 3; HP.fb = ''; renderHelper(); }
     else if (nO % 2 === 1 && (n === nO / 2 || Math.abs(n - nO / 2) < 0.01)) {
-      HP.fb = `<div class="say warm"><span class="tag">RIGHT MATH, BUT…</span><p>${nO} ÷ 2 = ${nO / 2}. Coefficients must be whole numbers. You can't have half a molecule of ${chem('O2')}.</p>
+      HP.fb = `<div class="say warm"><span class="tag">RIGHT MATH, BUT…</span><p>${nO} ÷ 2 = ${nO / 2}. No half molecules: coefficients must be whole numbers.</p>
         <div class="acts"><button class="btn primary" type="button" id="hDouble">Double everything ▶</button></div></div>`; renderHelper(); $('#hDouble').focus();
     } else bad(`There are ${nO} O on the right. Each ${chem('O2')} brings 2 O. How many 2s make ${nO}? (${nO} ÷ 2)`);
   }

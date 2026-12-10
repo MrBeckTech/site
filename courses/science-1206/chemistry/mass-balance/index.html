@@ -326,16 +326,15 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Conservation of Mass Bench</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
-    <p class="lead">Weigh a reaction before and after. Find out when the scale changes, and why.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p><b>Mass</b> means how much stuff something has. We measure it in grams (g).</p>
-    <p>In a reaction, atoms are taken apart and put back together in new ways, like LEGO bricks. You can't lose LEGO bricks, and no new ones appear.</p>
-    <p>So the mass at the end is the same as the mass at the start. This is the <b>law of conservation of mass</b>.</p>
+    <p><b>Mass</b> → how much stuff something has, in grams (g).</p>
+    <p>A reaction rearranges atoms like LEGO bricks: none lost, none added.</p>
+    <p>Mass at the end = mass at the start: the <b>law of conservation of mass</b>.</p>
     <div class="say hint"><span class="tag">BUT MY SCALE CHANGED!</span>
-      <p>If the scale says it got lighter, some bricks (a gas) floated away. If it got heavier, some bricks (a gas from the air) joined in. The mass didn't vanish or appear. It just moved on or off the scale.</p></div>
+      <p>Lighter → a gas floated away. Heavier → a gas from the air joined in. The mass just moved on or off the scale.</p></div>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -383,20 +382,20 @@ a{color:var(--tw-sky)}
     <section class="card">
       <h2 class="wtitle">THE LAW</h2>
       <p><b>Law of conservation of mass:</b> in a chemical reaction, the total mass of the reactants (what you start with) equals the total mass of the products (what you make).</p>
-      <p>Atoms are not made or destroyed. They are only rearranged. Same atoms, same mass.</p>
-      <p>If a scale shows a change, a gas got in or out. Use a sealed (closed) container and the mass stays the same.</p>
+      <p>Atoms are only rearranged → same atoms, same mass.</p>
+      <p>Scale changed? A gas got in or out. Sealed (closed) container → no change.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">BIG QUESTIONS</h2>
       <details><summary>A nail rusts. Why does it get heavier?</summary>
-        <p>Rust forms when iron joins with oxygen from the air (and some water). The rust holds the iron <i>and</i> the oxygen, so the nail weighs more. The extra mass is the oxygen that joined in.</p></details>
+        <p>Iron joins with oxygen from the air (and some water). The rust holds the iron <i>and</i> the oxygen → heavier.</p></details>
       <details><summary>Wood burns. Why is the ash so much lighter?</summary>
-        <p>Most of the atoms in wood leave as gases: carbon dioxide and water vapour. Only the ash stays behind. If you could catch every gas (and count the oxygen the fire used), the total mass would be the same as before.</p></details>
+        <p>Most of the atoms leave as gases (carbon dioxide and water vapour). Catch every gas (and count the oxygen used) → same total mass.</p></details>
       <details><summary>Steel wool burns. Why does it get heavier?</summary>
-        <p>It is the same idea as rusting, just much faster. Oxygen from the air joins the iron, so the solid left behind is heavier.</p></details>
+        <p>Like rusting, but faster: oxygen from the air joins the iron.</p></details>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 2 Chemical Reactions · NL Science 10, Section 3.3. Masses come from real atomic masses. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 2 · Textbook 3.3. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
@@ -1036,14 +1035,14 @@ function resultHTML() {
   const d = B.data, a = actual(d), diff = d.after - d.before, ok = B.pred === a;
   const moved = a === 'up' ? `went <b>up by ${fmt(diff)} g</b>` : a === 'down' ? `went <b>down by ${fmt(-diff)} g</b>` : `<b>stayed the same</b>`;
   let why = '', note = '';
-  if (B.rx === 'bs' && !d.sealed) why = `<p>The reaction made carbon dioxide ${T('gas', 'gas')} (${chem('CO2')}). It bubbled out of the open beaker into the room.</p><p>The mass didn't disappear. ${fmt(d.co2)} g of ${chem('CO2')} just left the scale.</p>`;
-  if (B.rx === 'bs' && d.sealed) { why = `<p>The ${chem('CO2')} gas was trapped in the balloon, so it stayed on the scale. Same atoms, same mass.</p>`;
-    note = `<details class="note"><summary>Real-lab note</summary>A real scale may read a little less here. The big balloon pushes air aside, and the air pushes up on it a bit (like a boat floating). The mass inside has not changed.</details>`; }
-  if (B.rx === 'bs' && !d.sealed) note = `<details class="note"><summary>Real-lab note</summary>Some ${chem('CO2')} stays dissolved in the liquid for a while, so a real scale may drop a little less at first.</details>`;
-  if (B.rx === 'fe' && !d.sealed) why = `<p>Oxygen gas (${chem('O2')}) from the room joined the iron to make iron oxide (rust). The extra ${fmt(d.o2)} g is that oxygen. It was in the air, off the scale. Now it is stuck to the iron, on the scale.</p>`;
-  if (B.rx === 'fe' && d.sealed) why = `<p>The iron could only use the oxygen already inside the flask, and that air was already on the scale. Nothing got in or out.</p>
-    <p>The balloon got pulled in, because some gas (the ${chem('O2')}) was used up. Only about ${fmt(d.feUsed)} g of the iron rusted, because the flask ran out of oxygen.</p>`;
-  if (B.rx === 'ag') why = `<p>A white solid formed: silver chloride (${chem('AgCl')}), a ${T('precipitate', 'precipitate')}. But no gas was made, so nothing got in or out.</p><p>That is why the ${d.sealed ? 'sealed flask' : 'open beaker'} gives the same answer as the ${d.sealed ? 'open beaker' : 'sealed flask'}.</p>`;
+  if (B.rx === 'bs' && !d.sealed) why = `<p>The reaction made carbon dioxide ${T('gas', 'gas')} (${chem('CO2')}). It bubbled out into the room: ${fmt(d.co2)} g of ${chem('CO2')} left the scale.</p>`;
+  if (B.rx === 'bs' && d.sealed) { why = `<p>The ${chem('CO2')} gas was trapped in the balloon → still on the scale.</p>`;
+    note = `<details class="note"><summary>Real-lab note</summary>A real scale may read a little less: air pushes up on the big balloon (like a boat floating). The mass hasn't changed.</details>`; }
+  if (B.rx === 'bs' && !d.sealed) note = `<details class="note"><summary>Real-lab note</summary>Some ${chem('CO2')} stays dissolved for a while, so a real scale drops a little less at first.</details>`;
+  if (B.rx === 'fe' && !d.sealed) why = `<p>Oxygen gas (${chem('O2')}) from the room joined the iron (rust). The extra ${fmt(d.o2)} g is that oxygen: it was off the scale, now it's on.</p>`;
+  if (B.rx === 'fe' && d.sealed) why = `<p>The iron used only the oxygen inside the flask (already on the scale). Nothing got in or out.</p>
+    <p>The balloon got pulled in: the ${chem('O2')} was used up. Only about ${fmt(d.feUsed)} g of iron rusted.</p>`;
+  if (B.rx === 'ag') why = `<p>A white solid formed: silver chloride (${chem('AgCl')}), a ${T('precipitate', 'precipitate')}. No gas was made → nothing got in or out, open or sealed.</p>`;
   return `<div class="say ${ok ? 'good' : 'warm'}"><span class="tag">${ok ? 'YOUR PREDICTION WAS RIGHT ✓' : 'NOT WHAT YOU PREDICTED'}</span>
       <p>You said: ${PRED[B.pred]}. The scale ${moved}.</p></div>
     <div class="nums"><div>Before<b>${fmt(d.before)} g</b></div><div>After<b>${fmt(d.after)} g</b></div><div>Change<b>${diff > 0 ? '+' : ''}${fmt(diff)} g</b></div></div>
@@ -1079,7 +1078,7 @@ function renderLog() {
     Object.entries(RX).map(([k, r]) => `<tr><td>${r.name}</td>${cell(k, 'beaker')}${cell(k, 'flask')}</tr>`).join('')}</tbody>`;
   const n = Object.keys(store.runs).length;
   $('#bigIdea').innerHTML = n >= 6
-    ? `<div class="say good"><span class="tag">WHAT DID YOU NOTICE?</span><p>In the sealed flask, the mass <b>never</b> changed. In the open beaker, it changed only when a gas got in or out. Mass is always conserved.</p></div>`
+    ? `<div class="say good"><span class="tag">WHAT DID YOU NOTICE?</span><p>Sealed flask: mass <b>never</b> changed. Open beaker: changed only when a gas got in or out.</p></div>`
     : `<p style="color:#c3b2e6;font-size:.9rem;margin:6px 2px 0">Try all 6 boxes. Then look for the pattern.</p>`;
 }
 
@@ -1219,12 +1218,12 @@ function checkAnswer() {
   P.tries++;
   if (right) {
     P.done = true; P.shown = p.work.length; store.correct++; save();
-    P.fb = say('good', 'CORRECT ✓', `<p>${fmt(p.ans)} g of ${chem(p.f)}. Here is the work, the way the answer key shows it.</p>`);
+    P.fb = say('good', 'CORRECT ✓', `<p>${fmt(p.ans)} g of ${chem(p.f)}. </p>`);
   } else if (P.tries === 1) {
-    P.fb = say('bad', 'NOT YET', `<p>${p.first}</p><p>Mass is conserved: the total before equals the total after. Try again.</p>`);
+    P.fb = say('bad', 'NOT YET', `<p>${p.first}</p><p>Total before = total after.</p>`);
   } else {
     P.shown = p.work.length;
-    P.fb = say('bad', 'NOT YET', `<p>Here is the work, one step per line. Follow it, then type the answer.</p>`);
+    P.fb = say('bad', 'NOT YET', `<p>Follow the work, then type the answer.</p>`);
   }
   renderProblem();
   if (P.done) $('#pNew').focus(); else $('#pAns').focus();

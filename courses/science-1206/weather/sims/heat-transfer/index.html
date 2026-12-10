@@ -408,7 +408,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -419,7 +419,7 @@ G.Sim=(cfg)=>{
 Sim({
   title:'Conduction, Convection and Radiation',
   tag:'Section 1.1 · Figures 1.6 and 1.7',
-  lead:'Thermal energy moves three ways. Watch the particles to see how each one works, in a pot of water and in the atmosphere.',
+  lead:'Thermal energy moves three ways.',
   source:'Based on Science 1206, Chapter 1, pages 16–17 (thermal energy transfer).',
   alt:'Particle simulation of conduction, convection and radiation in a pot of water on a stove and in Earth’s atmosphere.',
   tabs:[['pot','Pot on a stove'],['air','In the atmosphere']],

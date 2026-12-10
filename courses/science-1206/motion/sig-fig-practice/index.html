@@ -371,14 +371,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Sig Fig Practice</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Count significant figures, round, and use the right rule for adding, subtracting, multiplying and dividing.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Sig figs are the digits you actually measured. A calculator spits out lots of digits, but it can't make your ruler any better.</p>
-    <p>So you round the answer to match the measurements you started with.</p>
-    <p>Every measurement is all the digits you are sure of, plus <b>one</b> estimated digit. A ruler reading of 67.85 cm has 4 sig figs: the 6, 7 and 8 come from the marks, and the 5 is the guess between two marks.</p>
+    <p>Sig figs → the digits you actually measured: the sure digits plus <b>one</b> estimated digit.</p>
+    <p>67.85 cm → 4 sig figs (6, 7, 8 from the marks; 5 is the guess).</p>
+    <p>A calculator can't make your ruler better → round the answer to match the measurements.</p>
     <button class="btn primary go" id="goBtn" type="button">Start practising ▶</button>
   </details>
 
@@ -426,28 +425,27 @@ a{color:var(--tw-sky)}
           <tr><td><b>C.</b> Trailing zeros (at the end) are significant ONLY if the number has a decimal point.</td><td class="ex">520.0 → 4 SF &nbsp; 0.01010 → 4 SF<br>1500 → 2 SF &nbsp; 10800 → 3 SF</td></tr>
         </tbody>
       </table>
-      <p>Leading zeros are just placeholders that show how small a number is (0.0015 m = 1.5 mm, still only 2 digits measured). In scientific notation, every digit in the front number is significant: 1.50 × 10<sup>3</sup> has 3 SF.</p>
+      <p>Leading zeros are placeholders (0.0015 m = 1.5 mm → 2 SF). Scientific notation: every digit in front counts → 1.50 × 10<sup>3</sup> has 3 SF.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">ROUNDING</h2>
-      <p>If the digit to the right of the last digit you keep is <b>5 or more</b>, round up (add 1 to the last kept digit).</p>
-      <p>If it is <b>4 or less</b>, do not round up (the last kept digit stays the same).</p>
+      <p>Next digit <b>5 or more</b> → round up (add 1 to the last kept digit).</p>
+      <p>Next digit <b>4 or less</b> → the last kept digit stays the same.</p>
       <p><b>"5 or more, let it soar. 4 or less, let it rest."</b></p>
       <div class="ex">
         <p><b>Example:</b> 0.0037421 to 3 SF</p>
         <ol>
           <li>Find the first significant digit and count over: 0.00374|21</li>
           <li>Look at the very next digit: 2</li>
-          <li>2 is 4 or less, so leave the 4 alone and drop the rest: 0.00374 (keep the leading zeros as placeholders!)</li>
+          <li>2 is 4 or less → 0.00374 (keep the leading zeros)</li>
         </ol>
       </div>
     </section>
     <section class="card">
       <h2 class="wtitle">ADDING AND SUBTRACTING</h2>
       <p>Round the answer to the same precision as the <b>least precise</b> measurement. For decimals, that means the <b>fewest decimal places</b>.</p>
-      <p>An answer can only be as precise as the least precise measurement you started with. A chain is only as strong as its weakest link.</p>
       <div class="ex">
-        <p><b>Watch out:</b> whole numbers ending in zero, like 320. The 0 is not significant, so 320 is only known to the tens place. 320 + 12.5 = 332.5, and only the tens place can be trusted → <b>330</b> (3.3 × 10<sup>2</sup>). So the full rule is: round to the least precise place value.</p>
+        <p><b>Watch out:</b> 320 is only known to the tens place (the 0 isn't significant). 320 + 12.5 = 332.5 → <b>330</b> (3.3 × 10<sup>2</sup>). Round to the least precise place value.</p>
       </div>
     </section>
     <section class="card">
@@ -455,13 +453,13 @@ a{color:var(--tw-sky)}
       <p>The answer has the same number of significant figures as the measurement with the <b>fewest significant figures</b>.</p>
       <p><b>Don't mix up the rules!</b><br>Adding / subtracting → count decimal places.<br>Multiplying / dividing → count significant figures.</p>
       <div class="ex">
-        <p><b>Exact numbers don't limit sig figs.</b> Counted numbers and defined conversion factors are exact: 28 students, 1 km = 1000 m, 60 s = 1 min, 3.6.</p>
-        <p>50.0 km/h ÷ 3.6 = 13.888… The 3.6 is exact, so only 50.0 (3 SF) counts → <b>13.9 m/s</b> (not 14 m/s!).</p>
+        <p><b>Exact numbers don't limit sig figs:</b> counts (28 students) and defined conversions (1 km = 1000 m, 60 s = 1 min, 3.6).</p>
+        <p>50.0 km/h ÷ 3.6 = 13.888… → <b>13.9 m/s</b> (3 SF from 50.0).</p>
       </div>
-      <p><b>Round only at the end.</b> In a problem with more than one step, keep all the calculator digits until the final answer. Then round once.</p>
+      <p><b>Round only at the end.</b> Keep every calculator digit until the final answer.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Significant Figures → Worksheet #3. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #1 and Worksheet #3. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
@@ -1052,8 +1050,8 @@ function challengeIntro() {
   const best = store.best[S.topic], ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / ${maxScore()}</span></p>
     <p>Best on this device: <b>${best || 0}</b> / ${maxScore()}.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · ${TOPIC_NAME[S.topic].toUpperCase()}</span><p>10 new questions. No step-by-step help this time.</p>
-    ${S.topic === 'rule' ? '<p>1 point for each right answer.</p>' : '<p>You get <b>3 points</b> if your first Check is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>'}
+  return `<div class="say"><span class="tag">CHALLENGE · ${TOPIC_NAME[S.topic].toUpperCase()}</span><p>10 questions. No step help.</p>
+    ${S.topic === 'rule' ? '<p>1 point for each right answer.</p>' : '<p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>'}
     <p>Best on this device: <b>${best || 0}</b> / ${maxScore()}.</p></div>
     <div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
@@ -1105,15 +1103,15 @@ function checkCount(q, raw) {
   if (n === q.answer) return { ok: true, msg: `${num(q.s)} has ${sfWord(q.answer)}.` };
   const bd = MEAS.breakdown(q.s);
   const zeros = bd.filter(x => x.ch === '0');
-  let why = 'Go digit by digit. Non-zero digits always count. For each zero, ask: is it in the middle (A), in front (B), or at the end (C)?';
-  if (n === bd.filter(x => x.counts !== null).length && zeros.some(z => !z.counts)) why = 'You counted every digit. Some of these zeros are only placeholders.';
-  else if (n < q.answer && zeros.some(z => z.counts)) why = 'Some of these zeros DO count. Check middle zeros (rule A) and trailing zeros after a decimal point (rule C).';
+  let why = 'Non-zero digits always count. Each zero: middle (A), front (B) or end (C)?';
+  if (n === bd.filter(x => x.counts !== null).length && zeros.some(z => !z.counts)) why = 'Some of these zeros are only placeholders.';
+  else if (n < q.answer && zeros.some(z => z.counts)) why = 'Some of these zeros DO count: middle zeros (A), end zeros with a decimal point (C).';
   return { ok: false, msg: `Not yet. ${why}` };
 }
 function checkRound(q, raw) {
   const p = MEAS.parse(raw);
   if (!p.ok) return { level: 'nan', msg: 'Type a number, like 1.56.' };
-  if (p.unit) return { level: 'nan', msg: 'No unit needed here. Just the rounded number.' };
+  if (p.unit) return { level: 'nan', msg: 'No unit needed. Just the rounded number.' };
   const want = MEAS.parse(q.r.best), exact = MEAS.parse(q.s).value;
   if (MEAS.eq(p.value, want.value) && p.sf === want.sf) return { ok: true, msg: `${num(q.s)} to ${sfWord(q.n)} is ${num(q.r.best)}.` };
   const ds = x => MEAS.trim(x).n.toString();
@@ -1124,9 +1122,9 @@ function checkRound(q, raw) {
   }
   // Chopped off instead of rounding up?
   const chopped = MEAS.D(exact.n / (10n ** BigInt(Math.max(0, q.r.place - exact.e))), q.r.place);
-  if (MEAS.eq(p.value, chopped) && !MEAS.eq(chopped, want.value)) return { ok: false, msg: `Look at the very next digit. It is 5 or more, so round up: add 1 to the last digit you keep.` };
-  if (p.sf !== q.n) return { ok: false, msg: `Not yet. Your answer has ${sfWord(p.sf)}; the question asks for ${q.n}. Start counting at the first non-zero digit.` };
-  return { ok: false, msg: 'Not yet. Find the first significant digit, count over, then look at the very next digit.' };
+  if (MEAS.eq(p.value, chopped) && !MEAS.eq(chopped, want.value)) return { ok: false, msg: `The next digit is 5 or more → round up.` };
+  if (p.sf !== q.n) return { ok: false, msg: `Not yet. Yours has ${sfWord(p.sf)}; it asks for ${q.n}. Start at the first non-zero digit.` };
+  return { ok: false, msg: 'Not yet. First significant digit → count over → look at the next digit.' };
 }
 function checkCalc(q, raw, rule) {
   const r = q.r;
@@ -1142,28 +1140,28 @@ function checkCalc(q, raw, rule) {
         if (ex.length) {
           const withEx = MEAS.roundSF(r.exact, Math.min(...q.r.terms.map(t => t.sf)));
           if (MEAS.eq(p.value, withEx.value) && p.sf === withEx.sf && withEx.sf !== r.sf)
-            return { ok: false, msg: `${ex.map(t => num(t.v)).join(' and ')} ${ex.length > 1 ? 'are' : 'is'} exact, so ${ex.length > 1 ? 'they have' : 'it has'} unlimited sig figs and never ${ex.length > 1 ? 'limit' : 'limits'} the answer. Count only the measurements.` };
+            return { ok: false, msg: `${ex.map(t => num(t.v)).join(' and ')} ${ex.length > 1 ? 'are' : 'is'} exact → never ${ex.length > 1 ? 'limit' : 'limits'} sig figs. Count only the measurements.` };
         }
         const other = MEAS.roundPlace(r.exact, Math.max(...q.r.terms.map(t => MEAS.parse(t.v).lsd)));
-        if (MEAS.eq(p.value, other.value) && p.lsd === other.place) return { ok: false, msg: "You counted decimal places. That rule is for + and −. For × and ÷, count <b>sig figs</b>." };
+        if (MEAS.eq(p.value, other.value) && p.lsd === other.place) return { ok: false, msg: "That counted decimal places (the + and − rule). For × and ÷, count <b>sig figs</b>." };
       } else {
         const other = MEAS.roundSF(r.exact, Math.min(...q.r.terms.map(t => MEAS.sigFigs(t.v))));
         if (MEAS.eq(p.value, other.value) && p.sf === other.sf && !(MEAS.eq(p.value, r.value) && p.lsd === r.place))
-          return { ok: false, msg: 'You counted sig figs. That rule is for × and ÷. For + and −, count <b>decimal places</b> (the least precise place).' };
+          return { ok: false, msg: 'That counted sig figs (the × and ÷ rule). For + and −, count <b>decimal places</b>.' };
       }
     }
   }
   if (g.ok) return { ok: true, msg: rule === 'addsub'
-    ? `The least precise measurement is known to ${dpWord(r.place)}, so the answer is ${num(r.best)}.`
-    : `The fewest sig figs is ${r.sf}, so the answer is ${num(r.best)}.` };
+    ? `Least precise: ${dpWord(r.place)} → ${num(r.best)}.`
+    : `Fewest sig figs: ${r.sf} → ${num(r.best)}.` };
   return { ok: false, level: g.level, hint: g.level === 'unit', msg: g.msg };
 }
 function checkRule(q, raw) {
   const ok = raw === q.answer;
   const opName = { '+': 'adding', '−': 'subtracting', '×': 'multiplying', '÷': 'dividing' }[q.op];
   return { ok, msg: (ok ? '' : 'Not this time. ') + `This is ${opName}, so ${q.answer === 'dp'
-    ? 'count decimal places: round to the least precise measurement.'
-    : 'count significant figures: round to the fewest sig figs.'} Adding / subtracting → decimal places. Multiplying / dividing → sig figs.` };
+    ? 'count decimal places.'
+    : 'count significant figures.'}` };
 }
 
 /* ---------- coach (feedback under the question) ---------- */
@@ -1174,8 +1172,7 @@ function renderCoach() {
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
   else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">CORRECT! ✓</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
   else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '')}</p>
-      ${fb.out ? `<p>The answer is <b>${q.t === 'rule' ? (q.answer === 'dp' ? 'count decimal places' : 'count sig figs') : num(answerText(q))}</b>. See the steps.</p>` : ''}
-      ${!fb.out && S.mode === 'guided' ? '<p>One more step is open on the right.</p>' : ''}</div>`;
+      ${fb.out ? `<p>The answer is <b>${q.t === 'rule' ? (q.answer === 'dp' ? 'count decimal places' : 'count sig figs') : num(answerText(q))}</b>.</p>` : ''}</div>`;
   const acts = [];
   if (S.solved) {
     if (S.mode === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1207,16 +1204,15 @@ function renderHelp() {
   if (q.t === 'rule') {
     box.innerHTML = `<ol class="steps"><li><span class="n">THE RULE</span>
       <p><b>+ or −</b> → count <b>decimal places</b>. Round to the least precise measurement.</p>
-      <p><b>× or ÷</b> → count <b>significant figures</b>. Round to the fewest sig figs.</p>
-      <p>A chain is only as strong as its weakest link: the answer can't be more precise than the roughest measurement.</p></li></ol>`;
+      <p><b>× or ÷</b> → count <b>significant figures</b>. Round to the fewest sig figs.</p></li></ol>`;
     return;
   }
   const steps = STEPS[q.t](q);
   const shown = S.mode === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.mode === 'challenge'
-      ? `<div class="helpwait">Work it out on paper. The steps show up after you get it right, or after 3 tries.</div>`
-      : `<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>`;
+      ? `<div class="helpwait">The steps show after you answer.</div>`
+      : `<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>`;
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;

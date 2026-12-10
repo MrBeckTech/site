@@ -407,7 +407,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -418,7 +418,7 @@ G.Sim=(cfg)=>{
 Sim({
   title:'The Water Cycle and Energy',
   tag:'Section 1.1 · Figure 1.10 · Activity 1-1D',
-  lead:'Water never leaves the planet: it keeps changing state and changing address. Follow it around the cycle, then see where thermal energy is absorbed and where it is released.',
+  lead:'Water keeps changing state and place. Where is thermal energy absorbed, and where released?',
   source:'Based on Science 1206, Chapter 1, pages 21–22 (the role of water in transferring energy, Figure 1.10, Activity 1-1D). The landscape is schematic; the changes of state and the direction of energy transfer are the textbook’s.',
   alt:'A landscape showing evaporation from the ocean, cloud formation, precipitation, snow and ice, run-off and ground water, with numbered parts you can click, and a second view of the six changes of state between solid water, liquid water and water vapour showing which absorb and which release thermal energy.',
   tabs:[['cycle','The cycle'],['energy','Energy and changes of state']],

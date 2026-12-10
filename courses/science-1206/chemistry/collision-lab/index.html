@@ -298,15 +298,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Collision Lab</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
-    <p class="lead">Reaction rates: what makes a reaction faster or slower? Change one thing at a time and watch the collisions.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Particles only react when they crash into each other. Think of bumper cars.</p>
-    <p>More cars, faster cars, or more open space to get hit, and you get more crashes.</p>
-    <p>But a crash only "counts" if it is <b>hard enough</b> and hits the <b>right spot</b>. In this lab, the right spot is the gold sticky side on each particle.</p>
-    <p>The <b>reaction rate</b> is how fast the reaction happens: how many new particles are made each second.</p>
+    <p>Particles react only when they crash, like bumper cars.</p>
+    <p>A crash counts only if it is <b>hard enough</b> and hits the <b>right spot</b> (the gold sticky side).</p>
+    <p><b>Reaction rate</b> → how many new particles are made each second.</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -365,10 +363,10 @@ a{color:var(--tw-sky)}
     </section>
     <section class="card">
       <h2 class="wtitle">WHY IT SLOWS DOWN</h2>
-      <p>Watch the rate graph: the reaction is fastest at the start. As reactants get used up, there are fewer of them to collide, so the rate drops.</p>
+      <p>Fastest at the start. Reactants get used up → fewer collisions → the rate drops.</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 2 Chemical Reactions · NL Science 10, Section 4.1. This is a simple 2-D model: the particles and speeds are not to scale. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 2 · Textbook 4.1. A simple 2-D model, not to scale. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
@@ -645,20 +643,15 @@ function drawGraphs() {
 /* ================= controls and explanations ================= */
 const EXPLAIN = {
   temp: () => `<div class="say"><span class="tag">TEMPERATURE: ${CHEM.TEMP_WORD[O.temp - 1].toUpperCase()}</span><p>${O.temp >= 3
-    ? 'Hotter particles move faster. They collide <b>more often</b>, and they hit <b>harder</b>, so more collisions have enough energy. The rate goes up.'
-    : 'Colder particles move slower. They collide <b>less often</b>, and they hit <b>more softly</b>, so fewer collisions have enough energy. The rate goes down.'}</p>
-    <p>Collision theory: temperature changes <b>how often</b> and <b>how hard</b>. Watch the energy graph shift.</p></div>`,
-  conc: () => `<div class="say"><span class="tag">CONCENTRATION: ${O.n} OF EACH</span><p>More particles in the same space bump into each other <b>more often</b>. They don't hit any harder. The rate changes because the number of collisions per second changes.</p>
-    <p>Collision theory: concentration changes <b>how often</b>.</p></div>`,
-  solid: () => O.solid ? `<div class="say"><span class="tag">SURFACE AREA: ${O.pieces} PIECE${O.pieces > 1 ? 'S' : ''}</span><p>A is now a solid. Only the A particles on the <b>outside</b> can be hit. Breaking the same solid into smaller pieces puts more of it on the outside: ${CHEM.exposed(world)} of 48 A particles can be reached now.</p>
-    <p>Collision theory: surface area changes <b>how often</b>, by letting more particles be reached.</p></div>`
-    : `<div class="say"><span class="tag">SURFACE AREA</span><p>Tick "A is a solid block" to turn A into a solid. Then split it into 2, 4 or 8 pieces.</p></div>`,
-  cat: () => `<div class="say ${O.catalyst ? 'good' : ''}"><span class="tag">CATALYST: ${O.catalyst ? 'ON' : 'OFF'}</span><p>A ${T('catalyst', 'catalyst')} lowers the ${T('energy needed', 'activation')} (see the red line on the energy graph). Particles collide <b>just as often</b> as before, and just as hard, but more of their collisions now have enough energy. The catalyst isn't used up.</p>
-    <p>Collision theory: a catalyst changes <b>the energy needed</b>. It does not change how often particles collide: compare collisions per second.</p></div>`,
-  light: () => O.mode !== 'light' ? `<div class="say warm"><span class="tag">LIGHT</span><p>This ordinary reaction isn't light-sensitive, so light makes no difference. Choose "Light-sensitive" to try it.</p></div>`
-    : `<div class="say ${O.light ? 'good' : ''}"><span class="tag">LIGHT: ${O.light ? 'ON' : 'OFF'}</span><p>This is a <b>light-sensitive reaction</b> (like hydrogen with chlorine, or the chemicals in old photographic film). In the dark it needs a lot of energy, so almost nothing happens. Light gives some particles extra energy (they glow), so their collisions can work.</p>
-    <p>Collision theory: light changes <b>how much energy</b> particles have, but only for light-sensitive reactions.</p></div>`,
-  mode: () => O.mode === 'light' ? EXPLAIN.light() : `<div class="say"><span class="tag">ORDINARY REACTION</span><p>A + B → AB. Watch for the gold bursts: those are collisions that were hard enough <i>and</i> hit sticky side to sticky side.</p></div>`
+    ? 'Hotter → faster particles → collide <b>more often</b> and <b>harder</b> → rate goes up.'
+    : 'Colder → slower particles → collide <b>less often</b> and <b>more softly</b> → rate goes down.'}</p></div>`,
+  conc: () => `<div class="say"><span class="tag">CONCENTRATION: ${O.n} OF EACH</span><p>More particles in the same space → collide <b>more often</b> (not harder).</p></div>`,
+  solid: () => O.solid ? `<div class="say"><span class="tag">SURFACE AREA: ${O.pieces} PIECE${O.pieces > 1 ? 'S' : ''}</span><p>Only A particles on the <b>outside</b> can be hit. Smaller pieces → more on the outside: ${CHEM.exposed(world)} of 48 now → collide <b>more often</b>.</p></div>`
+    : `<div class="say"><span class="tag">SURFACE AREA</span><p>Tick "A is a solid block", then split it into 2, 4 or 8 pieces.</p></div>`,
+  cat: () => `<div class="say ${O.catalyst ? 'good' : ''}"><span class="tag">CATALYST: ${O.catalyst ? 'ON' : 'OFF'}</span><p>A ${T('catalyst', 'catalyst')} lowers the ${T('energy needed', 'activation')} (the red line). Collisions happen <b>just as often</b> and just as hard, but more have enough energy. It isn't used up.</p></div>`,
+  light: () => O.mode !== 'light' ? `<div class="say warm"><span class="tag">LIGHT</span><p>Not light-sensitive → light does nothing. Choose "Light-sensitive" to try it.</p></div>`
+    : `<div class="say ${O.light ? 'good' : ''}"><span class="tag">LIGHT: ${O.light ? 'ON' : 'OFF'}</span><p>This is a <b>light-sensitive reaction</b> (like hydrogen with chlorine). In the dark almost nothing happens. Light gives some particles extra energy (they glow), so their collisions can work.</p></div>`,
+  mode: () => O.mode === 'light' ? EXPLAIN.light() : `<div class="say"><span class="tag">ORDINARY REACTION</span><p>A + B → AB. Gold burst → hard enough <i>and</i> sticky side to sticky side.</p></div>`
 };
 function explain(k) { $('#explain').innerHTML = EXPLAIN[k](); }
 function renderControls() {
@@ -690,12 +683,12 @@ $('#reset').addEventListener('click', () => { restart(); explain('mode'); });
 
 /* ================= real life ================= */
 const REAL = [
-  { t: 'Food in the fridge', f: 'TEMPERATURE', p: 'Cold slows the reactions that make food go bad. The particles move slower, so they collide less often and less hard.', set: { temp: 1 }, k: 'temp' },
-  { t: 'Kindling vs a log', f: 'SURFACE AREA', p: 'Small sticks light easily, but a big log is slow to catch. Small pieces have more wood on the outside for oxygen to hit.', set: { solid: true, pieces: 8 }, k: 'solid' },
-  { t: 'Flour dust explosions', f: 'SURFACE AREA', p: 'A sack of flour burns slowly. A cloud of fine flour dust has a huge surface area, so it can burn so fast that it explodes. Flour mills control dust and sparks for this reason.', set: { solid: true, pieces: 8 }, k: 'solid' },
-  { t: 'Chewing your food', f: 'SURFACE AREA', p: 'Chewing breaks food into small pieces. More surface means your digestive chemicals can reach more of it at once.', set: { solid: true, pieces: 4 }, k: 'solid' },
-  { t: 'Enzymes', f: 'CATALYST', p: `${T('Enzymes', 'enzyme')} are catalysts made by your body. They lower the energy needed for reactions like breaking down food, so they happen fast at body temperature.`, set: { catalyst: true }, k: 'cat' },
-  { t: 'Catalytic converters', f: 'CATALYST', p: `A car's catalytic converter holds metals like platinum. They speed up reactions that turn poisonous gases into safer ones, like ${chem('2CO + 2NO -> 2CO2 + N2')}. The metals aren't used up.`, set: { catalyst: true }, k: 'cat' }
+  { t: 'Food in the fridge', f: 'TEMPERATURE', p: 'Cold slows the reactions that spoil food: slower particles collide less often and less hard.', set: { temp: 1 }, k: 'temp' },
+  { t: 'Kindling vs a log', f: 'SURFACE AREA', p: 'Small sticks light easily: more wood on the outside for oxygen to hit.', set: { solid: true, pieces: 8 }, k: 'solid' },
+  { t: 'Flour dust explosions', f: 'SURFACE AREA', p: 'A sack of flour burns slowly. Fine flour dust has a huge surface area: it can burn so fast it explodes.', set: { solid: true, pieces: 8 }, k: 'solid' },
+  { t: 'Chewing your food', f: 'SURFACE AREA', p: 'Small pieces → more surface for digestive chemicals to reach.', set: { solid: true, pieces: 4 }, k: 'solid' },
+  { t: 'Enzymes', f: 'CATALYST', p: `${T('Enzymes', 'enzyme')} are catalysts made by your body. They let reactions like digestion happen fast at body temperature.`, set: { catalyst: true }, k: 'cat' },
+  { t: 'Catalytic converters', f: 'CATALYST', p: `Metals like platinum speed up reactions that turn poisonous gases into safer ones: ${chem('2CO + 2NO -> 2CO2 + N2')}. Not used up.`, set: { catalyst: true }, k: 'cat' }
 ];
 $('#cards').innerHTML = REAL.map((c, i) => `<div class="rl"><span class="f">${c.f}</span><h3>${esc(c.t)}</h3><p>${c.p}</p><button class="btn small" type="button" data-real="${i}">Show me in the lab ▲</button></div>`).join('');
 $('#cards').querySelectorAll('[data-real]').forEach(b => b.addEventListener('click', () => {

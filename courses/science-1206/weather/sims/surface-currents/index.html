@@ -408,7 +408,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -465,7 +465,7 @@ window.Geo={LAND,proj,pathD,fillLand,spline,measure,at,STJOHNS:[-52.7,47.56]};
 Sim({
   title:'Ocean Surface Currents',
   tag:'Section 1.2 · Figure 1.19',
-  lead:'Surface winds push the ocean, and the continents steer it into giant loops called gyres. Click a current to see whether it is warm or cold and what it does to the climate. Where does Newfoundland fit in?',
+  lead:'Winds push the ocean; continents steer it into loops called gyres. Click a current.',
   source:'Based on Science 1206, Chapter 1, page 32 (surface currents, Figure 1.19). Current paths are simplified. Temperatures for St. John’s and Brest are approximate long-term averages.',
   alt:'World map with animated warm (orange) and cold (blue) surface ocean currents, five major gyres, wind belts, and markers for St. John’s and Brest, France.',
   notice:[

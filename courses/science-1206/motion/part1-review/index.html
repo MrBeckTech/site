@@ -322,7 +322,7 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Unit 3 Part 1 Review</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Get ready for Test #1. One topic at a time: read the <b>Remember</b> box, then answer the questions. Type number answers with a unit, like <b>12.5 m/s [E]</b>.</p>
+    <p class="lead">Read the <b>Remember</b> box, then answer. Number answers need a unit: <b>12.5 m/s [E]</b>.</p>
   </header>
 
   <div class="prog" aria-live="polite"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt"></div></div>
@@ -335,7 +335,7 @@ a{color:var(--tw-sky)}
 
   <div id="topics"></div>
   <div class="acts"><button class="btn small" type="button" id="resetAll">Clear my answers</button></div>
-  <p class="foot">Science 1206 · Unit 3 Motion, Part 1 (Booklet #1) · NL Science 10, Sections 5.1 to 5.3. Your answers are saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 Part 1 · Textbook 5.1 to 5.3. Answers are saved on this device only.</p>
 </div>
 <div id="endcard" class="endcard" role="dialog" aria-modal="true" aria-label="Review complete" hidden tabindex="-1">
   <div class="stripes" aria-hidden="true"></div>
@@ -1017,7 +1017,7 @@ function renderVocab() {
 
 /* ================= topics ================= */
 function topicHTML(t, i) {
-  const head = `<div class="thead"><span class="tnum">${i + 1}</span><h2 id="h-${t.id}">${t.titleHTML ? T(t.titleHTML) : esc(t.title)}</h2><span class="ttest">${esc(t.test)}</span></div>`;
+  const head = `<div class="thead"><span class="tnum">${i + 1}</span><h2 id="h-${t.id}">${t.titleHTML ? T(t.titleHTML) : esc(t.title)}</h2>${/^Review Test/.test(t.test) ? `<span class="ttest">${esc(t.test)}</span>` : ''}</div>`;
   const more = `<p class="links">More practice: ${t.links.map(([p, l]) => link(p, l)).join(' · ')}</p>`;
   if (t.words) return `<section class="card topic" id="t-${t.id}" aria-labelledby="h-${t.id}">${head}
     <p class="say">Read the meaning. Say the word, then check.</p>

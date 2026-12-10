@@ -339,14 +339,14 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Part 1 Crash Course</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">All of Unit 3 Part 1 (measurement, error, distance, displacement, speed and velocity) in 8 short lessons. Made for catching up after missed classes, or for when something didn't click the first time.</p>
+    <p class="lead">All of Unit 3 Part 1 in 8 short lessons.</p>
   </header>
 
   <div class="card plain menu-card">
     <h2 class="wtitle mint" style="margin-top:0">IN PLAIN WORDS</h2>
-    <p>Do the lessons <b>in order</b>. Each one takes about 10 minutes. Read it, follow the worked example, then try the <b>quick check</b> at the bottom.</p>
-    <p>Get every quick check question right to tick the lesson off. Wrong answers are fine: each one tells you why, so try again. Your progress is saved on this device only.</p>
-    <p>Use a calculator. For every answer, write the <b>unit</b>, and the <b>direction</b> if it's a vector.</p>
+    <p>Do the lessons <b>in order</b> (about 10 minutes each).</p>
+    <p>Get the <b>quick check</b> right → the lesson is ticked off.</p>
+    <p>Use a calculator. Every answer needs a <b>unit</b> (and a <b>direction</b> for vectors).</p>
     <h2 class="wtitle">LESSONS</h2>
     <div class="menu" id="menu" role="group" aria-label="Lessons"></div>
     <div class="acts"><button class="btn small" type="button" id="printAll">Print all lessons</button></div>
@@ -356,7 +356,7 @@ a{color:var(--tw-sky)}
 
   <div id="lessons"></div>
 
-  <p class="foot">Science 1206 · Unit 3 Motion, Part 1 · NL Science 10, Sections 5.1, 5.2 and the start of 5.3. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 Part 1 · Textbook 5.1 to 5.3. Progress is saved on this device only.</p>
 </div>
 <div id="endcard" class="endcard" role="dialog" aria-modal="true" aria-label="Crash course complete" hidden tabindex="-1">
   <div class="stripes" aria-hidden="true"></div>
@@ -939,7 +939,7 @@ const DOTS = (() => {
 // Each lesson: [menu label, kicker, title, html, related page slugs, quick-check ids]
 const LESSONS = [
   ['Science', 'LESSON 1 · BOOKLET: SCIENCE AND TECHNOLOGY, PHYSICS', 'Science, technology and physics', () => `
-    <p class="big">Science tries to understand the natural world. Technology solves practical problems. Physics studies matter, energy, motion and force.</p>
+    <p class="big">Science → understand nature. Technology → solve practical problems.</p>
     <table class="t"><thead><tr><th scope="col"><span style="position:absolute;left:-9999px">ROW</span></th><th scope="col">SCIENCE</th><th scope="col">TECHNOLOGY</th></tr></thead><tbody>
       <tr><td>Goal</td><td>To understand the natural world: answer how and why things happen.</td><td>To solve practical problems and meet human needs by designing and building products and processes.</td></tr>
       <tr><td>Asks</td><td>How does it work? Why does it happen? What is the effect of X on Y?</td><td>How can we make it, improve it, make it safer, or modify the design?</td></tr>
@@ -970,7 +970,7 @@ const LESSONS = [
       <p>Questions that look alike can be different. <i>How can the acceleration of a car be increased?</i> wants to make something happen: <b>T</b>. <i>How does force affect a car's acceleration?</i> wants to understand: <b>S</b>.</p></div>`, [], ['l1a', 'l1b', 'l1c']],
 
   ['Precision', 'LESSON 2 · BOOKLET: ACCURACY AND PRECISION', 'Accuracy, precision and reading a ruler', () => `
-    <p class="big">Accuracy is how close you are to the true value. Precision is how close your repeated measurements are to each other.</p>
+    <p class="big">Accuracy → close to the true value. Precision → close to each other.</p>
     <ul class="pts">
       <li><b>Accuracy:</b> how close a measurement is to the actual (true or accepted) value.</li>
       <li><b>Precision:</b> how close repeated measurements are to each other.</li>
@@ -984,7 +984,7 @@ const LESSONS = [
       <li><b>Ruler B</b> has mm marks. It reads <b>4.36 cm</b>: the 4.3 is certain, the .06 is estimated.</li>
       <li>The smaller the markings, the more precise the instrument.</li>
     </ul>
-    <div class="say good"><span class="tag">KEY IDEA</span><p>Always write every digit you are sure of, plus <b>ONE</b> estimated digit. Never more (that would be making up a number), never less (that throws away information).</p></div>
+    <div class="say good"><span class="tag">KEY IDEA</span><p>Write every digit you are sure of, plus <b>ONE</b> estimated digit. Never more, never less.</p></div>
     <h3 class="wtitle">HOW TO IMPROVE</h3>
     <ul class="pts">
       <li><b>Precision:</b> use finer markings, and record every certain digit plus one estimated digit.</li>
@@ -1001,7 +1001,7 @@ const LESSONS = [
     <div class="say warn"><span class="tag">WATCH OUT</span><p>Landing on a mark still needs the estimated digit. 4.3 cm says you only read to tenths; 4.30 cm says you checked the hundredths too.</p></div>`, ['ruler-reader'], ['l2a', 'l2b', 'l2c']],
 
   ['Sig figs', 'LESSON 3 · WORKSHEET #1', 'Significant figures and rounding', () => `
-    <p class="big">Significant figures are the digits you measured: every certain digit plus one estimated digit.</p>
+    <p class="big">Sig figs → the digits you measured.</p>
     <p><b>Significant figures</b> are the digits in a measurement that are known with certainty, plus one final estimated (uncertain) digit. <b>Certainty</b> means how sure we are of a measurement; more sig figs means higher certainty (precision).</p>
     <p><b>Example:</b> 67.85 cm. The 6, 7 and 8 come from the marks (certain); the 5 is estimated. That's <b>4 SF</b>.</p>
     <table class="t"><thead><tr><th scope="col">RULE</th><th scope="col">EXAMPLES</th></tr></thead><tbody>
@@ -1055,7 +1055,7 @@ const LESSONS = [
       <li>Whole numbers ending in zero: in 320, the 0 isn't significant, so 320 is only known to the tens place. 320 + 12.5 = 332.5 → <b>330</b> (3.3 × 10<sup>2</sup>).</li></ul></div>`, ['sig-fig-practice'], ['l4a', 'l4b', 'l4c']],
 
   ['Units', 'LESSON 5 · WORKSHEET #4', 'Scientific notation and unit conversions', () => `
-    <p class="big">Scientific notation writes a number as (1 to just under 10) × a power of 10. Unit conversions multiply by a fraction that equals 1.</p>
+    <p class="big">Scientific notation → (at least 1, less than 10) × a power of 10. Conversions → multiply by a fraction equal to 1.</p>
     <h3 class="wtitle">SCIENTIFIC NOTATION</h3>
     <ul class="pts">
       <li>The <b>coefficient</b> (the number in front) must be at least 1 and less than 10. <b>47 × 10<sup>3</sup> and 0.47 × 10<sup>5</sup> are not proper.</b></li>
@@ -1082,7 +1082,7 @@ const LESSONS = [
     <div class="say warn"><span class="tag">WATCH OUT</span><p>km/h → m/s: the m/s number is always smaller (100 km/h ≈ 28 m/s). If yours got bigger, you multiplied when you should have divided.</p></div>`, ['sci-notation', 'unit-conversions'], ['l5a', 'l5b', 'l5c']],
 
   ['Error', 'LESSON 6 · WORKSHEETS #5, #6', 'Errors and percent error', () => `
-    <p class="big">Every measurement has some error. Percent error tells you how far off you were, as a percent of the true value.</p>
+    <p class="big">Percent error → how far off you were, as a percent of the true value.</p>
     <table class="t"><thead><tr><th scope="col">TYPE</th><th scope="col">WHAT IT IS</th><th scope="col">EXAMPLE</th><th scope="col">HOW TO REDUCE IT</th></tr></thead><tbody>
       <tr><td>Random</td><td>Unpredictable; sometimes too high, sometimes too low.</td><td>Starting and stopping a stopwatch.</td><td>Repeat and average.</td></tr>
       <tr><td>Systematic</td><td>Always off in the same direction by about the same amount.</td><td>A scale that isn't zeroed and always reads 0.5 g too high; a ruler with the end broken off.</td><td>Calibrate or zero the instrument; fix the method. Repeating does <b>not</b> fix it.</td></tr>
@@ -1095,7 +1095,7 @@ const LESSONS = [
     <ul class="pts">
       <li><b>Theoretical</b> = the accepted, true value. <b>Empirical</b> = the value you measured.</li>
       <li>The | | bars mean "make it positive".</li>
-      <li><b>Why divide by the theoretical value?</b> Two students measure a 10.0 cm pencil. A gets 8.0 cm, B gets 12.0 cm. Both are off by 2.0 cm, and both get 20% when you divide by theoretical. Dividing by empirical would give 25% and 17%: different scores for the same size mistake.</li>
+      <li><b>Why divide by the theoretical value?</b> Two students measure a 10.0 cm pencil. A gets 8.0 cm, B gets 12.0 cm. Both are off by 2.0 cm → both 20% (÷ theoretical). ÷ empirical would give 25% and 17%: different scores for the same mistake.</li>
     </ul>
     <h3 class="wtitle gold">WORKED EXAMPLE</h3>
     <p>Gravity is measured as 9.72 m/s². The accepted value is 9.81 m/s². Find the percent error.</p>
@@ -1109,7 +1109,7 @@ const LESSONS = [
     <div class="say warn"><span class="tag">WATCH OUT</span><p>Divide by the <b>THEORETICAL</b> value. The booklet's formula picture has empirical on the bottom. Cross it out and write theoretical. Do the subtraction first (use brackets on your calculator).</p></div>`, ['percent-error', 'error-bench'], ['l6a', 'l6b', 'l6c']],
 
   ['Displacement', 'LESSON 7 · WORKSHEET #7', 'Position, distance and displacement', () => `
-    <p class="big">Distance is how far you travelled along your path. Displacement is how far you ended up from where you started, with a direction.</p>
+    <p class="big">Distance → the whole path. Displacement → start to finish, with a direction.</p>
     <table class="t"><thead><tr><th scope="col">WORD</th><th scope="col">MEANING</th></tr></thead><tbody>
       <tr><td>Reference point</td><td>A point that isn't moving, used to describe positions. It's the origin, 0.</td></tr>
       <tr><td>Position (${V('d')})</td><td>Where an object is compared to the reference point, with how far and in what direction.</td></tr>
@@ -1141,7 +1141,7 @@ const LESSONS = [
     <div class="say warn"><span class="tag">WATCH OUT</span><p>Distance is never negative and never has a direction. A full lap of a track has a displacement of 0.</p></div>`, ['describing-motion'], ['l7a', 'l7b', 'l7c']],
 
   ['Velocity', 'LESSON 8 · WORKSHEET #8', 'Uniform motion, speed and velocity', () => `
-    <p class="big">Average speed = total distance ÷ total time. Average velocity = displacement ÷ time, and it needs a direction.</p>
+    <p class="big">Average speed = distance ÷ time. Average velocity = displacement ÷ time (with a direction).</p>
     <p><b>Uniform motion:</b> motion at a constant speed in a straight line (a constant velocity), so the object travels equal distances in equal time intervals.</p>
     ${DOTS}
     <p>A car going around a curve at a steady 50 km/h is <b>not</b> uniform motion, because its direction changes.</p>
@@ -1158,11 +1158,11 @@ const LESSONS = [
     </ul>
     <h3 class="wtitle">HOW TO SET UP EVERY PROBLEM: G.R.A.S.S.</h3>
     <table class="t"><tbody>
-      <tr><td>G</td><td><b>Given:</b> list what you know, with symbols and units (d = 18 m, t = 3.4 s)</td></tr>
+      <tr><td>G</td><td><b>Given:</b> what you know, with symbols and units (d = 18 m, t = 3.4 s)</td></tr>
       <tr><td>R</td><td><b>Required:</b> what are you finding? (${save_} = ?)</td></tr>
-      <tr><td>A</td><td><b>Analysis:</b> write the formula first (rearrange it if needed); check the units match</td></tr>
-      <tr><td>S</td><td><b>Solution:</b> substitute the numbers and calculate (units in the working are optional)</td></tr>
-      <tr><td>S</td><td><b>Statement:</b> final answer ALWAYS has a unit, correct sig figs (and direction for vectors)</td></tr>
+      <tr><td>A</td><td><b>Analysis:</b> the formula (rearranged if needed); units match?</td></tr>
+      <tr><td>S</td><td><b>Solution:</b> substitute and calculate</td></tr>
+      <tr><td>S</td><td><b>Statement:</b> answer with a unit, correct sig figs (and a direction for vectors)</td></tr>
     </tbody></table>
     <h3 class="wtitle gold">WORKED EXAMPLE (G.R.A.S.S.)</h3>
     <p>A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Find the average speed and the average velocity.</p>
@@ -1173,11 +1173,7 @@ const LESSONS = [
       <tr><td>S</td><td>93 ÷ 18.0 = 5.166…</td><td>11 ÷ 18.0 = 0.611…</td></tr>
       <tr><td>S</td><td><b>${save_} = 5.2 m/s</b> (93 has 2 SF)</td><td><b>${vave} = 0.61 m/s [E]</b> (11 has 2 SF)</td></tr>
     </tbody></table>
-    <div class="say warn"><span class="tag">WATCH OUT</span><p>Velocity is a vector: "0.61 m/s" alone is a speed and loses a mark. The direction comes from the displacement.</p></div>
-    <div class="say bonus"><span class="tag">BONUS · SNEAK PEEK AT PART 2 (NOT IN THE QUICK CHECK)</span><ul class="pts">
-      <li><b>Acceleration</b> is the rate velocity changes: ${V('a')}<sub>ave</sub> = (${V('v')}<sub>2</sub> − ${V('v')}<sub>1</sub>) ÷ Δ${S('t')}, in m/s².</li>
-      <li>2 m/s² means the velocity goes up 2 m/s every second.</li>
-      <li>Uniform motion has zero acceleration.</li></ul></div>`, ['uniform-motion'], ['l8a', 'l8b', 'l8c']]
+    <div class="say warn"><span class="tag">WATCH OUT</span><p>Velocity needs a direction: "0.61 m/s" alone is a speed and loses a mark.</p></div>`, ['uniform-motion'], ['l8a', 'l8b', 'l8c']]
 ];
 
 /* ================= quick checks ================= */
@@ -1190,7 +1186,7 @@ function qHTML(id, n) {
     const stem = q.kind === 'sf' ? `How many significant figures are in <b style="font-size:1.2rem">${q.n}</b>?`
       : q.kind === 'round' ? `Round <b style="font-size:1.2rem">${q.n}</b> to ${q.to} significant figures.` : pow(q.q);
     const val = fb && fb.vals != null ? fb.vals : done ? (q.kind === 'num' ? q.show : q.ans) : '';
-    const help = q.kind === 'num' ? `<p class="help">${q.unit ? 'Write the unit' + (q.vector ? ' and a direction, like [E]' : '') + '. ' : ''}Type × 10<sup>x</sup> as x10^3 or 1e3.</p>` : '';
+    const help = q.kind === 'num' ? `<p class="help">${q.unit ? 'Unit' + (q.vector ? ' and direction, like [E]' : '') + '. ' : ''}× 10<sup>3</sup> → x10^3</p>` : '';
     body = `<p class="stem">${stem}</p><div class="acts ans"><input class="${q.kind === 'sf' ? 'short' : ''}" ${q.kind === 'sf' ? 'inputmode="numeric"' : ''} autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="${q.kind === 'num' ? (q.unit ? 'number and unit' : 'number') : ''}" value="${esc(String(val).replace(/ × 10\^/g, ' x10^'))}"><button class="btn primary small" type="button" data-check="${id}">Check ✓</button></div>${help}`;
   }
   const bd = fb && fb.breakdown ? `<div class="bd" aria-label="Digit by digit">${fb.breakdown.map(d => `<span class="d ${d.counts ? 'y' : 'n'}"><b>${d.ch}</b><small>${d.counts ? 'counts' : 'no'}${d.rule ? ' · ' + d.rule : ''}</small></span>`).join('')}</div>

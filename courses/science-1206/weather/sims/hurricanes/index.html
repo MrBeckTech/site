@@ -407,7 +407,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -464,7 +464,7 @@ window.Geo={LAND,proj,pathD,fillLand,spline,measure,at,STJOHNS:[-52.7,47.56]};
 Sim({
   title:'Hurricanes',
   tag:'Section 1.2 · Extreme Weather',
-  lead:'Explore the parts of a hurricane, find out what it takes to grow one, and follow a storm north toward Newfoundland to see why it loses energy.',
+  lead:'The parts of a hurricane, what grows one, and why it weakens going north.',
   source:'Based on Science 1206, Chapter 1, page 35 (hurricanes, Figures 1.22 and 1.23). Wind-speed categories follow the Saffir-Simpson scale. Ocean temperatures, pressures and tracks are simplified for the simulation.',
   alt:'A satellite-style view of a hurricane with eye, eyewall and spiral rainbands, a cross-section, a growth simulator that depends on ocean temperature and latitude, and a map of a storm track toward Newfoundland.',
   tabs:[['struct','Inside a hurricane'],['form','How one forms'],['track','Track to Newfoundland']],

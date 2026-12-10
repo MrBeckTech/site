@@ -337,14 +337,12 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Neutralization Lab</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
-    <p class="lead">Add a base to an acid one drop at a time, watch the pH, and see neutralization in real life.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>When an acid and a base meet, the H<sup>+</sup> from the acid and the OH<sup>−</sup> from the base grab each other and become water (H<sub>2</sub>O).</p>
-    <p>So both teams get weaker, and the pH heads toward 7. This is called <b>neutralization</b>.</p>
-    <p>The other ions are left over and make a <b>salt</b>. So: <b>acid + base → salt + water</b>.</p>
+    <p>H<sup>+</sup> (from the acid) + OH<sup>−</sup> (from the base) → water (H<sub>2</sub>O). The pH heads toward 7: <b>neutralization</b>.</p>
+    <p>The other ions make a <b>salt</b>: <b>acid + base → salt + water</b>.</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -403,15 +401,15 @@ a{color:var(--tw-sky)}
     </section>
     <section class="card">
       <h2 class="wtitle">WHY THE PH MOVES</h2>
-      <p>Each OH<sup>−</sup> you add uses up one H<sup>+</sup>, so the acid gets weaker and the pH rises toward 7.</p>
-      <p>The pH is exactly 7 only when the amounts match. Add more base after that, and the extra OH<sup>−</sup> pushes the pH past 7.</p>
+      <p>Each OH<sup>−</sup> uses up one H<sup>+</sup> → the pH rises toward 7.</p>
+      <p>Exactly 7 only when the amounts match. Extra OH<sup>−</sup> → past 7.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">CARBONATES</h2>
-      <p>Carbonates, like the CaCO<sub>3</sub> in antacids and limestone, also neutralize acids. They make a salt, water <b>and</b> carbon dioxide gas. That's the fizz.</p>
+      <p>Carbonates (CaCO<sub>3</sub> in antacids and limestone) also neutralize acids → salt, water <b>and</b> carbon dioxide gas (the fizz).</p>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 2 Chemical Reactions · NL Science 10, Section 4.2. pH values in the real-life stories are approximate. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 2 · Textbook 4.2. Story pH values are approximate. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 
@@ -818,9 +816,9 @@ function addDrops(n) {
   const p = phAt(TI.drops), eqd = Math.round(molBeaker / molDrop);
   if (TI.drops === eqd) { store.exact = true; save(); }
   const base = TI.mode === 'acid' ? 'base' : 'acid', mine = TI.mode === 'acid' ? 'H^+' : 'OH^-', theirs = TI.mode === 'acid' ? 'OH^-' : 'H^+';
-  if (TI.drops < eqd) TI.fb = `<div class="say"><span class="tag">STILL ${TI.mode === 'acid' ? 'ACIDIC' : 'BASIC'}</span><p>Each ${chem(theirs)} you add uses up one ${chem(mine)}. There ${eqd - TI.drops === 1 ? 'is' : 'are'} still <b>${eqd - TI.drops}</b> ${chem(mine)} left in the picture, so the pH is ${TI.mode === 'acid' ? 'below' : 'above'} 7.</p></div>`;
-  else if (TI.drops === eqd) TI.fb = `<div class="say good"><span class="tag">EXACTLY NEUTRAL ✓</span><p>You added exactly enough ${base}: every ${chem(mine)} has met an ${chem(theirs)} and become water. pH 7.00. This is the ${T('equivalence point', 'equivalence')}.</p><p>What's left is a salt solution: ${chem('Na^+')} and ${chem('Cl^-')} ions in water. <button class="btn small" type="button" id="toWrite">Write the equation ▶</button></p></div>`;
-  else TI.fb = `<div class="say warm"><span class="tag">TOO MUCH! PAST 7</span><p>All the ${chem(mine)} is used up. The extra ${chem(theirs)} has nothing to react with, so the pH jumped past 7. One drop too many makes a big difference near 7!</p><p>Try again, and slow down near ${eqd} drops. <button class="btn small" type="button" id="toWrite">Write the equation ▶</button></p></div>`;
+  if (TI.drops < eqd) TI.fb = `<div class="say"><span class="tag">STILL ${TI.mode === 'acid' ? 'ACIDIC' : 'BASIC'}</span><p><b>${eqd - TI.drops}</b> ${chem(mine)} left → pH ${TI.mode === 'acid' ? 'below' : 'above'} 7.</p></div>`;
+  else if (TI.drops === eqd) TI.fb = `<div class="say good"><span class="tag">EXACTLY NEUTRAL ✓</span><p>Every ${chem(mine)} met an ${chem(theirs)} → water. pH 7.00: the ${T('equivalence point', 'equivalence')}.</p><p>What's left is a salt solution: ${chem('Na^+')} and ${chem('Cl^-')} ions in water. <button class="btn small" type="button" id="toWrite">Write the equation ▶</button></p></div>`;
+  else TI.fb = `<div class="say warm"><span class="tag">TOO MUCH! PAST 7</span><p>The extra ${chem(theirs)} has nothing to react with → past 7. One drop matters near 7!</p><p>Slow down near ${eqd} drops. <button class="btn small" type="button" id="toWrite">Write the equation ▶</button></p></div>`;
   renderTit(); kick();
 }
 function renderTit() {
@@ -945,7 +943,7 @@ function roleWhy(f, r) {
   if (r === 'water') return 'This is water. Every neutralization makes water.';
   if (r === 'acid') return `It starts with H, so it is an acid. It gives ${chem('H^+')} in water.`;
   if (r === 'base') return `It is a metal + OH, so it is a base. It gives ${chem('OH^-')} in water.`;
-  return `It is a metal + a non-metal part (not OH): the ${T('salt', 'salt')}. Its metal came from the base and the rest came from the acid.`;
+  return `Metal + non-metal part (not OH) → the ${T('salt', 'salt')}.`;
 }
 function renderW() {
   const e = WEQ[W.i];
@@ -953,7 +951,7 @@ function renderW() {
   $('#wPick').querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => { W.i = +b.dataset.w; loadW(); }));
   let h = '';
   if (W.step === 1) {
-    h += `<div class="say"><span class="tag">STEP 1 · LABEL EACH SUBSTANCE</span><p>Here are the four substances in this ${T('neutralization', 'neutralization')}. Is each one the acid, the base, the salt, or water?</p></div>
+    h += `<div class="say"><span class="tag">STEP 1 · LABEL EACH SUBSTANCE</span><p>Acid, base, salt or water?</p></div>
       <div class="cards">${e.all.map((f, k) => `<div class="sub4"><div class="f">${chem(f)}</div><div class="n">${NAMES[f]}</div>
         <div class="seg" role="group" aria-label="Role of ${NAMES[f]}">${ROLES.map(([v, n]) => `<button class="segbtn" type="button" data-r="${k}" data-v="${v}" aria-pressed="${W.roles[k] === v}">${n}</button>`).join('')}</div>
         <div class="msg">${W.msgs[k] || ''}</div></div>`).join('')}</div>
@@ -964,7 +962,7 @@ function renderW() {
         <button type="button" tabindex="-1" data-j="${j}" data-d="-1" aria-hidden="true">−</button>
         <input type="number" min="1" max="20" value="${W.c[j]}" data-j="${j}" aria-label="Coefficient for ${e.f[j]}" ${W.done ? 'disabled' : ''}>
         <button type="button" tabindex="-1" data-j="${j}" data-d="1" aria-hidden="true">+</button></div></div><span class="fm">${chem(e.f[j])}</span></div>`;
-    h += `<div class="say"><span class="tag">STEP 2 · BALANCE IT</span><p>acid + base → salt + water. Change the coefficients (the big numbers in front) until every row says ✓. Change coefficients, never subscripts.</p></div>
+    h += `<div class="say"><span class="tag">STEP 2 · BALANCE IT</span><p>Change the coefficients until every row says ✓. Never the subscripts.</p></div>
       <div class="eqb">${e.f.map((_, j) => (j ? `<span class="op ${j === e.nL ? 'arrow' : ''}">${j === e.nL ? '→' : '+'}</span>` : '') + term(j)).join('')}</div>
       <div class="bal"><div>${W.hint && W.move ? `<div class="say hint"><span class="tag">HINT ${W.hint} OF 3</span>${hintText(e, W.move, W.hint)}</div>` : ''}${W.fb}
         <div class="acts">${W.done ? (W.i < WEQ.length - 1 ? '<button class="btn primary" type="button" id="wNext">Next reaction ▶</button>' : '<span>That was the last one. Well done!</span>')
@@ -979,7 +977,7 @@ function renderW() {
     let ok = true;
     e.all.forEach((f, k) => { const want = CHEM.neutRole(f); if (W.roles[k] !== want) { ok = false; W.msgs[k] = W.roles[k] ? `<span style="color:#ffb3bd">Not ${W.roles[k]}. ${roleWhy(f, want).split('.')[0]}.</span>` : '<span style="color:#ffe7a0">Choose one.</span>'; } else W.msgs[k] = '<span style="color:#5df2a4">✓</span>'; });
     if (!ok) { W.fb = ''; renderW(); return; }
-    W.step = 2; W.fb = `<div class="say good"><span class="tag">ALL LABELLED ✓</span><p>acid + base → salt + water. It is a double replacement: H and the metal swap partners.</p></div>`;
+    W.step = 2; W.fb = `<div class="say good"><span class="tag">ALL LABELLED ✓</span><p>acid + base → salt + water: a double replacement.</p></div>`;
     renderW(); const i = P.querySelector('.spin input'); if (i) i.focus();
   });
   P.querySelectorAll('.spin button').forEach(b => b.addEventListener('click', () => setW(+b.dataset.j, W.c[+b.dataset.j] + +b.dataset.d)));
@@ -1015,11 +1013,11 @@ function checkW() {
   const e = WEQ[W.i], r = CHEM.check(e.left, e.right, W.c);
   if (r.correct) {
     W.done = true; store.eqs[e.id] = true; save();
-    W.fb = `<div class="say good"><span class="tag">BALANCED ✓</span><p>${chem(eqText(e.left, e.right, W.c))}</p><p>The acid's H and the base's OH made the water. The other ions made the salt.</p></div>`;
-  } else if (r.balanced) W.fb = `<div class="say warm"><span class="tag">BALANCED, BUT REDUCE IT</span><p>All the atoms match. But every coefficient can be divided by ${r.g}. Use the smallest whole numbers.</p></div>`;
+    W.fb = `<div class="say good"><span class="tag">BALANCED ✓</span><p>${chem(eqText(e.left, e.right, W.c))}</p></div>`;
+  } else if (r.balanced) W.fb = `<div class="say warm"><span class="tag">BALANCED, BUT REDUCE IT</span><p>All atoms match, but use the smallest whole numbers: divide by ${r.g}.</p></div>`;
   else {
     const m = CHEM.nextMove(e, false, W.c), fF = i => chem(e.f[i]);
-    W.fb = `<div class="say bad"><span class="tag">NOT YET</span><p>There ${m.L === 1 ? 'is' : 'are'} <b>${m.L} ${m.E}</b> on the left and <b>${m.R}</b> on the right. Atoms can't appear or vanish, so both sides must match.</p>
+    W.fb = `<div class="say bad"><span class="tag">NOT YET</span><p>There ${m.L === 1 ? 'is' : 'are'} <b>${m.L} ${m.E}</b> on the left and <b>${m.R}</b> on the right.</p>
       <p>${m.type === 'lcm' ? `Try ${m.changes[0][1]} in front of ${fF(m.F)} and ${m.changes[1][1]} in front of ${fF(m.H)}.` : m.type === 'mult' ? 'Try doubling every coefficient.' : `Try a ${m.changes[0][1]} in front of ${fF(m.changes[0][0])}.`}</p></div>`;
   }
   renderW(); const b = $('#wNext') || $('#wCheck2'); if (b) b.focus();
@@ -1034,30 +1032,30 @@ const STSE = [
 const eqOf = k => { const [s] = STSE[k], [l, r] = s.split('->').map(x => x.split('+').map(y => y.trim())); return { l, r, c: CHEM.solve(l, r) }; };
 const SCN = [
   { id: 'antacid', title: 'Heartburn and antacids', from: 1.5, to: 4,
-    story: 'Your stomach makes hydrochloric acid to digest food. Too much of it can cause heartburn. An antacid tablet has calcium carbonate (CaCO3) in it. Carbonates neutralize acids.',
-    eq: 0, st: ['(s)', '(aq)', '(aq)', '(l)', '(g)'], after: 'The tablet fizzes. Some of the acid is used up, so the stomach is less acidic.',
+    story: 'Too much stomach acid (hydrochloric acid) causes heartburn. An antacid tablet has calcium carbonate (CaCO3), which neutralizes acids.',
+    eq: 0, st: ['(s)', '(aq)', '(aq)', '(l)', '(g)'], after: 'It fizzes. Some acid is used up → less acidic.',
     q: 'What are the bubbles when the antacid fizzes?', a: [['Carbon dioxide gas (CO2), made when a carbonate reacts with an acid', true], ['Hydrogen gas', false], ['Steam, because the acid is boiling', false]],
-    why: 'Carbonates neutralize acids and also make carbon dioxide gas. Look at the equation: CO2(g) is one of the products.' },
+    why: 'Carbonates also make carbon dioxide gas: CO2(g) is a product.' },
   { id: 'lake', title: 'Liming an acidic lake', from: 5, to: 6.8,
-    story: 'Acid rain has made a lake too acidic (pH 5). Fish and their eggs struggle. People spread crushed limestone, which is calcium carbonate, on the lake.',
-    eq: 1, st: ['(s)', '(aq)', '(s)', '(l)', '(g)'], after: 'The limestone neutralizes some of the acid, so the pH rises toward 7.',
+    story: 'Acid rain made a lake too acidic for fish (pH 5). People spread crushed limestone (calcium carbonate) on it.',
+    eq: 1, st: ['(s)', '(aq)', '(s)', '(l)', '(g)'], after: 'Some acid is neutralized → the pH rises toward 7.',
     q: 'Why does adding limestone help the fish?', a: [['It neutralizes some of the acid, so the pH rises toward 7', true], ['It makes the water colder', false], ['It adds oxygen to the water', false]],
-    why: 'Limestone is a carbonate, so it reacts with the acid. Less acid means a pH closer to 7, which fish can live with.' },
+    why: 'Limestone is a carbonate: it reacts with the acid. Less acid → closer to 7.' },
   { id: 'oven', title: 'Oven cleaner on the counter', from: 13, to: 8,
-    story: 'Oven cleaner contains sodium hydroxide (NaOH), a strong base, at about pH 13. Some drips onto the counter. You wipe it with vinegar (acetic acid), then rinse with water.',
-    eq: 2, st: ['(aq)', '(aq)', '(aq)', '(l)'], after: 'The vinegar neutralizes the leftover base, so the counter is much less basic before you rinse it.',
+    story: 'Oven cleaner (sodium hydroxide, NaOH, a strong base, about pH 13) drips on the counter. You wipe it with vinegar (acetic acid), then rinse.',
+    eq: 2, st: ['(aq)', '(aq)', '(aq)', '(l)'], after: 'The vinegar neutralizes the leftover base.',
     q: 'Why wipe with vinegar instead of only water?', a: [['Vinegar is an acid, so it neutralizes the leftover base', true], ['Vinegar is a stronger base', false], ['Vinegar is just better at dissolving grease', false]],
-    why: 'An acid and a base neutralize each other. Water alone only spreads the base out. (Always wear gloves with oven cleaner.)' },
+    why: 'Acid + base neutralize. Water alone only spreads the base out. (Wear gloves!)' },
   { id: 'fish', title: 'Lemon juice on fish', from: 8, to: 6,
-    story: 'Fish can smell "fishy" because of compounds called amines. Amines are bases. People often squeeze lemon juice (an acid) on fish.',
-    eq: null, after: 'The acid reacts with the amines and turns them into salts. Salts don\'t float into the air, so the smell fades.',
+    story: 'The "fishy" smell comes from amines, which are bases. People squeeze lemon juice (an acid) on fish.',
+    eq: null, after: 'The acid turns the amines into salts, which don\'t float into the air → less smell.',
     q: 'Why does lemon juice cut the fishy smell?', a: [['The acid reacts with the basic smelly compounds and makes salts that stay on the fish', true], ['Lemon juice is a base', false], ['Lemon juice makes the fish colder', false]],
-    why: 'This is neutralization in the kitchen: acid + base → salt. The salt can\'t evaporate, so you can\'t smell it.' },
+    why: 'Acid + base → salt. Salts can\'t evaporate, so you can\'t smell them.' },
   { id: 'pool', title: 'Keeping a pool or aquarium in range', from: 8.4, to: 7.4,
-    story: 'Pool water should be about pH 7.2 to 7.8. A fish tank is often kept at about 6.5 to 7.5. Your pool test kit reads pH 8.4.',
-    eq: null, after: 'A little "pH down" (an acid, like sodium hydrogen sulfate) brings the pH back to about 7.4. If the pH is too low, "pH up" (a base, like sodium carbonate) raises it.',
+    story: 'Pool water should be about pH 7.2 to 7.8. Your test kit reads pH 8.4.',
+    eq: null, after: '"pH down" (an acid) brings it back to about 7.4. Too low? "pH up" (a base) raises it.',
     q: 'The pool reads pH 8.4. What should you add?', a: [['A little acid ("pH down"), to bring it back toward 7.4', true], ['More base, to raise it further', false], ['Nothing: a higher pH is always better', false]],
-    why: 'pH 8.4 is too basic. Adding an acid neutralizes some of the base, so the pH moves back toward 7.' }
+    why: '8.4 is too basic. An acid neutralizes some of the base → back toward 7.' }
 ];
 const SC = { i: 0, did: false, pick: null };
 function renderLife() {

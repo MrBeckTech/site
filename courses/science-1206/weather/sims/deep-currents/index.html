@@ -408,7 +408,7 @@ G.Sim=(cfg)=>{
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
     h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
     learn,
-    h('p',{class:'foot'},cfg.source+' Simplified models for learning: real weather is messier. Numbers marked “about” are estimates.'));
+    h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
   if(!ctx.onReset)resetBtn.hidden=true;
   if(state.paused)ctx.setCaption((cfg.paused||'')+' <i>Animation is paused because your device prefers reduced motion. Press Play to start it.</i>');
@@ -465,7 +465,7 @@ window.Geo={LAND,proj,pathD,fillLand,spline,measure,at,STJOHNS:[-52.7,47.56]};
 Sim({
   title:'Deep Ocean Currents: The Conveyor Belt',
   tag:'Section 1.2 · Figure 1.20',
-  lead:'Cold, salty water is dense and sinks. Test how temperature and salinity change density, then follow the great ocean conveyor belt that links every ocean.',
+  lead:'Cold, salty water is dense and sinks.',
   source:'Based on Science 1206, Chapter 1, page 33 (deep ocean currents, Figure 1.20). Densities use simplified seawater values. The conveyor belt paths are schematic.',
   alt:'A density tank with two dyed water samples, a world map of the ocean conveyor belt, and a side view of the Atlantic Ocean showing sinking water in the north.',
   tabs:[['lab','Density lab'],['map','Conveyor belt map'],['side','Atlantic side view']],

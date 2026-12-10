@@ -430,13 +430,13 @@ a{color:var(--tw-sky)}
   <header class="hd">
     <h1>Describing Motion</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
-    <p class="lead">Position, distance and displacement, scalars and vectors. Walk a number line, then solve the booklet questions.</p>
   </header>
 
   <details class="card plain" id="plain" open>
     <summary>IN PLAIN WORDS</summary>
-    <p>Distance is every step you took. Displacement is how far you ended up from where you started, and which way. Walk back and forth and watch them split apart.</p>
-    <p>A scalar is a number and a unit only, like 10.0 km. A vector also has a direction, like 10.0 km [W]. Distance is a scalar; displacement is a vector.</p>
+    <p>Distance → every step you took.</p>
+    <p>Displacement → how far you ended up from the start, and which way.</p>
+    <p>Scalar → number + unit (10.0 km). Vector → number + unit + direction (10.0 km [W]).</p>
     <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
   </details>
 
@@ -502,7 +502,7 @@ a{color:var(--tw-sky)}
           <span id="sortScore" class="score"></span>
           <button class="btn small" type="button" id="sortAgain">Shuffle and start again</button>
         </div>
-        <p class="typehelp" style="margin:0 0 8px">The quick test: is there a direction in [ ] brackets? Yes → vector. No → scalar. Watch out for the + and − signs too.</p>
+        <p class="typehelp" style="margin:0 0 8px">Direction in [ ], or a + / − that means a direction? → vector. No direction → scalar.</p>
         <div class="cards" id="cards"></div>
       </section>
     </div>
@@ -514,7 +514,6 @@ a{color:var(--tw-sky)}
       <p><b>Reference point:</b> a stationary (not moving) point used to describe the position of an object. Usually called the origin, or 0.</p>
       <p><b>Position</b> (<span class="vec">d</span>): an object's location relative to a reference point: how far, and in what direction.</p>
       <div class="ex"><p>A skater 6 m east of a fire hydrant: <span class="vt"><span class="vec">d</span> = +6 m = 6 m [E]</span></p></div>
-      <p>A position needs two things: a distance from the reference point and a direction. "6 m" alone is not a position; "6 m [E] of the hydrant" is.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">DISTANCE AND DISPLACEMENT</h2>
@@ -528,17 +527,17 @@ a{color:var(--tw-sky)}
       <h2 class="wtitle">SCALAR VS VECTOR</h2>
       <p><b>Scalar:</b> a number (magnitude) and a unit only. No direction. Distance 10.0 km, time 24 s, speed 23 km/h, mass 25 kg.</p>
       <p><b>Vector:</b> a number (magnitude), a unit AND a direction. Displacement 10.0 km [W], position 3.2 m [E], velocity 65 m/s [N].</p>
-      <p>A vector is drawn as an arrow: the length shows the size, the head shows the direction.</p>
+      <p>A vector is drawn as an arrow: length = size, head = direction.</p>
       <p>Vector symbols get an arrow on top: <span class="vec">d</span>, Δ<span class="vec">d</span>, <span class="vec">v</span>. Scalar symbols don't: <span class="sc">d</span>, <span class="sc">t</span>, <span class="sc">v</span>.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">DIRECTIONS</h2>
-      <p>Words: right, left, up, down (forward, backward). Compass: N, S, E, W. The direction always goes in [ ]: 125 km [E].</p>
+      <p>The direction goes in [ ]: 125 km [E].</p>
       <div class="tablewrap"><table class="rules">
         <thead><tr><th scope="col">POSITIVE (+)</th><th scope="col">NEGATIVE (−)</th></tr></thead>
         <tbody><tr><td>up</td><td>down</td></tr><tr><td>right</td><td>left</td></tr><tr><td>east [E]</td><td>west [W]</td></tr><tr><td>north [N]</td><td>south [S]</td></tr></tbody>
       </table></div>
-      <p>A + or − sign on a vector is a direction, not "more" or "less": <span class="vt">−3.0 km [N] = 3.0 km [S]</span></p>
+      <p>On a vector, + or − is a direction: <span class="vt">−3.0 km [N] = 3.0 km [S]</span></p>
     </section>
     <section class="card">
       <h2 class="wtitle">CALCULATING THEM</h2>
@@ -549,8 +548,7 @@ a{color:var(--tw-sky)}
         <li>Add them up (watch the signs!): Δ<span class="vec">d</span> = (+20) + (−42) = −22 m</li>
         <li>Turn the sign back into a direction: −22 m → 22 m [W]</li>
       </ol>
-      <p>Sig figs: you are adding, so the answer keeps the place of the least precise measurement (fewest decimal places).</p>
-      <p>Back where you started? Then Δ<span class="vec">d</span> = 0, because final position − initial position = 0.</p>
+      <p>Sig figs: adding → round to the least precise place (fewest decimal places).</p>
     </section>
     <section class="card">
       <h2 class="wtitle">AROUND THE BASES</h2>
@@ -563,7 +561,6 @@ a{color:var(--tw-sky)}
           <tr><td>home run</td><td>27.4 + 27.4 + 27.4 + 27.4 = 109.6 m</td><td>0 m (back at start)</td></tr>
         </tbody>
       </table></div>
-      <p>Run a full lap and you're exhausted, but your displacement is zero.</p>
     </section>
     <section class="card wide">
       <h2 class="wtitle">MOTION QUANTITIES SO FAR</h2>
@@ -582,12 +579,12 @@ a{color:var(--tw-sky)}
     <section class="card wide think">
       <h2 class="wtitle">THINK ABOUT IT (WORKSHEET #7 · 2 AND 3)</h2>
       <details><summary>Does a car's speedometer show a scalar, a vector, or both?</summary>
-        <p>A <b>scalar</b>. A speedometer shows speed: only how fast, with no direction. The car could be heading north or south and the speedometer would read the same.</p></details>
+        <p>A <b>scalar</b>. It shows speed: how fast, with no direction.</p></details>
       <details><summary>Can an object's displacement ever be bigger than the total distance it moved?</summary>
-        <p><b>No.</b> Displacement is the straight-line distance from start to finish, the shortest possible path, so it can never be more than the total distance. The two are equal only when the object moves in a straight line without turning back.</p></details>
+        <p><b>No.</b> Displacement is the straight line from start to finish (the shortest path), so it can't be longer than the distance. They are equal only for a straight line with no turning back.</p></details>
     </section>
   </div>
-  <p class="foot">Science 1206 · Unit 3 Motion · Booklet #1: Describing Motion and Worksheet #7. Your progress is saved on this device only.</p>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #1 and Worksheet #7. Progress is saved on this device only.</p>
 </div>
 <div id="tip" role="tooltip" hidden></div>
 <!--meas:start-->
@@ -1204,12 +1201,12 @@ const BANK = [
   mkSpecial({ src: 'Slide example 5', unit: 'm', ax: 'EW',
     text: 'A jogger runs 2 laps around a circular track. What is the jogger\'s displacement?',
     parts: [{ k: 'x', kind: 'disp', zero: true, answer: '0 m', example: '0 m', prompt: `Displacement: ${DD} =`,
-      zeroMsg: 'Where did the jogger finish, compared with where they started? Two full laps ends right back at the start.',
+      zeroMsg: 'Where did the jogger finish, compared with the start?',
       done: `Start = finish, so ${DD} = ${V('d')}<sub>2</sub> − ${V('d')}<sub>1</sub> = 0 m. No direction needed: zero has none.` }],
     steps: [
       `<p><b>Where are the start and the finish?</b> Two full laps ends exactly where it started.</p><p class="vt">start position = finish position</p>`,
       `<p><b>Displacement = final position − initial position.</b></p><p class="vt">${DD} = ${V('d')}<sub>2</sub> − ${V('d')}<sub>1</sub> = 0</p>`,
-      `<p class="vt">${DD} = 0 m</p><p>The distance is 2 × the track length, but the displacement is zero. If an object returns to its starting point, it did not change location.</p>`
+      `<p class="vt">${DD} = 0 m</p><p>Back at the start → no change in position.</p>`
     ] }),
   mkTrip({ src: 'Worksheet #7 · 4', ax: 'NS', unit: 'm', legs: [['725', 1], ['812', -1]],
     text: 'A jogger runs 725 m [N], then meets a mad dog. He turns around and runs back 812 m [S]. Find (a) the distance travelled and (b) the runner\'s displacement.' }),
@@ -1221,8 +1218,8 @@ const BANK = [
     text: 'A ball makes two moves. First, the ball rolls 66 m [E]. Its final displacement is 14 m [W]. (a) What was the ball\'s second move? (b) What is the ball\'s total distance travelled?',
     parts: [
       { k: 'a', kind: 'disp', answer: '80 m [W]', exact: '80', example: '80 m [W]', prompt: '(a) The second move =',
-        traps: [['14', '14 m [W] is where the ball ended up (its final displacement), not its second move. The second move had to undo the 66 m [E] first, then go 14 m more.'],
-          ['52', '66 − 14 = 52 m would leave the ball 14 m [E] of the start. It ended up 14 m [W], so the second move went back past the start.']],
+        traps: [['14', '14 m [W] is where the ball ended up, not its second move.'],
+          ['52', '52 m would leave the ball 14 m [E] of the start. It ended 14 m [W].']],
         done: `(+66) + second move = −14, so second move = (−14) − (+66) = −80 m → 80 m [W].` },
       { k: 'b', kind: 'dist', answer: '146 m', exact: '146', example: '146 m', prompt: `(b) Total distance: ${SC('d')} =`,
         traps: [['14', 'That is the size of the final displacement. Distance adds both moves.'], ['80', 'That is only the second move. Distance adds both moves: 66 m + the second move.'],
@@ -1232,14 +1229,14 @@ const BANK = [
     steps: [
       `<p><b>What we know.</b> ${signKey('EW')}</p><p class="vt">first move = +66 m</p><p class="vt">final displacement ${DD} = −14 m</p>`,
       `<p><b>The two moves add up to the displacement.</b></p><p class="vt wrap">(+66) + second move = −14</p><p class="vt wrap">second move = (−14) − (+66) = −80 m</p>`,
-      `<p><b>Turn the sign back into a direction.</b></p><p class="vt">−80 m → 80 m [W]</p><p>Check: 66 m [E], then 80 m [W], leaves the ball 14 m west of the start ✓</p>`,
+      `<p><b>Turn the sign back into a direction.</b></p><p class="vt">−80 m → 80 m [W]</p><p>Check: 66 m [E], then 80 m [W] → 14 m [W] ✓</p>`,
       `<p><b>Distance:</b> ignore directions, just add.</p><p class="vt">${SC('d')} = 66 + 80 = 146 m</p>`
     ] }),
   mkSpecial({ src: 'Worksheet #7 · 8', unit: 'km', ax: 'EW',
     text: 'Jordan walks 1.4 km west from the school, while Kendra walks 0.45 km east from the school. What is the displacement from Jordan to Kendra?',
     parts: [{ k: 'x', kind: 'disp', answer: '1.9 km [E]', exact: '1.85', example: '1.9 km [E]', prompt: `Displacement from Jordan to Kendra: ${DD} =`,
-      dirMsg: 'Check the direction. Kendra is east of Jordan, so going from Jordan to Kendra points [E].',
-      traps: [['0.95', '1.4 − 0.45 = 0.95 would be right if they walked the same way. They walked opposite ways from the school, so the gap between them is bigger than either walk.']],
+      dirMsg: 'Check the direction. Kendra is east of Jordan → [E].',
+      traps: [['0.95', '0.95 would be right if they walked the same way. They walked opposite ways.']],
       done: `${DD} = (+0.45) − (−1.4) = +1.85 km → 1.9 km [E] (1.4 is only known to tenths).` }],
     steps: [
       `<p><b>The school is the ${T('reference point', 'ref')}.</b> ${signKey('EW')}</p><p class="vt">Jordan: ${V('d')}<sub>1</sub> = −1.4 km</p><p class="vt">Kendra: ${V('d')}<sub>2</sub> = +0.45 km</p>`,
@@ -1251,12 +1248,12 @@ const BANK = [
     parts: [{ k: 'd', kind: 'dist', answer: '573 km', exact: '573', example: '573 km', prompt: `Distance: ${SC('d')} =`,
       traps: [['489', 'Distance never subtracts. Add every leg, whatever its direction.']], done: `${SC('d')} = 42 + 531 = 573 km` }],
     steps: [
-      `<p><b>Distance ignores direction.</b> It does not matter that he turned from south to west: every kilometre he drove counts.</p>`,
-      `<p class="vt">${SC('d')} = 42 + 531 = 573 km</p><p>Only the distance is asked. His displacement would need a diagram, because the two legs are not along one line.</p>`
+      `<p><b>Distance ignores direction.</b> Every kilometre counts, even after the turn.</p>`,
+      `<p class="vt">${SC('d')} = 42 + 531 = 573 km</p>`
     ] }),
   mkTrip({ src: 'Worksheet #7 · 10', ax: 'NS', unit: 'm', stepUnit: true,
     legs: [['12', 1], ['15', 1], ['35', -1], ['11', -1], ['16', 1]],
-    note: 'The booklet leaves out the first move (12 steps north). It is put back here, as in the textbook.',
+    note: 'The booklet leaves out the first move (12 steps north). It is added back, as in the textbook.',
     text: 'You have learned to take steps that are exactly 1 m long. You take 12 steps north, then 15 steps north, 35 steps south, 11 steps south, then 16 steps north. Find (a) the distance you walked and (b) your total displacement.' })
 ];
 
@@ -1305,7 +1302,7 @@ function partsOf(q, mode) {
   const legsTxt = q.L.map(l => l.v).join(' + ');
   if (q.ask !== 'disp') ps.push({ k: 'd', kind: 'dist', answer: q.distAns, exact: pstr(q.dist), example: `76 ${q.unit}`,
     prompt: `Distance: ${SC('d')} =`,
-    traps: !MEAS.eq(absV(q.sR.value), q.dR.value) ? [[q.sR.best.replace('-', ''), `That is the size of the displacement. Distance adds every move and ignores direction: ${SC('d')} = ${legsTxt}.`]] : [],
+    traps: !MEAS.eq(absV(q.sR.value), q.dR.value) ? [[q.sR.best.replace('-', ''), `That is the displacement. Distance adds every move: ${SC('d')} = ${legsTxt}.`]] : [],
     done: `${SC('d')} = ${legsTxt} = ${num(pstr(q.dist))} ${q.unit}${MEAS.eq(q.dR.value, q.dist) ? '' : ` → ${num(q.distAns)}`}. ${roundNote(q)}` });
   if (q.ask !== 'dist') {
     if (mode === 'steps') ps.push({ k: 's', kind: 'sum', example: '−8',
@@ -1313,7 +1310,7 @@ function partsOf(q, mode) {
       done: `${DD} = ${q.L.map(l => `(${l.s > 0 ? '+' : '−'}${l.v})`).join(' + ')} = ${sgnS(pstr(q.sum))} ${q.unit}` });
     ps.push({ k: 'x', kind: 'disp', answer: q.dispAns, exact: pstr(absV(q.sum)), example: `8 ${q.unit} [${AX[q.ax].n}]`,
       prompt: mode === 'steps' ? `Turn the sign back into a direction. Displacement: ${DD} =` : `Displacement: ${DD} =`,
-      traps: !MEAS.eq(absV(q.sR.value), q.dR.value) ? [[q.dR.best, 'That is the distance. For displacement, give each move a sign first (+ or −), then add.']] : [],
+      traps: !MEAS.eq(absV(q.sR.value), q.dR.value) ? [[q.dR.best, 'That is the distance. For displacement, give each move a sign (+ or −), then add.']] : [],
       done: `${sgnS(q.sR.best)} ${q.unit} → ${num(q.dispAns)}. ${q.sum.n < 0n ? 'Negative' : 'Positive'} means [${q.dirW}].` });
   }
   return ps;
@@ -1322,7 +1319,7 @@ function roundNote(q) {
   const places = new Set(q.L.map(plc));
   if (places.size < 2 && MEAS.eq(q.dR.value, q.dist)) return '';
   const least = q.L.find(l => plc(l) === q.place);
-  return `Adding: the least precise measurement is ${least.v} (${MEAS.placeName(q.place)}), so the answer is rounded to the ${MEAS.placeName(q.place)} place.`;
+  return `Least precise: ${least.v} (${MEAS.placeName(q.place)}) → round to the ${MEAS.placeName(q.place)}.`;
 }
 
 /* ---------- checking ---------- */
@@ -1338,18 +1335,18 @@ function checkPart(q, part, raw0) {
   if (part.kind === 'sum') return checkSum(q, p, raw0);
   const trap = trapHit(part, p);
   if (part.kind === 'dist') {
-    if (p.sign < 0) return { ok: false, msg: `Distance is never negative. It is a ${T('scalar', 'scalar')}: add every move and ignore direction.` };
+    if (p.sign < 0) return { ok: false, msg: `Distance is never negative (it's a ${T('scalar', 'scalar')}).` };
     if (trap) return { ok: false, msg: trap[1] };
     const g = MEAS.grade(raw, { answer: part.answer, exact: part.exact, unit: q.unit, rule: 'addsub', scalar: true, example: part.example });
     if (g.ok) return { ok: true };
     if (g.hint || g.level === 'nan') return { hint: true, msg: g.msg };
-    if (g.level === 'scalar') return { ok: false, msg: `Distance is a ${T('scalar', 'scalar')}, so it has no direction. Leave the [ ] off.` };
+    if (g.level === 'scalar') return { ok: false, msg: `Distance is a ${T('scalar', 'scalar')} → no direction. Leave the [ ] off.` };
     return { ok: false, msg: g.msg };
   }
   // displacement (a vector)
   if (part.zero) {
     if (!isZ(p.value)) return { ok: false, msg: part.zeroMsg };
-    if (!p.unit) return { hint: true, msg: `Add the unit (${q.unit}). Every final answer needs one.` };
+    if (!p.unit) return { hint: true, msg: `Add the unit (${q.unit}).` };
     if (p.unit !== q.unit) return { hint: true, msg: `Check the unit. This answer is in ${q.unit}, not ${esc(p.unit)}.` };
     return { ok: true };
   }
@@ -1359,10 +1356,10 @@ function checkPart(q, part, raw0) {
   if (g.ok) return { ok: true };
   if (g.hint || g.level === 'nan') return { hint: true, msg: g.msg };
   if (g.level === 'nodir') {
-    if (p.explicitSign) return { hint: true, msg: `Almost. Now turn the sign into a direction in [ ]: ${signKey(q.ax)}.` };
-    return { ok: false, msg: `Displacement is a ${T('vector', 'vector')}, so it needs a direction in [ ], like ${num(part.example)}.` };
+    if (p.explicitSign) return { hint: true, msg: `Almost. Turn the sign into a direction: ${signKey(q.ax)}.` };
+    return { ok: false, msg: `Displacement is a ${T('vector', 'vector')} → it needs a direction, like ${num(part.example)}.` };
   }
-  if (g.level === 'dir') return { ok: false, msg: part.dirMsg || `Check the direction. ${signKey(q.ax)}, so a negative total points [${AX[q.ax].n}] and a positive total points [${AX[q.ax].p}].` };
+  if (g.level === 'dir') return { ok: false, msg: part.dirMsg || `Check the direction: − → [${AX[q.ax].n}], + → [${AX[q.ax].p}].` };
   return { ok: false, msg: g.msg };
 }
 function checkSum(q, p, raw0) {
@@ -1375,10 +1372,10 @@ function checkSum(q, p, raw0) {
   if (MEAS.eq(v, q.sum) || MEAS.eq(v, q.sR.value)) return { ok: true };
   if (MEAS.eq(absV(v), absV(q.sum)) || MEAS.eq(absV(v), absV(q.sR.value)))
     return { ok: false, msg: q.sum.n < 0n
-      ? `Right size, wrong sign. More of the trip went [${k.n}], which is negative, so the total is negative: put a − in front.`
-      : `Right size, wrong sign. More of the trip went [${k.p}], which is positive, so the total is positive.` };
-  if (MEAS.eq(absV(v), q.dist) || MEAS.eq(absV(v), q.dR.value)) return { ok: false, msg: `That is the distance: you added without signs. Give each [${k.n}] move a − sign, then add.` };
-  return { ok: false, msg: `Not yet. Write each move with its sign (${signKey(q.ax)}), then add them up.` };
+      ? `Right size, wrong sign. More of the trip went [${k.n}] → negative.`
+      : `Right size, wrong sign. More of the trip went [${k.p}] → positive.` };
+  if (MEAS.eq(absV(v), q.dist) || MEAS.eq(absV(v), q.dR.value)) return { ok: false, msg: `That is the distance. Give each [${k.n}] move a − sign, then add.` };
+  return { ok: false, msg: `Not yet. Give each move its sign (${signKey(q.ax)}), then add.` };
 }
 
 /* ---------- state ---------- */
@@ -1423,9 +1420,9 @@ function renderBar() {
   bar.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => { S.rand = null; S.idx = +b.dataset.i; loadQ(); }));
   $('#randBtn').addEventListener('click', () => { S.rand = gen(); loadQ(); focusInput(); });
 }
-const helpFor = part => part.kind === 'sum' ? 'Type the total with its sign, like −8 or +8. The unit is optional here.'
-  : part.kind === 'dist' ? 'Type the number and the unit. Distance has no direction.'
-  : part.zero ? 'Type the number and the unit.' : 'Type the number, the unit and the direction, like 8 m [W]. "8 m W" or "8 m west" works too.';
+const helpFor = part => part.kind === 'sum' ? 'Type the total with its sign, like −8.'
+  : part.kind === 'dist' ? 'Number and unit. No direction.'
+  : part.zero ? 'Number and unit.' : 'Like this: 8 m [W]';
 function renderQ() {
   const box = $('#qbox'), q = S.q;
   if (!q) {
@@ -1516,8 +1513,8 @@ function challengeIntro() {
   const ch = S.ch;
   if (ch && ch.done) return `<div class="say good"><span class="tag">FINISHED!</span><p>Your score: <span class="score">${ch.score} / 30</span></p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div><div class="acts"><button class="btn primary" type="button" id="chGo">Play again ▶</button></div>`;
-  return `<div class="say"><span class="tag">CHALLENGE · DISTANCE AND DISPLACEMENT</span><p>10 new trips. Find the distance and the displacement for each one. No step-by-step help this time.</p>
-    <p>You get <b>3 points</b> if your first try is right, <b>2</b> for the second try, and <b>1</b> for the third. After 3 tries the answer is shown.</p>
+  return `<div class="say"><span class="tag">CHALLENGE · DISTANCE AND DISPLACEMENT</span><p>10 questions. No step help.</p>
+    <p>Right on try 1 = <b>3 points</b>, try 2 = <b>2</b>, try 3 = <b>1</b>.</p>
     <p>Best on this device: <b>${store.best || 0}</b> / 30.</p></div>
     <div class="acts"><button class="btn primary" type="button" id="chGo">Start ▶</button></div>`;
 }
@@ -1540,9 +1537,7 @@ function renderCoach() {
   let h = '';
   if (fb && fb.kind === 'hint') h += `<div class="say hint"><span class="tag">TIP</span><p>${fb.msg}</p></div>`;
   else if (fb && fb.kind === 'good') h += `<div class="say good"><span class="tag">${fb.tag || 'CORRECT! ✓'}</span><p>${fb.msg}</p>${fb.pts != null ? `<p>+${plural(fb.pts, 'point')}.</p>` : ''}</div>`;
-  else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p>
-      ${fb.out ? `<p>The answers are filled in above. See the steps.</p>` : ''}
-      ${!fb.out && S.tab !== 'challenge' ? '<p>A step is open on the right.</p>' : ''}</div>`;
+  else if (fb && fb.kind === 'bad') h += `<div class="say bad"><span class="tag">${fb.out ? 'THE ANSWER' : 'NOT YET'}</span><p>${fb.msg.replace(/^Not yet\.\s*/, '') || 'Here is the full working.'}</p></div>`;
   const acts = [];
   if (S.solved) {
     if (S.tab === 'challenge') acts.push(`<button class="btn primary" type="button" id="next">${S.ch.i === 9 ? 'See your score ▶' : 'Next question ▶'}</button>`);
@@ -1619,8 +1614,8 @@ function renderHelp() {
   const shown = S.tab === 'challenge' && !S.solved ? 0 : Math.min(S.help, steps.length);
   if (!shown) {
     box.innerHTML = S.tab === 'challenge'
-      ? `<div class="helpwait">Work it out on paper. The steps show up after you get it right, or after 3 tries.</div>`
-      : `<div class="helpwait">Try it first. Stuck? Press <b>Show the next step</b>. A wrong answer opens a step too.</div>`;
+      ? `<div class="helpwait">The steps show after you answer.</div>`
+      : `<div class="helpwait">Stuck? Press <b>Show the next step</b>.</div>`;
     return;
   }
   box.innerHTML = `<ol class="steps">${steps.slice(0, shown).map((s, i) => `<li><span class="n">STEP ${i + 1}</span>${s}</li>`).join('')}</ol>`;
@@ -1629,18 +1624,18 @@ function renderHelp() {
 /* ================= SCALAR OR VECTOR? ================= */
 // [measurement, 's' | 'v', what quantity it is, source, special explanation]
 const DECK = [
-  ['43.5 m [W]', 'v', 'a displacement', 'Worksheet #7 · 1a'], ['43.5 m', 's', 'a distance', 'Worksheet #7 · 1b'],
-  ['12.6 s', 's', 'a time', 'Worksheet #7 · 1c'], ['3.4 km [E]', 'v', 'a displacement or a position', 'Worksheet #7 · 1d'],
-  ['87 km/h', 's', 'a speed', 'Worksheet #7 · 1e'], ['78 km/h [N]', 'v', 'a velocity', 'Worksheet #7 · 1f'],
-  ['1.54 min', 's', 'a time', 'Worksheet #7 · 1g'], ['2.2 × 10^3 km [S]', 'v', 'a displacement', 'Worksheet #7 · 1h'],
-  ['25 kg', 's', 'a mass', 'Slides'], ['23 km/h', 's', 'a speed', 'Slides'], ['2 mm [S]', 'v', 'a displacement', 'Slides'],
-  ['3.0 km [N]', 'v', 'a displacement', 'Slides'],
-  ['65 m/s', 's', 'a speed', 'Slides', 'No direction, so it is a speed: a scalar. 65 m/s [E] would be a velocity.'],
-  ['10.0 km [W]', 'v', 'a displacement', 'Slides'], ['24 s', 's', 'a time', 'Slides'], ['65 m/s [N]', 'v', 'a velocity', 'Slides'],
-  ['−82 m', 'v', 'a displacement', 'A displacement', 'No brackets, but the − sign on a displacement IS its direction: −82 m = 82 m [W]. A vector.'],
-  ['−5 °C', 's', 'a temperature', 'A temperature', 'The − here means below zero, not a direction. Temperature has no direction, so it is a scalar.'],
-  ['3.2 m [E]', 'v', 'a position', 'Where the desk is from the door', 'How far AND which way from a reference point (the door): a position, which is a vector.'],
-  ['100 km/h', 's', 'a speed', 'A speedometer reading', 'A speedometer shows speed only: how fast, with no direction. A scalar.'],
+  ['43.5 m [W]', 'v', 'a displacement', ''], ['43.5 m', 's', 'a distance', ''],
+  ['12.6 s', 's', 'a time', ''], ['3.4 km [E]', 'v', 'a displacement or a position', ''],
+  ['87 km/h', 's', 'a speed', ''], ['78 km/h [N]', 'v', 'a velocity', ''],
+  ['1.54 min', 's', 'a time', ''], ['2.2 × 10^3 km [S]', 'v', 'a displacement', ''],
+  ['25 kg', 's', 'a mass', ''], ['23 km/h', 's', 'a speed', ''], ['2 mm [S]', 'v', 'a displacement', ''],
+  ['3.0 km [N]', 'v', 'a displacement', ''],
+  ['65 m/s', 's', 'a speed', '', 'No direction → a speed (scalar). 65 m/s [E] would be a velocity.'],
+  ['10.0 km [W]', 'v', 'a displacement', ''], ['24 s', 's', 'a time', ''], ['65 m/s [N]', 'v', 'a velocity', ''],
+  ['−82 m', 'v', 'a displacement', 'A displacement', 'The − sign is the direction: −82 m = 82 m [W]. A vector.'],
+  ['−5 °C', 's', 'a temperature', 'A temperature', 'Here − means below zero, not a direction. A scalar.'],
+  ['3.2 m [E]', 'v', 'a position', 'Where the desk is from the door', 'How far AND which way from the door → a position (vector).'],
+  ['100 km/h', 's', 'a speed', 'A speedometer reading', 'Speed only, no direction → a scalar.'],
   ['4.0 m [up]', 'v', 'a displacement', 'An elevator'], ['6.5 km', 's', 'a distance', 'A hike']
 ];
 const SV = { order: [], ans: {} };
@@ -1657,7 +1652,7 @@ function renderSort() {
   $('#cards').innerHTML = SV.order.map(i => {
     const c = DECK[i], a = SV.ans[i];
     const btn = (k, w) => `<button class="btn ${a ? (c[1] === k ? 'right' : a.pick === k ? 'wrong' : '') : ''}" type="button" data-c="${i}" data-k="${k}" ${a ? 'disabled' : ''}>${w}</button>`;
-    return `<div class="svc ${a ? (a.ok ? 'good' : 'bad') : ''}"><span class="m">${num(c[0])}</span><p class="c">${esc(c[3])}</p>
+    return `<div class="svc ${a ? (a.ok ? 'good' : 'bad') : ''}"><span class="m">${num(c[0])}</span>${c[3] ? `<p class="c">${esc(c[3])}</p>` : ''}
       <div class="b" role="group" aria-label="${esc(c[0])}: scalar or vector?">${btn('s', 'Scalar')}${btn('v', 'Vector')}</div>
       ${a ? `<p class="why">${a.ok ? '✓' : '✗ Not quite.'} ${whyCard(c)}</p>` : ''}</div>`;
   }).join('');
