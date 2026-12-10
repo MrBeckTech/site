@@ -1860,8 +1860,8 @@ window.EngineSVG = (function () {
 
 </script>
 <script>
-// CALIPER BENCH: a digital caliper drawn to scale. Students zero it, open the jaws, put an engine part in,
-// slide the jaw onto it, record the screen, then decide keep or replace against the wear limit.
+// CALIPER BENCH: a digital caliper drawn to scale. Students click a part (the jaws open and it goes in),
+// close the jaw onto it, record the screen, then decide keep or replace against the wear limit.
 // Wear limits: Honda GX120/160/200 shop manual, Maintenance standards, GX200 (pages 2-4 and 2-5).
 // The Pro-Point manual gives none; the 212's valves, springs and camshaft are the same design as the GX200's.
 // Output shaft 3/4 in: Pro-Point 212 manual, Specifications p. 29.
@@ -1919,7 +1919,7 @@ window.CaliperBench = (() => {
       <line x1="${x}" y1="236" x2="${x + L}" y2="236" stroke="${dark}"/>`;
   }
   function svg(st) {
-    const J = X0 + st.j * S, disp = display(st);
+    const J = X0 + st.j * S, disp = display(st), touch = contact(st);
     let ticks = '';
     for (let mm = 0; mm <= 150; mm++) {
       const tx = X0 + mm * S, h = mm % 10 === 0 ? 11 : mm % 5 === 0 ? 7 : 4;
@@ -1927,6 +1927,7 @@ window.CaliperBench = (() => {
       if (mm % 10 === 0) ticks += `<text x="${tx}" y="93" font-size="9" fill="#222" text-anchor="middle" font-family="sans-serif">${mm}</text>`;
     }
     const part = st.cur ? partSVG(PARTS[st.cur.id].draw, st.cur.size) : '';
+    const jaw = touch ? '#7fd38a' : '#c3c9d2';
     return `<svg viewBox="0 0 800 280" style="width:100%;height:auto;display:block;touch-action:none;user-select:none" role="img" aria-label="Digital caliper">
       <rect x="40" y="68" width="750" height="28" fill="#d5dae1" stroke="#333"/>${ticks}
       <polygon points="40,52 ${X0},52 ${X0},228 ${X0 - 22},250 ${X0 - 46},112 40,112" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
@@ -1934,96 +1935,83 @@ window.CaliperBench = (() => {
       ${part}
       <g id="cbSlide" style="cursor:grab">
         <polygon points="${J},52 ${J + 22},52 ${J + 22},30 ${J + 8},14 ${J},20" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
-        <polygon points="${J},104 ${J + 46},104 ${J + 22},250 ${J},228" fill="#c3c9d2" stroke="#333" stroke-width="1.5"/>
+        <polygon points="${J},104 ${J + 46},104 ${J + 22},250 ${J},228" fill="${jaw}" stroke="#333" stroke-width="1.5"/>
         <rect x="${J - 2}" y="48" width="${J + 200 > 798 ? 798 - J : 200}" height="62" rx="8" fill="#2b2f36" stroke="#000" stroke-width="1.5"/>
         <rect x="${J + 36}" y="55" width="132" height="34" rx="3" fill="#b7c4a3" stroke="#000"/>
         <text x="${J + 40}" y="65" font-size="8" fill="#1d2416" font-family="sans-serif">${st.unit}</text>
         <text x="${J + 162}" y="84" font-size="26" fill="#1d2416" text-anchor="end" font-family="VT323, 'Courier New', monospace">${disp}</text>
-        <rect x="${J + 40}" y="93" width="38" height="13" rx="6" fill="#c33" data-act="zero"/><text x="${J + 59}" y="103" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif" data-act="zero">ZERO</text>
         <rect x="${J + 86}" y="93" width="38" height="13" rx="6" fill="#555" data-act="unit"/><text x="${J + 105}" y="103" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif" data-act="unit">mm/in</text>
         <circle cx="${J + 14}" cy="116" r="9" fill="#8a9099" stroke="#333"/>
-      </g></svg>`;
+      </g>
+      ${touch ? `<text x="${J + 50}" y="200" font-size="15" fill="#7fd38a" font-family="sans-serif" font-weight="bold">✔ touching</text>` : ''}</svg>`;
   }
-  const display = st => { const mm = st.j - st.zero; return st.unit === 'mm' ? f2(mm) : (mm / 25.4).toFixed(3); };
+  const display = st => st.unit === 'mm' ? f2(st.j) : (st.j / 25.4).toFixed(3);
+  const contact = st => !!st.cur && Math.abs(st.j - st.cur.size) < 0.005;
 
   // ---------- the task ----------
+  // Click a part: the jaws open and the part goes in. Close the jaw until it touches, record, then keep or replace.
+  // The caliper always reads true (it is zeroed). One mark per part: the keep/replace (or clutch) decision.
   function start(root, head, onDone) {
-    const st = { parts: newRound(), cur: null, j: 0, zero: Math.random() < 0.7 ? -rnd(0.06, 0.28) : 0, unit: 'mm', stage: 'pick', oks: [], log: [] };
-    const contact = () => st.cur && Math.abs(st.j - st.cur.size) < 0.005;
+    const st = { parts: newRound(), cur: null, j: 0, unit: 'mm', stage: 'pick', oks: [], log: [] };
     const setJ = v => { st.j = r2(Math.min(JMAX, Math.max(st.cur ? st.cur.size : 0, v))); paint(); };
     function panel() {
       if (st.stage === 'decide') {
         const P = PARTS[st.cur.id];
-        if (st.cur.id === 'shaft') return `<div class="callout"><b>The customer needs a centrifugal clutch for this engine.</b> Clutches are sold by bore size. Which one fits this shaft? (Tip: press <b>mm/in</b> to read inches.)</div>
+        if (st.cur.id === 'shaft') return `<div class="callout"><b>Reading: ${f2(st.cur.size)} mm.</b> Which clutch fits this shaft? (<b>mm/in</b> shows inches.)</div>
           <div class="row">${CLUTCH.map(([n, mm], i) => `<button class="btn" data-d="${i}">${n} bore (${f2(mm)} mm)</button>`).join('')}</div>`;
-        return `<div class="callout"><b>${esc(P.name)}: ${esc(P.what)}.</b> Standard ${esc(P.std)}. <b>Service limit: replace if under ${lim(P)} mm.</b></div>
-          <div class="row"><button class="btn" data-d="keep">Keep it: within the limit</button><button class="btn" data-d="replace">Replace it: worn past the limit</button></div>`;
+        return `<div class="callout"><b>${esc(P.name)}: ${f2(st.cur.size)} mm.</b> Replace if under <b>${lim(P)} mm</b>.</div>
+          <div class="row"><button class="btn" data-d="keep">Keep it</button><button class="btn" data-d="replace">Replace it</button></div>`;
       }
-      if (st.stage === 'measure') return `<div class="callout">Measure the <b>${esc(PARTS[st.cur.id].what)}</b>: slide the jaw until it just touches the part, then record what the screen shows.</div>
-        <div class="row"><div class="eb-spacer"></div><button class="btn primary" id="cbRec">Record the reading</button></div>`;
+      if (st.stage === 'measure') {
+        const t = contact(st);
+        return `<div class="callout">Close the jaw onto the <b>${esc(PARTS[st.cur.id].what)}</b>.</div>
+        <div class="row" style="align-items:center"><button class="btn" data-mv="-10">◀◀ 10 mm</button><button class="btn" data-mv="-1">◀ 1 mm</button><button class="btn" data-mv="-0.1">◀ 0.1 mm</button><button class="btn" data-mv="1">open 1 mm ▶</button>
+          <span class="muted">or drag the jaw</span><div class="eb-spacer"></div><button class="btn primary" id="cbRec" ${t ? '' : 'disabled'}>${t ? 'Record the reading' : 'Not touching yet'}</button></div>`;
+      }
       const left = st.parts.filter(p => !p.done);
-      return `<p class="muted" style="margin:0 0 6px">Parts on the bench: open the jaws wider than the part, then pick it up.</p>
+      return `<p class="muted" style="margin:0 0 6px">Click a part to put it in the caliper.</p>
         <div class="row">${left.map(p => `<button class="btn" data-part="${p.id}">${esc(PARTS[p.id].name)}<br><span style="font-size:12px;font-weight:normal">${esc(PARTS[p.id].what)}</span></button>`).join('')}</div>`;
     }
     function paint() {
       root.innerHTML = `<div class="win" style="max-width:900px;margin:0 auto">${head}<h2>Caliper bench</h2>
-        <div class="callout"><b>Using a digital caliper:</b> (1) Close the jaws. The screen must read 0.00; if it doesn't, press <b>ZERO</b>, and only ever zero with the jaws closed. (2) Open the jaws and put the part in. (3) Slide the jaw until it just touches, square to the part, not squeezed. (4) Record the screen and compare it to the limit.
-          <span class="muted">A caliper reads to 0.01 mm; for a reading right at a limit, a shop double-checks with a micrometer.</span></div>
         <div class="gaugebox" id="cbBox">${svg(st)}</div>
         <div style="margin-top:8px">${panel()}</div>
-        <div class="row" style="margin-top:8px;align-items:center"><span class="muted">Slide the jaw (or drag it):</span>
-          <button class="btn" data-mv="-10">◀◀ 10 mm</button><button class="btn" data-mv="-1">◀ 1 mm</button><button class="btn" data-mv="-0.1">◀ 0.1</button>
-          <button class="btn" data-mv="0.1">0.1 ▶</button><button class="btn" data-mv="1">1 mm ▶</button><button class="btn" data-mv="10">10 mm ▶▶</button>
-          <div class="eb-spacer"></div><button class="btn" data-act="zero">ZERO</button><button class="btn" data-act="unit">mm/in</button></div>
         ${st.log.map(l => `<div class="callout ${l.ok ? 'good' : 'bad'}">${l.html}</div>`).join('')}</div>`;
       wire();
     }
     function wire() {
       root.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => setJ(st.j + +b.dataset.mv));
-      root.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.stopPropagation();
-        if (b.dataset.act === 'zero') st.zero = st.j; else st.unit = st.unit === 'mm' ? 'in' : 'mm'; paint(); });
+      root.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.stopPropagation(); st.unit = st.unit === 'mm' ? 'in' : 'mm'; paint(); });
       root.querySelectorAll('[data-part]').forEach(b => b.onclick = () => {
         const p = st.parts.find(q => q.id === b.dataset.part);
-        if (st.j < p.size + 0.5) { alert('Open the jaws wider than the part first.'); return; }
-        st.cur = p; st.stage = 'measure'; paint(); });
-      const rec = root.querySelector('#cbRec'); if (rec) rec.onclick = record;
+        st.cur = p; st.stage = 'measure'; st.j = r2(Math.min(JMAX, p.size + rnd(6, 14))); paint(); });
+      const rec = root.querySelector('#cbRec'); if (rec) rec.onclick = () => { if (contact(st)) { st.stage = 'decide'; paint(); } };
       root.querySelectorAll('[data-d]').forEach(b => b.onclick = () => (window.ebLockIn || ((_, fn) => fn()))(b, () => decide(b.dataset.d)));
-      // drag the slider
+      // drag the jaw (only while a part is in)
       const g = root.querySelector('#cbSlide');
       g.addEventListener('pointerdown', e => {
-        if (e.target.dataset.act) return;
+        if (e.target.dataset.act || st.stage !== 'measure') return;
         const toX = ev => { const svgEl = root.querySelector('#cbBox svg'), pt = svgEl.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svgEl.getScreenCTM().inverse()).x; };
         const grab = toX(e) - (X0 + st.j * S);
-        const move = ev => { st.j = r2(Math.min(JMAX, Math.max(st.cur ? st.cur.size : 0, (toX(ev) - grab - X0) / S)));
-          root.querySelector('#cbBox').innerHTML = svg(st); };
+        const move = ev => { let v = (toX(ev) - grab - X0) / S; if (v - st.cur.size < 0.3) v = st.cur.size; // snaps on when it reaches the part
+          st.j = r2(Math.min(JMAX, Math.max(st.cur.size, v))); root.querySelector('#cbBox').innerHTML = svg(st); };
         const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); paint(); };
         window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
       });
-    }
-    function record() {
-      const P = PARTS[st.cur.id], shown = r2(st.j - st.zero), ok = Math.abs(shown - st.cur.size) < 0.005;
-      let why = '';
-      if (!ok && Math.abs(st.zero) > 0.004) why = st.zero < 0
-        ? ` The caliper wasn't zeroed: closed, it read ${f2(-st.zero)} mm, so every reading came out ${f2(-st.zero)} mm too big. Close the jaws and press ZERO before measuring.`
-        : ` ZERO was pressed with the jaws open ${f2(st.zero)} mm, so readings came out ${f2(st.zero)} mm too small. Only zero with the jaws closed.`;
-      else if (!ok && !contact()) why = ` The jaw wasn't touching the part: there was a ${f2(st.j - st.cur.size)} mm gap.`;
-      st.cur.rec = { shown, ok };
-      st.log.unshift({ ok, html: `${ok ? '✔' : '✘'} <b>${esc(P.name)}</b>: you recorded ${f2(shown)} mm${ok ? '.' : `; the real size is ${f2(st.cur.size)} mm.${why}`}` });
-      st.stage = 'decide'; paint();
     }
     function decide(d) {
       const P = PARTS[st.cur.id], size = st.cur.size;
       let ok, html;
       if (st.cur.id === 'shaft') {
-        ok = +d === 1; html = `${ok ? '✔' : '✘'} Clutch: the shaft is ${f2(size)} mm = ${(size / 25.4).toFixed(3)} in, so it takes a <b>3/4 in</b> bore clutch (the Pro-Point manual lists the shaft as 3/4 in).`;
+        ok = +d === 1; html = `${ok ? '✔' : '✘'} ${f2(size)} mm = ${(size / 25.4).toFixed(3)} in, so a <b>3/4 in</b> clutch fits.`;
       } else {
         const worn = size < P.limit; ok = (d === 'replace') === worn;
-        html = `${ok ? '✔' : '✘'} ${esc(P.name)}: ${f2(size)} mm is ${worn ? 'under' : 'not under'} the ${lim(P)} mm limit, so <b>${worn ? 'replace it' : 'keep it'}</b>. ${worn ? esc(P.wornWhy) : ''}`;
+        html = `${ok ? '✔' : '✘'} ${esc(P.name)}: ${f2(size)} mm is ${worn ? 'under' : 'not under'} ${lim(P)} mm, so <b>${worn ? 'replace it' : 'keep it'}</b>. ${worn ? esc(P.wornWhy) : ''}`;
       }
-      st.log.unshift({ ok, html }); st.oks.push(st.cur.rec.ok, ok);
-      st.cur.done = true; st.cur = null; st.stage = 'pick';
+      st.log.unshift({ ok, html }); st.oks.push(ok);
+      st.cur.done = true; st.cur = null; st.j = 0; st.stage = 'pick';
       if (st.parts.every(p => p.done)) {
-        const msg = 'Caliper bench: ' + st.parts.map(p => `${PARTS[p.id].name} ${f2(p.size)} mm (you recorded ${f2(p.rec.shown)})`).join('; ') + '.';
+        const msg = 'Caliper bench: ' + st.parts.map(p => `${PARTS[p.id].name} ${f2(p.size)} mm`).join('; ') + '.';
         paint(); root.querySelectorAll('[data-mv], [data-act], [data-part]').forEach(b => b.disabled = true);
         return onDone(st.oks, msg);
       }

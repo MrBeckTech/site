@@ -1128,7 +1128,31 @@ const AC = (() => {
     if (p.dir.label === q.negd) return { s: -p.sign };
     return { bad: true };
   }
-  function checkPart(q, part, raw) {
+  /* Students often clear the calculator between steps and carry the rounded number they wrote down.
+     got = the answers they already had accepted (step mode). Each later step also accepts the result of
+     the student's own numbers, and the final answer accepts the rounding of that result. */
+  const num = s => { const p = s == null ? null : P(clean(s)); return p && p.ok ? abs(p.value) : null; };
+  function carried(q, got) {
+    got = got || {};
+    let m1 = q.m1, m2 = q.m2;
+    q.convV.forEach((v, i) => { const x = num(got['cv' + i]); if (!x) return;
+      if (v === q.v1) m1 = q.s1 < 0 ? neg(x) : x; else m2 = q.s2 < 0 ? neg(x) : x; });
+    const ts = num(got.ct) || q.ts;
+    const dvC = abs(M.sub(m2, m1)), dv = num(got.dv) || dvC;
+    return { dv: dvC, a: M.div(dv, ts), aGot: num(got.s) };
+  }
+  // what other careful students get: conversions rounded to 3 or 4 sig figs (challenge mode has no steps to read)
+  function altA(q, got) {
+    const out = [], c = carried(q, got);
+    out.push(c.a); if (c.aGot) out.push(c.aGot);
+    if (q.kmh) [3, 4].forEach(n => {
+      const r = v => v.rest ? M.D(0n, 0) : M.roundSF(M.div(P(v.m).value, P('3.6').value), n).value;
+      const d = abs(M.sub(q.s2 < 0 ? neg(r(q.v2)) : r(q.v2), q.s1 < 0 ? neg(r(q.v1)) : r(q.v1)));
+      out.push(M.div(d, q.ts));
+    });
+    return out;
+  }
+  function checkPart(q, part, raw, got) {
     if (part.kind === 'pick') return +raw === part.ans ? { ok: true } : { ok: false, msg: part.why };
     if (part.kind === 'tag') {
       const sel = raw || [];
@@ -1155,8 +1179,8 @@ const AC = (() => {
       if (p.unit && p.unit !== 'm/s') return { hint: true, msg: 'Δv is a change in velocity, so its unit is m/s.' };
       const ss = studentSign(q, p);
       if (ss.bad) return { ok: false, msg: `This question uses [${q.pos}] and [${q.negd}].` };
-      const mag = abs(p.value), want = abs(part.exact);
-      if (!calcOK(mag, want, p, Math.min(3, q.dvSF))) {
+      const mag = abs(p.value), want = abs(part.exact), mine = carried(q, got).dv;
+      if (!calcOK(mag, want, p, Math.min(3, q.dvSF)) && !calcOK(mag, mine, p, Math.min(3, q.dvSF))) {
         if (!q.v1.rest && !q.v2.rest && M.eq(M.roundAt(abs(M.add(q.m2, q.m1)), p.lsd), mag)) return { ok: false, msg: `That added them. A change is final − initial: ${V2} − ${V1}.` };
         if (q.reverses && M.eq(M.roundAt(abs(M.sub(abs(q.m2), abs(q.m1))), p.lsd), mag)) return { ok: false, msg: `They point opposite ways, so give them opposite signs: [${q.pos}] = +, [${q.negd}] = −. Then subtract.` };
         if (q.kmh && M.eq(M.roundAt(abs(q.dvq), p.lsd), mag)) return { ok: false, msg: 'Use the velocities in m/s (the ones you converted).' };
@@ -1171,8 +1195,9 @@ const AC = (() => {
     if (part.kind === 'calc') {
       if (p.unit && p.unit !== 'm/s^2') return { hint: true, msg: `Check the unit: acceleration is in ${MS2}.` };
       const mag = abs(p.value);
-      if (calcOK(mag, part.exact, p, part.sf + 1)) return { ok: true };
-      if (M.eq(M.roundAt(part.exact, p.lsd), mag)) return { hint: true, msg: 'Don\'t round yet. Write what the calculator shows.' };
+      const mine = carried(q, got).a;
+      if (calcOK(mag, part.exact, p, part.sf + 1) || calcOK(mag, mine, p, part.sf + 1)) return { ok: true };
+      if (M.eq(M.roundAt(part.exact, p.lsd), mag) || M.eq(M.roundAt(mine, p.lsd), mag)) return { hint: true, msg: 'Don\'t round yet. Write what the calculator shows.' };
       const t = trapHit(part.traps, p); if (t) return { ok: false, msg: t.msg };
       return { ok: false, msg: `Not yet. Divide your ${DV} by ${DT} (in seconds).` };
     }
@@ -1180,10 +1205,14 @@ const AC = (() => {
     if (p.dir && !OPP[p.dir.label]) return { hint: true, msg: `Use [${q.pos}] or [${q.negd}].` };
     if (p.dir && p.dir.label !== q.pos && p.dir.label !== q.negd) return { ok: false, msg: `This question uses [${q.pos}] and [${q.negd}], so the answer needs one of those.` };
     // the calculator's answer, not rounded yet (as on the slides: 1.547…)
-    if (p.unit === 'm/s^2' && p.sf > q.sf && calcOK(abs(p.value), abs(q.a), p, q.sf + 1) && !M.eq(abs(p.value), q.aR.value))
+    const alts = altA(q, got);
+    if (p.unit === 'm/s^2' && p.sf > q.sf && [abs(q.a), ...alts].some(x => calcOK(abs(p.value), x, p, q.sf + 1))
+      && ![q.aR.value, ...alts.map(x => M.roundSF(x, q.sf).value)].some(x => M.eq(abs(p.value), x)))
       return { ok: false, msg: `Now round it to ${q.sf} sig figs.` };
     const g = M.grade(r, { answer: q.answer, exact: part.exact, unit: 'm/s^2', rule: 'muldiv', vector: true, example: `2.5 ${MS2} [${q.pos}]` });
     if (g.ok) return { ok: true };
+    if (g.level === 'value' && alts.some(x => { const b = M.roundSF(x, q.sf).best;
+      return b !== q.mag && M.grade(r, { answer: `${b} ${MS2} [${q.dir}]`, exact: plain(x), unit: 'm/s^2', rule: 'muldiv', vector: true }).ok; })) return { ok: true };
     if (g.level === 'unit') return { hint: true, msg: `The unit is ${MS2}. Type m/s2.` };
     if (g.hint || g.level === 'nan') return { hint: true, msg: msg2(g.msg) };
     if (g.level === 'value') { const t = trapHit(part.traps, p); if (t) return { ok: false, msg: t.msg }; return { ok: false, msg: 'Not yet. Check your working one step at a time.' }; }
@@ -1420,7 +1449,8 @@ function doCheck(k, val) {
   if (i !== S.stage) return;
   const raw = part.kind === 'pick' ? val : part.kind === 'tag' ? S.sel[k] : (S.input[k] || '').trim();
   if (part.kind !== 'pick' && part.kind !== 'tag' && !raw) { S.fb = { kind: 'hint', msg: 'Type your answer first.' }; renderCoach(); return; }
-  const res = AC.checkPart(q, part, raw);
+  const got = {}; ps.slice(0, i).forEach(p => { if (S.okp[p.k] && S.input[p.k]) got[p.k] = S.input[p.k].trim(); });
+  const res = AC.checkPart(q, part, raw, got);
   if (res.hint) { S.fb = { kind: 'hint', msg: res.msg }; renderCoach(); return; }
   if (!res.ok) {
     S.tries++; S.help = Math.max(S.help, Math.min(nSteps(), helpStepFor(q, part)));
