@@ -555,6 +555,7 @@ a{color:var(--tw-sky)}
       <h2 class="wtitle">UNIFORM VS NONUNIFORM</h2>
       <p><b>Uniform motion</b> – motion at a constant velocity: the same speed in the same direction. Acceleration = 0.</p>
       <p><b>Nonuniform motion</b> – the velocity changes: speeding up, slowing down, or changing direction.</p>
+      <p>Acceleration in the <b>same</b> direction as the velocity → speeding up. <b>Opposite</b> → slowing down.</p>
     </section>
     <section class="card">
       <h2 class="wtitle">POSITION-TIME GRAPHS</h2>
@@ -565,6 +566,7 @@ a{color:var(--tw-sky)}
         <li>Flat line → at rest</li>
         <li>Steeper → faster</li>
         <li>Curved → nonuniform: steeper = speeding up, flatter = slowing down</li>
+        <li>On a curve, velocity at one instant = slope of a <b>tangent</b> (a straight line that just touches the curve)</li>
       </ul>
     </section>
     <section class="card">
@@ -1133,7 +1135,19 @@ const MG = (() => {
     w3q4a: { kind: 'v', x: [15, 5], y: [0, 6, 2], tu: 's', yu: 'm/s', pos: null, lines: [{ pts: [[0, 4], [15, 0]] }] },
     w3q4b: { kind: 'v', x: [6, 1], y: [0, 36, 6], tu: 's', yu: 'm/s', pos: null, lines: [{ pts: [[0, 0], [6, 36]] }] },
     w3q5a: { kind: 'v', x: [2, 0.25], y: [0, 30, 5], tu: 'h', yu: 'km/h', pos: null, lines: [{ pts: [[0, 10], [0.75, 10], [0.75, 30], [1.5, 30], [1.5, 25], [2, 25]] }] },
-    w3q5b: { kind: 'v', x: [4, 1], y: [0, 60, 20], tu: 'h', yu: 'km/h', pos: null, lines: [{ pts: [[0, 60], [4, 60]] }] }
+    w3q5b: { kind: 'v', x: [4, 1], y: [0, 60, 20], tu: 'h', yu: 'km/h', pos: null, lines: [{ pts: [[0, 60], [4, 60]] }] },
+    // textbook 5.3 and 6.1
+    horse: { kind: 'd', x: [200, 20], y: [0, 1000, 200], tu: 's', yu: 'm', pos: 'E', lines: [{ pts: [[0, 0], [200, 1000]] }] },
+    meer: { kind: 'd', x: [5, 1], y: [-1.5, 2.5, 0.5], tu: 's', yu: 'm', pos: 'right', lines: [{ name: 'B', pts: [[0, 1.5], [5, -1]] }, { name: 'C', pts: [[0, 2], [5, 2]] }] },
+    jogd: { kind: 'd', x: [4, 1], y: [0, 20, 5], tu: 's', yu: 'm', pos: 'N', lines: [{ pts: [[0, 0], [4, 16]] }] },
+    cycd: { kind: 'd', x: [4, 1], y: [0, 20, 5], tu: 's', yu: 'm', pos: 'E', lines: [{ pts: Array.from({ length: 21 }, (_, i) => [i / 5, i * i / 25]) }] },
+    cycb: { kind: 'd', x: [4, 1], y: [0, 20, 5], tu: 's', yu: 'm', pos: 'E', lines: [{ pts: Array.from({ length: 21 }, (_, i) => [i / 5, (4 - i / 5) ** 2]) }] },
+    jogv: { kind: 'v', x: [4, 1], y: [0, 5, 1], tu: 's', yu: 'm/s', pos: 'N', lines: [{ pts: [[0, 4], [4, 4]] }] },
+    cycv: { kind: 'v', x: [4, 1], y: [0, 10, 2], tu: 's', yu: 'm/s', pos: 'E', lines: [{ pts: [[0, 0], [4, 8]] }] },
+    moose: { kind: 'v', x: [3, 0.5], y: [0, 16, 2], tu: 's', yu: 'm/s', pos: 'N', lines: [{ pts: [[0, 14], [0.5, 14], [3, 0]] }] },
+    tp1: { kind: 'v', x: [30, 5], y: [0, 20, 4], tu: 's', yu: 'm/s', pos: 'E', lines: [{ pts: [[0, 16], [30, 16]] }] },
+    tp2: { kind: 'v', x: [90, 15], y: [0, 15, 3], tu: 's', yu: 'm/s', pos: 'E', lines: [{ pts: [[0, 12], [90, 0]] }] },
+    tp3: { kind: 'v', x: [90, 15], y: [0, 10, 2], tu: 's', yu: 'm/s', pos: 'N', lines: [{ pts: [[0, 8.5], [30, 8.5], [90, 0]] }] }
   };
   const OBJ = ['Object 1', 'Object 2', 'Object 3', 'Object 4'];
   const PT = [
@@ -1179,7 +1193,16 @@ const MG = (() => {
       slopeQ('w2va', G.ws2, 0, 0, 6, 'Velocity of Object 1?', { show: '50 km/h [right]' }),
       slopeQ('w2vb', G.ws2, 1, 0, 6, 'Velocity of Object 2?', { show: '8.3 km/h [left]' }),
       slopeQ('w2vc', G.ws2, 2, 0, 1, 'Velocity of Object 3 when it is not stopped?', { show: '50 km/h [right]' }),
-      slopeQ('w2vd', G.ws2, 3, 0, 4, 'Velocity of Object 4?', { show: '25 km/h [right]' })] }
+      slopeQ('w2vd', G.ws2, 3, 0, 4, 'Velocity of Object 4?', { show: '25 km/h [right]' })] },
+    { id: 'tbd', name: 'Textbook 5.3 and 6.1', src: 'Examples from the textbook.', qs: [
+      slopeQ('tbh', G.horse, 0, 60, 120, 'Fig. 5.9: a horse. Find its velocity.', { show: '5 m/s [E]' }),
+      slopeQ('tbmb', G.meer, 0, 0, 5, 'Fig. 5.13: meerkat B. Find its velocity.', { show: '0.50 m/s [left]' }),
+      slopeQ('tbmc', G.meer, 1, 0, 5, 'Fig. 5.14: meerkat C. Find its velocity.'),
+      slopeQ('tbj', G.jogd, 0, 0, 4, 'Table 6.1: a jogger. Find the velocity.', { show: '4 m/s [N]' }),
+      pickQ('tbcu', G.cycd, 'Table 6.3: a cyclist. What kind of motion?', ['Uniform', 'Nonuniform, speeding up', 'Nonuniform, slowing down'], 1, 'Curved and getting steeper → nonuniform, speeding up.'),
+      slopeQ('tbcv', G.cycd, 0, 0, 4, 'Average velocity from 0 s to 4 s? (slope between the two points)', { show: '4.0 m/s [E]' }),
+      pickQ('tbca', G.cycd, 'Which way is the cyclist\'s acceleration?', ['[E]', '[W]'], 0, 'Speeding up → the acceleration is the same direction as the velocity → [E].'),
+      pickQ('tbcb', G.cycb, 'Fig. 6.9B: another cyclist. Which is true?', ['Moving [W], acceleration [E]', 'Moving [W], acceleration [W]', 'Moving [E], acceleration [W]'], 0, 'Down to the right → moving [W]. Getting flatter → slowing down → the acceleration is opposite to the velocity → [E].')] }
   ];
   const SEC = ['Speeding up', 'Constant velocity (uniform)', 'Slowing down'];
   const VT = [
@@ -1245,7 +1268,19 @@ const MG = (() => {
       areaQ('w35aT', G.w3q5a, 0, 0, 2, 'Graph 1: total displacement?', { show: '42.5 km' }),
       avgQ('w35av', G.w3q5a, 0, 0, 2, 'Graph 1: average velocity for the whole journey?', { show: '21 km/h' }),
       areaQ('w35bT', G.w3q5b, 0, 0, 4, 'Graph 2: total displacement?', { show: '240 km' }),
-      avgQ('w35bv', G.w3q5b, 0, 0, 4, 'Graph 2: average velocity?', { show: '60 km/h' })] }
+      avgQ('w35bv', G.w3q5b, 0, 0, 4, 'Graph 2: average velocity?', { show: '60 km/h' })] },
+    { id: 'tbv', name: 'Textbook 6.1', src: 'Examples and practice problems from the textbook.', qs: [
+      areaQ('tbjd', G.jogv, 0, 0, 4, 'Fig. 6.3: a jogger. Displacement in 4 s?', { show: '16 m [N]' }),
+      slopeQ('tbca2', G.cycv, 0, 0, 4, 'Fig. 6.4: a cyclist. Acceleration?', { show: '2 m/s² [E]' }),
+      areaQ('tbcd1', G.cycv, 0, 0, 1, 'Fig. 6.5: displacement in the first second?', { show: '1 m [E]' }),
+      areaQ('tbcd4', G.cycv, 0, 0, 4, 'Fig. 6.6: displacement in 4 s?', { show: '16 m [E]' }),
+      areaQ('tbmd', G.moose, 0, 0, 3, 'A driver sees a moose, reacts for 0.50 s, then brakes to a stop. Displacement?', { show: '24.5 m [N] (about 25 m [N])' }),
+      slopeQ('tbma', G.moose, 0, 0, 0.5, 'Acceleration during the reaction time (0 to 0.50 s)?'),
+      slopeQ('tbmb2', G.moose, 0, 0.5, 3, 'Acceleration while braking (0.50 s to 3.0 s)?', { show: '5.6 m/s² [S]' }),
+      slopeQ('tbmc2', G.moose, 0, 0, 3, 'Average acceleration for the whole 3.0 s? (first point to last)', { show: '4.7 m/s² [S]' }),
+      areaQ('tbp1', G.tp1, 0, 0, 30, 'Practice 1: 16 m/s [E] for 30.0 s. Displacement?', { show: '480 m [E]' }),
+      areaQ('tbp2', G.tp2, 0, 0, 90, 'Practice 2: a train slows from 12 m/s [E] to 0 in 90.0 s. Displacement?', { show: '540 m [E]' }),
+      areaQ('tbp3', G.tp3, 0, 0, 90, 'Practice 3: 8.5 m/s [N] for 30.0 s, then stops over 60.0 s. Displacement?', { show: '510 m [N]' })] }
   ];
 
   /* ================= new random questions ================= */
@@ -1324,7 +1359,12 @@ const MG = (() => {
     const qs = [{ k: 'uni', q: 'Uniform or nonuniform?', opts: ['Uniform', 'Nonuniform', 'At rest'], ans: { uniform: 0, non: 1, rest: 2 }[S.uni], why: W[S.uni] },
       { k: 'dir', q: 'Which way?', opts: [`[${pos}]`, `[${OPP[pos]}]`, 'Not moving'], ans: S.dir > 0 ? 0 : S.dir < 0 ? 1 : 2,
         why: W.dir(S, g) + ((kind === 'd' && S.dir && g.lines[0].pts.some(p => p[1] < 0)) || (kind === 'v' && type === 'upSlow') ? ' ' + W.side : kind === 'v' && type === 'downSlow' ? ' ' + W.side2 : '') }];
-    if (S.uni === 'non') qs.push({ k: 'how', q: 'Speeding up or slowing down?', opts: ['Speeding up', 'Slowing down'], ans: S.how === 'faster' ? 0 : 1, why: W[S.how] });
+    if (S.uni === 'non') {
+      const fast = S.how === 'faster', acc = S.dir * (fast ? 1 : -1);
+      qs.push({ k: 'how', q: 'Speeding up or slowing down?', opts: ['Speeding up', 'Slowing down'], ans: fast ? 0 : 1, why: W[S.how] });
+      qs.push({ k: 'acc', q: 'Which way is the acceleration?', opts: [`[${pos}]`, `[${OPP[pos]}]`], ans: acc > 0 ? 0 : 1,
+        why: (fast ? 'Speeding up → same direction as the velocity' : 'Slowing down → opposite to the velocity') + ` → [${acc > 0 ? pos : OPP[pos]}].` + (kind === 'v' ? ` (Slope ${acc > 0 ? 'up' : 'down'} → [${acc > 0 ? pos : OPP[pos]}].)` : '') });
+    }
     return { type, kind, g, qs };
   }
   function shapeDeck(kind) { return shuffle(Object.keys(SHAPES)).concat([pick(['up', 'down', 'upFast', 'downSlow'])]).map(t => shapeCard(t, kind)); }
@@ -1503,7 +1543,7 @@ function renderCards() {
   $('#shapeCards').innerHTML = cards.map((c, i) => {
     const all = c.qs.every(q => c.got[q.k] === q.ans);
     return `<div class="svc shc ${all ? (c.miss ? 'bad' : 'good') : ''}"><div class="gwrap">${graphSVG(c.g, { small: true, label: `Graph ${i + 1}` })}</div>
-      ${c.qs.filter(q => q.k !== 'how' || c.got.uni === c.qs[0].ans).map(q => {
+      ${c.qs.filter(q => (q.k !== 'how' || c.got.uni === c.qs[0].ans) && (q.k !== 'acc' || c.got.how === c.qs[2].ans)).map(q => {
         const g = c.got[q.k], ok = g === q.ans, tried = c.got[q.k + '!'];
         return `<div class="qrow"><p class="m4">${esc(q.q)}</p><div class="b">${q.opts.map((o, j) => `<button type="button" class="btn ${ok && j === q.ans ? 'right' : tried === j && !ok ? 'wrong' : ''}" data-c="${i}" data-q="${q.k}" data-j="${j}" ${ok ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
           ${tried != null ? `<p class="why">${ok ? '✓ ' : '✗ '}${esc(q.why)}</p>` : ''}</div>`;
@@ -1530,7 +1570,7 @@ function render() { renderBar(); renderQ(); renderCoach(); renderHelp(); }
 function renderBar() {
   const sets = SETS(), si = S.set[S.tab], set = sets[si];
   const solvedIn = s => s.qs.filter(q => store.solved[q.id]).length;
-  $('#bar').innerHTML = `<span class="lbl">FROM THE BOOKLET</span><div class="pick" role="group" aria-label="Choose an example or worksheet">${sets.map((s, i) => {
+  $('#bar').innerHTML = `<span class="lbl">BOOKLET AND TEXTBOOK</span><div class="pick" role="group" aria-label="Choose an example or worksheet">${sets.map((s, i) => {
     const on = !S.rand && i === si, done = solvedIn(s) === s.qs.length;
     return `<button type="button" data-s="${i}" title="${esc(s.name)}" class="${on ? 'on' : ''} ${done ? 'done' : ''}" aria-pressed="${on}" aria-label="${esc(s.name)}">${i + 1}</button>`;
   }).join('')}</div><button class="btn small" type="button" id="randBtn">${S.rand ? 'Another new graph 🎲' : 'New graph 🎲'}</button>
