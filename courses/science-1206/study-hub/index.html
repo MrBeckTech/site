@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Hub | Science 1206</title>
+<meta name="description" content="Crash courses, reviews, answer keys and practice for every Science 1206 test.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1b1030; --win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --panel:#160d2b; --rim:#8a6fd0; --ink:#f6efff; --ink2:#c3b2e6;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --amber:#ffb347;
+  --pix:'Press Start 2P','Courier New',monospace; --term:'VT323','Courier New',monospace;
+  --body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background-color:var(--night);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 28px}
+
+/* header */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:22px}
+.logo{margin:0;font-family:var(--pix);font-weight:400;font-size:clamp(16px,2.4vw,26px);line-height:1.55;color:var(--gold);text-shadow:4px 4px 0 #000}
+.logo span{display:block;font-size:.5em;color:var(--mint);text-shadow:2px 2px 0 #000;margin-bottom:6px}
+.tag{margin:0;max-width:420px;color:var(--ink2)}
+
+/* windows */
+.win{background:var(--win);border:4px solid #000;border-radius:6px;box-shadow:inset 0 0 0 3px var(--rim),5px 5px 0 #000;padding:16px}
+.label{font-family:var(--pix);font-weight:400;font-size:10px;line-height:1.6;color:var(--mint);margin:0}
+.pill{display:inline-block;font-family:var(--pix);font-size:9px;line-height:1;background:var(--region,var(--mint));color:var(--night);border:3px solid #000;padding:5px 8px}
+
+/* regions */
+.region{--region:var(--mint);margin-bottom:22px}
+.region-hd{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.region-hd h2{margin:0;font-family:var(--pix);font-weight:400;font-size:clamp(13px,1.6vw,17px);line-height:1.5;color:var(--region);text-shadow:3px 3px 0 #000}
+.region-hd p{margin:0 0 0 auto;color:var(--ink2);font-size:.95rem}
+.logs{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.logs{grid-template-rows:auto 1fr} .logs .tall{grid-row:span 2} /* Unit 2 is long: Unit 3 sits right under Unit 1, and the spare height goes below Unit 3 */
+
+/* quest logs */
+.log h3{margin:0;font-family:var(--pix);font-weight:400;font-size:12px;line-height:1.5;color:var(--gold)}
+.log .sub{margin:4px 0 12px;color:var(--ink2);font-size:.92rem}
+.quests{list-style:none;margin:0;padding:8px;background:var(--panel);border:3px solid #000;border-radius:4px;display:grid;gap:2px}
+.quests.two{display:block;columns:2;column-gap:10px}
+.quests.two li{break-inside:avoid;margin-bottom:2px}
+.quests a{display:flex;align-items:baseline;gap:10px;padding:5px 8px 5px 22px;border-radius:3px;position:relative}
+.quests a::before{content:'▶';position:absolute;left:6px;top:7px;font-size:.7em;color:var(--gold);opacity:0}
+.quests a:hover,.quests a:focus-visible{background:#2d1b55}
+.quests a:hover::before,.quests a:focus-visible::before{opacity:1}
+.quests a:hover .t,.quests a:focus-visible .t{color:var(--gold)}
+.n{font-family:var(--term);font-size:1.3rem;line-height:1;color:var(--mint);min-width:1.4em}
+.t{font-weight:700}
+.kind{margin-left:auto;font-family:var(--pix);font-size:7px;line-height:1;padding:4px 5px;border:2px solid #000;background:#3a2463;color:var(--ink2);white-space:nowrap}
+/* each unit is a drop-down: the title, a count and the one-line summary always show */
+.unit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;margin:-6px;padding:6px;border-radius:3px}
+.unit>summary::-webkit-details-marker{display:none}
+.unit>summary::before{content:'▶';font-size:.8em;color:var(--gold);transition:transform .15s}
+.unit[open]>summary::before{transform:rotate(90deg)}
+.unit>summary:hover,.unit>summary:focus-visible{background:#ffffff10}
+.unit>summary .sub{grid-column:2/-1;margin:0}
+.unit[open]>summary{margin-bottom:6px}
+.ucnt{font-family:var(--term);font-size:1.25rem;line-height:1;color:var(--mint);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.unit>summary::before,.group summary::before{transition:none}}
+/* weather sim groups (drop-downs) */
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:start}
+.group{background:var(--panel);border:3px solid #000;border-radius:4px}
+.group summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:2px}
+.group summary::-webkit-details-marker{display:none}
+.group summary::before{content:'▶';display:inline-block;font-size:.7em;color:var(--gold);transition:transform .15s}
+.group[open] summary::before{transform:rotate(90deg)}
+.group summary:hover,.group summary:focus-visible{background:#2d1b55}
+.g{font-family:var(--pix);font-size:9px;line-height:1.6;color:var(--ink)}
+.group summary:hover .g,.group[open] .g{color:var(--gold)}
+.cnt{margin-left:auto;font-family:var(--term);font-size:1.2rem;line-height:1;color:var(--mint);white-space:nowrap}
+.group .quests{border:0;border-top:2px dashed #3a2463;border-radius:0;padding:6px 8px 8px}
+.extras{margin-top:12px}
+.part+.part{margin-top:16px;padding-top:12px;border-top:2px dashed #3a2463}
+.part .side{margin-top:10px;color:var(--ink2);font-size:8px}
+.part .extra{margin-top:6px;grid-template-columns:1fr}
+.extras .quests{grid-template-columns:1fr 1fr;column-gap:10px}
+
+/* locked regions */
+.locked{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.locked .win{display:flex;align-items:center;gap:14px;opacity:.72;padding:14px 16px}
+.locked h2{margin:0;font-family:var(--pix);font-weight:400;font-size:11px;line-height:1.6;color:var(--region)}
+.locked p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
+.lock{font-family:var(--term);font-size:1.6rem;line-height:1;color:var(--region)}
+
+.foot{margin-top:22px;color:var(--ink2);font-size:.85rem;text-align:center}
+
+@media(max-width:980px){
+  .logs{grid-template-columns:1fr}
+  .logs{grid-template-rows:none} .logs .tall{grid-row:auto}
+}
+@media(max-width:620px){
+  .quests.two,.groups{columns:1;grid-template-columns:1fr}
+  .extras .quests,.locked{grid-template-columns:1fr}
+  .region-hd{flex-wrap:wrap}
+  .region-hd p{margin:0;width:100%}
+}
+
+/* study hub */
+.tw-back{display:inline-block;font-family:var(--pix);font-size:9px;line-height:1;color:var(--night);background:var(--gold);border:3px solid #000;padding:7px 9px;box-shadow:3px 3px 0 #000;margin-bottom:16px}
+.tw-back:hover,.tw-back:focus-visible{background:var(--mint)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.card .sub{margin:4px 0 10px}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!--worldmap:start--><a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a><!--worldmap:end-->
+  <header class="top">
+    <h1 class="logo"><span>SCIENCE 1206</span>STUDY HUB</h1>
+    <p class="tag">Pick your test.</p>
+  </header>
+  <main class="cards">
+    <section class="log win card" aria-labelledby="u3p2">
+      <h3 id="u3p2">UNIT 3 · PART 2</h3>
+      <p class="sub">Test #2 · acceleration and motion graphs</p>
+      <ul class="quests">
+          <li><a href="../motion/part2-crash-course/"><span class="t">Part 2 Crash Course</span><span class="kind">LESSONS</span></a></li>
+          <li><a href="../motion/part2-review/"><span class="t">Part 2 Review (Test #2)</span><span class="kind">REVIEW</span></a></li>
+      </ul>
+    </section>
+    <section class="log win card" aria-labelledby="u3p1">
+      <h3 id="u3p1">UNIT 3 · PART 1</h3>
+      <p class="sub">Test #1 · measurement, speed and velocity</p>
+      <ul class="quests">
+          <li><a href="../motion/part1-crash-course/"><span class="t">Part 1 Crash Course</span><span class="kind">LESSONS</span></a></li>
+          <li><a href="../motion/part1-review/"><span class="t">Part 1 Review (Test #1)</span><span class="kind">REVIEW</span></a></li>
+          <li><a href="../motion/part1-answer-key/"><span class="t">Booklet #1 Answer Key</span><span class="kind">KEY</span></a></li>
+          <li><a href="../study-sets/?set=motion-p1"><span class="t">Study Set: key words</span><span class="kind">CARDS</span></a></li>
+          <li><a href="../quiz-rush/?set=motion-p1"><span class="t">Quiz Rush</span><span class="kind">QUIZ</span></a></li>
+      </ul>
+    </section>
+    <section class="log win card" aria-labelledby="mid">
+      <h3 id="mid">MIDTERM</h3>
+      <p class="sub">Units 1 and 2 mixed together</p>
+      <ul class="quests">
+          <li><a href="../midterm-quest/"><span class="t">Midterm Quest</span><span class="kind">GAME</span></a></li>
+      </ul>
+    </section>
+    <section class="log win card" aria-labelledby="u2p2">
+      <h3 id="u2p2">UNIT 2 · PART 2</h3>
+      <p class="sub">Chemical reactions</p>
+      <ul class="quests">
+          <li><a href="../chemistry/part2-crash-course/"><span class="t">Part 2 Crash Course</span><span class="kind">LESSONS</span></a></li>
+          <li><a href="../chemistry/part2-review/"><span class="t">Part 2 Review</span><span class="kind">REVIEW</span></a></li>
+          <li><a href="../chemistry/part2-answer-key/"><span class="t">Booklet #2 Answer Key</span><span class="kind">KEY</span></a></li>
+      </ul>
+    </section>
+    <section class="log win card" aria-labelledby="u2p1">
+      <h3 id="u2p1">UNIT 2 · PART 1</h3>
+      <p class="sub">Atoms, ions and naming</p>
+      <ul class="quests">
+          <li><a href="../chemistry/part1-answer-key/"><span class="t">Booklet #1 Answer Key</span><span class="kind">KEY</span></a></li>
+      </ul>
+    </section>
+    <section class="log win card" aria-labelledby="u1">
+      <h3 id="u1">UNIT 1 · WEATHER</h3>
+      <p class="sub">Energy, air, winds, oceans and storms</p>
+      <ul class="quests">
+          <li><a href="../weather/u1-review-pt1/"><span class="t">Review, Part 1 (Test #1)</span><span class="kind">REVIEW</span></a></li>
+          <li><a href="../weather/u1-review-pt2/"><span class="t">Review, Part 2 (Unit Test)</span><span class="kind">REVIEW</span></a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script>
+// Inside a Google Sites embed box, open pages in their own full tab instead of inside the box.
+try{
+  if(window.top!==window.self){
+    for(const a of document.querySelectorAll('a[href]')){a.target='_blank';a.rel='noopener'}
+  }
+}catch(e){}
+</script>
+</body>
+</html>
