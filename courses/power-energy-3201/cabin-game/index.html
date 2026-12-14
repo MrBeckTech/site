@@ -67,6 +67,9 @@ html,body{margin:0;height:100%;overflow:hidden}
 .drivehud p{margin:4px 0 6px;font-size:13px;color:var(--ink2)}
 .riding .left,.riding .shopwrap,.riding .ridebtn,.riding .hint,.riding .nav,.riding #compass{display:none}
 .riding .drivehud{display:block}
+#wbar{display:flex;align-items:center;gap:6px;justify-content:center;margin:2px 0} #wbar[hidden]{display:none}
+.wtrack{position:relative;width:160px;height:10px;background:#160d2b;border:2px solid #000} #wfill{height:100%;width:0} #wmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.shoplist{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px} .shoplist li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#160d2b;border:2px solid #000;border-radius:4px;padding:6px 8px}
 .station{display:grid;grid-template-columns:minmax(340px,0.95fr) 1.15fr;gap:14px;align-items:start} .stcan{width:100%;max-width:340px;border:3px solid #000;border-radius:4px;image-rendering:auto}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0} .meters div{background:var(--tw-panel);border:2px solid #000;border-radius:4px;padding:3px 7px;display:flex;flex-direction:column}
 .meters span{font-size:11px;color:var(--ink2)} .meters b{font:400 22px var(--tw-term);color:var(--tw-gold)} .sttask .sheet{margin:8px 0}
@@ -94,6 +97,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .repair .notes{max-height:330px;overflow:auto} .repair .notes p{margin:0 0 9px;font-size:14px}
 .modal .lab{font:400 9px var(--tw-pix);color:var(--tw-mint);margin:10px 0 5px}
 .huntbtn{bottom:108px} .riding .huntbtn{display:none}
+.fishbtn{bottom:150px} .riding .fishbtn{display:none}
 .hunting .hud>:not(#hunt):not(#toast){display:none}
 #hunt{position:absolute;inset:0;pointer-events:none} #hunt[hidden],#hunt .scope[hidden]{display:none}
 #hunt .scope{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 38vh,#000 calc(38vh + 2px))}
@@ -150,6 +154,8 @@ html,body{margin:0;height:100%;overflow:hidden}
 .lside .gname{font:400 9px var(--tw-pix);color:var(--tw-gold);margin-top:4px} .lstep{font:400 16px var(--tw-term);color:var(--ink2)}
 .lmain{flex:1;min-width:0}
 .ltitle{margin:0 0 8px;font:400 13px/1.5 var(--tw-pix);color:var(--tw-mint)}
+.speak{float:right;margin:-4px 0 4px 8px;font-size:18px;line-height:1;padding:4px 8px;border:2px solid #000;border-radius:6px;background:#2a1a55;color:#fff;cursor:pointer}
+.speak:hover{background:#3b2675}
 .ltext{font-size:18px;line-height:1.45;margin:0 0 10px}
 .lmore{background:var(--tw-panel);border:2px solid #000;border-radius:4px;padding:6px 10px;margin-bottom:10px}
 .lmore summary{cursor:pointer;color:var(--tw-sky);font-weight:700} .lmore p{margin:8px 0 2px;line-height:1.45}
@@ -423,7 +429,7 @@ a{color:var(--tw-sky)}
     <div class="tl win">
       <!--worldmap:start--><a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a><!--worldmap:end-->
       <h1>OFF-GRID CABIN</h1>
-      <button class="btn primary topbtn" id="missionsBtn">MISSIONS</button><button class="btn topbtn" id="guideBtn">FIELD GUIDE</button><button class="btn topbtn" id="saveBtn">SAVE</button>
+      <button class="btn primary topbtn" id="missionsBtn">MISSIONS</button><button class="btn topbtn" id="guideBtn">FIELD GUIDE</button><button class="btn topbtn" id="saveBtn">SAVE</button><button class="btn topbtn" id="shopBtn" title="Spend your shop points">SHOP</button>
       <span class="who" id="who"></span>
     </div>
     <div class="budget win"><span class="k">BUDGET</span><span id="budget"></span><span id="spent"></span></div>
@@ -460,8 +466,10 @@ a{color:var(--tw-sky)}
     <button class="btn" id="help" title="How to play">? Help</button>
     <button class="btn primary ridebtn" id="ride">Ride the three-wheeler</button>
     <button class="btn ridebtn huntbtn" id="huntBtn">Go moose hunting</button>
+    <button class="btn ridebtn fishbtn" id="fishBtn">Go fishing</button>
     <div class="drivehud win"><div><span id="kmh">0</span><span class="unit">KM/H</span></div>
-      <p>&uarr; / W go &middot; &darr; / S brake &middot; &larr; &rarr; / A D steer</p>
+      <div id="wbar" hidden title="Wheelie angle. The line is the balance point: the centre of mass is right over the rear axle."><span class="unit">WHEELIE</span><div class="wtrack"><div id="wfill"></div><div id="wmark"></div></div></div>
+      <p>&uarr; / W go &middot; &darr; / S brake &middot; &larr; &rarr; / A D steer &middot; Shift: wheelie</p>
       <button class="btn" id="park">Park (Esc)</button></div>
     <div class="hint">Drag to turn. Right-drag to slide. Scroll to zoom. Click to place. Each block is 1 m.</div>
     <div id="compass" aria-hidden="true">N</div>
@@ -471,6 +479,6 @@ a{color:var(--tw-sky)}
   </div>
 </div>
 <div class="modalwrap" id="modal" hidden><div class="win modal" id="modalWin"><div id="modalBody"></div></div></div>
-<script src="js/game-B7QKCI4N.js"></script>
+<script src="js/game-GWMWBIQA.js"></script>
 </body>
 </html>

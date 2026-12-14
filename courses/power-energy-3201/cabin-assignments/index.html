@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabin Work | Power &amp; Energy 3201</title>
+<meta name="tw-titlecard" content="POWER &amp; ENERGY 3201|CABIN|WORK.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0; --line:#3a2463;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --amber:#ffb347;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:980px;margin:0 auto;padding:8px 12px 30px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.card{padding:12px 16px;margin:0 0 12px}
+[hidden]{display:none!important}
+p{margin:6px 0;max-width:78ch}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:14px 0 6px;font-weight:400}
+.wtitle.gold{color:var(--gold)} .wtitle.mint{color:var(--mint)}
+.btn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn.small{padding:4px 9px;min-height:30px;font-size:.9rem}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.muted{color:var(--ink2);font-size:.92rem}
+.good{color:var(--mint)} .bad{color:#ffb3bd}
+.who{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end}
+.who label{display:flex;flex-direction:column;font-size:.9rem;color:var(--ink2)}
+input[type=text],input[type=number],input[type=url],select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:2px solid #000;box-shadow:inset 0 0 0 1px var(--line);border-radius:4px;padding:6px 8px}
+input[type=text],input[type=url]{min-width:220px}
+input.num{width:9em}
+textarea{width:100%;min-height:4.5em;resize:vertical}
+select{min-width:11em}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 12px;background:var(--panel);border:3px solid #000;border-radius:6px;color:var(--ink);text-decoration:none}
+.menu a:hover{border-color:var(--gold)}
+.menu .k{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--amber)}
+.menu .t{display:block;font-weight:700;margin:4px 0 2px}
+.menu .s{font-size:.88rem;color:var(--ink2)}
+.menu .done{float:right;font-size:.8rem;color:var(--mint)}
+.q{background:var(--panel);border:3px solid #000;border-radius:6px;padding:10px 12px;margin:10px 0}
+.q > .qt{font-weight:700;margin:0 0 6px}
+.q .help{font-size:.9rem;color:var(--ink2);margin:4px 0}
+.info{background:var(--panel);border:3px solid #000;border-left:6px solid var(--sky);border-radius:4px;padding:8px 12px;margin:10px 0}
+.info.warn{border-left-color:var(--coral)}
+.mark{font-weight:700;margin-left:8px}
+table.grid{border-collapse:collapse;width:100%;margin:6px 0}
+table.grid th,table.grid td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:middle}
+table.grid th{font-size:.85rem;color:var(--ink2);font-weight:700}
+td.ok select{border-color:var(--mint)} td.no select{border-color:var(--coral)}
+.order{list-style:none;margin:6px 0;padding:0}
+.order li{display:flex;align-items:center;gap:8px;padding:5px 8px;margin:4px 0;background:#21143f;border:2px solid #000;border-radius:4px}
+.order li.ok{border-color:var(--mint)} .order li.no{border-color:var(--coral)}
+.order .n{font-family:'VT323',monospace;font-size:20px;color:var(--gold);min-width:1.6em}
+.order .tx{flex:1}
+.opts label{display:block;margin:3px 0;cursor:pointer}
+.calc{font-family:'VT323',monospace;font-size:22px;color:var(--mint)}
+.graph{background:#fff;border:3px solid #000;border-radius:4px;max-width:100%}
+.save-note{font-size:.85rem;color:var(--ink2)}
+/* the completed sheet, shown only when printing */
+#sheet{display:none}
+@media print{
+  html,body{background:#fff!important;color:#000!important;font-size:11.5pt}
+  .app,.tw-back-wrap,.tw-card{display:none!important}
+  #sheet{display:block;color:#000;font-family:Arial,Helvetica,sans-serif}
+  #sheet h1{font-size:16pt;margin:0 0 2pt} #sheet h2{font-size:12pt;margin:12pt 0 4pt;border-bottom:1px solid #000}
+  #sheet .meta{margin:0 0 8pt} #sheet .qq{margin:6pt 0;break-inside:avoid}
+  #sheet .qq b{display:block} #sheet .ans{white-space:pre-wrap;border-left:3px solid #888;padding:2pt 6pt;margin:2pt 0}
+  #sheet .blank{color:#a00} #sheet table{border-collapse:collapse;width:100%} #sheet td,#sheet th{border:1px solid #444;padding:2pt 4pt;font-size:10pt;text-align:left}
+  #sheet img{max-width:100%}
+  @page{margin:14mm}
+}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div class="app">
+  <header class="hd"><h1>CABIN WORK</h1><span class="pill">POWER &amp; ENERGY 3201</span></header>
+
+  <section class="card who" aria-label="Your name">
+    <label>Your name <input type="text" id="sName" maxlength="40" autocomplete="off"></label>
+    <label>Class <input type="text" id="sClass" maxlength="20" autocomplete="off" placeholder="e.g. PE3201-A"></label>
+    <div class="acts" style="margin:0">
+      <button class="btn" id="saveFile" title="Save your work to a file (for another Chromebook)">Save my work</button>
+      <button class="btn" id="openFile">Open my work</button><input type="file" id="fileIn" accept=".json,.txt" hidden>
+    </div>
+    <p class="save-note" style="flex-basis:100%;margin:0">Your answers save on this Chromebook as you type. Switching Chromebooks? <b>Save my work</b> to your Drive, then <b>Open my work</b> on the new one.</p>
+  </section>
+
+  <section class="card" id="menuCard">
+    <h2 class="wtitle gold">PICK YOUR ASSIGNMENT</h2>
+    <ul class="menu" id="menu"></ul>
+  </section>
+
+  <section class="card" id="work" hidden>
+    <div class="acts" style="margin:0 0 6px"><button class="btn small" id="back">◀ All assignments</button></div>
+    <p class="muted" id="wKick"></p>
+    <h2 class="wtitle mint" id="wTitle" style="font-size:12px"></h2>
+    <p id="wIntro"></p>
+    <div id="wBody"></div>
+    <div class="info" id="handBox">
+      <p><b>Done?</b> Click <b>Hand it in</b>. In the box that opens, set Destination to <b>Save as PDF</b> and save it. Then attach the PDF to the assignment in Google Classroom.</p>
+      <div class="acts"><button class="btn primary" id="hand">Hand it in (PDF)</button><span id="handMsg" class="muted"></span></div>
+    </div>
+  </section>
+</div>
+
+<div id="sheet" aria-hidden="true"></div>
+
+<script type="application/json" id="work-data">
+{
+  "assignments": [
+    { "id": "bridge-a", "kicker": "Bridge lesson A · after Mission 1", "title": "Sources of energy",
+      "intro": "Where does energy come from, and does it run out?",
+      "outcomes": "PE3201 12.1-12.5",
+      "parts": [
+        { "t": "info", "html": "<b>Fossil fuels</b> come from plants and animals buried for millions of years: coal, oil, natural gas, propane.<br><b>Alternative</b> energy is everything else: sun, wind, water, wood, the earth's heat, hydrogen, nuclear." },
+        { "t": "info", "html": "<b>Non-renewable:</b> runs out (coal, oil, gas, uranium).<br><b>Renewable:</b> grows back, if we use it no faster than it regrows (wood, crops).<br><b>Inexhaustible:</b> never runs out on a human timescale (sunlight, wind, flowing water, tides, the earth's heat)." },
+        { "t": "sort", "id": "sortA", "q": "1. Sort each energy source.", "help": "Pick an answer in both columns for every row, then click Check. Wrong cells turn red: fix them.",
+          "cols": [
+            { "key": "fa", "label": "Fossil or alternative?", "opts": ["Fossil", "Alternative"] },
+            { "key": "rn", "label": "Runs out?", "opts": ["Non-renewable", "Renewable", "Inexhaustible", "It depends: it is made, not found"] }
+          ],
+          "rows": [
+            { "name": "Gasoline", "ans": { "fa": 0, "rn": 0 } },
+            { "name": "Coal", "ans": { "fa": 0, "rn": 0 } },
+            { "name": "Natural gas", "ans": { "fa": 0, "rn": 0 } },
+            { "name": "Propane", "ans": { "fa": 0, "rn": 0 } },
+            { "name": "Diesel", "ans": { "fa": 0, "rn": 0 } },
+            { "name": "Uranium (nuclear power)", "ans": { "fa": 1, "rn": 0 } },
+            { "name": "Firewood", "ans": { "fa": 1, "rn": 1 } },
+            { "name": "Ethanol (from corn)", "ans": { "fa": 1, "rn": 1 } },
+            { "name": "Biodiesel (from vegetable oil)", "ans": { "fa": 1, "rn": 1 } },
+            { "name": "Methane from a landfill", "ans": { "fa": 1, "rn": 1 } },
+            { "name": "Sunlight", "ans": { "fa": 1, "rn": 2 } },
+            { "name": "Wind", "ans": { "fa": 1, "rn": 2 } },
+            { "name": "Flowing water (hydro)", "ans": { "fa": 1, "rn": 2 } },
+            { "name": "Tides", "ans": { "fa": 1, "rn": 2 } },
+            { "name": "The earth's heat (geothermal)", "ans": { "fa": 1, "rn": 2 } },
+            { "name": "Hydrogen", "ans": { "fa": 1, "rn": 3 } }
+          ] },
+        { "t": "text", "id": "impact", "q": "2. Pick two fuels from the table. For each one, write what burning or using it gives off, or one harm it does.", "help": "Example: burning gasoline gives off carbon dioxide (CO₂), which traps heat in the air." },
+        { "t": "text", "id": "wood", "q": "3. Firewood is renewable. When could firewood stop being renewable?" },
+        { "t": "info", "html": "<b>Homework: your footprint.</b> Your <b>ecological footprint</b> is how much land and sea it takes to make everything you use and soak up your waste. Open the Global Footprint Network's calculator and answer its questions honestly (about 10 minutes)." },
+        { "t": "link", "href": "https://www.footprintcalculator.org/", "label": "Open the footprint calculator (footprintcalculator.org)" },
+        { "t": "num", "id": "earths", "q": "4. Your result: how many Earths would we need if everyone lived like you?", "unit": "Earths" },
+        { "t": "num", "id": "gha", "q": "5. Your footprint in global hectares (gha). It is on the results page.", "unit": "gha" },
+        { "t": "info", "html": "The average Canadian used about <b>6.6 gha</b> in 2025. The Earth has about <b>1.6 gha</b> for each person. <span class='muted'>Sources: York University, Footprint Data Foundation (May 2026); Global Footprint Network.</span>" },
+        { "t": "text", "id": "compare", "q": "6. Is your footprint more or less than the Canadian average? Name the two things that made it biggest." },
+        { "t": "num", "id": "cabinKwh", "q": "7. Your cabin's daily energy from Mission 1 (your load list).", "unit": "kWh a day" },
+        { "t": "num", "id": "homeKwh", "q": "8. Your home's daily energy. Ask for a power bill: kWh used ÷ number of days on the bill.", "unit": "kWh a day", "help": "No bill? Write 0 and say so in question 9." },
+        { "t": "ratio", "a": "homeKwh", "b": "cabinKwh", "q": "Your home uses this many times as much as your cabin:" },
+        { "t": "text", "id": "why", "q": "9. Give two reasons your home uses more energy than your cabin." }
+      ] },
+
+    { "id": "m1", "kicker": "Mission 1 sheet", "title": "Your load",
+      "intro": "Fill this in from your game. Have your load list open.",
+      "outcomes": "PE3201 11.1, 12.5",
+      "parts": [
+        { "t": "num", "id": "kwh", "q": "1. Your cabin's daily energy.", "unit": "kWh a day" },
+        { "t": "num", "id": "peak", "q": "2. Your cabin's peak load (everything on at once).", "unit": "W" },
+        { "t": "text", "id": "most", "q": "3. Which device uses the most energy in a day? Why that one? (It may not be the one with the most watts.)" },
+        { "t": "num", "id": "lamp", "q": "4. A 60 W lamp is on for 5 hours. How much energy does it use?", "unit": "Wh", "ans": 300, "tol": 0 },
+        { "t": "num", "id": "kettle", "q": "5. A 1500 W kettle runs for 12 minutes. How much energy does it use?", "unit": "Wh", "ans": 300, "tol": 0, "help": "12 minutes is 0.2 hours." },
+        { "t": "choice", "id": "inv", "q": "6. Which number tells you how big your inverter must be?", "opts": ["Daily energy (kWh a day)", "Peak load (W)"], "ans": 1 },
+        { "t": "choice", "id": "bat", "q": "7. Which number tells you how big your panels and batteries must be?", "opts": ["Daily energy (kWh a day)", "Peak load (W)"], "ans": 0 },
+        { "t": "text", "id": "cut", "q": "8. Give two ways to cut your cabin's kWh a day without giving up anything you really need." }
+      ] },
+
+    { "id": "m2", "kicker": "Mission 2 sheet", "title": "Your site",
+      "intro": "Fill this in from your game. Have your survey notes open.",
+      "outcomes": "PE3201 14.1, 15.4, 16.4",
+      "parts": [
+        { "t": "order", "id": "steps", "q": "1. Put the steps of the design process in order.", "help": "Use ▲ and ▼ to move a line. Then click Check.",
+          "items": ["Define the problem", "Research", "Come up with ideas", "Choose one", "Build and test", "Improve"] },
+        { "t": "text", "id": "region", "q": "2. Your region, your site's strength and its challenge (from your site card)." },
+        { "t": "choice", "id": "south", "q": "3. In NL, where is the sun at noon?", "opts": ["Due south", "Straight overhead", "Due north"], "ans": 0 },
+        { "t": "info", "html": "Noon sun height = 90° − latitude ± 23.4°. Add 23.4° on June 21; subtract it on December 21. St. John's is at about 47.6° N." },
+        { "t": "num", "id": "dec", "q": "4. How high is the noon sun at St. John's on December 21?", "unit": "°", "ans": 19, "tol": 0.03 },
+        { "t": "num", "id": "jun", "q": "5. How high is it on June 21?", "unit": "°", "ans": 65.8, "tol": 0.01 },
+        { "t": "num", "id": "shadow", "q": "6. A 6 m spruce at noon in December (tan 19° ≈ 0.34). How long is its shadow?", "unit": "m", "ans": 17.6, "tol": 0.03, "help": "Shadow ≈ height ÷ tan(sun angle)." },
+        { "t": "text", "id": "sunflag", "q": "7. Where did you put your SUN flag? Why there?" },
+        { "t": "choice", "id": "wind", "q": "8. Why is the wind faster higher up?", "opts": ["The ground, trees and buildings slow the air near the ground", "Air is warmer higher up", "Wind always blows downhill"], "ans": 0 },
+        { "t": "num", "id": "avg", "q": "9. Your anemometer read 4, 7, 5 and 8 m/s in gusts. What is the average?", "unit": "m/s", "ans": 6, "tol": 0 },
+        { "t": "choice", "id": "water", "q": "10. Which two things decide how much power a stream can give?", "opts": ["Head (how far it drops) and flow (how much passes each second)", "Width and colour", "Temperature and depth"], "ans": 0 },
+        { "t": "text", "id": "best", "q": "11. Which looks best for your site: sun, wind or water? Give one reason from your survey." }
+      ] },
+
+    { "id": "bridge-b", "kicker": "Bridge lesson B · after Mission 2", "title": "Power in Canada and NL",
+      "intro": "How people made power through history, and where our power comes from now.",
+      "outcomes": "PE3201 13.1, 13.3",
+      "parts": [
+        { "t": "order", "id": "time", "q": "1. Put these in order, oldest first.", "help": "Use ▲ and ▼ to move a line. Then click Check. Green lines are in the right place.",
+          "items": [
+            "Windmills in Persia grind grain",
+            "Newcomen's steam engine pumps water out of mines (1712)",
+            "Becquerel finds that light can make electricity",
+            "Edison's Pearl Street station sells electricity in New York",
+            "Brush builds a wind turbine that makes electricity",
+            "Niagara Falls sends AC power to Buffalo",
+            "NL's first hydro plant opens at Petty Harbour",
+            "Bell Labs makes the first practical silicon solar cell",
+            "Canada's first nuclear power station opens (Rolphton, Ontario)",
+            "Bay d'Espoir hydro plant opens in NL",
+            "Churchill Falls opens in Labrador",
+            "Muskrat Falls opens in Labrador"
+          ],
+          "source": "Years: Encyclopaedia Britannica; Canadian Nuclear Association; Petty Harbour and NL generating stations (the game's history cards)." },
+        { "t": "text", "id": "steam", "q": "2. Before steam engines, mills had to be built beside a river or on a windy hill. Why could a steam-powered factory be built anywhere?" },
+        { "t": "choice", "id": "ac", "q": "3. Why did AC win over Edison's DC for power lines?", "opts": ["A transformer can raise AC's voltage, so it can be sent far", "AC is safe to touch", "DC cannot light a bulb"], "ans": 0 },
+        { "t": "info", "html": "<b>Canada's electricity, 2023:</b> hydro about 57%, natural gas about 15%, nuclear about 13%, wind, solar and other renewables about 9%, coal about 4%. <span class='muted'>Source: Natural Resources Canada, Energy Fact Book 2025-2026.</span>" },
+        { "t": "num", "id": "fossil", "q": "4. What percent of Canada's electricity came from fossil fuels (natural gas + coal)?", "unit": "%", "ans": 19, "tol": 0 },
+        { "t": "text", "id": "nl", "q": "5. Where does most of NL's electricity come from? Name two NL power plants that make it." },
+        { "t": "choice", "id": "holy", "q": "6. Which NL plant burns oil as a backup in winter?", "opts": ["Holyrood", "Cat Arm", "Petty Harbour"], "ans": 0 },
+        { "t": "text", "id": "trade", "q": "7. Big dams make cheap power with little CO₂. Name one problem big dams cause." }
+      ] },
+
+    { "id": "research", "kicker": "Research · due in about two weeks", "title": "One development in detail",
+      "intro": "Pick one power technology. Find out how it came to be and how it works. Use at least two sources.",
+      "outcomes": "PE3201 13.2",
+      "parts": [
+        { "t": "choice", "id": "pick", "q": "1. Pick your topic.", "opts": ["The silicon solar cell", "The wind turbine", "The steam turbine", "AC power lines and the transformer", "The hydro turbine (water wheel to Pelton wheel)", "The CANDU nuclear reactor", "The fuel cell", "The lithium-ion battery", "The heat pump", "The electric car", "Something else (check with Mr. Beck)"] },
+        { "t": "text", "id": "other", "q": "Picked \"something else\"? Write your topic here." },
+        { "t": "text", "id": "what", "q": "2. What is it? Explain it so a Grade 7 student would understand." },
+        { "t": "text", "id": "who", "q": "3. Who developed it, where, and when? Name at least two important steps." },
+        { "t": "text", "id": "how", "q": "4. How does it work? What energy goes in, and what comes out?" },
+        { "t": "text", "id": "change", "q": "5. How did it change the way people make or use energy?" },
+        { "t": "text", "id": "limit", "q": "6. What is one problem or limit it still has?" },
+        { "t": "text", "id": "nluse", "q": "7. Is it used in Newfoundland and Labrador? Where, or why not?" },
+        { "t": "url", "id": "src1", "q": "8. Source 1: the web address (or book title)." },
+        { "t": "url", "id": "src2", "q": "9. Source 2." },
+        { "t": "url", "id": "src3", "q": "10. Source 3 (optional)." },
+        { "t": "text", "id": "summary", "q": "11. Summary: one paragraph in your own words. Would you use this technology at your cabin? Why or why not?", "big": true }
+      ] }
+  ]
+}
+</script>
+
+<script id="work-core">
+// No DOM here, so tools/test-cabin-assignments.mjs can test the checking.
+const WorkCore = (() => {
+  const num = v => { if (v == null) return NaN; const s = String(v).replace(/,/g, '').replace(/\s+/g, '').trim(); return s === '' ? NaN : Number(s); };
+  // A number answer: right when within tol (a fraction; 0 means exact to 0.01%).
+  function checkNum(v, ans, tol = 0) { const x = num(v); if (!Number.isFinite(x)) return null; const t = Math.max(Math.abs(ans) * (tol || 0.0001), 1e-9); return Math.abs(x - ans) <= t; }
+  // A sort table: per cell true/false, or null when blank.
+  function checkSort(part, vals) {
+    const out = {}; let right = 0, total = 0;
+    for (const [i, r] of part.rows.entries()) for (const c of part.cols) {
+      total++; const v = vals && vals[`${i}:${c.key}`];
+      const ok = v === undefined || v === '' ? null : +v === r.ans[c.key]; out[`${i}:${c.key}`] = ok; if (ok) right++;
+    }
+    return { cells: out, right, total };
+  }
+  // An order list: the student's order is a list of item indexes (the items are written oldest first).
+  function checkOrder(order) { return order.map((k, pos) => k === pos); }
+  function shuffled(n, seed) {   // a fixed shuffle per student, so a reload doesn't reorder the list
+    let s = seed >>> 0 || 1; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+    const a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    if (a.every((k, i) => k === i)) a.reverse();
+    return a;
+  }
+  const hash = s => [...String(s)].reduce((h, c) => (Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0), 2166136261);
+  // Questions still blank (not counting info boxes, links and the optional ones).
+  function blanks(asg, ans) {
+    const a = ans || {}, out = [];
+    for (const p of asg.parts) {
+      if (!p.id || p.optional || /optional/i.test(p.q || '') || /^Picked "something else"/.test(p.q || '')) continue;
+      const v = a[p.id];
+      if (p.t === 'sort') { if (checkSort(p, v).cells && Object.values(checkSort(p, v).cells).some(x => x === null)) out.push(p.q); }
+      else if (p.t === 'order') { if (!v || !v.moved) out.push(p.q); }
+      else if (v === undefined || v === null || String(v).trim() === '') out.push(p.q);
+    }
+    return out;
+  }
+  function ratio(a, b) { const x = num(a), y = num(b); return Number.isFinite(x) && Number.isFinite(y) && y > 0 && x > 0 ? Math.round((x / y) * 10) / 10 : null; }
+  return { num, checkNum, checkSort, checkOrder, shuffled, hash, blanks, ratio };
+})();
+if (typeof module !== 'undefined') module.exports = WorkCore;
+</script>
+
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('work-data').textContent);
+  const C = WorkCore, $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const KEY = 'cabinWork:v1';
+  let store = { name: '', cls: '', work: {} };
+  try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  const mine = id => (store.work[id] ||= {});
+  let cur = null;
+
+  $('#sName').value = store.name || ''; $('#sClass').value = store.cls || '';
+  $('#sName').oninput = e => { store.name = e.target.value; save(); };
+  $('#sClass').oninput = e => { store.cls = e.target.value; save(); };
+
+  // ---------- menu ----------
+  function menu() {
+    $('#menu').innerHTML = DATA.assignments.map(a => {
+      const left = C.blanks(a, store.work[a.id]).length, started = store.work[a.id] && Object.keys(store.work[a.id]).length;
+      return `<li><a href="?a=${a.id}" data-a="${a.id}"><span class="k">${esc(a.kicker)}</span>${started ? `<span class="done">${left ? `${left} left` : 'all answered'}</span>` : ''}<span class="t">${esc(a.title)}</span><span class="s">${esc(a.intro)}</span></a></li>`;
+    }).join('');
+    $('#menu').querySelectorAll('a').forEach(l => (l.onclick = e => { e.preventDefault(); open(l.dataset.a, true); }));
+  }
+
+  // ---------- one assignment ----------
+  function open(id, push) {
+    const a = DATA.assignments.find(x => x.id === id);
+    if (!a) { cur = null; $('#work').hidden = true; $('#menuCard').hidden = false; menu(); return; }
+    cur = a; if (push) history.pushState(null, '', `?a=${id}`);
+    $('#menuCard').hidden = true; $('#work').hidden = false;
+    $('#wKick').textContent = `${a.kicker} · ${a.outcomes}`; $('#wTitle').textContent = a.title.toUpperCase(); $('#wIntro').textContent = a.intro;
+    const ans = mine(a.id), body = $('#wBody'); body.innerHTML = '';
+    for (const p of a.parts) body.append(part(p, ans));
+    $('#handMsg').textContent = ''; window.scrollTo(0, 0);
+  }
+  const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+  const changed = () => save();
+
+  function part(p, ans) {
+    const help = p.help ? `<p class="help">${esc(p.help)}</p>` : '';
+    if (p.t === 'info') return el(`<div class="info">${p.html}</div>`);
+    if (p.t === 'link') return el(`<p><a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.label)} ↗</a></p>`);
+    if (p.t === 'text' || p.t === 'url') {
+      const n = el(`<div class="q"><p class="qt">${esc(p.q)}</p>${help}${p.t === 'url' ? '<input type="url" style="width:100%">' : `<textarea rows="${p.big ? 8 : 3}"></textarea>`}</div>`);
+      const f = n.querySelector('input,textarea'); f.value = ans[p.id] || ''; f.oninput = () => { ans[p.id] = f.value; changed(); };
+      return n;
+    }
+    if (p.t === 'num') {
+      const n = el(`<div class="q"><p class="qt">${esc(p.q)}</p>${help}<input type="text" inputmode="decimal" class="num"> ${esc(p.unit || '')}${p.ans != null ? ' <button class="btn small">Check</button><span class="mark"></span>' : ''}</div>`);
+      const f = n.querySelector('input'); f.value = ans[p.id] ?? ''; f.oninput = () => { ans[p.id] = f.value; changed(); if (m) m.textContent = ''; recalc(); };
+      const m = n.querySelector('.mark');
+      if (m) n.querySelector('button').onclick = () => { const ok = C.checkNum(f.value, p.ans, p.tol); m.className = 'mark ' + (ok ? 'good' : 'bad'); m.textContent = ok === null ? 'Type a number first.' : ok ? '✔ Right' : '✘ Not yet. Check your working.'; if (ok !== null) { (ans._checks ||= {})[p.id] = ok; changed(); } };
+      return n;
+    }
+    if (p.t === 'choice') {
+      const n = el(`<div class="q"><p class="qt">${esc(p.q)}</p>${help}<div class="opts">${p.opts.map((o, k) => `<label><input type="radio" name="${p.id}" value="${k}"> ${esc(o)}</label>`).join('')}</div><span class="mark"></span></div>`);
+      const m = n.querySelector('.mark');
+      n.querySelectorAll('input').forEach(r => { r.checked = String(ans[p.id]) === r.value; r.onchange = () => { ans[p.id] = +r.value; changed(); if (p.ans != null) { const ok = +r.value === p.ans; m.className = 'mark ' + (ok ? 'good' : 'bad'); m.textContent = ok ? '✔ Right' : '✘ Not that one. Try again.'; const ch = ans._checks ||= {}; if (!(p.id in ch)) ch[p.id] = ok; changed(); } }; });
+      return n;
+    }
+    if (p.t === 'ratio') {
+      const n = el(`<div class="q"><p class="qt">${esc(p.q)} <span class="calc"></span></p></div>`);
+      n.dataset.ratio = `${p.a},${p.b}`; setTimeout(recalc); return n;
+    }
+    if (p.t === 'sort') {
+      const v = ans[p.id] ||= {};
+      const n = el(`<div class="q"><p class="qt">${esc(p.q)}</p>${help}<table class="grid"><thead><tr><th>Energy source</th>${p.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>
+        ${p.rows.map((r, i) => `<tr><td>${esc(r.name)}</td>${p.cols.map(c => `<td data-cell="${i}:${c.key}"><select><option value="">…</option>${c.opts.map((o, k) => `<option value="${k}">${esc(o)}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody></table>
+        <div class="acts"><button class="btn small">Check my table</button><span class="mark"></span></div></div>`);
+      n.querySelectorAll('td[data-cell]').forEach(td => { const s = td.querySelector('select'), k = td.dataset.cell; s.value = v[k] ?? ''; s.onchange = () => { v[k] = s.value; td.className = ''; changed(); }; });
+      n.querySelector('button').onclick = () => {
+        const r = C.checkSort(p, v), m = n.querySelector('.mark');
+        n.querySelectorAll('td[data-cell]').forEach(td => { const ok = r.cells[td.dataset.cell]; td.className = ok === true ? 'ok' : ok === false ? 'no' : ''; });
+        const blank = Object.values(r.cells).filter(x => x === null).length;
+        m.className = 'mark ' + (r.right === r.total ? 'good' : 'bad');
+        m.textContent = r.right === r.total ? `✔ All ${r.total} right!` : `${r.right} of ${r.total} right.${blank ? ` ${blank} still blank.` : ' Fix the red ones.'}`;
+        v._first ??= r.right; v._checks = (v._checks || 0) + 1; changed();
+      };
+      return n;
+    }
+    if (p.t === 'order') {
+      const v = ans[p.id] ||= {};
+      if (!Array.isArray(v.order) || v.order.length !== p.items.length) v.order = C.shuffled(p.items.length, C.hash((store.name || 'x') + p.id));
+      const n = el(`<div class="q"><p class="qt">${esc(p.q)}</p>${help}<ol class="order"></ol><div class="acts"><button class="btn small" data-check>Check my order</button><span class="mark"></span></div>${p.source ? `<p class="help">${esc(p.source)}</p>` : ''}</div>`);
+      const list = n.querySelector('.order'), m = n.querySelector('.mark');
+      const draw = (marks) => {
+        list.innerHTML = v.order.map((k, pos) => `<li class="${marks ? (marks[pos] ? 'ok' : 'no') : ''}"><span class="n">${pos + 1}</span><span class="tx">${esc(p.items[k])}</span><button class="btn small" data-up="${pos}" aria-label="Move up" ${pos ? '' : 'disabled'}>▲</button><button class="btn small" data-dn="${pos}" aria-label="Move down" ${pos < v.order.length - 1 ? '' : 'disabled'}>▼</button></li>`).join('');
+        list.querySelectorAll('[data-up],[data-dn]').forEach(b => (b.onclick = () => {
+          const i = +(b.dataset.up ?? b.dataset.dn), j = b.dataset.up != null ? i - 1 : i + 1;
+          [v.order[i], v.order[j]] = [v.order[j], v.order[i]]; v.moved = true; changed(); m.textContent = ''; draw();
+        }));
+      };
+      draw();
+      n.querySelector('[data-check]').onclick = () => { const r = C.checkOrder(v.order), right = r.filter(Boolean).length; draw(r); m.className = 'mark ' + (right === r.length ? 'good' : 'bad'); m.textContent = right === r.length ? '✔ All in order!' : `${right} of ${r.length} in the right place.`; v.moved = true; v._first ??= right; changed(); };
+      return n;
+    }
+    return el('<div></div>');
+  }
+  function recalc() {
+    if (!cur) return; const ans = mine(cur.id);
+    document.querySelectorAll('[data-ratio]').forEach(n => { const [a, b] = n.dataset.ratio.split(','), r = C.ratio(ans[a], ans[b]); n.querySelector('.calc').textContent = r == null ? '(fill in both)' : `${r} times`; });
+  }
+
+  // ---------- hand it in: the completed sheet, then the print box (Save as PDF) ----------
+  function sheet(a) {
+    const ans = mine(a.id), A = v => (v === undefined || v === null || String(v).trim() === '' ? '<span class="blank">(blank)</span>' : esc(v));
+    const rows = a.parts.map(p => {
+      if (p.t === 'info' || p.t === 'link') return '';
+      if (p.t === 'text' || p.t === 'url') return `<div class="qq"><b>${esc(p.q)}</b><div class="ans">${A(ans[p.id])}</div></div>`;
+      if (p.t === 'num') { const ch = (ans._checks || {})[p.id]; return `<div class="qq"><b>${esc(p.q)}</b><div class="ans">${A(ans[p.id])} ${esc(p.unit || '')}${p.ans != null ? ` ${C.checkNum(ans[p.id], p.ans, p.tol) ? '✔' : '✘'}` : ''}</div></div>`; }
+      if (p.t === 'choice') { const k = ans[p.id]; return `<div class="qq"><b>${esc(p.q)}</b><div class="ans">${k == null ? A(null) : esc(p.opts[k])}${p.ans != null && k != null ? ` ${k === p.ans ? '✔' : '✘'}${(ans._checks || {})[p.id] === false ? ' (not right on the first try)' : ''}` : ''}</div></div>`; }
+      if (p.t === 'ratio') { const r = C.ratio(ans[p.a], ans[p.b]); return `<div class="qq"><b>${esc(p.q)}</b><div class="ans">${r == null ? A(null) : r + ' times'}</div></div>`; }
+      if (p.t === 'sort') { const v = ans[p.id] || {}, r = C.checkSort(p, v);
+        return `<div class="qq"><b>${esc(p.q)}</b><table><tr><th>Energy source</th>${p.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr>${p.rows.map((row, i) => `<tr><td>${esc(row.name)}</td>${p.cols.map(c => { const x = v[`${i}:${c.key}`]; return `<td>${x === undefined || x === '' ? A(null) : esc(c.opts[+x])} ${r.cells[`${i}:${c.key}`] ? '✔' : r.cells[`${i}:${c.key}`] === false ? '✘' : ''}</td>`; }).join('')}</tr>`).join('')}</table>
+          <p>${r.right} of ${r.total} right${v._first != null ? `; ${v._first} right on the first check` : ''}.</p></div>`; }
+      if (p.t === 'order') { const v = ans[p.id] || {}, r = v.order ? C.checkOrder(v.order) : [];
+        return `<div class="qq"><b>${esc(p.q)}</b><ol>${(v.order || []).map((k, i) => `<li>${esc(p.items[k])} ${r[i] ? '✔' : '✘'}</li>`).join('')}</ol><p>${r.filter(Boolean).length} of ${p.items.length} in the right place${v._first != null ? `; ${v._first} on the first check` : ''}.</p></div>`; }
+      return '';
+    }).join('');
+    return `<h1>${esc(a.title)}</h1><p class="meta">${esc(a.kicker)} · ${esc(a.outcomes)}<br><b>Name:</b> ${A(store.name)} &nbsp; <b>Class:</b> ${A(store.cls)} &nbsp; <b>Date:</b> ${new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</p>${rows}`;
+  }
+  $('#hand').onclick = () => {
+    if (!cur) return;
+    if (!store.name.trim()) { $('#handMsg').textContent = 'Type your name at the top first.'; $('#sName').focus(); return; }
+    const left = C.blanks(cur, mine(cur.id));
+    if (left.length && !$('#hand').dataset.sure) { $('#handMsg').textContent = `${left.length} question${left.length > 1 ? 's are' : ' is'} still blank. Click Hand it in again to hand it in anyway.`; $('#hand').dataset.sure = '1'; return; }
+    delete $('#hand').dataset.sure; $('#handMsg').textContent = '';
+    $('#sheet').innerHTML = sheet(cur);
+    const t = document.title; document.title = `${store.name.trim()} - ${cur.title}`;   // the PDF's file name
+    window.print(); setTimeout(() => (document.title = t), 500);
+  };
+
+  // ---------- save to a file and open it again (shared Chromebooks) ----------
+  $('#saveFile').onclick = async () => {
+    const text = JSON.stringify({ app: 'cabin-work', v: 1, saved: new Date().toISOString(), ...store });
+    const fname = `${(store.name || 'my').replace(/[^\w-]+/g, '_')}-cabin-work.json`;
+    try {
+      if (window.showSaveFilePicker) { const h = await showSaveFilePicker({ suggestedName: fname, types: [{ description: 'Cabin work', accept: { 'application/json': ['.json'] } }] }); const w = await h.createWritable(); await w.write(text); await w.close(); return flash('Saved.'); }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = fname; a.click(); flash('Saved to your Downloads folder.');
+  };
+  $('#openFile').onclick = () => $('#fileIn').click();
+  $('#fileIn').onchange = async e => {
+    try {
+      const d = JSON.parse(await e.target.files[0].text());
+      if (d.app !== 'cabin-work') throw new Error('That is not a Cabin Work file.');
+      store = { name: d.name || '', cls: d.cls || '', work: d.work || {} }; save();
+      $('#sName').value = store.name; $('#sClass').value = store.cls; flash('Opened.');
+      open(cur ? cur.id : null, false);
+    } catch (err) { flash(err.message || 'Could not open that file.'); }
+    e.target.value = '';
+  };
+  function flash(t) { const n = document.querySelector('.save-note'), old = n.dataset.old || n.innerHTML; n.dataset.old = old; n.innerHTML = `<b class="good">${esc(t)}</b>`; setTimeout(() => (n.innerHTML = old), 2500); }
+
+  $('#back').onclick = () => { history.pushState(null, '', location.pathname); open(null); };
+  addEventListener('popstate', () => open(new URLSearchParams(location.search).get('a'), false));
+  open(new URLSearchParams(location.search).get('a'), false);
+})();
+</script>
+</body></html>
