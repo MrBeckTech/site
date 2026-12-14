@@ -2181,6 +2181,22 @@ function home() {
 
 // ================= MY RESULTS (the student shows this screen to the teacher) =================
 const when = iso => iso ? new Date(iso).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+// Certification record for the teacher: when the code was typed, and when each case was done.
+// Times outside school hours (before 8:00, after 16:00, or a weekend) are flagged.
+const offHours = iso => { const d = new Date(iso), h = d.getHours() + d.getMinutes() / 60, day = d.getDay(); return day === 0 || day === 6 || h < 8 || h >= 16; };
+const stamp = iso => iso ? `${when(iso)}${offHours(iso) ? ' <b style="color:var(--eb-coral)">⚠ outside school hours</b>' : ''}` : '–';
+function certRecord(c) {
+  const codes = S.log.filter(e => e.ev === 'cert-start' || e.ev === 'cert-resume');
+  const rows = c.cases.map((id, i) => { const r = c.results[id];
+    if (!r) return `<tr><td>${i + 1}. ${esc(caseById(id).title)}</td><td colspan="3" class="muted">not done yet</td></tr>`;
+    const mins = Math.max(0, Math.round((new Date(r.finishedAt) - new Date(r.startedAt)) / 60000));
+    return `<tr><td>${i + 1}. ${esc(caseById(id).title)}<div class="muted" style="font-size:13px">${r.tests.length} tests · ${r.wrongFaults.length} wrong diagnoses · ${r.wrongRepairs.length} wrong repairs</div></td>
+      <td><b>${r.score}%</b></td><td>${stamp(r.startedAt)}<br>to ${new Date(r.finishedAt).toDateString() === new Date(r.startedAt).toDateString() ? new Date(r.finishedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : stamp(r.finishedAt)}</td><td>${mins} min</td></tr>`; }).join('');
+  return `<div class="callout" style="text-align:left;font-size:15px"><span class="label">Certification record</span>
+    <p style="margin:4px 0">Code typed: ${codes.length ? codes.map(e => `${stamp(e.t)}${e.ev === 'cert-resume' ? ' (to carry on)' : ' (to start)'}`).join('<br>') : stamp(c.startedAt) + ' (to start)'}</p>
+    <table style="width:100%;border-collapse:collapse;margin-top:6px"><tr class="muted" style="text-align:left"><th>Case</th><th>Score</th><th>Started</th><th>Took</th></tr>${rows}</table>
+    ${c.status === 'done' ? `<p class="muted" style="margin:6px 0 0">Finished ${stamp(c.finishedAt)}</p>` : ''}</div>`;
+}
 function results() {
   const c = S.cert, ro = (k, v) => `<span class="readout" style="flex:1"><span class="k">${k}</span><span class="v">${v}</span></span>`;
   const cert = c.status === 'done' ? `${c.score}%` : c.status === 'in_progress' ? 'Not finished' : 'Not done yet';
@@ -2190,8 +2206,8 @@ function results() {
     <p class="muted" style="margin:0 0 8px">${esc(S.student.cls)}</p>
     ${S.tampered ? '<div class="callout bad"><b>WARNING: this file was changed outside Engine Bay.</b> These results may not be real.</div>' : ''}
     <div style="text-align:center;margin:4px 0 10px"><span class="label">Certification (marked)</span><div class="score">${cert}</div>
-      ${c.status === 'done' ? `<p style="margin:6px 0 0;font-size:15px">${c.cases.map(id => `${esc(caseById(id).title)}: <b>${c.results[id].score}%</b> <span class="muted">(${when(c.results[id].finishedAt)})</span>`).join('<br>')}</p>
-      <p class="muted" style="margin:4px 0 0">Started ${when(c.startedAt)} · Finished ${when(c.finishedAt)}</p>` : ''}</div>
+    </div>
+    ${c.status !== 'none' ? certRecord(c) : ''}
     <div class="row" style="gap:8px;flex-wrap:wrap">
       ${ro('Learn checks passed', `${learnDone()}/${LEARN.length} (${tries(S.learn)} tries)`)}
       ${ro('Teardown jobs done', `${jobsDone()}/${JOBS.length}`)}
