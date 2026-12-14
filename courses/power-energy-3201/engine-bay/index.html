@@ -533,6 +533,9 @@ window.ENGINE_GX = {
     { id: 'stop', system: 'Ignition', name: 'Test the stop (kill) circuit with a multimeter',
       normal: { result: 'Switch ON: no continuity from the stop wire to ground. Switch OFF: continuity to ground.',
         explain: 'The engine is stopped by grounding the ignition coil. With the switch ON the stop wire must NOT touch ground, or the coil can never fire.' } },
+    { id: 'coil', system: 'Ignition', name: 'Test the ignition coil (feeler gauge for the air gap, multimeter on the coil)',
+      normal: { result: 'Air gap 0.4 mm, inside spec. Multimeter from the plug lead to the coil core: a normal reading of a few thousand ohms.',
+        explain: 'The air gap must match the spec card or the magnets can\'t make enough current. The meter checks the secondary winding inside the coil: a reading of a few thousand ohms means the winding is whole. OL (open circuit) means the winding is broken and the coil can\'t make a spark.' } },
     { id: 'compression', system: 'Compression', name: 'Compression test (gauge in the plug hole, pull the rope 5 times)',
       normal: { result: 'Gauge reads 55 psi.',
         explain: 'Compression is how tightly the piston squeezes the air-fuel mixture. The engine needs a good seal from the rings, valves and head gasket. These engines have an automatic compression release: at slow pull-start speed it holds the exhaust valve open a tiny bit so the rope is easier to pull, which is why a healthy reading looks low. Compare to the spec card: well below the range means a leak somewhere.' } },
@@ -607,7 +610,7 @@ window.ENGINE_GX = {
       id: 'gx-stop-short', title: 'The go-kart with no spark',
       complaint: 'Customer: "It pulls over fine, but it won\'t start. Not even a pop. I did hit a curb last week."',
       startAttempt: 'You pull it ten times: good compression feel, no firing at all.',
-      useful: ['spark', 'stop', 'fuel', 'oil'],
+      useful: ['spark', 'stop', 'coil', 'fuel', 'oil'],
       results: {
         spark: { result: 'No spark at the tester, on any pull.',
           explain: 'No spark at all means something in the ignition system is either broken or being grounded out. Check the stop circuit before blaming the coil: it is the cheaper and more common fault.' },
@@ -685,10 +688,12 @@ window.ENGINE_GX = {
       id: 'gxc-coil', title: 'The water pump with no spark',
       complaint: 'Customer: "It ran fine all summer. Yesterday it just quit in the middle of pumping and won\'t start again. It has gas and oil."',
       startAttempt: 'You pull it ten times: good compression feel, not even a pop.',
-      useful: ['spark', 'stop', 'oil', 'plug', 'fuel'],
+      useful: ['spark', 'stop', 'coil', 'oil', 'plug', 'fuel'],
       results: {
         spark: { result: 'No spark at the tester, on any pull.',
           explain: 'No spark at all: either the coil is grounded out or it has failed.' },
+        coil: { result: 'Air gap 0.4 mm, inside spec. Multimeter from the plug lead to the coil core: OL (open circuit).',
+          explain: 'The air gap is fine, but the secondary winding inside the coil is broken, so the coil can\'t make a spark.' },
         stop: { result: 'Switch ON: no continuity from the stop wire to ground (normal). The oil alert lead also tests open (normal).',
           explain: 'Nothing is grounding the coil, so the stop circuit and the oil alert are fine. With no spark and nothing grounding it, the coil itself has failed.' },
         plug: { result: 'The plug tip is wet with fuel. Gap measures 0.75 mm.',
@@ -839,6 +844,7 @@ window.LEARN = [
            '<b>Capacitor discharge (CDI):</b> the magneto charges a capacitor, which then dumps its charge into the coil all at once. Common on two-strokes and dirt bikes.']] },
       { h: 'Air gap, stop switch and timing', fig: 'airGap',
         body: ['<b>Air gap:</b> the small space between the coil and the flywheel magnets. Too wide and the magnet can\'t induce enough current, giving a weak or no spark. It is set with a feeler gauge or a gauge card.',
+          '<b>Testing the coil:</b> check the air gap against the spec card, then put a multimeter on ohms from the plug lead to the coil core. A few thousand ohms means the secondary winding is whole. <b>OL</b> (open circuit) means the winding is broken: replace the coil.',
           '<b>Stop (kill) switch:</b> stops the engine by connecting the primary winding to ground, so no spark can form. If that wire touches metal with the switch ON, the engine has no spark.',
           '<b>Timing:</b> the flywheel key locks the flywheel to the crankshaft, so the magnet passes the coil at the right moment. If the key shears, the timing is wrong.'] },
       { h: 'Spark plug and tools', fig: 'plug',
@@ -1844,6 +1850,10 @@ window.EngineSVG = (function () {
       return S(r(10, 30, 56, 44, METAL_D, { r: 4 }) + `<rect x="12" y="${empty ? 68 : 48}" width="52" height="${empty ? 4 : 24}" style="fill:${gummy ? '#7a4a1a' : '#e8c860'};opacity:.85"/>` +
         t(38, 22, 'bowl', { s: 9 }) + c(98, 50, 12, '#d9b24a') + c(98, 50, 3, blocked ? '#3a2a10' : '#fff', { sw: 0 }) +
         (blocked ? '' : l(98, 50, 126, 50, '#fff6b0', 2)) + t(98, 22, 'main jet', { s: 9 }) + t(98, 82, blocked ? 'no light' : 'light through', { s: 9 }), 'Carburetor bowl and main jet'); },
+    coil: s => { const open = /OL/.test(s);
+      const row = (y, k, v) => t(16, y, k, { a: 'start', s: 9, c: '#1c2a1c' }) + t(114, y, v, { a: 'end', s: 12, b: true, c: '#1c2a1c' });
+      return S(r(14, 6, 102, 80, '#f0c419', { r: 8 }) + r(22, 14, 86, 44, '#b9d3a8', { r: 3 }) +
+        row(30, 'air gap', '0.4 mm') + row(50, 'coil', open ? 'OL' : '5 kΩ') + c(65, 72, 9, '#333', { sw: 1 }), 'Coil test'); },
     vent: s => { const blocked = /no air/.test(s);
       return S(r(35, 30, 60, 26, '#2b2b2b', { r: 6 }) + c(65, 30, 3, '#555', { sw: 0 }) +
         (blocked ? l(57, 8, 73, 22, '#ff5d73', 3) + l(73, 8, 57, 22, '#ff5d73', 3) + t(65, 76, 'no air through', { s: 10 })
@@ -2031,7 +2041,8 @@ const E = window.ENGINE_GX;
 const SCORING = { wastedTest: 4, freeTests: 2, wrongFault: 20, wrongRepair: 15, teardownError: 3, teardownFree: 8 };
 const CERT_CASES = 3, CASE_PASS = 70, MEASURE_PASS = 70, REMIND_MIN = 10;
 // Certification also needs the teacher's code (the word is in docs/engine-bay-codes.md; only its hash is here).
-const CERT_CODE = 'br1spebdia';
+const CERT_CODE = '133ylxmlm3s';
+let certUnlocked = false; // the code is needed again every time the page is loaded or a save file is opened
 
 let S = null, dirty = false, busy = null; // busy = a case/teardown/measure run in progress
 let tab = 'home';
@@ -2132,7 +2143,7 @@ function start() {
   $('#newBtn').onclick = () => {
     const nm = $('#nm').value.trim(), cls = $('#cls').value.trim();
     if (nm.length < 3 || !cls) { $('#startMsg').textContent = 'Type your full name and class.'; return; }
-    S = blank(nm, cls); logEvent('created'); markDirty(); go('home');
+    S = blank(nm, cls); certUnlocked = false; logEvent('created'); markDirty(); go('home');
     banner('File created: press SAVE (top right) now.');
   };
 }
@@ -2143,7 +2154,7 @@ async function openFile(e) {
     const { data, valid } = await PengSave.decode(await f.text());
     if (data.app !== 'engine-bay') throw new Error('That is not an Engine Bay file.');
     if (!valid) data.tampered = true;
-    S = upgrade(data); logEvent('opened'); dirty = false; go('home');
+    S = upgrade(data); certUnlocked = false; logEvent('opened'); dirty = false; go('home');
   } catch (err) { alert('Could not open that file: ' + err.message); }
 }
 
@@ -2179,8 +2190,8 @@ function results() {
     <p class="muted" style="margin:0 0 8px">${esc(S.student.cls)}</p>
     ${S.tampered ? '<div class="callout bad"><b>WARNING: this file was changed outside Engine Bay.</b> These results may not be real.</div>' : ''}
     <div style="text-align:center;margin:4px 0 10px"><span class="label">Certification (marked)</span><div class="score">${cert}</div>
-      ${c.status === 'done' ? `<p style="margin:6px 0 0;font-size:15px">${c.cases.map(id => `${esc(caseById(id).title)}: <b>${c.results[id].score}%</b>`).join('<br>')}</p>
-      <p class="muted" style="margin:4px 0 0">Finished ${when(c.finishedAt)}</p>` : ''}</div>
+      ${c.status === 'done' ? `<p style="margin:6px 0 0;font-size:15px">${c.cases.map(id => `${esc(caseById(id).title)}: <b>${c.results[id].score}%</b> <span class="muted">(${when(c.results[id].finishedAt)})</span>`).join('<br>')}</p>
+      <p class="muted" style="margin:4px 0 0">Started ${when(c.startedAt)} · Finished ${when(c.finishedAt)}</p>` : ''}</div>
     <div class="row" style="gap:8px;flex-wrap:wrap">
       ${ro('Learn checks passed', `${learnDone()}/${LEARN.length} (${tries(S.learn)} tries)`)}
       ${ro('Teardown jobs done', `${jobsDone()}/${JOBS.length}`)}
@@ -2593,21 +2604,24 @@ function certHome() {
   const c = S.cert;
   if (c.status === 'done') return certSummary(false);
   // To start: every Learn check passed, enough practice cases at CASE_PASS% or more, and the teacher's code.
-  // A certification already in progress just continues (it was unlocked when it started).
-  const started = c.status === 'in_progress', ready = started || !blockerFor('cert');
+  // A certification in progress needs the code again after the page is reloaded or the file reopened (no finishing it at home).
+  const started = c.status === 'in_progress', ready = started || !blockerFor('cert'), askCode = ready && !certUnlocked;
   const need = (ok, text) => `<div class="item"><div class="t">${text}</div><span class="badge ${ok ? 'good' : 'new'}">${ok ? 'DONE' : 'NOT YET'}</span></div>`;
   app().innerHTML = `<div class="win" style="max-width:700px;margin:0 auto"><span class="label">Certification</span><h2>Small engine diagnosis</h2>
     <p>${CERT_CASES} random cases. One attempt each, and the tests show results without the explanations. Extra tests (after the first ${SCORING.freeTests}) and wrong answers cost points, just like in practice. Your teacher marks this.</p>
     ${started ? '' : `<span class="label">Before you can start</span>
       ${STAGES.map(x => need(x.done(), `${x.need()} (${x.have()})`)).join('')}`}
     <div class="callout warm">Once you start a case you must finish it. When you finish, show your teacher the <b>My results</b> screen.</div>
-    ${ready && !started ? `<label class="f" for="ccode">Certification code (your teacher gives it out on certification day)</label>
+    ${askCode ? `<label class="f" for="ccode">Certification code (from your teacher${started ? ', to carry on' : ''})</label>
       <input id="ccode" autocomplete="off" maxlength="30" style="max-width:280px"><p class="muted" id="cmsg" style="margin:6px 0 0"></p>` : ''}
     <button class="btn primary" id="cgo" style="margin-top:12px" ${ready ? '' : 'disabled'}>${started ? 'Continue certification' : 'Start certification'}</button></div>`;
   $('#cgo').onclick = () => {
-    if (c.status === 'none') {
+    if (askCode) {
       const code = $('#ccode') ? $('#ccode').value : '';
       if (PengSave.codeHash(code) !== CERT_CODE) { $('#cmsg').textContent = code.trim() ? 'That code is not right. Check with your teacher.' : 'Type the code your teacher gives you.'; return; }
+      certUnlocked = true; if (started) logEvent('cert-resume');
+    }
+    if (c.status === 'none') {
       if (!confirm('Start certification now?')) return;
       Object.assign(c, { status: 'in_progress', startedAt: now(), cases: shuffle(CERT_POOL().map(x => x.id)).slice(0, CERT_CASES), results: {} });
       logEvent('cert-start'); markDirty();
@@ -2676,6 +2690,8 @@ function debugMenu() {
     ['Measure', [['Start a measuring round', () => jump('measure', () => { measureStart(); $('#mgo').click(); })],
       ['Caliper bench', () => jump('measure', () => { measureStart(); $('#mgo').click(); busy.i = 3; measureTask(); })]]],
     ['Diagnose: practice case', E.CASES.map(cs => [cs.title, () => jump('diagnose', () => startCase(cs.id, 'practice'))])],
+    ['Diagnose: certification case (as students see it, no explanations)', E.CERT.map(cs => [cs.title, () => jump('cert', () => { fillAll();
+      Object.assign(S.cert, { status: 'in_progress', startedAt: now(), cases: [cs.id], results: {} }); certContinue(); })])],
     ['Certification', [
       ['Start screen, ready (asks for the code)', () => jump('cert', () => { fillAll(); S.cert = { status: 'none', cases: [], results: {} }; certHome(); })],
       ['Start screen, nothing done yet (shows what is still needed)', () => { testStudent(false); jump('cert', certHome); }],
