@@ -92,6 +92,8 @@ a{color:inherit;text-decoration:none}
 .lock{font-family:var(--term);font-size:1.6rem;line-height:1;color:var(--region)}
 
 .hub{margin-bottom:18px}
+.hub .tools{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px}
+@media(max-width:980px){.hub .tools{grid-template-columns:1fr 1fr}}
 .foot{margin-top:22px;color:var(--ink2);font-size:.85rem;text-align:center}
 
 @media(max-width:980px){
@@ -121,10 +123,14 @@ a{color:inherit;text-decoration:none}
         <p>Grade 10 science</p>
       </div>
       <article class="log win hub" aria-labelledby="sh">
-        <h3 id="sh">STUDY HUB</h3>
-        <p class="sub">Crash courses, reviews, answer keys and practice for every test.</p>
-        <ul class="quests">
-          <li><a href="courses/science-1206/study-hub/"><span class="t">Study Hub</span><span class="kind">TEST PREP</span></a></li>
+        <h3 id="sh">STUDY</h3>
+        <p class="sub">Pick a tool, then pick a section.</p>
+        <ul class="quests tools">
+          <li><a href="courses/science-1206/study-hub/?show=crash"><span class="t">Crash Course</span><span class="kind">LESSONS</span></a></li>
+          <li><a href="courses/science-1206/study-hub/?show=review"><span class="t">Review</span><span class="kind">TEST PREP</span></a></li>
+          <li><a href="courses/science-1206/study-hub/?show=keys"><span class="t">Answer Keys</span><span class="kind">KEYS</span></a></li>
+          <li><a href="courses/science-1206/study-sets/"><span class="t">Study Sets</span><span class="kind">CARDS</span></a></li>
+          <li><a href="courses/science-1206/quiz-rush/"><span class="t">Quiz Rush</span><span class="kind">QUIZ</span></a></li>
         </ul>
       </article>
       <div class="logs">
