@@ -321,49 +321,6 @@ a{color:var(--tw-sky)}
 <script type="application/json" id="work-data">
 {
   "assignments": [
-    { "id": "bridge-a", "kicker": "Bridge lesson A · hand in after Mission 1", "title": "Sources of energy",
-      "intro": "Where does energy come from, and does it run out?",
-      "outcomes": "PE3201 12.1-12.5",
-      "parts": [
-        { "t": "info", "html": "<b>Fossil fuels</b> come from plants and animals buried for millions of years: coal, oil, natural gas, propane.<br><b>Alternative</b> energy is everything else: sun, wind, water, wood, the earth's heat, hydrogen, nuclear." },
-        { "t": "info", "html": "<b>Non-renewable:</b> runs out (coal, oil, gas, uranium).<br><b>Renewable:</b> grows back, if we use it no faster than it regrows (wood, crops).<br><b>Inexhaustible:</b> never runs out on a human timescale (sunlight, wind, flowing water, tides, the earth's heat)." },
-        { "t": "sort", "id": "sortA", "q": "1. Sort each energy source.", "help": "Pick an answer in both columns for every row, then click Check. Wrong cells turn red: fix them.",
-          "cols": [
-            { "key": "fa", "label": "Fossil or alternative?", "opts": ["Fossil", "Alternative"] },
-            { "key": "rn", "label": "Runs out?", "opts": ["Non-renewable", "Renewable", "Inexhaustible", "It depends: it is made, not found"] }
-          ],
-          "rows": [
-            { "name": "Gasoline", "ans": { "fa": 0, "rn": 0 } },
-            { "name": "Coal", "ans": { "fa": 0, "rn": 0 } },
-            { "name": "Natural gas", "ans": { "fa": 0, "rn": 0 } },
-            { "name": "Propane", "ans": { "fa": 0, "rn": 0 } },
-            { "name": "Diesel", "ans": { "fa": 0, "rn": 0 } },
-            { "name": "Uranium (nuclear power)", "ans": { "fa": 1, "rn": 0 } },
-            { "name": "Firewood", "ans": { "fa": 1, "rn": 1 } },
-            { "name": "Ethanol (from corn)", "ans": { "fa": 1, "rn": 1 } },
-            { "name": "Biodiesel (from vegetable oil)", "ans": { "fa": 1, "rn": 1 } },
-            { "name": "Methane from a landfill", "ans": { "fa": 1, "rn": 1 } },
-            { "name": "Sunlight", "ans": { "fa": 1, "rn": 2 } },
-            { "name": "Wind", "ans": { "fa": 1, "rn": 2 } },
-            { "name": "Flowing water (hydro)", "ans": { "fa": 1, "rn": 2 } },
-            { "name": "Tides", "ans": { "fa": 1, "rn": 2 } },
-            { "name": "The earth's heat (geothermal)", "ans": { "fa": 1, "rn": 2 } },
-            { "name": "Hydrogen", "ans": { "fa": 1, "rn": 3 } }
-          ] },
-        { "t": "text", "id": "impact", "q": "2. Pick two fuels from the table. For each one, write what burning or using it gives off, or one harm it does.", "help": "Example: burning gasoline gives off carbon dioxide (CO₂), which traps heat in the air." },
-        { "t": "text", "id": "wood", "q": "3. Firewood is renewable. When could firewood stop being renewable?" },
-        { "t": "info", "html": "<b>Homework: your footprint.</b> Your <b>ecological footprint</b> is how much land and sea it takes to make everything you use and soak up your waste. Open the Global Footprint Network's calculator and answer its questions honestly (about 10 minutes)." },
-        { "t": "link", "href": "https://www.footprintcalculator.org/", "label": "Open the footprint calculator (footprintcalculator.org)" },
-        { "t": "num", "id": "earths", "q": "4. Your result: how many Earths would we need if everyone lived like you?", "unit": "Earths" },
-        { "t": "num", "id": "gha", "q": "5. Your footprint in global hectares (gha). It is on the results page.", "unit": "gha" },
-        { "t": "info", "html": "The average Canadian used about <b>6.6 gha</b> in 2025. The Earth has about <b>1.6 gha</b> for each person. <span class='muted'>Sources: York University, Footprint Data Foundation (May 2026); Global Footprint Network.</span>" },
-        { "t": "text", "id": "compare", "q": "6. Is your footprint more or less than the Canadian average? Name the two things that made it biggest." },
-        { "t": "num", "id": "cabinKwh", "q": "7. Your cabin's daily energy from Mission 1 (your load list).", "unit": "kWh a day" },
-        { "t": "num", "id": "homeKwh", "q": "8. Your home's daily energy. Ask for a power bill: kWh used ÷ number of days on the bill.", "unit": "kWh a day", "help": "No bill? Write 0 and say so in question 9." },
-        { "t": "ratio", "a": "homeKwh", "b": "cabinKwh", "q": "Your home uses this many times as much as your cabin:" },
-        { "t": "text", "id": "why", "q": "9. Give two reasons your home uses more energy than your cabin." }
-      ] },
-
     { "id": "m1", "kicker": "Mission 1 sheet · hand in after Mission 1", "title": "Your load",
       "intro": "Fill this in from your game. Have your load list open.",
       "outcomes": "PE3201 11.1, 12.5",
@@ -395,35 +352,6 @@ a{color:var(--tw-sky)}
         { "t": "num", "id": "avg", "q": "9. Your anemometer read 4, 7, 5 and 8 m/s in gusts. What is the average?", "unit": "m/s", "ans": 6, "tol": 0 },
         { "t": "choice", "id": "water", "q": "10. Which two things decide how much power a stream can give?", "opts": ["Head (how far it drops) and flow (how much passes each second)", "Width and colour", "Temperature and depth"], "ans": 0 },
         { "t": "text", "id": "best", "q": "11. Which looks best for your site: sun, wind or water? Give one reason from your survey." }
-      ] },
-
-    { "id": "bridge-b", "kicker": "Bridge lesson B · hand in after Mission 2", "title": "Power in Canada and NL",
-      "intro": "How people made power through history, and where our power comes from now.",
-      "outcomes": "PE3201 13.1, 13.3",
-      "parts": [
-        { "t": "order", "id": "time", "q": "1. Put these in order, oldest first.", "help": "Use ▲ and ▼ to move a line. Then click Check. Green lines are in the right place.",
-          "items": [
-            "Windmills in Persia grind grain",
-            "Newcomen's steam engine pumps water out of mines (1712)",
-            "Becquerel finds that light can make electricity",
-            "Edison's Pearl Street station sells electricity in New York",
-            "Brush builds a wind turbine that makes electricity",
-            "Niagara Falls sends AC power to Buffalo",
-            "NL's first hydro plant opens at Petty Harbour",
-            "Bell Labs makes the first practical silicon solar cell",
-            "Canada's first nuclear power station opens (Rolphton, Ontario)",
-            "Bay d'Espoir hydro plant opens in NL",
-            "Churchill Falls opens in Labrador",
-            "Muskrat Falls opens in Labrador"
-          ],
-          "source": "Years: Encyclopaedia Britannica; Canadian Nuclear Association; Petty Harbour and NL generating stations (the game's history cards)." },
-        { "t": "text", "id": "steam", "q": "2. Before steam engines, mills had to be built beside a river or on a windy hill. Why could a steam-powered factory be built anywhere?" },
-        { "t": "choice", "id": "ac", "q": "3. Why did AC win over Edison's DC for power lines?", "opts": ["A transformer can raise AC's voltage, so it can be sent far", "AC is safe to touch", "DC cannot light a bulb"], "ans": 0 },
-        { "t": "info", "html": "<b>Canada's electricity, 2023:</b> hydro about 57%, natural gas about 15%, nuclear about 13%, wind, solar and other renewables about 9%, coal about 4%. <span class='muted'>Source: Natural Resources Canada, Energy Fact Book 2025-2026.</span>" },
-        { "t": "num", "id": "fossil", "q": "4. What percent of Canada's electricity came from fossil fuels (natural gas + coal)?", "unit": "%", "ans": 19, "tol": 0 },
-        { "t": "text", "id": "nl", "q": "5. Where does most of NL's electricity come from? Name two NL power plants that make it." },
-        { "t": "choice", "id": "holy", "q": "6. Which NL plant burns oil as a backup in winter?", "opts": ["Holyrood", "Cat Arm", "Petty Harbour"], "ans": 0 },
-        { "t": "text", "id": "trade", "q": "7. Big dams make cheap power with little CO₂. Name one problem big dams cause." }
       ] },
 
     { "id": "m3", "kicker": "Mission 3 sheet · hand in after Mission 3", "title": "Your solar",
