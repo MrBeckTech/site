@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Part 2 Crash Course | Science 1206</title>
-<meta name="tw-titlecard" content="CHEMISTRY · PART 2|CRASH|COURSE.">
+<title>Crash Course · Unit 2 Part 2 | Science 1206</title>
+<meta name="tw-titlecard" content="UNIT 2 PART 2 · CHEMISTRY|CRASH|COURSE.">
 <style>:root{
   --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
   --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --warm:#ff9a4d;
@@ -337,7 +337,7 @@ a{color:var(--tw-sky)}
 <body>
 <div id="app" class="app">
   <header class="hd">
-    <h1>Part 2 Crash Course</h1>
+    <h1>Crash Course · Unit 2 Part 2</h1>
     <span class="pill">SCIENCE 1206 · UNIT 2</span>
     <p class="lead">All of Unit 2 Part 2 in 8 short lessons.</p>
   </header>
@@ -1114,7 +1114,7 @@ function wireQs(root) {
 /* Lab links show only once that lab is live on the site, so a lesson never links to a page that isn't up yet. */
 const LAB_NAME = { 'balancing-lab': 'Balancing Equations Lab', 'mass-balance': 'Conservation of Mass Bench', 'word-equations': 'Words to Balanced Equation',
   'ionic-compounds': 'Ionic Compounds', 'molecular-naming': 'Naming Molecular Compounds', 'reaction-types': 'Reaction Types',
-  'acid-base-lab': 'Acids and Bases Test Bench', 'neutralization-lab': 'Neutralization Lab', 'collision-lab': 'Reaction Rates: Collision Lab', 'part2-review': 'Unit 2 Part 2 Review' };
+  'acid-base-lab': 'Acids and Bases Test Bench', 'neutralization-lab': 'Neutralization Lab', 'collision-lab': 'Reaction Rates: Collision Lab', 'part2-review': 'Review · Unit 2 Part 2' };
 const live = {};
 function checkLive(slug) {
   if (slug in live) return;
@@ -1137,7 +1137,7 @@ function renderLessons() {
     <div class="acts">${labLinks(labs)}</div>
     <div class="qc"><h3 class="wtitle mint">QUICK CHECK</h3><div class="qs">${qs.map(qHTML).join('')}</div></div>
     <div class="nav">${i ? `<button class="btn" type="button" data-go="${i - 1}">◀ Lesson ${i}</button>` : '<span></span>'}
-      ${i < LESSONS.length - 1 ? `<button class="btn primary" type="button" data-go="${i + 1}">Lesson ${i + 2}: ${esc(LESSONS[i + 1][0])} ▶</button>` : `<span class="lablink" data-lab="part2-review" hidden>Ready for the test? <a href="${SITE}part2-review/" target="_blank" rel="noopener">Unit 2 Part 2 Review ↗</a></span>`}</div>
+      ${i < LESSONS.length - 1 ? `<button class="btn primary" type="button" data-go="${i + 1}">Lesson ${i + 2}: ${esc(LESSONS[i + 1][0])} ▶</button>` : `<span class="lablink" data-lab="part2-review" hidden>Ready for the test? <a href="${SITE}part2-review/" target="_blank" rel="noopener">Review · Unit 2 Part 2 ↗</a></span>`}</div>
   </section>`).join('');
   checkLive('part2-review');
   wireQs($('#lessons'));

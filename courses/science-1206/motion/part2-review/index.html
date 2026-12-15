@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unit 3 Part 2 Review | Science 1206</title>
-<meta name="tw-titlecard" content="MOTION · TEST #2|REVIEW|GET READY.">
+<title>Review · Unit 3 Part 2 | Science 1206</title>
+<meta name="tw-titlecard" content="UNIT 3 PART 2 · TEST #2|REVIEW|GET READY.">
 <meta name="tw-canvas" content="off">
 <style>:root{
   --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
@@ -320,7 +320,7 @@ a{color:var(--tw-sky)}
 <body>
 <div id="app" class="app">
   <header class="hd">
-    <h1>Unit 3 Part 2 Review</h1>
+    <h1>Review · Unit 3 Part 2</h1>
     <span class="pill">SCIENCE 1206 · UNIT 3</span>
     <p class="lead">Read the <b>Remember</b> box, then answer. Number answers need a unit: <b>2.5 m/s² [E]</b>.</p>
   </header>
@@ -940,7 +940,7 @@ const SAVE = ['Acceleration: definition, units (m/s²)', 'a = (v₂ − v₁) ÷
   'Uniform vs. nonuniform motion', 'Interpolation vs. extrapolation', 'Position-time: slope = velocity', 'Position-time: rest, direction, curves', 'Velocity-time: slope = acceleration',
   'Velocity-time: area = displacement', 'Average velocity = total displacement ÷ total time', 'Matching position-time and velocity-time graphs', 'Part 1 review: sig figs, notation, conversions, speed'];
 const TOPICS = [
-  { id: 'words', title: 'Key words', words: true, save: [], qs: [], links: [['motion/part2-crash-course/', 'Part 2 Crash Course']] },
+  { id: 'words', title: 'Key words', words: true, save: [], qs: [], links: [['motion/part2-crash-course/', 'Crash Course · Unit 3 Part 2']] },
   { id: 'am', title: 'What acceleration means', save: [1],
     remember: [
       ['<b>Acceleration</b>: how much the velocity changes each second.', 'unit: m/s²'],
@@ -1009,7 +1009,7 @@ const TOPICS = [
       ['Sig figs: × ÷ keep the fewest sig figs; + − keep the fewest decimal places.', ''],
       ['Scientific notation and unit conversions.', '90.0 km/h = 25.0 m/s'],
       ['Speed, velocity, distance and displacement.', '']],
-    qs: [], links: [['motion/part1-review/', 'Unit 3 Part 1 Review'], ['motion/part1-crash-course/', 'Part 1 Crash Course'], ['quiz-rush/?set=motion-p1', 'Quiz Rush: Part 1']] }
+    qs: [], links: [['motion/part1-review/', 'Review · Unit 3 Part 1'], ['motion/part1-crash-course/', 'Crash Course · Unit 3 Part 1'], ['quiz-rush/?set=motion-p1', 'Quiz Rush · Unit 3 Part 1']] }
 ];
 
 /* ---------- checking an answer: { ok, msg, why?, hint? } ---------- */
@@ -1116,7 +1116,7 @@ function renderMenu() {
     return `<a class="mitem ${all ? 'all' : ''}" href="#t-${t.id}"><span class="mn">${i + 1}</span><span class="mt">${t.titleHTML ? T(t.titleHTML) : esc(t.title)}</span>${count}</a>`;
   }).join('');
 }
-$('#keylink').innerHTML = `Missed a class? ${link('motion/part2-crash-course/', 'Part 2 Crash Course')} · Test #2 covers: <ul class="savelist">${RV.SAVE.map(s => `<li>${T(s)}</li>`).join('')}</ul>`;
+$('#keylink').innerHTML = `Missed a class? ${link('motion/part2-crash-course/', 'Crash Course · Unit 3 Part 2')} · Test #2 covers: <ul class="savelist">${RV.SAVE.map(s => `<li>${T(s)}</li>`).join('')}</ul>`;
 
 /* ================= key words ================= */
 function renderVocab() {

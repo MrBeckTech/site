@@ -307,81 +307,3062 @@ a{color:var(--tw-sky)}
 
 <script type="application/json" id="quiz-data">
 {
-  "motion-p1": {
-    "title": "Motion Part 1: measurement, error, speed and velocity",
-    "short": "Motion Part 1",
-    "course": "Science 1206 · Unit 3",
-    "topics": ["Science, technology and physics", "Qualitative vs. quantitative", "Accuracy and precision", "Count sig figs and round", "The + − and × ÷ rules", "Scientific notation", "Units and conversions", "Random, systematic and parallax error", "Percent error", "Scalar vs. vector", "Position, distance and displacement", "Uniform motion", "vave = d ÷ t (and rearranged)", "Average speed vs. average velocity", "Instantaneous vs. average"],
+  "motion-p2": {
+    "title": "Unit 3 Part 2 · Motion: Acceleration and motion graphs",
+    "short": "Unit 3 Part 2 · Motion",
+    "course": "Science 1206",
+    "topics": [
+      "What acceleration means",
+      "Calculating acceleration",
+      "Rearranging: final velocity or time",
+      "Uniform and nonuniform motion",
+      "Position-time graphs",
+      "Velocity-time graphs: slope",
+      "Velocity-time graphs: area"
+    ],
     "qs": [
-      { "q": "\"How can a snowplow be modified to clear roads faster?\" is…", "a": ["a technological problem", "a scientific question", "a quantitative description", "a qualitative description"], "why": "\"Modified\" means changing a design to solve a problem: technology.", "t": 1 },
-      { "q": "\"What is the effect of tire pressure on how far a bike coasts?\" is…", "a": ["a scientific question", "a technological problem", "a measurement", "a conversion"], "why": "It asks for an effect: it wants to understand how nature works.", "t": 1 },
-      { "q": "\"The bird has a large wingspan.\" This description is…", "a": ["qualitative", "quantitative", "precise", "a vector"], "why": "Words and qualities, no numbers: qualitative.", "t": 2 },
-      { "q": "Physics is the study of…", "a": ["matter, energy, motion and force", "living things", "chemical reactions only", "the weather"], "why": "Physics studies matter, energy, motion and force, and how they interact.", "t": 1 },
-      { "q": "Darts land close together, but far from the bullseye. They are…", "a": ["precise but not accurate", "accurate but not precise", "accurate and precise", "neither"], "why": "Close to each other = precise. Far from the true value = not accurate.", "t": 3 },
-      { "q": "A bar ends exactly on the 4.3 cm mark of a mm ruler. Write the reading.", "a": ["4.30 cm", "4.3 cm", "4.300 cm", "4 cm"], "why": "Every certain digit (4.3) plus ONE estimated digit. Right on the mark, so the estimate is 0.", "t": 3 },
-      { "q": "Which ruler gives the more precise reading?", "a": ["one marked in mm", "one marked in cm", "one marked in m", "they are all the same"], "why": "Smaller markings let you record one more digit you can trust.", "t": 3 },
-      { "q": "How many significant figures are in 0.00250?", "a": ["3", "5", "6", "2"], "why": "Leading zeros never count. 2 and 5 count, and the last 0 counts because there is a decimal point.", "calc": ["sf", "0.00250"], "t": 4 },
-      { "q": "How many significant figures are in 1500?", "a": ["2", "4", "3", "1"], "why": "Trailing zeros count only with a decimal point. 1500 has none, so only the 1 and 5 count.", "calc": ["sf", "1500"], "t": 4 },
-      { "q": "How many significant figures are in 5009?", "a": ["4", "2", "3", "1"], "why": "Middle zeros count: 5, 0, 0, 9.", "calc": ["sf", "5009"], "t": 4 },
-      { "q": "Adding or subtracting: round the answer to…", "a": ["the fewest decimal places", "the fewest sig figs", "the most decimal places", "two decimal places"], "why": "+ and − keep the precision of the least precise measurement: the fewest decimal places.", "t": 5 },
-      { "q": "Multiplying or dividing: round the answer to…", "a": ["the fewest sig figs", "the fewest decimal places", "the most sig figs", "three sig figs"], "why": "× and ÷ keep the fewest sig figs of the measurements.", "t": 5 },
-      { "q": "Which number is NOT in proper scientific notation?", "a": ["47 × 10^3", "4.7 × 10^4", "1.0 × 10^0", "9.99 × 10^-2"], "why": "The coefficient must be at least 1 and less than 10. 47 is too big.", "t": 6 },
-      { "q": "To change km/h into m/s you…", "a": ["divide by 3.6", "multiply by 3.6", "divide by 1000", "multiply by 60"], "why": "1 km/h = 1000 m ÷ 3600 s = 1 ÷ 3.6 m/s. The m/s number is always smaller.", "t": 7 },
-      { "q": "Which unit is a derived unit?", "a": ["m/s", "m", "s", "kg"], "why": "m/s is made by combining base units: metres ÷ seconds.", "t": 7 },
-      { "q": "A balance always reads 0.5 g too high. This is…", "a": ["systematic error", "random error", "parallax error", "percent error"], "why": "\"Always\" off in the same direction = systematic. Zero the balance to fix it.", "t": 8 },
-      { "q": "Reading a graduated cylinder from above causes…", "a": ["parallax error", "random error", "systematic error", "no error"], "why": "Reading a scale at an angle is parallax. Read at eye level.", "t": 8 },
-      { "q": "Starting and stopping a stopwatch by hand mostly causes…", "a": ["random error", "systematic error", "parallax error", "no error"], "why": "Your reaction time is sometimes fast, sometimes slow: random.", "t": 8 },
-      { "q": "Repeating a measurement and averaging reduces…", "a": ["random error", "systematic error", "parallax error", "every kind of error"], "why": "Random errors push some readings high and some low, so they partly cancel. Averaging does not fix systematic error.", "t": 8 },
-      { "q": "In percent error, you divide by…", "a": ["the theoretical value", "the empirical value", "the difference", "100"], "why": "% error = |theoretical − empirical| ÷ theoretical × 100%.", "t": 9 },
-      { "q": "Which of these is a vector?", "a": ["12 m [N]", "12 m", "12 s", "12 km/h"], "why": "A vector has a direction in [ ].", "t": 10 },
-      { "q": "−3.0 km [N] is the same as…", "a": ["3.0 km [S]", "3.0 km [N]", "−3.0 km [S]", "0 km"], "why": "The − sign flips the direction: north becomes south.", "t": 10 },
-      { "q": "You run one full lap of a track. Your displacement is…", "a": ["0 m", "the length of the track", "twice the track", "a negative number"], "why": "You finish where you started, so the change in position is zero.", "t": 11 },
-      { "q": "Can an object's displacement ever be bigger than its distance travelled?", "a": ["No, never", "Yes, always", "Only when it moves west", "Only for vectors"], "why": "Displacement is the straight-line path, the shortest one. It can never be longer than the whole path.", "t": 11 },
-      { "q": "Which is uniform motion?", "a": ["a ball rolling across a flat floor at a steady speed", "a car going around a curve at 50 km/h", "a car speeding up from a stop", "a ball thrown up in the air"], "why": "Uniform = constant speed in a straight line. The curve changes direction; the others change speed.", "t": 12 },
-      { "q": "A car's speedometer shows…", "a": ["instantaneous speed", "average speed", "average velocity", "displacement"], "why": "How fast right now, with no direction: instantaneous speed.", "t": 15 },
-      { "q": "Average velocity uses…", "a": ["displacement ÷ time", "distance ÷ time", "speed × time", "time ÷ distance"], "why": "Velocity uses displacement (with a direction); speed uses distance.", "t": 14 },
-      { "q": "Which formula finds the time?", "a": ["t = d ÷ v", "t = d × v", "t = v ÷ d", "t = d − v"], "why": "Start from v = d ÷ t: multiply by t, then divide by v.", "t": 13 },
-      { "q": "60 km at 60 km/h, then 60 km at 30 km/h. Average speed?", "a": ["40 km/h", "45 km/h", "50 km/h", "30 km/h"], "why": "Total distance ÷ total time = 120 km ÷ 3.0 h. Not the average of the two speeds.", "t": 14 },
-      { "q": "Which direction is negative?", "a": ["[S]", "[N]", "[E]", "up"], "why": "Positive: up, right, [E], [N]. Negative: down, left, [W], [S].", "t": 10 },
-      { "q": "25.5 + 34.270 = ?", "a": ["59.8", "59.77", "59.770", "60"], "why": "Calculator: 59.77. 25.5 has the fewest decimal places (1), so round to tenths.", "calc": ["addSub", "25.5 + 34.270"], "t": 5 },
-      { "q": "100.45 − 2.7 = ?", "a": ["97.8", "97.75", "97.75 m", "98"], "why": "Calculator: 97.75. 2.7 has 1 decimal place, so round to tenths.", "calc": ["addSub", "100.45 - 2.7"], "t": 5 },
-      { "q": "320 + 12.5 = ?", "a": ["330", "332.5", "332", "333"], "why": "320 is known only to the tens place, so round to tens.", "calc": ["addSub", "320 + 12.5"], "t": 5 },
-      { "q": "26.13 × 2.56 = ?", "a": ["66.9", "66.89", "66.8928", "67"], "why": "Calculator: 66.8928. 2.56 has the fewest sig figs (3).", "calc": ["mulDiv", "26.13 × 2.56"], "t": 5 },
-      { "q": "9.80 ÷ 2.1 = ?", "a": ["4.7", "4.67", "4.666", "5"], "why": "Calculator: 4.666… 2.1 has 2 sig figs.", "calc": ["mulDiv", "9.80 ÷ 2.1"], "t": 5 },
-      { "q": "Round 0.0037421 to 3 sig figs.", "a": ["0.00374", "0.004", "0.0037", "374"], "why": "Start at the first significant digit (3) and count 3: 0.00374|21. The next digit is 2, so leave it.", "calc": ["roundSF", "0.0037421", 3], "t": 4 },
-      { "q": "Write 0.000855 in scientific notation with 2 sig figs.", "a": ["8.6 × 10^-4", "8.5 × 10^-4", "8.6 × 10^4", "86 × 10^-5"], "why": "8.55 → the decimal moved 4 places right → × 10^−4. Round to 2 SF: 8.6. (86 × 10^−5 is the same size, but 86 is not between 1 and 10, so it is not proper scientific notation.)", "calc": ["toSci", "0.000855", 2], "t": 6 },
-      { "q": "Convert 90.0 km/h to m/s.", "a": ["25.0 m/s", "324 m/s", "25 m/s", "0.0900 m/s"], "why": "90.0 ÷ 3.6 = 25. 90.0 has 3 sig figs (3.6 is exact), so 25.0 m/s.", "calc": ["convert", "90.0", "km/h", "m/s"], "t": 7 },
-      { "q": "Convert 15 min to seconds.", "a": ["9.0 × 10^2 s", "0.25 s", "9.0 × 10^3 s", "1.5 × 10^2 s"], "why": "15 × 60 = 900 s. 15 has 2 sig figs, so write 9.0 × 10^2 s.", "calc": ["convert", "15", "min", "s"], "t": 7 },
-      { "q": "Convert 1.4 h to seconds.", "a": ["5.0 × 10^3 s", "84 s", "5040 s", "5.0 × 10^2 s"], "why": "1.4 × 3600 = 5040 s. 1.4 has 2 sig figs: 5.0 × 10^3 s.", "calc": ["convert", "1.4", "h", "s"], "t": 7 },
-      { "q": "Gravity is measured as 9.65 m/s². The accepted value is 9.81 m/s². Percent error?", "a": ["1.6%", "1.7%", "0.16%", "16%"], "why": "|9.81 − 9.65| ÷ 9.81 × 100% = 1.63…% → 1.6%. Dividing by 9.65 gives 1.7%, which is wrong.", "calc": ["pctError", "9.81", "9.65"], "t": 9 },
-      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Displacement?", "a": ["8 m [W]", "8 m [E]", "76 m", "76 m [W]"], "why": "(+20) + (−42) + (+14) = −8 m → 8 m [W].", "calc": ["ones", "20 - 42 + 14"], "t": 11 },
-      { "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Distance?", "a": ["76 m", "8 m", "8 m [W]", "34 m"], "why": "Distance ignores direction: 20 + 42 + 14 = 76 m.", "calc": ["ones", "20 + 42 + 14"], "t": 11 },
-      { "q": "Zeke runs 18 m in 3.4 s. Average speed?", "a": ["5.3 m/s", "61 m/s", "0.19 m/s", "5.29 m/s"], "why": "v = d ÷ t = 18 ÷ 3.4 = 5.29… → 5.3 m/s (2 sig figs).", "calc": ["mulDiv", "18 ÷ 3.4"], "t": 13 },
-      { "q": "Jerry hikes 4.4 h at 2.6 km/h. Distance?", "a": ["11 km", "1.7 km", "0.59 km", "11.44 km"], "why": "d = v × t = 2.6 × 4.4 = 11.44 → 11 km (2 sig figs).", "calc": ["mulDiv", "2.6 × 4.4"], "t": 13 },
-      { "q": "You walk at 1.6 m/s for 9.0 min. Distance?", "a": ["8.6 × 10^2 m", "14 m", "864 m", "5.6 m"], "why": "Convert first: 9.0 min = 540 s. d = 1.6 × 540 = 864 → 8.6 × 10^2 m (2 sig figs).", "calc": ["mulDiv", "1.6 × 9.0 × 60", [false,false,true]], "t": 13 },
-      { "q": "A train's displacement is 150 km [E] in 1.7 h. Average velocity?", "a": ["88 km/h [E]", "88 km/h", "255 km/h [E]", "0.011 km/h [E]"], "why": "150 ÷ 1.7 = 88.2… → 88 km/h, and velocity keeps the direction: [E].", "calc": ["mulDiv", "150 ÷ 1.7"], "t": 14 },
-      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average velocity?", "a": ["0.61 m/s [E]", "5.2 m/s [E]", "0.61 m/s", "0.61 m/s [W]"], "why": "Δd = +52 − 41 = 11 m [E]; Δt = 18.0 s; 11 ÷ 18.0 = 0.61 m/s [E].", "calc": ["mulDiv", "11 ÷ 18.0"], "t": 14 },
-      { "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average speed?", "a": ["5.2 m/s", "0.61 m/s", "5.17 m/s", "0.19 m/s"], "why": "Distance 93 m ÷ 18.0 s = 5.17 → 5.2 m/s (93 has 2 sig figs).", "calc": ["mulDiv", "93 ÷ 18.0"], "t": 14 },
-      { "q": "Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. Average velocity?", "a": ["6.0 m/s [W]", "7.0 m/s [W]", "6.0 m/s", "6 m/s [W]"], "why": "6 gaps (not 7 posts) × 2.5 m = 15 m [W] in 2.5 s → 6.0 m/s [W].", "calc": ["mulDiv", "15 ÷ 2.5"], "t": 14 },
-      { "t": 2, "q": "\"Sam runs at 2.0 m/s.\" This description is…", "a": ["quantitative", "qualitative", "a technological problem", "a scientific question"], "why": "A number and a unit, from measuring: quantitative." },
-      { "t": 3, "q": "Which of these improves accuracy?", "a": ["Zero (calibrate) the instrument before measuring", "Keep every digit the calculator shows", "Measure only once, carefully", "Round the answer to fewer digits"], "why": "Zeroing or calibrating removes a shift that would make every reading wrong. Repeating and averaging, and reading at eye level, help too." },
-      { "t": 5, "q": "Which of these numbers never limits the sig figs of an answer?", "a": ["the 60 in 1 min = 60 s", "a measured time of 60.0 s", "a measured length of 6.0 m", "a measured mass of 0.60 kg"], "why": "Defined conversion factors and counted numbers are exact, so they have unlimited sig figs. Only measurements limit the answer." },
-      { "t": 6, "q": "Write 4.6 × 10^-3 in decimal form.", "a": ["0.0046", "0.00046", "4600", "0.046"], "why": "A negative exponent means a number less than 1: move the decimal 3 places left.", "calc": ["fromSci", "4.6 × 10^-3"] },
-      { "t": 6, "q": "Write 7.05 × 10^4 in decimal form.", "a": ["70 500", "7050", "705 000", "0.000705"], "why": "A positive exponent means a big number: move the decimal 4 places right, filling with zeros.", "calc": ["fromSci", "7.05 × 10^4"] },
-      { "t": 7, "q": "Convert 2345 m to km.", "a": ["2.345 km", "2 345 000 km", "23.45 km", "0.2345 km"], "why": "1 km = 1000 m. Small unit to big unit: divide by 1000. The number gets smaller.", "calc": ["convert", "2345", "m", "km"] },
-      { "t": 7, "q": "Convert 48 mm to cm.", "a": ["4.8 cm", "480 cm", "0.48 cm", "0.048 cm"], "why": "1 cm = 10 mm, so divide by 10.", "calc": ["convert", "48", "mm", "cm"] },
-      { "t": 7, "q": "Convert 3.5 m to cm.", "a": ["350 cm", "35 cm", "0.035 cm", "3500 cm"], "why": "1 m = 100 cm. Big unit to small unit: multiply by 100.", "calc": ["convert", "3.5", "m", "cm"] },
-      { "t": 7, "q": "Which of these is an SI base unit?", "a": ["the metre (m)", "km/h", "m/s", "cm/s"], "why": "Base units (metre, second, kilogram) build all the others. km/h, m/s and cm/s are derived: distance ÷ time." },
-      { "t": 9, "q": "Two students measure a 10.0 cm pencil: one gets 8.0 cm, the other 12.0 cm. Their percent errors are…", "a": ["both 20%", "25% and 17%", "20% and 25%", "both 2.0%"], "why": "Both are off by 2.0 cm, and you always divide by the theoretical 10.0 cm: 2.0 ÷ 10.0 × 100% = 20% for each. (25% and 17% come from dividing by the measured values.)" },
-      { "t": 11, "q": "A reference point is…", "a": ["a point that doesn't move, used to describe position (the origin)", "where an object ends its trip", "the fastest point of a trip", "the total length of the path"], "why": "Positions are measured from a stationary reference point, usually called the origin, or 0." },
-      { "t": 11, "q": "A skater stops 6 m east of a fire hydrant. Using the hydrant as the reference point, her position is…", "a": ["6 m [E]", "6 m", "6 m [W]", "−6 m [E]"], "why": "A position needs a distance from the reference point and a direction: 6 m [E]. \"6 m\" alone has no direction." },
-      { "t": 12, "q": "A ball in uniform motion rolls 2 m in its first second. How far does it roll in the next 3 s?", "a": ["6 m", "2 m", "8 m", "3 m"], "why": "Uniform motion covers equal distances in equal times: 2 m every second, so 3 × 2 m = 6 m." },
-      { "t": 13, "q": "A problem gives a speed in km/h and a time in minutes. Before you calculate, you…", "a": ["convert the minutes to hours", "convert the km/h to minutes", "multiply the time by 3.6", "nothing: the units already match"], "why": "The units must match. km/h needs the time in hours: minutes ÷ 60." },
-      { "t": 15, "q": "A plane on autopilot flies at 255 m/s [S]. This is its…", "a": ["instantaneous velocity", "average speed", "instantaneous speed", "displacement"], "why": "One moment, with a direction: instantaneous velocity." },
-      { "t": 15, "q": "A triathlete's speed for the whole race is 10.0 km/h. This is…", "a": ["average speed", "instantaneous speed", "instantaneous velocity", "average velocity"], "why": "A whole race, with no direction: average speed." },
-      { "t": 15, "q": "When does an object's instantaneous velocity equal its average velocity?", "a": ["When its velocity is constant (uniform motion)", "Always", "Never", "Only when it is speeding up"], "why": "With a constant velocity, the velocity at any moment is the same as the average over the trip." },
-      { "q": "Which description is qualitative?", "a": ["The water felt very cold.", "The water was 4.0 °C.", "The pool is 25 m long.", "The swim took 32.5 s."], "why": "Words and qualities from your senses, with no number or unit: qualitative.", "t": 2 },
-      { "q": "A car drives around a curve at a steady 50 km/h. Is this uniform motion?", "a": ["No: its direction keeps changing", "Yes: its speed is steady", "Yes: 50 km/h is a constant number", "No: 50 km/h is too fast"], "why": "Uniform motion is a constant speed in a straight line. On a curve the direction changes, so the velocity is not constant.", "t": 12 }
+      {
+        "q": "Acceleration is…",
+        "a": [
+          "how much an object’s velocity changes each second",
+          "how far an object travels each second",
+          "total distance divided by total time",
+          "how fast an object is moving right now"
+        ],
+        "why": "Acceleration is the rate of change of velocity: Δv ÷ Δt.",
+        "t": 1
+      },
+      {
+        "q": "Which is a unit of acceleration?",
+        "a": [
+          "m/s²",
+          "m/s",
+          "m",
+          "s"
+        ],
+        "why": "Velocity (m/s) changes each second (s): m/s ÷ s = m/s².",
+        "t": 1
+      },
+      {
+        "q": "Acceleration is a vector. A full answer needs…",
+        "a": [
+          "a number, a unit and a direction",
+          "a number only",
+          "a number and a unit only",
+          "a direction only"
+        ],
+        "why": "Like velocity, acceleration has a direction: for example 2.5 m/s² [E].",
+        "t": 1
+      },
+      {
+        "q": "A car moving [E] slows down. Its acceleration points…",
+        "a": [
+          "[W], against the motion",
+          "[E], with the motion",
+          "nowhere: it is zero",
+          "down, toward the road"
+        ],
+        "why": "Slowing down means the acceleration is opposite to the velocity.",
+        "t": 1
+      },
+      {
+        "q": "A car goes around a curve at a steady 50 km/h. Is it accelerating?",
+        "a": [
+          "Yes: its direction changes, so its velocity changes",
+          "No: its speed stays the same",
+          "No: only speeding up counts",
+          "Yes: anything moving is accelerating"
+        ],
+        "why": "Velocity includes direction. Changing direction is nonuniform motion, so there is an acceleration.",
+        "t": 1
+      },
+      {
+        "q": "In a = Δv ÷ Δt, the Δv means…",
+        "a": [
+          "final velocity minus initial velocity",
+          "initial velocity plus final velocity",
+          "the final velocity only",
+          "distance divided by time"
+        ],
+        "why": "Δ means \"change in\": v₂ − v₁.",
+        "t": 2
+      },
+      {
+        "q": "A speed is in km/h and the time is in seconds. Before finding a, you…",
+        "a": [
+          "convert km/h to m/s (÷ 3.6)",
+          "multiply the km/h by 60",
+          "change nothing",
+          "convert the seconds to minutes"
+        ],
+        "why": "Acceleration is in m/s², so the velocity must be in m/s and the time in s.",
+        "t": 2
+      },
+      {
+        "q": "A car goes from rest to 25 m/s [E] in 5.0 s. What is its average acceleration?",
+        "a": [
+          "5.0 m/s² [E]",
+          "125 m/s² [E]",
+          "0.20 m/s² [E]",
+          "5.0 m/s² [W]"
+        ],
+        "why": "a = Δv ÷ Δt = 25 m/s [E] ÷ 5.0 s = 5.0 m/s² [E]. It speeds up, so a points with the motion.",
+        "t": 2,
+        "calc": [
+          "mulDiv",
+          "25 ÷ 5.0"
+        ]
+      },
+      {
+        "q": "A cyclist speeds up from 4.0 m/s [N] to 10.0 m/s [N] in 3.0 s. What is the acceleration?",
+        "a": [
+          "2.0 m/s² [N]",
+          "4.7 m/s² [N]",
+          "3.3 m/s² [N]",
+          "2.0 m/s² [S]"
+        ],
+        "why": "Δv = 10.0 − 4.0 = 6.0 m/s [N]. a = 6.0 ÷ 3.0 = 2.0 m/s² [N]. (4.7 adds the velocities; 3.3 uses only the final one.)",
+        "t": 2,
+        "calc": [
+          "mulDiv",
+          "6.0 ÷ 3.0"
+        ]
+      },
+      {
+        "q": "A bus slows from 15.0 m/s [E] to 5.0 m/s [E] in 4.0 s. What is its acceleration?",
+        "a": [
+          "2.5 m/s² [W]",
+          "2.5 m/s² [E]",
+          "5.0 m/s² [E]",
+          "0.40 m/s² [W]"
+        ],
+        "why": "Δv = 5.0 − 15.0 = −10.0 m/s. a = −10.0 ÷ 4.0 = −2.5 m/s² [E] = 2.5 m/s² [W]: it is slowing down.",
+        "t": 2,
+        "calc": [
+          "mulDiv",
+          "10.0 ÷ 4.0"
+        ]
+      },
+      {
+        "q": "A car goes from rest to 72 km/h [N] in 8.0 s. What is its acceleration?",
+        "a": [
+          "2.5 m/s² [N]",
+          "9.0 m/s² [N]",
+          "0.40 m/s² [N]",
+          "2.5 m/s² [S]"
+        ],
+        "why": "72 km/h ÷ 3.6 = 20. m/s. a = 20. ÷ 8.0 = 2.5 m/s² [N]. (9.0 forgot to convert the km/h.)",
+        "t": 2,
+        "calc": [
+          "mulDiv",
+          "72 ÷ 3.6 ÷ 8.0",
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "q": "A sprinter reaches 9.0 m/s [E] from rest in 1.5 s. What is the acceleration?",
+        "a": [
+          "6.0 m/s² [E]",
+          "14 m/s² [E]",
+          "0.17 m/s² [E]",
+          "6.0 m/s² [W]"
+        ],
+        "why": "a = 9.0 ÷ 1.5 = 6.0 m/s² [E]. (14 multiplies; 0.17 divides upside down.)",
+        "t": 2,
+        "calc": [
+          "mulDiv",
+          "9.0 ÷ 1.5"
+        ]
+      },
+      {
+        "q": "Rearranged for time, a = Δv ÷ Δt becomes…",
+        "a": [
+          "Δt = Δv ÷ a",
+          "Δt = a ÷ Δv",
+          "Δt = a × Δv",
+          "Δt = Δv − a"
+        ],
+        "why": "Multiply both sides by Δt, then divide both sides by a.",
+        "t": 3
+      },
+      {
+        "q": "Rearranged for the final velocity, the formula becomes…",
+        "a": [
+          "v₂ = v₁ + aΔt",
+          "v₂ = v₁ − aΔt",
+          "v₂ = aΔt",
+          "v₂ = v₁ ÷ aΔt"
+        ],
+        "why": "aΔt is the change in velocity; add it to the starting velocity.",
+        "t": 3
+      },
+      {
+        "q": "A car at 5.0 m/s [E] accelerates at 2.0 m/s² [E] for 3.0 s. What is its final velocity?",
+        "a": [
+          "11.0 m/s [E]",
+          "6.0 m/s [E]",
+          "8.0 m/s [E]",
+          "11.0 m/s [W]"
+        ],
+        "why": "aΔt = 2.0 × 3.0 = 6.0 m/s. v₂ = 5.0 + 6.0 = 11.0 m/s [E]. (6.0 forgot the starting velocity.)",
+        "t": 3,
+        "calc": [
+          "addSub",
+          "5.0 + 6.0"
+        ]
+      },
+      {
+        "q": "A plane accelerates from rest at 3.0 m/s² [W] for 12 s. What is its final velocity?",
+        "a": [
+          "36 m/s [W]",
+          "4.0 m/s [W]",
+          "15 m/s [W]",
+          "36 m/s [E]"
+        ],
+        "why": "v₂ = 0 + 3.0 × 12 = 36 m/s [W].",
+        "t": 3,
+        "calc": [
+          "mulDiv",
+          "3.0 × 12"
+        ]
+      },
+      {
+        "q": "A bike goes from 2.0 m/s [N] to 8.0 m/s [N], accelerating at 1.5 m/s² [N]. How long does it take?",
+        "a": [
+          "4.0 s",
+          "9.0 s",
+          "0.25 s",
+          "5.3 s"
+        ],
+        "why": "Δt = Δv ÷ a = 6.0 ÷ 1.5 = 4.0 s. Time has no direction.",
+        "t": 3,
+        "calc": [
+          "mulDiv",
+          "6.0 ÷ 1.5"
+        ]
+      },
+      {
+        "q": "A ball rolls up a ramp at 6.0 m/s and slows at 2.0 m/s². How long until it stops?",
+        "a": [
+          "3.0 s",
+          "12 s",
+          "0.33 s",
+          "8.0 s"
+        ],
+        "why": "Δv = 0 − 6.0 = −6.0 m/s, and a is −2.0 m/s². Δt = −6.0 ÷ −2.0 = 3.0 s.",
+        "t": 3,
+        "calc": [
+          "mulDiv",
+          "6.0 ÷ 2.0"
+        ]
+      },
+      {
+        "q": "Uniform motion means…",
+        "a": [
+          "the same speed in the same direction",
+          "speeding up at a steady rate",
+          "slowing down to a stop",
+          "moving in a circle at a constant speed"
+        ],
+        "why": "Uniform motion is a constant velocity: equal displacements in equal time intervals.",
+        "t": 4
+      },
+      {
+        "q": "In uniform motion, the acceleration is…",
+        "a": [
+          "zero",
+          "positive",
+          "negative",
+          "always 9.8 m/s²"
+        ],
+        "why": "The velocity does not change, so Δv = 0 and a = 0.",
+        "t": 4
+      },
+      {
+        "q": "Dots on a ticker tape get farther apart. The object is…",
+        "a": [
+          "speeding up",
+          "moving at a constant velocity",
+          "slowing down",
+          "at rest"
+        ],
+        "why": "Each time interval covers more distance than the last: nonuniform motion, speeding up.",
+        "t": 4
+      },
+      {
+        "q": "On a motion graph, time always goes on…",
+        "a": [
+          "the x-axis, as the independent variable",
+          "the y-axis, as the dependent variable",
+          "either axis",
+          "neither axis"
+        ],
+        "why": "Time is the independent variable, so it goes on the x-axis.",
+        "t": 4
+      },
+      {
+        "q": "Estimating a value beyond your data by extending the line is…",
+        "a": [
+          "extrapolation",
+          "interpolation",
+          "a best-fit line",
+          "the slope"
+        ],
+        "why": "Interpolation is between the data points; extrapolation goes beyond them.",
+        "t": 4
+      },
+      {
+        "q": "On a position-time graph, a horizontal line means the object is…",
+        "a": [
+          "at rest",
+          "moving at a constant velocity",
+          "speeding up",
+          "slowing down"
+        ],
+        "why": "The position is not changing, so the velocity (slope) is zero.",
+        "t": 5
+      },
+      {
+        "q": "On a position-time graph, a straight sloped line means…",
+        "a": [
+          "a constant velocity (uniform motion)",
+          "speeding up",
+          "at rest",
+          "slowing down"
+        ],
+        "why": "A straight line has one slope, so the velocity never changes.",
+        "t": 5
+      },
+      {
+        "q": "The slope of a position-time graph gives the…",
+        "a": [
+          "velocity",
+          "acceleration",
+          "displacement",
+          "time"
+        ],
+        "why": "Slope = rise ÷ run = Δd ÷ Δt = velocity.",
+        "t": 5
+      },
+      {
+        "q": "A position-time line curves and gets steeper and steeper. The object is…",
+        "a": [
+          "speeding up",
+          "slowing down",
+          "at rest",
+          "moving at a constant velocity"
+        ],
+        "why": "A steeper slope means a greater velocity, so the velocity is increasing.",
+        "t": 5
+      },
+      {
+        "q": "A position-time graph is a straight line from 0 m at 0 s to 24 m [N] at 8.0 s. What is the velocity?",
+        "a": [
+          "3.0 m/s [N]",
+          "0.33 m/s [N]",
+          "190 m/s [N]",
+          "3.0 m/s [S]"
+        ],
+        "why": "Slope = rise ÷ run = 24 m [N] ÷ 8.0 s = 3.0 m/s [N]. (0.33 is run ÷ rise.)",
+        "t": 5,
+        "calc": [
+          "mulDiv",
+          "24 ÷ 8.0"
+        ]
+      },
+      {
+        "q": "The slope of a velocity-time graph gives the…",
+        "a": [
+          "acceleration",
+          "velocity",
+          "displacement",
+          "position"
+        ],
+        "why": "Slope = Δv ÷ Δt = acceleration.",
+        "t": 6
+      },
+      {
+        "q": "On a velocity-time graph, a horizontal line above the t-axis means…",
+        "a": [
+          "a constant velocity",
+          "at rest",
+          "speeding up",
+          "slowing down"
+        ],
+        "why": "The velocity is not changing, so the acceleration is zero. (At rest would be on the t-axis.)",
+        "t": 6
+      },
+      {
+        "q": "On a velocity-time graph, a line sloping down toward the t-axis means the object is…",
+        "a": [
+          "slowing down",
+          "speeding up",
+          "moving backward at a constant speed",
+          "at rest"
+        ],
+        "why": "The velocity is getting closer to zero: the object is slowing down.",
+        "t": 6
+      },
+      {
+        "q": "A velocity-time line goes from 2.0 m/s [E] at 0 s to 10.0 m/s [E] at 4.0 s. What is the acceleration?",
+        "a": [
+          "2.0 m/s² [E]",
+          "2.5 m/s² [E]",
+          "0.50 m/s² [E]",
+          "2.0 m/s² [W]"
+        ],
+        "why": "Slope = (10.0 − 2.0) ÷ 4.0 = 8.0 ÷ 4.0 = 2.0 m/s² [E]. (2.5 used only the final velocity.)",
+        "t": 6,
+        "calc": [
+          "mulDiv",
+          "8.0 ÷ 4.0"
+        ]
+      },
+      {
+        "q": "The area under a velocity-time graph gives the…",
+        "a": [
+          "displacement",
+          "acceleration",
+          "velocity",
+          "time"
+        ],
+        "why": "Velocity × time = displacement, and that is the area.",
+        "t": 7
+      },
+      {
+        "q": "Area BELOW the t-axis on a velocity-time graph is displacement…",
+        "a": [
+          "in the opposite (negative) direction",
+          "of zero",
+          "that does not count",
+          "in the positive direction"
+        ],
+        "why": "Below the axis the velocity is negative, so that displacement is in the negative direction.",
+        "t": 7
+      },
+      {
+        "q": "For a triangle under a velocity-time graph, the area is…",
+        "a": [
+          "½ × base × height",
+          "base × height",
+          "base ÷ height",
+          "rise ÷ run"
+        ],
+        "why": "A triangle is half of a rectangle.",
+        "t": 7
+      },
+      {
+        "q": "A velocity-time graph is a flat line at 6.0 m/s [E] from 0 s to 7.0 s. What is the displacement?",
+        "a": [
+          "42 m [E]",
+          "0.86 m [E]",
+          "13 m [E]",
+          "21 m [E]"
+        ],
+        "why": "Rectangle: area = base × height = 7.0 s × 6.0 m/s = 42 m [E]. (21 used ½, which is for triangles.)",
+        "t": 7,
+        "calc": [
+          "mulDiv",
+          "6.0 × 7.0"
+        ]
+      },
+      {
+        "q": "An object speeds up from 0 to 12 m/s [E] in 6.0 s at a steady rate. What is its displacement?",
+        "a": [
+          "36 m [E]",
+          "72 m [E]",
+          "2.0 m [E]",
+          "18 m [E]"
+        ],
+        "why": "Triangle: area = ½ × 6.0 s × 12 m/s = 36 m [E]. (72 forgot the ½.)",
+        "t": 7,
+        "calc": [
+          "mulDiv",
+          "0.5 × 6.0 × 12",
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "motion-p1": {
+    "title": "Unit 3 Part 1 · Motion: Measurement and motion",
+    "short": "Unit 3 Part 1 · Motion",
+    "course": "Science 1206",
+    "topics": [
+      "Science, technology and physics",
+      "Qualitative vs. quantitative",
+      "Accuracy and precision",
+      "Count sig figs and round",
+      "The + − and × ÷ rules",
+      "Scientific notation",
+      "Units and conversions",
+      "Random, systematic and parallax error",
+      "Percent error",
+      "Scalar vs. vector",
+      "Position, distance and displacement",
+      "Uniform motion",
+      "vave = d ÷ t (and rearranged)",
+      "Average speed vs. average velocity",
+      "Instantaneous vs. average"
+    ],
+    "qs": [
+      {
+        "q": "\"How can a snowplow be modified to clear roads faster?\" is…",
+        "a": [
+          "a technological problem",
+          "a scientific question",
+          "a quantitative description",
+          "a qualitative description"
+        ],
+        "why": "\"Modified\" means changing a design to solve a problem: technology.",
+        "t": 1
+      },
+      {
+        "q": "\"What is the effect of tire pressure on how far a bike coasts?\" is…",
+        "a": [
+          "a scientific question",
+          "a technological problem",
+          "a measurement",
+          "a conversion"
+        ],
+        "why": "It asks for an effect: it wants to understand how nature works.",
+        "t": 1
+      },
+      {
+        "q": "\"The bird has a large wingspan.\" This description is…",
+        "a": [
+          "qualitative",
+          "quantitative",
+          "precise",
+          "a vector"
+        ],
+        "why": "Words and qualities, no numbers: qualitative.",
+        "t": 2
+      },
+      {
+        "q": "Physics is the study of…",
+        "a": [
+          "matter, energy, motion and force",
+          "living things",
+          "chemical reactions only",
+          "the weather"
+        ],
+        "why": "Physics studies matter, energy, motion and force, and how they interact.",
+        "t": 1
+      },
+      {
+        "q": "Darts land close together, but far from the bullseye. They are…",
+        "a": [
+          "precise but not accurate",
+          "accurate but not precise",
+          "accurate and precise",
+          "neither"
+        ],
+        "why": "Close to each other = precise. Far from the true value = not accurate.",
+        "t": 3
+      },
+      {
+        "q": "A bar ends exactly on the 4.3 cm mark of a mm ruler. Write the reading.",
+        "a": [
+          "4.30 cm",
+          "4.3 cm",
+          "4.300 cm",
+          "4 cm"
+        ],
+        "why": "Every certain digit (4.3) plus ONE estimated digit. Right on the mark, so the estimate is 0.",
+        "t": 3
+      },
+      {
+        "q": "Which ruler gives the more precise reading?",
+        "a": [
+          "one marked in mm",
+          "one marked in cm",
+          "one marked in m",
+          "they are all the same"
+        ],
+        "why": "Smaller markings let you record one more digit you can trust.",
+        "t": 3
+      },
+      {
+        "q": "How many significant figures are in 0.00250?",
+        "a": [
+          "3",
+          "5",
+          "6",
+          "2"
+        ],
+        "why": "Leading zeros never count. 2 and 5 count, and the last 0 counts because there is a decimal point.",
+        "calc": [
+          "sf",
+          "0.00250"
+        ],
+        "t": 4
+      },
+      {
+        "q": "How many significant figures are in 1500?",
+        "a": [
+          "2",
+          "4",
+          "3",
+          "1"
+        ],
+        "why": "Trailing zeros count only with a decimal point. 1500 has none, so only the 1 and 5 count.",
+        "calc": [
+          "sf",
+          "1500"
+        ],
+        "t": 4
+      },
+      {
+        "q": "How many significant figures are in 5009?",
+        "a": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ],
+        "why": "Middle zeros count: 5, 0, 0, 9.",
+        "calc": [
+          "sf",
+          "5009"
+        ],
+        "t": 4
+      },
+      {
+        "q": "Adding or subtracting: round the answer to…",
+        "a": [
+          "the fewest decimal places",
+          "the fewest sig figs",
+          "the most decimal places",
+          "two decimal places"
+        ],
+        "why": "+ and − keep the precision of the least precise measurement: the fewest decimal places.",
+        "t": 5
+      },
+      {
+        "q": "Multiplying or dividing: round the answer to…",
+        "a": [
+          "the fewest sig figs",
+          "the fewest decimal places",
+          "the most sig figs",
+          "three sig figs"
+        ],
+        "why": "× and ÷ keep the fewest sig figs of the measurements.",
+        "t": 5
+      },
+      {
+        "q": "Which number is NOT in proper scientific notation?",
+        "a": [
+          "47 × 10^3",
+          "4.7 × 10^4",
+          "1.0 × 10^0",
+          "9.99 × 10^-2"
+        ],
+        "why": "The coefficient must be at least 1 and less than 10. 47 is too big.",
+        "t": 6
+      },
+      {
+        "q": "To change km/h into m/s you…",
+        "a": [
+          "divide by 3.6",
+          "multiply by 3.6",
+          "divide by 1000",
+          "multiply by 60"
+        ],
+        "why": "1 km/h = 1000 m ÷ 3600 s = 1 ÷ 3.6 m/s. The m/s number is always smaller.",
+        "t": 7
+      },
+      {
+        "q": "Which unit is a derived unit?",
+        "a": [
+          "m/s",
+          "m",
+          "s",
+          "kg"
+        ],
+        "why": "m/s is made by combining base units: metres ÷ seconds.",
+        "t": 7
+      },
+      {
+        "q": "A balance always reads 0.5 g too high. This is…",
+        "a": [
+          "systematic error",
+          "random error",
+          "parallax error",
+          "percent error"
+        ],
+        "why": "\"Always\" off in the same direction = systematic. Zero the balance to fix it.",
+        "t": 8
+      },
+      {
+        "q": "Reading a graduated cylinder from above causes…",
+        "a": [
+          "parallax error",
+          "random error",
+          "systematic error",
+          "no error"
+        ],
+        "why": "Reading a scale at an angle is parallax. Read at eye level.",
+        "t": 8
+      },
+      {
+        "q": "Starting and stopping a stopwatch by hand mostly causes…",
+        "a": [
+          "random error",
+          "systematic error",
+          "parallax error",
+          "no error"
+        ],
+        "why": "Your reaction time is sometimes fast, sometimes slow: random.",
+        "t": 8
+      },
+      {
+        "q": "Repeating a measurement and averaging reduces…",
+        "a": [
+          "random error",
+          "systematic error",
+          "parallax error",
+          "every kind of error"
+        ],
+        "why": "Random errors push some readings high and some low, so they partly cancel. Averaging does not fix systematic error.",
+        "t": 8
+      },
+      {
+        "q": "In percent error, you divide by…",
+        "a": [
+          "the theoretical value",
+          "the empirical value",
+          "the difference",
+          "100"
+        ],
+        "why": "% error = |theoretical − empirical| ÷ theoretical × 100%.",
+        "t": 9
+      },
+      {
+        "q": "Which of these is a vector?",
+        "a": [
+          "12 m [N]",
+          "12 m",
+          "12 s",
+          "12 km/h"
+        ],
+        "why": "A vector has a direction in [ ].",
+        "t": 10
+      },
+      {
+        "q": "−3.0 km [N] is the same as…",
+        "a": [
+          "3.0 km [S]",
+          "3.0 km [N]",
+          "−3.0 km [S]",
+          "0 km"
+        ],
+        "why": "The − sign flips the direction: north becomes south.",
+        "t": 10
+      },
+      {
+        "q": "You run one full lap of a track. Your displacement is…",
+        "a": [
+          "0 m",
+          "the length of the track",
+          "twice the track",
+          "a negative number"
+        ],
+        "why": "You finish where you started, so the change in position is zero.",
+        "t": 11
+      },
+      {
+        "q": "Can an object's displacement ever be bigger than its distance travelled?",
+        "a": [
+          "No, never",
+          "Yes, always",
+          "Only when it moves west",
+          "Only for vectors"
+        ],
+        "why": "Displacement is the straight-line path, the shortest one. It can never be longer than the whole path.",
+        "t": 11
+      },
+      {
+        "q": "Which is uniform motion?",
+        "a": [
+          "a ball rolling across a flat floor at a steady speed",
+          "a car going around a curve at 50 km/h",
+          "a car speeding up from a stop",
+          "a ball thrown up in the air"
+        ],
+        "why": "Uniform = constant speed in a straight line. The curve changes direction; the others change speed.",
+        "t": 12
+      },
+      {
+        "q": "A car's speedometer shows…",
+        "a": [
+          "instantaneous speed",
+          "average speed",
+          "average velocity",
+          "displacement"
+        ],
+        "why": "How fast right now, with no direction: instantaneous speed.",
+        "t": 15
+      },
+      {
+        "q": "Average velocity uses…",
+        "a": [
+          "displacement ÷ time",
+          "distance ÷ time",
+          "speed × time",
+          "time ÷ distance"
+        ],
+        "why": "Velocity uses displacement (with a direction); speed uses distance.",
+        "t": 14
+      },
+      {
+        "q": "Which formula finds the time?",
+        "a": [
+          "t = d ÷ v",
+          "t = d × v",
+          "t = v ÷ d",
+          "t = d − v"
+        ],
+        "why": "Start from v = d ÷ t: multiply by t, then divide by v.",
+        "t": 13
+      },
+      {
+        "q": "60 km at 60 km/h, then 60 km at 30 km/h. Average speed?",
+        "a": [
+          "40 km/h",
+          "45 km/h",
+          "50 km/h",
+          "30 km/h"
+        ],
+        "why": "Total distance ÷ total time = 120 km ÷ 3.0 h. Not the average of the two speeds.",
+        "t": 14
+      },
+      {
+        "q": "Which direction is negative?",
+        "a": [
+          "[S]",
+          "[N]",
+          "[E]",
+          "up"
+        ],
+        "why": "Positive: up, right, [E], [N]. Negative: down, left, [W], [S].",
+        "t": 10
+      },
+      {
+        "q": "25.5 + 34.270 = ?",
+        "a": [
+          "59.8",
+          "59.77",
+          "59.770",
+          "60"
+        ],
+        "why": "Calculator: 59.77. 25.5 has the fewest decimal places (1), so round to tenths.",
+        "calc": [
+          "addSub",
+          "25.5 + 34.270"
+        ],
+        "t": 5
+      },
+      {
+        "q": "100.45 − 2.7 = ?",
+        "a": [
+          "97.8",
+          "97.75",
+          "97.75 m",
+          "98"
+        ],
+        "why": "Calculator: 97.75. 2.7 has 1 decimal place, so round to tenths.",
+        "calc": [
+          "addSub",
+          "100.45 - 2.7"
+        ],
+        "t": 5
+      },
+      {
+        "q": "320 + 12.5 = ?",
+        "a": [
+          "330",
+          "332.5",
+          "332",
+          "333"
+        ],
+        "why": "320 is known only to the tens place, so round to tens.",
+        "calc": [
+          "addSub",
+          "320 + 12.5"
+        ],
+        "t": 5
+      },
+      {
+        "q": "26.13 × 2.56 = ?",
+        "a": [
+          "66.9",
+          "66.89",
+          "66.8928",
+          "67"
+        ],
+        "why": "Calculator: 66.8928. 2.56 has the fewest sig figs (3).",
+        "calc": [
+          "mulDiv",
+          "26.13 × 2.56"
+        ],
+        "t": 5
+      },
+      {
+        "q": "9.80 ÷ 2.1 = ?",
+        "a": [
+          "4.7",
+          "4.67",
+          "4.666",
+          "5"
+        ],
+        "why": "Calculator: 4.666… 2.1 has 2 sig figs.",
+        "calc": [
+          "mulDiv",
+          "9.80 ÷ 2.1"
+        ],
+        "t": 5
+      },
+      {
+        "q": "Round 0.0037421 to 3 sig figs.",
+        "a": [
+          "0.00374",
+          "0.004",
+          "0.0037",
+          "374"
+        ],
+        "why": "Start at the first significant digit (3) and count 3: 0.00374|21. The next digit is 2, so leave it.",
+        "calc": [
+          "roundSF",
+          "0.0037421",
+          3
+        ],
+        "t": 4
+      },
+      {
+        "q": "Write 0.000855 in scientific notation with 2 sig figs.",
+        "a": [
+          "8.6 × 10^-4",
+          "8.5 × 10^-4",
+          "8.6 × 10^4",
+          "86 × 10^-5"
+        ],
+        "why": "8.55 → the decimal moved 4 places right → × 10^−4. Round to 2 SF: 8.6. (86 × 10^−5 is the same size, but 86 is not between 1 and 10, so it is not proper scientific notation.)",
+        "calc": [
+          "toSci",
+          "0.000855",
+          2
+        ],
+        "t": 6
+      },
+      {
+        "q": "Convert 90.0 km/h to m/s.",
+        "a": [
+          "25.0 m/s",
+          "324 m/s",
+          "25 m/s",
+          "0.0900 m/s"
+        ],
+        "why": "90.0 ÷ 3.6 = 25. 90.0 has 3 sig figs (3.6 is exact), so 25.0 m/s.",
+        "calc": [
+          "convert",
+          "90.0",
+          "km/h",
+          "m/s"
+        ],
+        "t": 7
+      },
+      {
+        "q": "Convert 15 min to seconds.",
+        "a": [
+          "9.0 × 10^2 s",
+          "0.25 s",
+          "9.0 × 10^3 s",
+          "1.5 × 10^2 s"
+        ],
+        "why": "15 × 60 = 900 s. 15 has 2 sig figs, so write 9.0 × 10^2 s.",
+        "calc": [
+          "convert",
+          "15",
+          "min",
+          "s"
+        ],
+        "t": 7
+      },
+      {
+        "q": "Convert 1.4 h to seconds.",
+        "a": [
+          "5.0 × 10^3 s",
+          "84 s",
+          "5040 s",
+          "5.0 × 10^2 s"
+        ],
+        "why": "1.4 × 3600 = 5040 s. 1.4 has 2 sig figs: 5.0 × 10^3 s.",
+        "calc": [
+          "convert",
+          "1.4",
+          "h",
+          "s"
+        ],
+        "t": 7
+      },
+      {
+        "q": "Gravity is measured as 9.65 m/s². The accepted value is 9.81 m/s². Percent error?",
+        "a": [
+          "1.6%",
+          "1.7%",
+          "0.16%",
+          "16%"
+        ],
+        "why": "|9.81 − 9.65| ÷ 9.81 × 100% = 1.63…% → 1.6%. Dividing by 9.65 gives 1.7%, which is wrong.",
+        "calc": [
+          "pctError",
+          "9.81",
+          "9.65"
+        ],
+        "t": 9
+      },
+      {
+        "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Displacement?",
+        "a": [
+          "8 m [W]",
+          "8 m [E]",
+          "76 m",
+          "76 m [W]"
+        ],
+        "why": "(+20) + (−42) + (+14) = −8 m → 8 m [W].",
+        "calc": [
+          "ones",
+          "20 - 42 + 14"
+        ],
+        "t": 11
+      },
+      {
+        "q": "A shopper walks 20 m [E], 42 m [W], then 14 m [E]. Distance?",
+        "a": [
+          "76 m",
+          "8 m",
+          "8 m [W]",
+          "34 m"
+        ],
+        "why": "Distance ignores direction: 20 + 42 + 14 = 76 m.",
+        "calc": [
+          "ones",
+          "20 + 42 + 14"
+        ],
+        "t": 11
+      },
+      {
+        "q": "Zeke runs 18 m in 3.4 s. Average speed?",
+        "a": [
+          "5.3 m/s",
+          "61 m/s",
+          "0.19 m/s",
+          "5.29 m/s"
+        ],
+        "why": "v = d ÷ t = 18 ÷ 3.4 = 5.29… → 5.3 m/s (2 sig figs).",
+        "calc": [
+          "mulDiv",
+          "18 ÷ 3.4"
+        ],
+        "t": 13
+      },
+      {
+        "q": "Jerry hikes 4.4 h at 2.6 km/h. Distance?",
+        "a": [
+          "11 km",
+          "1.7 km",
+          "0.59 km",
+          "11.44 km"
+        ],
+        "why": "d = v × t = 2.6 × 4.4 = 11.44 → 11 km (2 sig figs).",
+        "calc": [
+          "mulDiv",
+          "2.6 × 4.4"
+        ],
+        "t": 13
+      },
+      {
+        "q": "You walk at 1.6 m/s for 9.0 min. Distance?",
+        "a": [
+          "8.6 × 10^2 m",
+          "14 m",
+          "864 m",
+          "5.6 m"
+        ],
+        "why": "Convert first: 9.0 min = 540 s. d = 1.6 × 540 = 864 → 8.6 × 10^2 m (2 sig figs).",
+        "calc": [
+          "mulDiv",
+          "1.6 × 9.0 × 60",
+          [
+            false,
+            false,
+            true
+          ]
+        ],
+        "t": 13
+      },
+      {
+        "q": "A train's displacement is 150 km [E] in 1.7 h. Average velocity?",
+        "a": [
+          "88 km/h [E]",
+          "88 km/h",
+          "255 km/h [E]",
+          "0.011 km/h [E]"
+        ],
+        "why": "150 ÷ 1.7 = 88.2… → 88 km/h, and velocity keeps the direction: [E].",
+        "calc": [
+          "mulDiv",
+          "150 ÷ 1.7"
+        ],
+        "t": 14
+      },
+      {
+        "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average velocity?",
+        "a": [
+          "0.61 m/s [E]",
+          "5.2 m/s [E]",
+          "0.61 m/s",
+          "0.61 m/s [W]"
+        ],
+        "why": "Δd = +52 − 41 = 11 m [E]; Δt = 18.0 s; 11 ÷ 18.0 = 0.61 m/s [E].",
+        "calc": [
+          "mulDiv",
+          "11 ÷ 18.0"
+        ],
+        "t": 14
+      },
+      {
+        "q": "A jogger runs 52 m [E] in 10.0 s, then 41 m [W] in 8.0 s. Average speed?",
+        "a": [
+          "5.2 m/s",
+          "0.61 m/s",
+          "5.17 m/s",
+          "0.19 m/s"
+        ],
+        "why": "Distance 93 m ÷ 18.0 s = 5.17 → 5.2 m/s (93 has 2 sig figs).",
+        "calc": [
+          "mulDiv",
+          "93 ÷ 18.0"
+        ],
+        "t": 14
+      },
+      {
+        "q": "Fence posts are 2.5 m apart. A goat running west passes post 5 at 9.0 s and post 11 at 11.5 s. Average velocity?",
+        "a": [
+          "6.0 m/s [W]",
+          "7.0 m/s [W]",
+          "6.0 m/s",
+          "6 m/s [W]"
+        ],
+        "why": "6 gaps (not 7 posts) × 2.5 m = 15 m [W] in 2.5 s → 6.0 m/s [W].",
+        "calc": [
+          "mulDiv",
+          "15 ÷ 2.5"
+        ],
+        "t": 14
+      },
+      {
+        "t": 2,
+        "q": "\"Sam runs at 2.0 m/s.\" This description is…",
+        "a": [
+          "quantitative",
+          "qualitative",
+          "a technological problem",
+          "a scientific question"
+        ],
+        "why": "A number and a unit, from measuring: quantitative."
+      },
+      {
+        "t": 3,
+        "q": "Which of these improves accuracy?",
+        "a": [
+          "Zero (calibrate) the instrument before measuring",
+          "Keep every digit the calculator shows",
+          "Measure only once, carefully",
+          "Round the answer to fewer digits"
+        ],
+        "why": "Zeroing or calibrating removes a shift that would make every reading wrong. Repeating and averaging, and reading at eye level, help too."
+      },
+      {
+        "t": 5,
+        "q": "Which of these numbers never limits the sig figs of an answer?",
+        "a": [
+          "the 60 in 1 min = 60 s",
+          "a measured time of 60.0 s",
+          "a measured length of 6.0 m",
+          "a measured mass of 0.60 kg"
+        ],
+        "why": "Defined conversion factors and counted numbers are exact, so they have unlimited sig figs. Only measurements limit the answer."
+      },
+      {
+        "t": 6,
+        "q": "Write 4.6 × 10^-3 in decimal form.",
+        "a": [
+          "0.0046",
+          "0.00046",
+          "4600",
+          "0.046"
+        ],
+        "why": "A negative exponent means a number less than 1: move the decimal 3 places left.",
+        "calc": [
+          "fromSci",
+          "4.6 × 10^-3"
+        ]
+      },
+      {
+        "t": 6,
+        "q": "Write 7.05 × 10^4 in decimal form.",
+        "a": [
+          "70 500",
+          "7050",
+          "705 000",
+          "0.000705"
+        ],
+        "why": "A positive exponent means a big number: move the decimal 4 places right, filling with zeros.",
+        "calc": [
+          "fromSci",
+          "7.05 × 10^4"
+        ]
+      },
+      {
+        "t": 7,
+        "q": "Convert 2345 m to km.",
+        "a": [
+          "2.345 km",
+          "2 345 000 km",
+          "23.45 km",
+          "0.2345 km"
+        ],
+        "why": "1 km = 1000 m. Small unit to big unit: divide by 1000. The number gets smaller.",
+        "calc": [
+          "convert",
+          "2345",
+          "m",
+          "km"
+        ]
+      },
+      {
+        "t": 7,
+        "q": "Convert 48 mm to cm.",
+        "a": [
+          "4.8 cm",
+          "480 cm",
+          "0.48 cm",
+          "0.048 cm"
+        ],
+        "why": "1 cm = 10 mm, so divide by 10.",
+        "calc": [
+          "convert",
+          "48",
+          "mm",
+          "cm"
+        ]
+      },
+      {
+        "t": 7,
+        "q": "Convert 3.5 m to cm.",
+        "a": [
+          "350 cm",
+          "35 cm",
+          "0.035 cm",
+          "3500 cm"
+        ],
+        "why": "1 m = 100 cm. Big unit to small unit: multiply by 100.",
+        "calc": [
+          "convert",
+          "3.5",
+          "m",
+          "cm"
+        ]
+      },
+      {
+        "t": 7,
+        "q": "Which of these is an SI base unit?",
+        "a": [
+          "the metre (m)",
+          "km/h",
+          "m/s",
+          "cm/s"
+        ],
+        "why": "Base units (metre, second, kilogram) build all the others. km/h, m/s and cm/s are derived: distance ÷ time."
+      },
+      {
+        "t": 9,
+        "q": "Two students measure a 10.0 cm pencil: one gets 8.0 cm, the other 12.0 cm. Their percent errors are…",
+        "a": [
+          "both 20%",
+          "25% and 17%",
+          "20% and 25%",
+          "both 2.0%"
+        ],
+        "why": "Both are off by 2.0 cm, and you always divide by the theoretical 10.0 cm: 2.0 ÷ 10.0 × 100% = 20% for each. (25% and 17% come from dividing by the measured values.)"
+      },
+      {
+        "t": 11,
+        "q": "A reference point is…",
+        "a": [
+          "a point that doesn't move, used to describe position (the origin)",
+          "where an object ends its trip",
+          "the fastest point of a trip",
+          "the total length of the path"
+        ],
+        "why": "Positions are measured from a stationary reference point, usually called the origin, or 0."
+      },
+      {
+        "t": 11,
+        "q": "A skater stops 6 m east of a fire hydrant. Using the hydrant as the reference point, her position is…",
+        "a": [
+          "6 m [E]",
+          "6 m",
+          "6 m [W]",
+          "−6 m [E]"
+        ],
+        "why": "A position needs a distance from the reference point and a direction: 6 m [E]. \"6 m\" alone has no direction."
+      },
+      {
+        "t": 12,
+        "q": "A ball in uniform motion rolls 2 m in its first second. How far does it roll in the next 3 s?",
+        "a": [
+          "6 m",
+          "2 m",
+          "8 m",
+          "3 m"
+        ],
+        "why": "Uniform motion covers equal distances in equal times: 2 m every second, so 3 × 2 m = 6 m."
+      },
+      {
+        "t": 13,
+        "q": "A problem gives a speed in km/h and a time in minutes. Before you calculate, you…",
+        "a": [
+          "convert the minutes to hours",
+          "convert the km/h to minutes",
+          "multiply the time by 3.6",
+          "nothing: the units already match"
+        ],
+        "why": "The units must match. km/h needs the time in hours: minutes ÷ 60."
+      },
+      {
+        "t": 15,
+        "q": "A plane on autopilot flies at 255 m/s [S]. This is its…",
+        "a": [
+          "instantaneous velocity",
+          "average speed",
+          "instantaneous speed",
+          "displacement"
+        ],
+        "why": "One moment, with a direction: instantaneous velocity."
+      },
+      {
+        "t": 15,
+        "q": "A triathlete's speed for the whole race is 10.0 km/h. This is…",
+        "a": [
+          "average speed",
+          "instantaneous speed",
+          "instantaneous velocity",
+          "average velocity"
+        ],
+        "why": "A whole race, with no direction: average speed."
+      },
+      {
+        "t": 15,
+        "q": "When does an object's instantaneous velocity equal its average velocity?",
+        "a": [
+          "When its velocity is constant (uniform motion)",
+          "Always",
+          "Never",
+          "Only when it is speeding up"
+        ],
+        "why": "With a constant velocity, the velocity at any moment is the same as the average over the trip."
+      },
+      {
+        "q": "Which description is qualitative?",
+        "a": [
+          "The water felt very cold.",
+          "The water was 4.0 °C.",
+          "The pool is 25 m long.",
+          "The swim took 32.5 s."
+        ],
+        "why": "Words and qualities from your senses, with no number or unit: qualitative.",
+        "t": 2
+      },
+      {
+        "q": "A car drives around a curve at a steady 50 km/h. Is this uniform motion?",
+        "a": [
+          "No: its direction keeps changing",
+          "Yes: its speed is steady",
+          "Yes: 50 km/h is a constant number",
+          "No: 50 km/h is too fast"
+        ],
+        "why": "Uniform motion is a constant speed in a straight line. On a curve the direction changes, so the velocity is not constant.",
+        "t": 12
+      }
+    ]
+  },
+  "chem-p2": {
+    "title": "Unit 2 Part 2 · Chemistry: Chemical reactions",
+    "short": "Unit 2 Part 2 · Chemistry",
+    "course": "Science 1206",
+    "qs": [
+      {
+        "q": "In CH₄ + 2O₂ → CO₂ + 2H₂O, the PRODUCTS are…",
+        "a": [
+          "CO₂ and H₂O",
+          "CH₄ and O₂",
+          "Only CO₂",
+          "CH₄, O₂, CO₂ and H₂O"
+        ],
+        "why": "Reactants are what you start with, on the left of the arrow. Products are what is made, on the right."
+      },
+      {
+        "q": "How many HYDROGEN atoms are in 2H₂O?",
+        "a": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ],
+        "why": "Multiply the coefficient by the subscript: 2 × 2 = 4 hydrogen atoms (and 2 × 1 = 2 oxygen atoms)."
+      },
+      {
+        "q": "How many OXYGEN atoms are in Ca(OH)₂?",
+        "a": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "why": "The 2 outside the brackets multiplies everything inside: (OH)₂ = 2 O and 2 H."
+      },
+      {
+        "q": "How many OXYGEN atoms are in 3Al₂(SO₄)₃?",
+        "a": [
+          "36",
+          "12",
+          "4",
+          "7"
+        ],
+        "why": "Inside one formula: (SO₄)₃ has 4 × 3 = 12 oxygen. The coefficient 3 means three formulas: 3 × 12 = 36."
+      },
+      {
+        "q": "How many atoms in total are in one molecule of C₆H₁₂O₆?",
+        "a": [
+          "24",
+          "3",
+          "6",
+          "72"
+        ],
+        "why": "6 carbon + 12 hydrogen + 6 oxygen = 24 atoms."
+      },
+      {
+        "q": "When balancing an equation, you may change…",
+        "a": [
+          "Only the coefficients",
+          "Only the subscripts",
+          "Both coefficients and subscripts",
+          "Nothing"
+        ],
+        "why": "Changing a subscript makes a different substance (H₂O → H₂O₂ turns water into hydrogen peroxide). Only change the coefficients in front."
+      },
+      {
+        "q": "On its own (not in a compound), chlorine is written as…",
+        "a": [
+          "Cl₂",
+          "Cl",
+          "Cl⁻",
+          "Cl₃"
+        ],
+        "why": "HONClBrIF: hydrogen, oxygen, nitrogen, chlorine, bromine, iodine and fluorine come in pairs when they are on their own. In a compound, use the charges instead (NaCl)."
+      },
+      {
+        "q": "3.4 g of H₂ reacts with 10 g of O₂. What mass of water forms?",
+        "a": [
+          "13.4 g",
+          "6.6 g",
+          "10 g",
+          "34 g"
+        ],
+        "why": "Law of conservation of mass: mass of reactants = mass of products. 3.4 g + 10 g = 13.4 g."
+      },
+      {
+        "q": "23.6 g of HgO breaks down into Hg and 13.0 g of O₂. What mass of Hg forms?",
+        "a": [
+          "10.6 g",
+          "36.6 g",
+          "13.0 g",
+          "23.6 g"
+        ],
+        "why": "The products must add up to 23.6 g. 23.6 g − 13.0 g = 10.6 g of mercury."
+      },
+      {
+        "q": "Lithium reacts with 5.7 g of oxygen to make 24.6 g of lithium oxide. What mass of lithium reacted?",
+        "a": [
+          "18.9 g",
+          "30.3 g",
+          "5.7 g",
+          "24.6 g"
+        ],
+        "why": "Reactants must add up to the 24.6 g of product. 24.6 g − 5.7 g = 18.9 g of lithium."
+      },
+      {
+        "q": "15 g of baking soda + 10 g of vinegar in an open beaker leaves 23 g. What happened?",
+        "a": [
+          "2 g of gas escaped; mass was conserved",
+          "2 g of mass was destroyed by the reaction",
+          "The scale is broken and needs fixing",
+          "2 g of mass turned into heat energy"
+        ],
+        "why": "Mass is never destroyed. 25 g went in; the 2 g that's 'missing' is carbon dioxide gas that escaped from the open beaker."
+      },
+      {
+        "q": "Baking soda and vinegar react inside a sealed bag. Afterwards, the mass of the bag is…",
+        "a": [
+          "The same as before",
+          "Less, because gas was made",
+          "More, because gas was made",
+          "Zero"
+        ],
+        "why": "Atoms are only rearranged, never made or destroyed. In a sealed container the gas can't escape, so the mass stays the same."
+      },
+      {
+        "q": "Steel wool burns in an open dish and gets HEAVIER. Why?",
+        "a": [
+          "Oxygen from the air joins the iron",
+          "Burning creates new iron atoms",
+          "The ash soaks up water from the air",
+          "The heat from the flame has mass"
+        ],
+        "why": "Mass is conserved: the extra mass is oxygen from the air that combined with the iron to form iron oxide."
+      },
+      {
+        "q": "2H₂O → 2H₂ + O₂ is which type of reaction?",
+        "a": [
+          "Decomposition",
+          "Formation (synthesis)",
+          "Single replacement",
+          "Combustion"
+        ],
+        "why": "One reactant breaks apart into two or more products: AB → A + B. That's decomposition."
+      },
+      {
+        "q": "2Na + Cl₂ → 2NaCl is which type of reaction?",
+        "a": [
+          "Formation (synthesis)",
+          "Decomposition",
+          "Single replacement",
+          "Combustion"
+        ],
+        "why": "Two reactants join into one product: A + B → AB. That's formation (synthesis)."
+      },
+      {
+        "q": "Zn + 2HCl → ZnCl₂ + H₂ is which type of reaction?",
+        "a": [
+          "Single replacement",
+          "Double replacement",
+          "Decomposition",
+          "Formation (synthesis)"
+        ],
+        "why": "An element (Zn) takes the place of an element in a compound (it replaces H): A + BC → AC + B is single replacement."
+      },
+      {
+        "q": "AgNO₃ + NaCl → AgCl + NaNO₃ is which type of reaction?",
+        "a": [
+          "Double replacement",
+          "Single replacement",
+          "Combustion",
+          "Decomposition"
+        ],
+        "why": "Two compounds swap partners: AB + CD → AD + CB. Ag ends up with Cl, and Na ends up with NO₃."
+      },
+      {
+        "q": "CH₄ + 2O₂ → CO₂ + 2H₂O is which type of reaction?",
+        "a": [
+          "Combustion",
+          "Formation (synthesis)",
+          "Double replacement",
+          "Decomposition"
+        ],
+        "why": "A hydrocarbon (a compound of only carbon and hydrogen) burns in oxygen and makes carbon dioxide and water. That's combustion."
+      },
+      {
+        "q": "S₈ + 8O₂ → 8SO₂ is which type of reaction?",
+        "a": [
+          "Formation (synthesis)",
+          "Combustion",
+          "Decomposition",
+          "Single replacement"
+        ],
+        "why": "Sulfur burns, but it is not a hydrocarbon, so in this course it is not combustion. Two reactants make one product: formation."
+      },
+      {
+        "q": "3KOH + H₃PO₄ → K₃PO₄ + 3H₂O is a neutralization. Neutralization is a type of…",
+        "a": [
+          "Double replacement",
+          "Single replacement",
+          "Formation (synthesis)",
+          "Decomposition"
+        ],
+        "why": "An acid and a base swap partners (AB + CD → AD + CB) to make a salt and water, so neutralization is a kind of double replacement."
+      },
+      {
+        "q": "A gas stove has a yellow, sooty flame. What is happening?",
+        "a": [
+          "Incomplete combustion: not enough oxygen",
+          "Complete combustion: plenty of oxygen",
+          "Neutralization of the gas by the air",
+          "Decomposition of the gas into elements"
+        ],
+        "why": "Complete combustion (plenty of oxygen) makes carbon dioxide and water, with a blue flame. Without enough oxygen it also makes carbon monoxide (CO) and soot (C), with a yellow flame."
+      },
+      {
+        "q": "Why do homes need carbon monoxide detectors?",
+        "a": [
+          "CO is colourless, odourless and poisonous",
+          "CO smells bad and makes rooms stuffy",
+          "CO makes flames burn a bright blue",
+          "CO is a strong acid that burns skin"
+        ],
+        "why": "You can't see or smell carbon monoxide, so a detector is the only warning. It comes from incomplete combustion in furnaces, stoves and engines."
+      },
+      {
+        "q": "A solution with a pH of 3 is…",
+        "a": [
+          "An acid",
+          "A base",
+          "Neutral",
+          "Pure water"
+        ],
+        "why": "Below 7 = acidic, 7 = neutral, above 7 = basic."
+      },
+      {
+        "q": "A solution with a pH of 11 is…",
+        "a": [
+          "A base",
+          "An acid",
+          "Neutral",
+          "A salt"
+        ],
+        "why": "Above 7 = basic. The higher the pH, the more basic."
+      },
+      {
+        "q": "How many times more acidic is pH 2 than pH 4?",
+        "a": [
+          "100 times",
+          "2 times",
+          "20 times",
+          "10 times"
+        ],
+        "why": "Each pH step is 10 times. Two steps = 10 × 10 = 100 times."
+      },
+      {
+        "q": "How many times more acidic is pH 3 than pH 6?",
+        "a": [
+          "1000 times",
+          "3 times",
+          "30 times",
+          "300 times"
+        ],
+        "why": "Three pH steps: 10 × 10 × 10 = 1000 times."
+      },
+      {
+        "q": "In water, acids produce…",
+        "a": [
+          "H⁺ ions",
+          "OH⁻ ions",
+          "Salt",
+          "No ions"
+        ],
+        "why": "Acids make H⁺ ions in water. Bases make OH⁻ ions. Because both make ions, both conduct electricity."
+      },
+      {
+        "q": "A substance turns red litmus paper blue. It is…",
+        "a": [
+          "A base",
+          "An acid",
+          "Neutral",
+          "A metal"
+        ],
+        "why": "Bases turn red litmus blue. Acids turn blue litmus red. Tip: Base = Blue."
+      },
+      {
+        "q": "Which is a property of BASES?",
+        "a": [
+          "Bitter taste and slippery feel",
+          "Sour taste",
+          "Reacts with most metals, like magnesium",
+          "Turns blue litmus red"
+        ],
+        "why": "Bases: bitter, slippery, turn red litmus blue, pH above 7, make OH⁻ in water. Acids: sour, turn blue litmus red, react with most metals, pH below 7, make H⁺ in water. Never taste or touch chemicals in the lab."
+      },
+      {
+        "q": "Magnesium ribbon fizzes when it is dropped into a solution. The solution is most likely…",
+        "a": [
+          "An acid",
+          "A base",
+          "Pure water",
+          "A salt solution"
+        ],
+        "why": "Acids react with most metals, like magnesium. The fizz is hydrogen gas."
+      },
+      {
+        "q": "Phenolphthalein is added to oven cleaner (pH 13). What colour does it turn?",
+        "a": [
+          "Pink",
+          "Colourless",
+          "Red",
+          "Green"
+        ],
+        "why": "Phenolphthalein is colourless in acids and neutral solutions, and pink in bases. Universal indicator and pH paper give a different colour for each pH."
+      },
+      {
+        "q": "HNO₃ is…",
+        "a": [
+          "An acid: nitric acid",
+          "A base called nitrogen hydroxide",
+          "A salt called nitrate",
+          "Neutral"
+        ],
+        "why": "HNO₃ makes H⁺ ions in water, so it is an acid. Many acids have formulas that start with H (HCl, H₂SO₄, HNO₃), but not everything that starts with H is an acid: H₂O is neutral."
+      },
+      {
+        "q": "Which of these is a salt?",
+        "a": [
+          "KBr",
+          "HNO₃",
+          "NaOH",
+          "CH₄"
+        ],
+        "why": "A salt is an ionic compound of a metal ion and a non-metal ion (not OH⁻). HNO₃ is an acid, NaOH is a base, and CH₄ is a molecular compound."
+      },
+      {
+        "q": "When an acid reacts with a base, the products are…",
+        "a": [
+          "A salt and water",
+          "Hydrogen and oxygen gas",
+          "Carbon dioxide and water",
+          "Two new, stronger acids"
+        ],
+        "why": "This is neutralization: acid + base → salt + water. Example: HCl + NaOH → NaCl + H₂O. The H⁺ and OH⁻ join to make water."
+      },
+      {
+        "q": "You add base to an acid one drop at a time. When the amounts match exactly, the pH is…",
+        "a": [
+          "7",
+          "1",
+          "10",
+          "14"
+        ],
+        "why": "As base is added the pH moves toward 7. It is exactly 7 (neutral) only when the acid and base amounts match."
+      },
+      {
+        "q": "An antacid tablet (CaCO₃) fizzes in stomach acid. What are the bubbles?",
+        "a": [
+          "Carbon dioxide",
+          "Hydrogen gas",
+          "Oxygen gas",
+          "Water vapour"
+        ],
+        "why": "A carbonate reacting with an acid makes a salt, water and carbon dioxide gas. Antacids neutralize extra stomach acid."
+      },
+      {
+        "q": "According to collision theory, particles react when they collide…",
+        "a": [
+          "With enough energy and the right orientation",
+          "Only when the room is dark and cool",
+          "Slowly, so they can stick together",
+          "Only when they are dissolved in water"
+        ],
+        "why": "Particles must collide, hit with enough energy (at least the activation energy), and hit facing the right way."
+      },
+      {
+        "q": "Raising the temperature speeds up a reaction because the particles…",
+        "a": [
+          "Move faster, colliding more often and harder",
+          "Get bigger, so they are easier to hit",
+          "Slow down, so they stick together longer",
+          "Turn into catalysts that lower the energy"
+        ],
+        "why": "Hotter particles move faster, so they collide more often and with more energy, so more collisions succeed. That's also why food lasts longer in the fridge."
+      },
+      {
+        "q": "Why does powdered sugar react faster than a sugar cube?",
+        "a": [
+          "More surface area, so more particles can collide",
+          "It is heavier, so its particles hit harder",
+          "It has more atoms per gram than a cube",
+          "It is colder, so it reacts more easily"
+        ],
+        "why": "Breaking a solid into small pieces exposes many more particles at once, so more collisions happen each second. Kindling catches fire faster than a big log for the same reason."
+      },
+      {
+        "q": "Why does a more concentrated acid react faster with zinc?",
+        "a": [
+          "More acid particles in the same space, so more collisions",
+          "Its particles are bigger, so they are easier to hit",
+          "It is always hotter than a weaker acid",
+          "Concentrated acids act as their own catalyst"
+        ],
+        "why": "Concentration is how much is dissolved in a given volume. More particles crowded together means they collide more often."
+      },
+      {
+        "q": "A catalyst speeds up a reaction by…",
+        "a": [
+          "Lowering the activation energy, without being used up",
+          "Making particles collide more often, then being used up",
+          "Heating the reactants so they move faster",
+          "Adding extra reactant particles to the mix"
+        ],
+        "why": "With a lower activation energy, more of the collisions that already happen have enough energy to work. A catalyst doesn't make particles collide more often. Enzymes in your body are catalysts."
+      }
+    ]
+  },
+  "chem-p1": {
+    "title": "Unit 2 Part 1 · Chemistry: Atoms, ions and naming",
+    "short": "Unit 2 Part 1 · Chemistry",
+    "course": "Science 1206",
+    "qs": [
+      {
+        "q": "In WHMIS, the 'W' stands for…",
+        "a": [
+          "Workplace",
+          "Warning",
+          "Worldwide",
+          "Waste"
+        ],
+        "why": "WHMIS = Workplace Hazardous Materials Information System: Canada's system of warning symbols and safety information for dangerous materials."
+      },
+      {
+        "q": "What does an SDS give you?",
+        "a": [
+          "Safety information about one chemical",
+          "A list of every element and its mass",
+          "The steps for writing up a lab report",
+          "A map of the school's emergency exits"
+        ],
+        "why": "SDS = Safety Data Sheet. It covers the hazards of one substance, how to handle, store and dispose of it safely, and first aid if something goes wrong."
+      },
+      {
+        "q": "The WHMIS 'flame over circle' pictogram warns of…",
+        "a": [
+          "An oxidizing hazard",
+          "A flammable hazard",
+          "A gas under pressure",
+          "A corrosive material"
+        ],
+        "why": "Oxidizers can start a fire or make one burn hotter, for example by giving off oxygen. The plain flame is for flammable materials; the gas cylinder is for gases under pressure; corrosion is for corrosive materials."
+      },
+      {
+        "q": "Which WHMIS pictogram has a round border instead of a red diamond?",
+        "a": [
+          "Biohazardous infectious materials",
+          "Skull and crossbones (acute toxicity)",
+          "Exploding bomb (explosive hazards)",
+          "Health hazard (chronic health effects)"
+        ],
+        "why": "Biohazardous infectious materials use a round black border. The others are in red diamonds. Skull and crossbones = acute toxicity (can kill)."
+      },
+      {
+        "q": "The halogens are in group…",
+        "a": [
+          "17",
+          "1",
+          "2",
+          "18"
+        ],
+        "why": "Group 1 = alkali metals, group 2 = alkaline earth metals, group 17 = halogens, group 18 = noble gases."
+      },
+      {
+        "q": "Why don't the noble gases normally form ions?",
+        "a": [
+          "Their valence shells are already full",
+          "They have no valence electrons at all",
+          "They are metals, so they share electrons",
+          "They are too heavy to lose electrons"
+        ],
+        "why": "Atoms gain or lose electrons to get a full outer shell. Noble gases already have one, so they are stable as they are."
+      },
+      {
+        "q": "Hydrogen is a special case on the periodic table because it…",
+        "a": [
+          "Can lose an electron (H⁺) or gain one (H⁻)",
+          "Is a noble gas with a full outer shell",
+          "Has no protons, only one electron",
+          "Is the heaviest element in the universe"
+        ],
+        "why": "Hydrogen doesn't belong to one group. Sometimes it loses its electron (H⁺), sometimes it gains one (H⁻), and sometimes it shares (H₂O, NH₃)."
+      },
+      {
+        "q": "Metals usually form…",
+        "a": [
+          "Positive ions (cations) by losing electrons",
+          "Negative ions (anions) by gaining electrons",
+          "No ions at all",
+          "Neutral molecules"
+        ],
+        "why": "Metals have only a few valence electrons, so it's easier to give them away. Losing negative electrons leaves more protons than electrons: a positive ion."
+      },
+      {
+        "q": "A negative ion is called…",
+        "a": [
+          "An anion",
+          "A cation",
+          "A molecule",
+          "An isotope"
+        ],
+        "why": "Cation = positive (lost electrons). Anion = negative (gained electrons). Non-metal anions get an -ide ending: chloride, oxide, nitride."
+      },
+      {
+        "q": "A chlorine atom (2, 8, 7) becomes an ion by…",
+        "a": [
+          "Gaining 1 electron to become Cl⁻",
+          "Losing 7 electrons to become Cl⁷⁺",
+          "Gaining 2 electrons to become Cl²⁻",
+          "Losing 1 electron to become Cl⁺"
+        ],
+        "why": "Chlorine needs just 1 more electron to fill its outer shell. 17 protons and 18 electrons gives a charge of 1−."
+      },
+      {
+        "q": "Sodium (2, 8, 1) forms which ion?",
+        "a": [
+          "Na⁺",
+          "Na⁻",
+          "Na²⁺",
+          "Na⁷⁻"
+        ],
+        "why": "Losing its one valence electron is much easier than gaining 7. Then it has 11 protons and 10 electrons (2, 8): a charge of 1+."
+      },
+      {
+        "q": "How are the 12 electrons arranged in a magnesium ATOM?",
+        "a": [
+          "2, 8, 2",
+          "2, 10",
+          "8, 4",
+          "2, 8, 8"
+        ],
+        "why": "Fill the shells from the inside: 2, then 8, then the last 2. The ion Mg²⁺ loses those last 2, leaving 2, 8."
+      },
+      {
+        "q": "How many electrons does the ion Mg²⁺ have?",
+        "a": [
+          "10",
+          "12",
+          "14",
+          "2"
+        ],
+        "why": "A magnesium atom has 12 protons and 12 electrons. It loses 2 electrons, leaving 10. 12 protons − 10 electrons = a charge of 2+."
+      },
+      {
+        "q": "Sodium has atomic number 11 and an atomic mass of 23. How many neutrons does it have?",
+        "a": [
+          "12",
+          "11",
+          "23",
+          "34"
+        ],
+        "why": "Neutrons = atomic mass (rounded) − atomic number = 23 − 11 = 12. The atomic number is the number of protons."
+      },
+      {
+        "q": "In an ionic bond, electrons are…",
+        "a": [
+          "Transferred from a metal to a non-metal",
+          "Shared equally between two non-metals",
+          "Destroyed as the two ions attract",
+          "Shared between two metal atoms"
+        ],
+        "why": "Ionic = transfer: the metal gives electrons to the non-metal, then the positive and negative ions attract. Covalent = sharing between non-metals."
+      },
+      {
+        "q": "Which pair of elements would form an IONIC compound?",
+        "a": [
+          "Potassium and sulfur",
+          "Carbon and oxygen",
+          "Nitrogen and hydrogen",
+          "Sulfur and oxygen"
+        ],
+        "why": "Potassium is a metal and sulfur is a non-metal, so they form ions: K₂S. The other pairs are two non-metals, so they share electrons and form molecular compounds."
+      },
+      {
+        "q": "Which is a MOLECULAR compound?",
+        "a": [
+          "CO₂",
+          "NaCl",
+          "CaCO₃",
+          "KMnO₄"
+        ],
+        "why": "CO₂ is made of two non-metals joined by covalent bonds. NaCl, CaCO₃ and KMnO₄ each have a metal ion, so they are ionic."
+      },
+      {
+        "q": "Which property belongs to IONIC compounds?",
+        "a": [
+          "High melting points; hard, brittle crystals",
+          "Low melting points; soft, waxy solids",
+          "Usually gases or liquids at room temperature",
+          "Never conduct electricity, even when melted"
+        ],
+        "why": "Ionic compounds are crystalline solids held together by strong attractions throughout the lattice, so their melting points are high. They conduct electricity when dissolved or melted."
+      },
+      {
+        "q": "Which compound conducts electricity when dissolved in water?",
+        "a": [
+          "NaCl (table salt)",
+          "C₁₂H₂₂O₁₁ (sucrose)",
+          "CH₄ (methane)",
+          "H₂O₂ (hydrogen peroxide)"
+        ],
+        "why": "NaCl is ionic. In water it separates into Na⁺ and Cl⁻ ions that can move and carry current. Molecular compounds like sucrose don't form ions."
+      },
+      {
+        "q": "Which element exists as a diatomic molecule?",
+        "a": [
+          "Nitrogen (N₂)",
+          "Neon (Ne)",
+          "Sodium (Na)",
+          "Carbon (C)"
+        ],
+        "why": "Remember HONClBrIF: H₂, O₂, N₂, Cl₂, Br₂, I₂, F₂. Phosphorus (P₄) and sulfur (S₈) are special polyatomic elements."
+      },
+      {
+        "q": "The correct name for CO is…",
+        "a": [
+          "carbon monoxide",
+          "monocarbon monoxide",
+          "carbon oxide",
+          "carbon(II) oxide"
+        ],
+        "why": "Molecular: use prefixes, but never 'mono' on the first element. Drop the double vowel: 'monooxide' becomes 'monoxide'."
+      },
+      {
+        "q": "The correct name for N₂O₄ is…",
+        "a": [
+          "dinitrogen tetroxide",
+          "nitrogen oxide",
+          "nitrogen(IV) oxide",
+          "dinitrogen pentoxide"
+        ],
+        "why": "Both elements are non-metals, so use prefixes: 2 = di, 4 = tetra. Drop the double vowel: 'tetraoxide' becomes 'tetroxide'."
+      },
+      {
+        "q": "The correct name for P₄O₁₀ is…",
+        "a": [
+          "tetraphosphorus decoxide",
+          "phosphorus oxide",
+          "tetraphosphorus decaoxide",
+          "phosphorus(X) oxide"
+        ],
+        "why": "4 = tetra, 10 = deca. 'decaoxide' drops the double vowel to become 'decoxide'. Roman numerals are only for multivalent metals in ionic compounds."
+      },
+      {
+        "q": "The formula for carbon tetrachloride is…",
+        "a": [
+          "CCl₄",
+          "C₄Cl",
+          "CCl",
+          "C₄Cl₄"
+        ],
+        "why": "Prefixes become subscripts: no prefix on carbon = 1, tetra = 4 chlorines."
+      },
+      {
+        "q": "The formula for sulfur hexafluoride is…",
+        "a": [
+          "SF₆",
+          "S₆F",
+          "SF",
+          "S₆F₆"
+        ],
+        "why": "No prefix on sulfur = 1 sulfur. Hexa = 6 fluorines. Prefixes: mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octa 8, nona 9, deca 10."
+      },
+      {
+        "q": "Laughing gas is…",
+        "a": [
+          "N₂O, dinitrogen monoxide",
+          "NO₂, nitrogen dioxide",
+          "NH₃, ammonia",
+          "O₃, ozone"
+        ],
+        "why": "Learn the common ones: water H₂O, methane CH₄, ammonia NH₃, hydrogen peroxide H₂O₂, laughing gas N₂O, ozone O₃, glucose C₆H₁₂O₆, sucrose C₁₂H₂₂O₁₁."
+      },
+      {
+        "q": "Glucose has the formula…",
+        "a": [
+          "C₆H₁₂O₆",
+          "C₁₂H₂₂O₁₁",
+          "CH₄",
+          "H₂O₂"
+        ],
+        "why": "Glucose = C₆H₁₂O₆. Sucrose (table sugar) = C₁₂H₂₂O₁₁. Methane = CH₄. Hydrogen peroxide = H₂O₂."
+      },
+      {
+        "q": "Ammonia has the formula…",
+        "a": [
+          "NH₃",
+          "NH₄",
+          "N₂O",
+          "NO₃"
+        ],
+        "why": "Ammonia = NH₃. NH₄⁺ is the ammonium ion, N₂O is laughing gas, and NO₃⁻ is the nitrate ion."
+      },
+      {
+        "q": "The formula for aluminum oxide is…",
+        "a": [
+          "Al₂O₃",
+          "AlO",
+          "Al₃O₂",
+          "AlO₃"
+        ],
+        "why": "Al³⁺ and O²⁻. Criss-cross the charge numbers: Al₂O₃. Check: 2(+3) + 3(−2) = 0."
+      },
+      {
+        "q": "The formula for calcium oxide is…",
+        "a": [
+          "CaO",
+          "Ca₂O₂",
+          "Ca₂O",
+          "CaO₂"
+        ],
+        "why": "Ca²⁺ and O²⁻ criss-cross to Ca₂O₂, then reduce to the lowest ratio: CaO. Check: +2 − 2 = 0."
+      },
+      {
+        "q": "The formula for lithium nitride is…",
+        "a": [
+          "Li₃N",
+          "LiN₃",
+          "LiN",
+          "Li₂N₃"
+        ],
+        "why": "Li⁺ and N³⁻. It takes three 1+ charges to balance one 3− charge, so Li₃N."
+      },
+      {
+        "q": "The correct name for FeCl₃ is…",
+        "a": [
+          "iron(III) chloride",
+          "iron chloride",
+          "iron trichloride",
+          "iron(I) chloride"
+        ],
+        "why": "Iron is multivalent. 3 chlorides × (1−) = 3−, on 1 iron, so the iron is 3+: iron(III). Ionic compounds never use prefixes like 'tri'."
+      },
+      {
+        "q": "The correct name for CuF is…",
+        "a": [
+          "copper(I) fluoride",
+          "copper(II) fluoride",
+          "copper fluoride",
+          "copper monofluoride"
+        ],
+        "why": "Copper is multivalent. One fluoride is 1−, so the one copper must be 1+: copper(I)."
+      },
+      {
+        "q": "The correct name for PbO₂ is…",
+        "a": [
+          "lead(IV) oxide",
+          "lead(II) oxide",
+          "lead dioxide",
+          "lead(I) oxide"
+        ],
+        "why": "2 oxides × (2−) = 4− in total, on 1 lead, so the lead is 4+: lead(IV) oxide. Always do the math; don't just read the subscript."
+      },
+      {
+        "q": "The formula for iron(III) oxide is…",
+        "a": [
+          "Fe₂O₃",
+          "FeO",
+          "FeO₃",
+          "Fe₃O₂"
+        ],
+        "why": "The (III) means Fe³⁺. With O²⁻, criss-cross: Fe₂O₃. Check: 2(+3) + 3(−2) = 0."
+      },
+      {
+        "q": "The formula for magnesium hydroxide is…",
+        "a": [
+          "Mg(OH)₂",
+          "MgOH₂",
+          "Mg₂(OH)",
+          "Mg₂OH"
+        ],
+        "why": "Mg²⁺ needs two OH⁻. When you need more than one polyatomic ion, put it in brackets: Mg(OH)₂."
+      },
+      {
+        "q": "The formula for ammonium phosphate is…",
+        "a": [
+          "(NH₄)₃PO₄",
+          "NH₄PO₄",
+          "NH₄(PO₄)₃",
+          "(NH₄)₂PO₄"
+        ],
+        "why": "Ammonium is NH₄⁺ and phosphate is PO₄³⁻. It takes three 1+ ions to balance one 3− ion, and the brackets show three whole ammonium ions."
+      },
+      {
+        "q": "The correct name for Na₂CO₃ is…",
+        "a": [
+          "sodium carbonate",
+          "disodium carbonide",
+          "sodium carbon oxide",
+          "sodium(II) carbonate"
+        ],
+        "why": "CO₃²⁻ is the polyatomic ion carbonate. Use its name exactly as on your ion sheet. Sodium is not multivalent, so no Roman numeral."
+      },
+      {
+        "q": "The correct name for Mg(NO₂)₂ is…",
+        "a": [
+          "magnesium nitrite",
+          "magnesium nitrate",
+          "magnesium nitride",
+          "magnesium(II) nitrite"
+        ],
+        "why": "NO₂⁻ is nitrite and NO₃⁻ is nitrate. Nitride is N³⁻ on its own. Magnesium is not multivalent, so no Roman numeral."
+      },
+      {
+        "q": "Why do molecular compounds need prefixes but ionic compounds don't?",
+        "a": [
+          "Two non-metals can combine in more than one ratio (CO, CO₂)",
+          "Ionic compounds are too small to need any prefixes",
+          "Prefixes only work when a metal is in the compound",
+          "Molecular compounds have charges that must be shown"
+        ],
+        "why": "In an ionic compound the charges decide the ratio, so there is only one possible formula. Non-metals share electrons in different ratios, so the prefix tells you which compound it is."
+      }
+    ]
+  },
+  "weather-p2": {
+    "title": "Unit 1 Part 2 · Weather: Extreme weather, forecasting and climate",
+    "short": "Unit 1 Part 2 · Weather",
+    "course": "Science 1206",
+    "qs": [
+      {
+        "q": "What keeps the air rising inside a growing thunderstorm?",
+        "a": [
+          "Condensing water vapour releases heat, keeping the air warm",
+          "Cold air sinking from above pushes the warm air up",
+          "Lightning heats the air inside the cloud, so it rises",
+          "The Coriolis effect spins the air upward faster"
+        ],
+        "why": "As warm, moist air rises it cools and its water vapour condenses, releasing heat. That heat keeps the air warmer (less dense) than the air around it, so it keeps rising and builds a cumulonimbus cloud (thunderhead)."
+      },
+      {
+        "q": "The MATURE stage of a thunderstorm is when…",
+        "a": [
+          "Updrafts and downdrafts both happen; the storm is at its worst",
+          "Only updrafts happen, as the cumulus cloud grows taller",
+          "The downdraft cuts off the warm air and the storm fades",
+          "The cloud is just starting to form from rising air"
+        ],
+        "why": "Three stages: cumulus (updraft only) → mature (updraft and downdraft: the worst weather) → dissipating (the downdraft cuts off the warm air)."
+      },
+      {
+        "q": "A tornado is…",
+        "a": [
+          "A violent, rotating funnel of air that touches the ground",
+          "A spinning storm that forms over warm ocean water",
+          "A funnel cloud that stays high up and never lands",
+          "A winter storm with strong winds and blowing snow"
+        ],
+        "why": "Strong winds high up make the rising air in a big thunderstorm rotate into a funnel cloud. Once it touches the ground it is a tornado. Tornadoes are rated EF0 to EF5 by the damage they do."
+      },
+      {
+        "q": "Why are tornadoes rare in Newfoundland?",
+        "a": [
+          "The cold ocean keeps the air near the ground cool and stable",
+          "Newfoundland is too far north to have thunderstorms",
+          "The Labrador Current blows them away",
+          "Tornadoes only form in the southern hemisphere"
+        ],
+        "why": "Tornadoes need strong, unstable rising air. The cold ocean around us keeps the air near the ground cool and stable."
+      },
+      {
+        "q": "Where does a hurricane get its energy?",
+        "a": [
+          "Heat released as water vapour from the warm ocean condenses",
+          "Cold, dry Arctic air clashing with warm, humid air",
+          "The jet stream's fast winds feeding it from above",
+          "Electricity from lightning strikes heating its centre"
+        ],
+        "why": "Warm air picks up moisture from warm ocean water and rises. The vapour condenses and releases heat, so the air rises faster, the surface pressure drops, more air rushes in, and the Coriolis effect spins it."
+      },
+      {
+        "q": "A hurricane needs ocean water of about…",
+        "a": [
+          "About 26.5 °C or warmer",
+          "About 0 °C or warmer",
+          "About 10 °C or warmer",
+          "About 50 °C or warmer"
+        ],
+        "why": "Hurricanes form over ocean water of about 26.5 °C or warmer, at least about 5° from the equator (so the Coriolis effect can spin them). That's why the season is late summer to early fall, when the oceans hold the most heat."
+      },
+      {
+        "q": "Why does a hurricane weaken once it moves over land or cold water?",
+        "a": [
+          "It loses its supply of warm, moist air",
+          "The Coriolis effect is stronger over land",
+          "Land reflects all of its rain",
+          "Cold water makes it spin faster"
+        ],
+        "why": "A hurricane runs on the heat released by condensing water vapour from warm ocean water. Over land or cold water that fuel is cut off."
+      },
+      {
+        "q": "The calm centre of a hurricane is the…",
+        "a": [
+          "Eye",
+          "Eyewall",
+          "Rainband",
+          "Anvil"
+        ],
+        "why": "The eye is calm, often with clear sky. The eyewall around it has the strongest winds. Spiral rainbands curl out from the centre."
+      },
+      {
+        "q": "A storm is called a hurricane once its sustained winds are more than…",
+        "a": [
+          "119 km/h",
+          "40 km/h",
+          "10 km/h",
+          "500 km/h"
+        ],
+        "why": "A tropical storm becomes a hurricane at sustained winds over 119 km/h. The same kind of storm is called a typhoon in the western Pacific and a cyclone near the Indian Ocean."
+      },
+      {
+        "q": "A nor'easter gets its energy from…",
+        "a": [
+          "Cold Arctic air clashing with warm, humid air from the south",
+          "Warm tropical ocean water, the same way as a hurricane",
+          "Sea breezes blowing in from the cold Labrador Current",
+          "Heat from El Niño warming the whole Atlantic"
+        ],
+        "why": "A nor'easter can have hurricane-force winds, but its energy comes from the big temperature difference between two clashing air masses, not from warm tropical water. Usually September to April."
+      },
+      {
+        "q": "By the textbook's definition, a blizzard has…",
+        "a": [
+          "Winds over 56 km/h, visibility under 0.5 km, for 3+ hours",
+          "More than 30 cm of new snow falling in a single day",
+          "Any snowfall that comes with a strong wind",
+          "Temperatures below −30 °C with light snow"
+        ],
+        "why": "A blizzard is defined by wind, visibility and time, not by how much snow falls. The snow can be blowing off the ground rather than falling."
+      },
+      {
+        "q": "El Niño is when…",
+        "a": [
+          "Surface water in the eastern Pacific near the equator warms",
+          "The Atlantic Ocean near Newfoundland freezes over",
+          "The trade winds across the Pacific become much stronger",
+          "The jet stream disappears for the whole winter"
+        ],
+        "why": "During El Niño the winds across the South Pacific weaken and can even reverse to flow east, and warm surface water spreads to the eastern Pacific. It changes weather patterns around the world."
+      },
+      {
+        "q": "La Niña is when…",
+        "a": [
+          "Westward winds across the Pacific strengthen; equator water cools",
+          "The eastern Pacific near the equator warms more than normal",
+          "The winds across the Pacific reverse and flow to the east",
+          "The Gulf Stream stops flowing past Newfoundland"
+        ],
+        "why": "La Niña is the opposite of El Niño. In eastern North America it tends to bring colder, snowier winters and longer, more powerful tornado and hurricane seasons."
+      },
+      {
+        "q": "During an El Niño year, the Atlantic coast usually gets…",
+        "a": [
+          "Fewer, weaker hurricanes",
+          "More, stronger hurricanes",
+          "No change at all",
+          "Tornadoes every week"
+        ],
+        "why": "El Niño changes about a quarter of the world's weather patterns. For North America's west coast it brings warm, wet winters; for the Atlantic coast, fewer and weaker hurricanes and tornadoes."
+      },
+      {
+        "q": "A barometer measures ______, and a FALLING reading means ______.",
+        "a": [
+          "air pressure (kPa); a low is coming",
+          "air pressure (kPa); fair weather is coming",
+          "temperature (°C); it is cooling",
+          "humidity (%); the air is drying out"
+        ],
+        "why": "A barometer measures atmospheric pressure in kilopascals. Falling pressure means a low is approaching; rising pressure usually means fair weather."
+      },
+      {
+        "q": "An anemometer measures…",
+        "a": [
+          "Wind speed",
+          "Wind direction",
+          "Air pressure",
+          "Humidity"
+        ],
+        "why": "Anemometer = wind speed (km/h; the wind spins its cups). Wind vane = direction. Barometer = pressure (kPa). Hygrometer = relative humidity (%). Rain gauge = rainfall (mm)."
+      },
+      {
+        "q": "A wind vane's arrow points…",
+        "a": [
+          "In the direction the wind is coming FROM",
+          "In the direction the wind is going",
+          "Always north",
+          "Toward low pressure"
+        ],
+        "why": "A west wind comes from the west, and the wind vane's arrow points west. Winds are always named for where they come from."
+      },
+      {
+        "q": "A hygrometer measures…",
+        "a": [
+          "Relative humidity (%)",
+          "Rainfall (mm)",
+          "Air pressure (kPa)",
+          "Wind speed (km/h)"
+        ],
+        "why": "Relative humidity compares the water vapour in the air with the most the air could hold at that temperature. With wet and dry bulbs: the bigger the difference between them, the drier the air."
+      },
+      {
+        "q": "The main job of weather radar is to…",
+        "a": [
+          "Find precipitation: where it is and how heavy",
+          "Take pictures of clouds from orbit around Earth",
+          "Measure the air pressure at the ground",
+          "Measure the temperature high in the sky"
+        ],
+        "why": "Radar sends out radio waves that bounce off rain, snow and hail, even through cloud. Doppler radar also shows which way and how fast a storm is moving. Satellites are the ones that watch clouds from orbit."
+      },
+      {
+        "q": "Which two are examples of remote sensing?",
+        "a": [
+          "Weather radar and weather satellites",
+          "A thermometer and a barometer",
+          "A rain gauge and a wind vane",
+          "An anemometer and a hygrometer"
+        ],
+        "why": "Remote sensing collects data from a distance, without touching what it observes. The other instruments measure the weather right where they are."
+      },
+      {
+        "q": "A weather balloon carries a radiosonde. What does it do?",
+        "a": [
+          "Measures conditions high up and radios the data down",
+          "Takes pictures of Earth's clouds from orbit",
+          "Measures rainfall at a weather station on the ground",
+          "Seeds clouds so that rain falls from them"
+        ],
+        "why": "The radiosonde sends data as the balloon rises. Tracking the balloon also gives wind speed and direction. High up the balloon bursts and a parachute brings the radiosonde back down."
+      },
+      {
+        "q": "Which is a QUANTITATIVE weather observation?",
+        "a": [
+          "The wind is 40 km/h from the west",
+          "It looks much foggier than it did yesterday",
+          "The sky looks dark and stormy to the west",
+          "It feels very cold outside this morning"
+        ],
+        "why": "Quantitative observations are measurements with numbers, made with instruments. Qualitative observations describe what you notice with your senses."
+      },
+      {
+        "q": "On a weather map, isotherms join places that have the same…",
+        "a": [
+          "Temperature",
+          "Air pressure",
+          "Rainfall",
+          "Wind speed"
+        ],
+        "why": "Isotherms join places with equal temperature. Isobars join places with equal pressure; the closer together the isobars, the stronger the wind."
+      },
+      {
+        "q": "On a weather map, isobars drawn very close together mean…",
+        "a": [
+          "Strong winds",
+          "No wind at all",
+          "Heavy fog",
+          "Very high temperatures"
+        ],
+        "why": "Close isobars mean the pressure changes a lot over a short distance, so air rushes from high to low pressure: strong wind."
+      },
+      {
+        "q": "After a cold front passes, the weather usually becomes…",
+        "a": [
+          "Colder and clearing, with pressure rising",
+          "Warmer and more humid, with pressure falling",
+          "Foggy for several days, with no wind",
+          "Calm, with long, steady rain for a day"
+        ],
+        "why": "Ahead of the warm front: thickening cloud and long, steady precipitation. Between the fronts: warm and humid. Behind the cold front: colder, clearing, pressure rising."
+      },
+      {
+        "q": "Which forecast is the MOST reliable?",
+        "a": [
+          "A short range forecast for tomorrow",
+          "A long range forecast for 7 days from now",
+          "They are always equally reliable",
+          "A forecast for next month"
+        ],
+        "why": "Short range forecasts cover up to 48 hours and are quite accurate. Long range forecasts cover 3 to 7 days and are less reliable. The farther ahead, the less reliable."
+      },
+      {
+        "q": "Persistence forecasting assumes…",
+        "a": [
+          "The current weather will continue",
+          "The weather will be the same as last year",
+          "The opposite weather is coming",
+          "Computer models are always right"
+        ],
+        "why": "Persistence works for a few hours. Nowcasting (up to about 6 hours) tracks storms with radar and satellites. Longer forecasts use computer models and statistics of past weather."
+      },
+      {
+        "q": "Why can a forecast for your own town be wrong even when the models are good?",
+        "a": [
+          "Models can't predict effects of local terrain and winds",
+          "Forecasters pick the weather at random each day",
+          "Satellites can't see clouds over small towns",
+          "The weather never changes, so models overthink it"
+        ],
+        "why": "The atmosphere is one of the most unpredictable systems on Earth. Models make assumptions that fit some situations but not others, and they miss local effects like the cliffs at Cape St. Mary's."
+      },
+      {
+        "q": "Today's 5-day forecast is about as accurate as a 2-day forecast was 20 years ago. Why?",
+        "a": [
+          "Better satellites, radar, computers and models",
+          "The weather has become simpler",
+          "There are fewer storms now",
+          "Forecasts are only made for big cities"
+        ],
+        "why": "More and better data (satellites, radar, weather balloons) plus faster computers and better models have steadily improved forecasts."
+      },
+      {
+        "q": "A very thin tree ring tells you that year was…",
+        "a": [
+          "A hard year for growth, such as a drought",
+          "An excellent year for growth, with lots of rain",
+          "A normal year, like every other year",
+          "The year the tree was first planted"
+        ],
+        "why": "Each year a tree adds a ring. Thick rings mean good growing conditions; thin rings mean a harder year. Tree rings record droughts, floods and fires hundreds of years back."
+      },
+      {
+        "q": "A fossil of a tropical fish is found in the rock of an Arctic island. What does it tell us?",
+        "a": [
+          "That place once had a much warmer climate",
+          "Fish can live anywhere",
+          "The fossil was carried there by a bird",
+          "The Arctic has always been warm"
+        ],
+        "why": "Living things are adapted to their climate. A tropical fish fossil means the area was once warm enough for tropical fish, much further back than tree rings or ice cores can reach."
+      },
+      {
+        "q": "How do ice cores tell us about past climates?",
+        "a": [
+          "Yearly layers trap air, dust and pollen that can be tested",
+          "The colour of the ice shows how much rain fell",
+          "Frozen fish fossils inside show the ocean temperature",
+          "Old ice melts faster, which shows how warm it was"
+        ],
+        "why": "Snow builds up in yearly layers. Air bubbles show past carbon dioxide and other gases; oxygen isotopes and ice crystals show temperature; dust and ash show eruptions and fires; pollen shows the plants alive then."
+      },
+      {
+        "q": "The ENHANCED (anthropogenic) greenhouse effect is caused mainly by…",
+        "a": [
+          "Humans burning fossil fuels and cutting down forests",
+          "Volcanoes erupting more often than in the past",
+          "The ozone layer reflecting Earth's heat back down",
+          "Earth's orbit moving closer to the Sun each year"
+        ],
+        "why": "Anthropogenic means \"human-caused\". Burning fossil fuels and cutting forests add extra greenhouse gases, mostly carbon dioxide. They absorb more of the heat Earth gives off, so Earth keeps more energy than it loses and its average temperature rises."
+      },
+      {
+        "q": "Which greenhouse gas comes from cows, flooded rice fields and landfills?",
+        "a": [
+          "Methane",
+          "Carbon dioxide",
+          "Nitrous oxide",
+          "Oxygen"
+        ],
+        "why": "Methane absorbs about 25 times as much heat as carbon dioxide. Carbon dioxide comes mostly from burning fossil fuels and from deforestation; nitrous oxide from farming, fertilizers and vehicle exhaust."
+      },
+      {
+        "q": "How does cutting down forests add to the greenhouse effect?",
+        "a": [
+          "Fewer trees take in CO₂, and burning the debris releases more",
+          "Cut trees give off large amounts of methane as they dry",
+          "Bare stumps reflect more sunlight back up into the air",
+          "Logging machines thin the ozone layer above the forest"
+        ],
+        "why": "Trees remove carbon dioxide from the air for photosynthesis. Removing them leaves more CO₂ in the air, and burning logging debris adds even more."
+      },
+      {
+        "q": "Climate change means…",
+        "a": [
+          "Long-term changes in temperature, precipitation, wind and storms",
+          "Only that average temperatures are rising, nothing else",
+          "One unusually cold winter or one very hot summer",
+          "The hole in the ozone layer over Antarctica growing"
+        ],
+        "why": "Global warming is the rise in Earth's average temperature. Climate change is broader: long-term changes in all parts of the weather."
+      },
+      {
+        "q": "Why are many corals turning white and dying?",
+        "a": [
+          "Warm water makes them expel the algae that feed them",
+          "They are being eaten by more and more krill",
+          "Sea ice is spreading over the reefs and shading them",
+          "The water around them is getting colder each year"
+        ],
+        "why": "Corals depend on algae living inside them for food. In water that is too warm they push the algae out, turn white and can die."
+      },
+      {
+        "q": "Sea level is rising mainly because…",
+        "a": [
+          "Warm water expands, and melting land ice adds water",
+          "More rain is falling on the ocean than before",
+          "The ocean floor is slowly rising and pushing water up",
+          "Bigger waves are pushing more water onto the land"
+        ],
+        "why": "As water warms it takes up more space. Ice melting on land (glaciers, snow packs) adds new water to the ocean. Low-lying coasts flood, and the life there, including people, must move."
+      },
+      {
+        "q": "Melting sea ice threatens polar bears because…",
+        "a": [
+          "They hunt seals from the ice",
+          "They eat the ice",
+          "Ice keeps them warm",
+          "They lay eggs on the ice"
+        ],
+        "why": "Polar regions are warming the most. Less sea ice means less hunting ground for polar bears and harder travel and hunting for the Inuit."
+      },
+      {
+        "q": "Thawing permafrost in Canada's North causes…",
+        "a": [
+          "Shifting ground: houses collapse and trees tilt",
+          "More sea ice forming along the Arctic coast",
+          "Colder winters across all of Canada every year",
+          "Fewer mosquitoes, so diseases spread less"
+        ],
+        "why": "Permafrost is ground that stays frozen all year. When it thaws, the ground slumps and shifts. Climate change also spreads disease carriers, like the mosquitoes that carry West Nile virus."
+      },
+      {
+        "q": "Someone says, \"It was a cold winter, so global warming isn't real.\" The best scientific reply is…",
+        "a": [
+          "One winter is weather; climate is the long-term average, which is rising",
+          "Agree: one cold winter proves global warming is not happening",
+          "Winters don't count, because science only uses summer data",
+          "Weather and climate mean the same thing, so they're right"
+        ],
+        "why": "To defend a position: make a claim, back it with evidence (temperature records, ice cores, shrinking ice, rising seas) and explain how the evidence supports it."
+      },
+      {
+        "q": "Which is SCIENTIFIC EVIDENCE that humans are changing the climate?",
+        "a": [
+          "Ice cores: CO₂ is far above anything in 800 000 years",
+          "Many people say summers feel hotter than they used to",
+          "A news story about one bad heat wave last summer",
+          "It rained a lot more than usual last week"
+        ],
+        "why": "Good evidence is measured data: ice cores show CO₂ and temperature moving together for 800 000 years, and average temperatures have risen since the 1880s faster than before."
+      }
+    ]
+  },
+  "weather-p1": {
+    "title": "Unit 1 Part 1 · Weather: Energy, air masses, winds, fronts and currents",
+    "short": "Unit 1 Part 1 · Weather",
+    "course": "Science 1206",
+    "qs": [
+      {
+        "q": "Which statement describes CLIMATE, not weather?",
+        "a": [
+          "Winters here are usually cold and snowy, year after year",
+          "It is foggy and cool in St. John's this morning",
+          "A thunderstorm with hail hit Gander yesterday afternoon",
+          "Tomorrow will be windy, with rain in the evening"
+        ],
+        "why": "Weather is what the atmosphere is doing at one time and place. Climate is the pattern of weather in a region over a long time: years, decades or longer."
+      },
+      {
+        "q": "Oceans, rivers, ice and the water vapour in the air together make up the…",
+        "a": [
+          "Hydrosphere",
+          "Lithosphere",
+          "Biosphere",
+          "Atmosphere"
+        ],
+        "why": "The hydrosphere is all the water on or near Earth's surface, including ice and water vapour. The lithosphere is the land, the biosphere is everywhere life is found, and the atmosphere is the layer of gases."
+      },
+      {
+        "q": "Earth's average temperature stays steady because…",
+        "a": [
+          "Earth sends as much energy back to space as it absorbs",
+          "Earth absorbs all of the sunlight that reaches it",
+          "Sunlight cannot pass through the atmosphere",
+          "Clouds block all incoming energy"
+        ],
+        "why": "This balance is Earth's energy budget. If Earth absorbed more energy than it gave off, it would keep warming; if it gave off more, it would keep cooling."
+      },
+      {
+        "q": "Of all the sunlight that reaches Earth, about how much is absorbed by the SURFACE (land and water)?",
+        "a": [
+          "About 50%",
+          "About 5%",
+          "About 20%",
+          "About 100%"
+        ],
+        "why": "Of every 100 units of sunlight: about 25 are reflected by clouds and particles, 5 are reflected by land and sea, 20 are absorbed by the atmosphere, and 50 are absorbed by the surface."
+      },
+      {
+        "q": "Which type of energy transfer does NOT need particles?",
+        "a": [
+          "Radiation",
+          "Conduction",
+          "Convection",
+          "Advection"
+        ],
+        "why": "Radiation travels as electromagnetic waves, so sunlight can cross empty space to reach Earth. Conduction, convection and advection all need particles of air, water or rock."
+      },
+      {
+        "q": "On a hot day, air right above a sunny parking lot warms up because it touches the hot pavement. This is…",
+        "a": [
+          "Conduction",
+          "Radiation",
+          "Advection",
+          "Sublimation"
+        ],
+        "why": "Conduction passes energy from particle to particle where they touch: the energetic particles of the hot pavement collide with the air particles touching it."
+      },
+      {
+        "q": "Advection is…",
+        "a": [
+          "A horizontal (sideways) transfer of energy",
+          "A vertical transfer of energy as warm fluid rises",
+          "Energy travelling as waves",
+          "Energy passed between particles that touch"
+        ],
+        "why": "Convection moves energy up and down (warm, less dense fluid rises; cool, denser fluid sinks). Advection moves it sideways. Together they make convection currents in the air and the ocean."
+      },
+      {
+        "q": "Which surface has the HIGHEST albedo?",
+        "a": [
+          "Fresh snow",
+          "Dark ocean water",
+          "Asphalt road",
+          "Pine forest"
+        ],
+        "why": "Albedo is how much light a surface reflects. Fresh snow is bright white and reflects most of the sunlight that hits it, so it absorbs little energy."
+      },
+      {
+        "q": "Specific heat capacity is…",
+        "a": [
+          "The heat 1 g of a substance absorbs to warm by 1 °C",
+          "How much of the sunlight a surface reflects",
+          "The temperature at which a substance starts to boil",
+          "How quickly heat travels through a piece of metal"
+        ],
+        "why": "Water has a very high specific heat capacity: it must absorb a lot of heat to warm up, and it releases a lot as it cools. That is why the hydrosphere is a great heat sink."
+      },
+      {
+        "q": "On a sunny summer afternoon at the coast, the air over the land is warmer than the air over the water. Why?",
+        "a": [
+          "Land has a lower specific heat capacity, so it heats faster",
+          "Land has a higher specific heat capacity, so it heats faster",
+          "Water reflects all of the sunlight that reaches it",
+          "The Sun's rays reach the land but not the water"
+        ],
+        "why": "Air takes on the temperature of the surface below it. Land warms quickly; water warms slowly. The warm air over the land rises and cooler air from over the water flows in: a sea breeze."
+      },
+      {
+        "q": "Why does St. John's have milder winters than places far inland?",
+        "a": [
+          "The ocean stores summer heat and releases it in winter",
+          "The coast is a little closer to the Sun in winter",
+          "Cold air from the ocean can't reach the coast",
+          "Wind never blows near the coast in winter"
+        ],
+        "why": "Water warms and cools slowly, so the ocean acts as a heat sink. In winter it gives back heat it stored in summer, keeping the coast milder. (In summer it keeps the coast cooler.)"
+      },
+      {
+        "q": "Without the natural greenhouse effect, Earth's average temperature would be about…",
+        "a": [
+          "About −18 °C instead of 14 °C",
+          "About 14 °C, the same as now",
+          "About 30 °C, like a hot summer day",
+          "About 100 °C, the boiling point of water"
+        ],
+        "why": "Greenhouse gases absorb heat given off by Earth's surface and radiate it again, some of it back down. The natural greenhouse effect keeps Earth livable."
+      },
+      {
+        "q": "Greenhouse gases warm Earth by…",
+        "a": [
+          "Absorbing heat from the surface and radiating it again",
+          "Reflecting sunlight before it reaches the ground",
+          "Making a hole in the ozone layer that lets in heat",
+          "Blocking sunlight so less of it can escape"
+        ],
+        "why": "Sunlight mostly passes through the air and warms the surface. The warm surface gives off heat, and greenhouse gases (water vapour, carbon dioxide, methane…) absorb it and radiate it again, so the atmosphere holds energy like a heat sink."
+      },
+      {
+        "q": "During condensation, heat is…",
+        "a": [
+          "Released",
+          "Absorbed",
+          "Neither absorbed nor released",
+          "Absorbed only at night"
+        ],
+        "why": "Condensation is gas → liquid. Changing to a state where the particles are closer together releases heat. That released heat is what powers thunderstorms and hurricanes."
+      },
+      {
+        "q": "Sublimation is a change from…",
+        "a": [
+          "Solid to gas",
+          "Gas to solid",
+          "Liquid to gas",
+          "Solid to liquid"
+        ],
+        "why": "Sublimation skips the liquid stage: ice or snow turns straight into water vapour. It absorbs heat. (The reverse, gas straight to solid, is called deposition.)"
+      },
+      {
+        "q": "Sweat cooling you down is an example of…",
+        "a": [
+          "Evaporation absorbing heat",
+          "Condensation releasing heat",
+          "Melting releasing heat",
+          "Freezing absorbing heat"
+        ],
+        "why": "Evaporation (liquid → gas) absorbs heat. The sweat takes that heat from your skin as it evaporates, so you cool down. Melting and evaporation absorb heat; freezing and condensation release it."
+      },
+      {
+        "q": "Ice at 0 °C keeps absorbing heat but stays at 0 °C until it has all melted. Where does the energy go?",
+        "a": [
+          "Into changing the state: latent heat of fusion",
+          "It is destroyed as the ice melts",
+          "Into the latent heat of vapourization",
+          "Into cooling the ice below 0 °C"
+        ],
+        "why": "\"Latent\" means hidden. This energy changes the state, not the temperature, so a thermometer doesn't show it. Fusion = melting/freezing. Vapourization = evaporating/condensing."
+      },
+      {
+        "q": "In the water cycle, energy is absorbed where water ______ and released where it ______.",
+        "a": [
+          "evaporates; condenses",
+          "condenses; evaporates",
+          "freezes; melts",
+          "condenses; sublimates"
+        ],
+        "why": "The water cycle moves energy as well as water. Water evaporating from warm oceans absorbs heat; when that vapour condenses into clouds, often far away, it releases the heat into the air there."
+      },
+      {
+        "q": "Why is the equator warmer than the poles?",
+        "a": [
+          "Sunlight hits it more directly, concentrating the energy",
+          "It is much closer to the Sun than the poles are",
+          "It has more oceans, which make their own heat",
+          "The poles get no sunlight at any time of year"
+        ],
+        "why": "Earth is a sphere. Near the poles, sunlight arrives at a low angle, so the same energy is spread over a bigger area and passes through more air. This unequal heating drives winds and ocean currents."
+      },
+      {
+        "q": "Air over a warm surface becomes…",
+        "a": [
+          "Less dense, so it rises and creates low pressure",
+          "More dense, so it sinks and creates high pressure",
+          "Less dense, so it sinks",
+          "More dense, so it rises"
+        ],
+        "why": "Warm air expands and becomes less dense, so it rises: low pressure below. Cold air is denser and sinks: high pressure. Air then flows from high to low pressure as wind."
+      },
+      {
+        "q": "Wind blows…",
+        "a": [
+          "From high pressure to low pressure",
+          "From low pressure to high pressure",
+          "Only from the ocean to the land",
+          "Only from north to south"
+        ],
+        "why": "Air is pushed from where the pressure is high toward where it is low. The bigger the difference over a short distance, the stronger the wind."
+      },
+      {
+        "q": "An air mass is…",
+        "a": [
+          "A huge body of air with about the same temperature and humidity",
+          "The boundary where a warm and a cold body of air meet",
+          "A spinning storm that forms around a low pressure centre",
+          "A layer of the atmosphere, such as the troposphere"
+        ],
+        "why": "An air mass takes on the temperature and humidity of the surface it forms over. Where two air masses meet, there is a front."
+      },
+      {
+        "q": "Which air mass is WARM and MOIST?",
+        "a": [
+          "Maritime tropical (mT)",
+          "Continental polar (cP)",
+          "Continental tropical (cT)",
+          "Maritime polar (mP)"
+        ],
+        "why": "Maritime = forms over water = moist. Tropical = warm. mT air forms over the warm Caribbean and Gulf of Mexico."
+      },
+      {
+        "q": "A cold, dry air mass that forms over the land in the far north is…",
+        "a": [
+          "Continental polar (cP)",
+          "Maritime tropical (mT)",
+          "Maritime polar (mP)",
+          "Continental tropical (cT)"
+        ],
+        "why": "Continental = forms over land = dry. Polar = cold. So cP air is cold and dry. (Arctic air, from over the Arctic ice, is even colder.)"
+      },
+      {
+        "q": "Maritime polar (mP) air forms over…",
+        "a": [
+          "Cold northern oceans, so it is cool and humid",
+          "Hot, dry land in Mexico",
+          "The frozen Arctic land, so it is dry",
+          "The warm Gulf of Mexico"
+        ],
+        "why": "Maritime = over water = humid. Polar = cold. mP air is cold and humid in winter and cool and humid in summer. Continental tropical (cT) air is the one from hot, dry land in the southwestern U.S. and Mexico."
+      },
+      {
+        "q": "A HIGH pressure system usually brings…",
+        "a": [
+          "Clear, dry weather: air sinks and winds blow outward, clockwise",
+          "Clouds and precipitation: air rises and winds blow inward",
+          "Thunderstorms every afternoon",
+          "Fog, because the air is rising"
+        ],
+        "why": "In a high, cool dense air sinks and spreads out. Sinking air warms, so clouds don't form. In the northern hemisphere the winds blow outward and clockwise."
+      },
+      {
+        "q": "In the northern hemisphere, air around a LOW pressure system moves…",
+        "a": [
+          "Counterclockwise and inward, bringing clouds and precipitation",
+          "Clockwise and outward, bringing clear, dry skies and sun",
+          "Clockwise and inward, bringing clear skies and calm air",
+          "Counterclockwise and outward, bringing dry, sunny weather"
+        ],
+        "why": "In a low, warm air rises, so the surrounding air flows in and turns counterclockwise. Rising air cools and its water vapour condenses into clouds, rain or snow."
+      },
+      {
+        "q": "In the northern hemisphere, the Coriolis effect turns moving air…",
+        "a": [
+          "To the right",
+          "To the left",
+          "Toward the equator, always",
+          "It doesn't turn: it goes straight"
+        ],
+        "why": "Earth's rotation makes anything moving straight across its surface curve: to the right in the northern hemisphere and to the left in the southern hemisphere."
+      },
+      {
+        "q": "Global wind belts form because…",
+        "a": [
+          "Unequal heating makes convection currents that Earth's spin turns",
+          "The Moon's gravity pulls the air around Earth in loops",
+          "Mountain ranges push the air sideways into belts",
+          "Ocean currents drag the air along above them"
+        ],
+        "why": "The equator is heated more than the poles, so air rises in some places and sinks in others, making convection loops. Earth's spin turns those winds so they blow from the east or the west."
+      },
+      {
+        "q": "Which winds carry most weather across Canada, and which way?",
+        "a": [
+          "The prevailing westerlies, from west to east",
+          "The trade winds, from east to west",
+          "The polar easterlies, from south to north",
+          "The jet stream, from north to south"
+        ],
+        "why": "Most of southern Canada, where most people live, is between 30° and 60° N, where the prevailing westerlies blow. That's why weather in Ontario often reaches Newfoundland a day or two later."
+      },
+      {
+        "q": "Between the equator and 30°, the trade winds blow…",
+        "a": [
+          "Toward the equator, from the east",
+          "Toward the poles, from the west",
+          "Straight north",
+          "From the west"
+        ],
+        "why": "Trade winds blow toward the equator from the east (from the north-east in the northern hemisphere). Polar easterlies blow from the east between 60° and the poles. Westerlies blow between 30° and 60°."
+      },
+      {
+        "q": "The polar jet stream affects our weather by…",
+        "a": [
+          "Steering storms along its path and making them stronger",
+          "Blocking every storm from reaching Atlantic Canada",
+          "Heating the ocean surface far below it, day and night",
+          "Pushing all the clouds up into the stratosphere"
+        ],
+        "why": "Jet streams are very fast winds high in the troposphere (about 10–12 km up). Storms tend to form along the jet stream, follow it, and are strengthened by it."
+      },
+      {
+        "q": "Which front brings short, heavy rain or thunderstorms, then colder air?",
+        "a": [
+          "Cold front",
+          "Warm front",
+          "Stationary front",
+          "Occluded front"
+        ],
+        "why": "At a cold front, cold air pushes under warm air and lifts it steeply. Fast-rising air makes tall clouds and short, heavy storms. Colder air arrives behind it."
+      },
+      {
+        "q": "A warm front usually brings…",
+        "a": [
+          "Long, steady precipitation as warm air slides up over cold air",
+          "Short, violent thunderstorms as cold air lifts warm air steeply",
+          "Clear skies, because the warm air sinks below the cold air",
+          "No change, because warm fronts never bring clouds"
+        ],
+        "why": "At a warm front, warm air slides gently up and over the cold air. The gentle rise makes wide layers of cloud and long, steady rain or snow ahead of the front."
+      },
+      {
+        "q": "An occluded front forms when…",
+        "a": [
+          "A cold front catches up to a warm front and lifts the warm air",
+          "A warm front stops moving and stays in one place for days",
+          "Two warm air masses meet and both rise together",
+          "A cold front moves out over the ocean and slows down"
+        ],
+        "why": "Cold fronts move faster than warm fronts. When one catches up, the warm air between them is lifted completely off the ground. Map symbol: purple, with triangles and half-circles on the same side."
+      },
+      {
+        "q": "On a weather map, a red line with half-circles is a…",
+        "a": [
+          "Warm front",
+          "Cold front",
+          "Stationary front",
+          "Isobar"
+        ],
+        "why": "Warm front = red half-circles. Cold front = blue triangles. Stationary = red half-circles and blue triangles on opposite sides. Occluded = purple, both on the same side."
+      },
+      {
+        "q": "Surface ocean currents are driven mainly by…",
+        "a": [
+          "Wind",
+          "Differences in density",
+          "The Moon",
+          "Earthquakes"
+        ],
+        "why": "Surface currents are pushed by the wind. They carry warm water from the tropics toward the poles and cold water back toward the equator, moving thermal energy around Earth."
+      },
+      {
+        "q": "The Labrador Current is…",
+        "a": [
+          "A cold current flowing south past us, bringing icebergs",
+          "A warm current flowing north from the Caribbean",
+          "A slow, deep current along the floor near the equator",
+          "A fast wind high in the atmosphere above Labrador"
+        ],
+        "why": "The Labrador Current brings cold Arctic water (and icebergs) south along our coast and cools it. The Gulf Stream is the warm one."
+      },
+      {
+        "q": "Which two currents meet off Newfoundland and cause fog?",
+        "a": [
+          "The warm Gulf Stream and the cold Labrador Current",
+          "The Labrador Current and the trade winds",
+          "The Gulf Stream and the jet stream",
+          "Two deep ocean currents"
+        ],
+        "why": "Warm, moist air over the Gulf Stream drifts over the cold Labrador Current. The air cools and its water vapour condenses into fog over the Grand Banks."
+      },
+      {
+        "q": "Deep ocean currents are caused by differences in…",
+        "a": [
+          "Temperature and salt content (density)",
+          "Wind speed and direction at the surface",
+          "The phases of the Moon each month",
+          "Air pressure above the ocean"
+        ],
+        "why": "Cold, salty water is dense, so it sinks near the poles and creeps along the ocean floor. This drives a slow, worldwide conveyor belt that carries heat. Surface currents, by contrast, are pushed by wind."
+      }
     ]
   }
 }

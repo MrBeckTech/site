@@ -370,38 +370,710 @@ a{color:var(--tw-sky)}
 
 <script type="application/json" id="study-data">
 {
-  "motion-p1": {
-    "title": "Motion Part 1: Physics Review Test #1 terms",
-    "short": "Motion Part 1",
-    "course": "Science 1206 · Unit 3",
+  "motion-p2": {
+    "title": "Unit 3 Part 2 · Motion: Acceleration and motion graphs",
+    "short": "Unit 3 Part 2 · Motion",
+    "course": "Science 1206",
     "cards": [
-      { "t": "Science", "d": "Tries to understand the natural world: to answer questions about how and why things happen." },
-      { "t": "Technology", "d": "Solves practical problems and meets human needs by designing and building products and processes." },
-      { "t": "Physics", "d": "The study of matter, energy, motion and force, and how they interact." },
-      { "t": "Qualitative description", "d": "A description using words and qualities that you observe with your senses. No numbers or measurements.", "alt": ["qualitative"] },
-      { "t": "Quantitative description", "d": "A description using numbers, made by measuring or counting. Includes a number and a unit.", "alt": ["quantitative"] },
-      { "t": "Accuracy", "d": "How close a measurement is to the actual (true or accepted) value.", "alt": ["accurate"] },
-      { "t": "Precision", "d": "How close repeated measurements are to each other.", "alt": ["precise"] },
-      { "t": "Significant figures", "d": "The digits in a measurement that are known with certainty, plus one final estimated (uncertain) digit.", "alt": ["significant digits", "sig figs", "sig fig", "significant figure"] },
-      { "t": "Certainty", "d": "How sure we are of a measurement. The more significant figures a measurement has, the higher this is (and its precision)." },
-      { "t": "Scientific notation", "d": "Writes a number as a coefficient (at least 1 and less than 10) multiplied by a power of 10. Useful for very large or very small numbers." },
-      { "t": "Base unit", "d": "A basic unit that all other units are built from. Ex: metre (m), second (s), kilogram (kg).", "alt": ["base units", "SI unit", "SI base unit"] },
-      { "t": "Derived unit", "d": "A unit made by combining base units. Ex: m/s is metres ÷ seconds.", "alt": ["derived units"] },
-      { "t": "Distance", "d": "The length of the path taken by an object. A scalar: no direction. Symbol d." },
-      { "t": "Time", "d": "The duration (interval) between two events. SI unit: the second (s)." },
-      { "t": "Speed", "d": "The distance travelled per unit of time. A scalar: no direction." },
-      { "t": "Velocity", "d": "The change in position (displacement) divided by the change in time. A vector: it needs a direction.", "alt": ["average velocity"] },
-      { "t": "Position", "d": "An object's location relative to a reference point: how far, and in what direction." },
-      { "t": "Displacement", "d": "The length of the straight-line path from an object's starting position to its final position, with direction (the change in position)." },
-      { "t": "Reference point", "d": "A stationary (not moving) point used to describe the position of an object. Usually called the origin, or 0.", "alt": ["origin"] },
-      { "t": "Random error", "d": "An unpredictable difference between measured and true values; readings are sometimes too high, sometimes too low." },
-      { "t": "Systematic error", "d": "A consistent difference: readings are always off in the same direction by about the same amount." },
-      { "t": "Parallax error", "d": "An error from reading a scale at an angle instead of straight on.", "alt": ["parallax"] },
-      { "t": "Percent error", "d": "How far an empirical (measured) value is from the theoretical (accepted) value, as a percentage of the theoretical value.", "alt": ["% error", "percentage error"] },
-      { "t": "Scalar", "d": "A quantity with a number (magnitude) and a unit only. No direction.", "alt": ["scalar quantity"] },
-      { "t": "Vector", "d": "A quantity with a number (magnitude), a unit AND a direction.", "alt": ["vector quantity"] },
-      { "t": "Uniform motion", "d": "Motion at a constant speed in a straight line (a constant velocity): the object travels equal distances in equal time intervals." },
-      { "t": "Instantaneous velocity", "d": "How fast an object is moving, and in what direction, at one particular moment (instant) in time." }
+      {
+        "t": "Acceleration",
+        "d": "The rate at which an object's velocity changes: how much the velocity changes each second. Unit: m/s²."
+      },
+      {
+        "t": "Uniform motion",
+        "d": "Motion at a constant velocity: the same speed in the same direction. Equal displacements in equal time intervals, and zero acceleration."
+      },
+      {
+        "t": "Nonuniform motion",
+        "d": "Motion where the velocity changes: speeding up, slowing down or changing direction. Unequal displacements in equal time intervals."
+      },
+      {
+        "t": "Independent variable",
+        "d": "The variable that goes on the x-axis. In motion graphs it is always time."
+      },
+      {
+        "t": "Dependent variable",
+        "d": "The variable that goes on the y-axis. In motion graphs: position or velocity."
+      },
+      {
+        "t": "Interpolation",
+        "d": "Estimating a value between your data points (reading inside the graph)."
+      },
+      {
+        "t": "Extrapolation",
+        "d": "Estimating a value beyond your data by extending the line."
+      },
+      {
+        "t": "Best-fit line",
+        "d": "A line drawn close to all the data points to show the trend. It does not just connect the dots.",
+        "alt": [
+          "best fit line",
+          "line of best fit"
+        ]
+      },
+      {
+        "t": "Slope",
+        "d": "Rise ÷ run. On a position-time graph it gives the velocity; on a velocity-time graph, the acceleration."
+      }
+    ]
+  },
+  "motion-p1": {
+    "title": "Unit 3 Part 1 · Motion: Measurement and motion",
+    "short": "Unit 3 Part 1 · Motion",
+    "course": "Science 1206",
+    "cards": [
+      {
+        "t": "Science",
+        "d": "Tries to understand the natural world: to answer questions about how and why things happen."
+      },
+      {
+        "t": "Technology",
+        "d": "Solves practical problems and meets human needs by designing and building products and processes."
+      },
+      {
+        "t": "Physics",
+        "d": "The study of matter, energy, motion and force, and how they interact."
+      },
+      {
+        "t": "Qualitative description",
+        "d": "A description using words and qualities that you observe with your senses. No numbers or measurements.",
+        "alt": [
+          "qualitative"
+        ]
+      },
+      {
+        "t": "Quantitative description",
+        "d": "A description using numbers, made by measuring or counting. Includes a number and a unit.",
+        "alt": [
+          "quantitative"
+        ]
+      },
+      {
+        "t": "Accuracy",
+        "d": "How close a measurement is to the actual (true or accepted) value.",
+        "alt": [
+          "accurate"
+        ]
+      },
+      {
+        "t": "Precision",
+        "d": "How close repeated measurements are to each other.",
+        "alt": [
+          "precise"
+        ]
+      },
+      {
+        "t": "Significant figures",
+        "d": "The digits in a measurement that are known with certainty, plus one final estimated (uncertain) digit.",
+        "alt": [
+          "significant digits",
+          "sig figs",
+          "sig fig",
+          "significant figure"
+        ]
+      },
+      {
+        "t": "Certainty",
+        "d": "How sure we are of a measurement. The more significant figures a measurement has, the higher this is (and its precision)."
+      },
+      {
+        "t": "Scientific notation",
+        "d": "Writes a number as a coefficient (at least 1 and less than 10) multiplied by a power of 10. Useful for very large or very small numbers."
+      },
+      {
+        "t": "Base unit",
+        "d": "A basic unit that all other units are built from. Ex: metre (m), second (s), kilogram (kg).",
+        "alt": [
+          "base units",
+          "SI unit",
+          "SI base unit"
+        ]
+      },
+      {
+        "t": "Derived unit",
+        "d": "A unit made by combining base units. Ex: m/s is metres ÷ seconds.",
+        "alt": [
+          "derived units"
+        ]
+      },
+      {
+        "t": "Distance",
+        "d": "The length of the path taken by an object. A scalar: no direction. Symbol d."
+      },
+      {
+        "t": "Time",
+        "d": "The duration (interval) between two events. SI unit: the second (s)."
+      },
+      {
+        "t": "Speed",
+        "d": "The distance travelled per unit of time. A scalar: no direction."
+      },
+      {
+        "t": "Velocity",
+        "d": "The change in position (displacement) divided by the change in time. A vector: it needs a direction.",
+        "alt": [
+          "average velocity"
+        ]
+      },
+      {
+        "t": "Position",
+        "d": "An object's location relative to a reference point: how far, and in what direction."
+      },
+      {
+        "t": "Displacement",
+        "d": "The length of the straight-line path from an object's starting position to its final position, with direction (the change in position)."
+      },
+      {
+        "t": "Reference point",
+        "d": "A stationary (not moving) point used to describe the position of an object. Usually called the origin, or 0.",
+        "alt": [
+          "origin"
+        ]
+      },
+      {
+        "t": "Random error",
+        "d": "An unpredictable difference between measured and true values; readings are sometimes too high, sometimes too low."
+      },
+      {
+        "t": "Systematic error",
+        "d": "A consistent difference: readings are always off in the same direction by about the same amount."
+      },
+      {
+        "t": "Parallax error",
+        "d": "An error from reading a scale at an angle instead of straight on.",
+        "alt": [
+          "parallax"
+        ]
+      },
+      {
+        "t": "Percent error",
+        "d": "How far an empirical (measured) value is from the theoretical (accepted) value, as a percentage of the theoretical value.",
+        "alt": [
+          "% error",
+          "percentage error"
+        ]
+      },
+      {
+        "t": "Scalar",
+        "d": "A quantity with a number (magnitude) and a unit only. No direction.",
+        "alt": [
+          "scalar quantity"
+        ]
+      },
+      {
+        "t": "Vector",
+        "d": "A quantity with a number (magnitude), a unit AND a direction.",
+        "alt": [
+          "vector quantity"
+        ]
+      },
+      {
+        "t": "Uniform motion",
+        "d": "Motion at a constant speed in a straight line (a constant velocity): the object travels equal distances in equal time intervals."
+      },
+      {
+        "t": "Instantaneous velocity",
+        "d": "How fast an object is moving, and in what direction, at one particular moment (instant) in time."
+      }
+    ]
+  },
+  "chem-p2": {
+    "title": "Unit 2 Part 2 · Chemistry: Chemical reactions",
+    "short": "Unit 2 Part 2 · Chemistry",
+    "course": "Science 1206",
+    "cards": [
+      {
+        "t": "Reactant",
+        "d": "A substance you start with. It goes on the left of the arrow."
+      },
+      {
+        "t": "Product",
+        "d": "A substance that is made. It goes on the right of the arrow."
+      },
+      {
+        "t": "Coefficient",
+        "d": "The big number in front of a formula. It tells how many molecules. You change these to balance."
+      },
+      {
+        "t": "Subscript",
+        "d": "The small low number in a formula. It tells how many atoms are in one molecule. Never change it to balance."
+      },
+      {
+        "t": "Law of conservation of mass",
+        "d": "In a chemical reaction, the total mass of the reactants equals the total mass of the products."
+      },
+      {
+        "t": "Formation (synthesis)",
+        "d": "Two or more substances join to make one product: A + B → AB.",
+        "alt": [
+          "formation",
+          "synthesis"
+        ]
+      },
+      {
+        "t": "Decomposition",
+        "d": "One substance breaks down into simpler ones: AB → A + B."
+      },
+      {
+        "t": "Single replacement",
+        "d": "A lone element takes the place of another element in a compound: A + BC → AC + B."
+      },
+      {
+        "t": "Double replacement",
+        "d": "Two compounds swap partners: AB + CD → AD + CB."
+      },
+      {
+        "t": "Combustion",
+        "d": "A hydrocarbon burns in oxygen to make carbon dioxide and water."
+      },
+      {
+        "t": "Acid",
+        "d": "A substance that makes H⁺ ions in water. pH below 7. Turns blue litmus red."
+      },
+      {
+        "t": "Base",
+        "d": "A substance that makes OH⁻ ions in water. pH above 7. Turns red litmus blue."
+      },
+      {
+        "t": "Salt",
+        "d": "An ionic compound made of a metal ion and a non-metal ion (not OH⁻), like NaCl."
+      },
+      {
+        "t": "Neutralization",
+        "d": "An acid and a base react to make a salt and water."
+      },
+      {
+        "t": "Indicator",
+        "d": "A substance that changes colour in acids or bases."
+      },
+      {
+        "t": "pH",
+        "d": "A scale from 0 to 14 for how acidic or basic a solution is. 7 is neutral. Each step is ×10."
+      },
+      {
+        "t": "Reaction rate",
+        "d": "How fast a reaction happens: how much product is made each second."
+      },
+      {
+        "t": "Catalyst",
+        "d": "A substance that speeds up a reaction by lowering the energy needed. It is not used up."
+      },
+      {
+        "t": "Activation energy",
+        "d": "The smallest amount of energy a collision needs for particles to react."
+      }
+    ]
+  },
+  "chem-p1": {
+    "title": "Unit 2 Part 1 · Chemistry: Atoms, ions and naming",
+    "short": "Unit 2 Part 1 · Chemistry",
+    "course": "Science 1206",
+    "cards": [
+      {
+        "t": "WHMIS",
+        "alt": [
+          "Workplace Hazardous Materials Information System"
+        ],
+        "d": "Canada’s system of warning symbols and safety information for hazardous materials at work."
+      },
+      {
+        "t": "SDS",
+        "alt": [
+          "Safety Data Sheet"
+        ],
+        "d": "Tells you the hazards of one substance, how to handle, store and dispose of it safely, and first aid if something goes wrong."
+      },
+      {
+        "t": "Ion",
+        "d": "A charged particle: an atom that has lost or gained electrons, so its protons and electrons no longer match."
+      },
+      {
+        "t": "Cation",
+        "d": "A positively charged ion, formed by losing electrons (usually a metal)."
+      },
+      {
+        "t": "Anion",
+        "d": "A negatively charged ion, formed by gaining electrons (a non-metal; its name ends in -ide)."
+      },
+      {
+        "t": "Valence electrons",
+        "d": "The electrons in an atom’s outer shell: the ones lost, gained or shared in bonding."
+      },
+      {
+        "t": "Ionic compound",
+        "d": "A metal (or NH₄⁺) joined with a non-metal (or a polyatomic anion), like NaCl or CaCO₃."
+      },
+      {
+        "t": "Ionic bond",
+        "d": "Valence electrons are TRANSFERRED; the attraction between oppositely charged ions."
+      },
+      {
+        "t": "Molecular compound",
+        "d": "A non-metal element joined with a non-metal element, like CO₂ or CH₄."
+      },
+      {
+        "t": "Covalent bond",
+        "d": "A bond where atoms SHARE valence electrons."
+      },
+      {
+        "t": "Molecule",
+        "d": "Two or more non-metal atoms joined together by covalent bonds."
+      },
+      {
+        "t": "Diatomic molecule",
+        "d": "Two atoms of the same element bonded together. Remember HONClBrIF: H₂, O₂, N₂, Cl₂, Br₂, I₂, F₂."
+      },
+      {
+        "t": "Alkali metals",
+        "d": "Group 1. They lose one electron to form 1+ ions."
+      },
+      {
+        "t": "Alkaline-earth metals",
+        "alt": [
+          "alkaline earth metals"
+        ],
+        "d": "Group 2. They lose two electrons to form 2+ ions."
+      },
+      {
+        "t": "Transition metals",
+        "d": "The metals in the middle block of the periodic table. Many have more than one possible charge."
+      },
+      {
+        "t": "Halogens",
+        "d": "Group 17. Non-metals that gain one electron to form 1− ions."
+      },
+      {
+        "t": "Noble gases",
+        "d": "Group 18. Their valence shells are already full, so they normally do not form ions."
+      },
+      {
+        "t": "Multivalent metal",
+        "d": "A metal that can form ions with different charges, like iron: Fe²⁺ or Fe³⁺. A Roman numeral in the name gives the charge."
+      },
+      {
+        "t": "Polyatomic ion",
+        "d": "A group of atoms bonded together that carries one overall charge, like NO₃⁻ or NH₄⁺."
+      }
+    ]
+  },
+  "weather-p2": {
+    "title": "Unit 1 Part 2 · Weather: Extreme weather, forecasting and climate",
+    "short": "Unit 1 Part 2 · Weather",
+    "course": "Science 1206",
+    "cards": [
+      {
+        "t": "Extreme weather",
+        "d": "Weather far more severe than usual, which can cause damage or put people in danger: hurricanes, nor’easters, thunderstorms, tornadoes and blizzards."
+      },
+      {
+        "t": "Hurricane",
+        "d": "A massive spinning storm that forms over warm tropical ocean water around a low pressure centre, with sustained winds of more than 119 km/h."
+      },
+      {
+        "t": "Nor’easter",
+        "d": "A powerful storm that forms when cold, dry Arctic air meets warm, humid air from over the Gulf of Mexico or the Gulf Stream. High winds, heavy precipitation, flooding and surging waves. Usually September to April.",
+        "alt": [
+          "noreaster",
+          "nor'easter"
+        ]
+      },
+      {
+        "t": "Thunderstorm",
+        "d": "A storm named for the lightning, thunder, strong winds and hail or rain it produces, from a tall cumulonimbus cloud (thunderhead)."
+      },
+      {
+        "t": "Tornado",
+        "d": "A violent, funnel-shaped column of rotating air that touches the ground."
+      },
+      {
+        "t": "El Niño",
+        "d": "Every few years the winds across the South Pacific reverse and flow east, and the surface water of the eastern Pacific near the equator warms. It changes weather around the world.",
+        "alt": [
+          "El Nino"
+        ]
+      },
+      {
+        "t": "La Niña",
+        "d": "The opposite of El Niño: the winds flowing west across the South Pacific get stronger, and the surface water near the equator cools.",
+        "alt": [
+          "La Nina"
+        ]
+      },
+      {
+        "t": "Surface currents",
+        "d": "Currents in the upper part of the ocean, driven mainly by the wind. They move thermal energy from the tropics toward the poles."
+      },
+      {
+        "t": "Deep ocean current",
+        "d": "A slow current deep in the ocean, driven by differences in density (cold, salty water sinks). Part of the ocean conveyor belt."
+      },
+      {
+        "t": "Barometer",
+        "d": "Measures atmospheric pressure, in kilopascals (kPa)."
+      },
+      {
+        "t": "Rain gauge",
+        "d": "Measures rainfall, in millimetres (mm). A funnel catches the rain and the narrow tube is marked in mm."
+      },
+      {
+        "t": "Hygrometer",
+        "d": "Measures relative humidity (%): the water vapour in the air compared with the most the air could hold at that temperature."
+      },
+      {
+        "t": "Thermometer",
+        "d": "Measures air temperature, in degrees Celsius (°C)."
+      },
+      {
+        "t": "Wind vane",
+        "d": "Measures wind direction. Its arrow points in the direction the wind is coming from."
+      },
+      {
+        "t": "Anemometer",
+        "d": "Measures wind speed, usually in km/h. The wind spins its open cups."
+      },
+      {
+        "t": "Weather balloon",
+        "d": "Carries a radiosonde high into the atmosphere to measure temperature, pressure and humidity, and radios the data back. Tracking the balloon gives wind speed and direction."
+      },
+      {
+        "t": "Weather radar",
+        "d": "Remote sensing that sends out radio waves and measures the waves reflected by rain, snow and hail. Its main job is to find precipitation: where it is and how heavy."
+      },
+      {
+        "t": "Weather satellite",
+        "d": "Remote sensing technology in orbit around Earth. Its infrared (heat) and visible light sensors show clouds and weather systems as they form and move."
+      },
+      {
+        "t": "Weather map",
+        "d": "A map that uses symbols to show the weather over a region: fronts, high and low pressure systems, isobars and isotherms."
+      },
+      {
+        "t": "Weather forecasting",
+        "d": "Predicting future weather from ongoing observations of atmospheric conditions."
+      },
+      {
+        "t": "Short range forecast",
+        "d": "A forecast of how the weather will change over the next 48 hours or less. Quite accurate."
+      },
+      {
+        "t": "Long range forecast",
+        "d": "A forecast of how the weather will change over the next 3 to 7 days. Less accurate than a short range forecast."
+      },
+      {
+        "t": "Climate",
+        "d": "The pattern of weather conditions in a region over a long period of time: years, decades or longer."
+      },
+      {
+        "t": "Energy budget",
+        "d": "The balance between the energy Earth absorbs from the Sun and the energy it radiates back to space."
+      },
+      {
+        "t": "Greenhouse gases",
+        "d": "Gases that absorb heat radiated from Earth’s surface and radiate it again: water vapour, carbon dioxide, methane, nitrous oxide and halocarbons."
+      },
+      {
+        "t": "Anthropogenic greenhouse effect",
+        "d": "The greenhouse effect made stronger by human-produced greenhouse gases (anthropogenic means “human-caused”). Also called the enhanced greenhouse effect."
+      },
+      {
+        "t": "Global warming",
+        "d": "The rise in Earth’s average surface temperature."
+      },
+      {
+        "t": "Climate change",
+        "d": "A change in the weather conditions a region has over a long time: not only temperature, but precipitation, wind and storms too."
+      }
+    ]
+  },
+  "weather-p1": {
+    "title": "Unit 1 Part 1 · Weather: Energy, air masses, winds, fronts and currents",
+    "short": "Unit 1 Part 1 · Weather",
+    "course": "Science 1206",
+    "cards": [
+      {
+        "t": "Weather",
+        "d": "The set of environmental conditions observed from day to day."
+      },
+      {
+        "t": "Climate",
+        "d": "The pattern of weather conditions in a region over a long period of time: years, decades or longer."
+      },
+      {
+        "t": "Biosphere",
+        "d": "All the areas on and under the land, in the water and in the air that are home to and support life."
+      },
+      {
+        "t": "Lithosphere",
+        "d": "The land: continental crust above sea level and oceanic crust at the bottom of the ocean."
+      },
+      {
+        "t": "Hydrosphere",
+        "d": "Water on or near Earth’s surface: oceans, rivers, ponds, ice, and water vapour in the air."
+      },
+      {
+        "t": "Atmosphere",
+        "d": "The mixture of nitrogen, oxygen and other gases around Earth, more than 700 km thick. All weather happens in the lowest 12 km, the troposphere."
+      },
+      {
+        "t": "Conduction",
+        "d": "A transfer of energy in which energetic particles collide with neighbouring particles and pass energy along to them."
+      },
+      {
+        "t": "Convection",
+        "d": "A vertical transfer of energy which involves the flow of particles: energetic particles become less dense and rise, while less energetic particles become more dense and sink."
+      },
+      {
+        "t": "Advection",
+        "d": "A horizontal transfer of energy, which commonly occurs along with convection to create a convection current."
+      },
+      {
+        "t": "Radiation",
+        "d": "A transfer of energy that does not require particles, because the energy travels as waves (electromagnetic waves)."
+      },
+      {
+        "t": "Albedo",
+        "d": "The degree to which a substance reflects energy; from the Latin for “whiteness”."
+      },
+      {
+        "t": "Specific heat capacity",
+        "d": "The amount of heat a substance can absorb, per gram of substance, before its temperature increases by 1 °C."
+      },
+      {
+        "t": "Heat sink",
+        "d": "A substance that can absorb and store heat. Water is an excellent example, because of its high specific heat capacity."
+      },
+      {
+        "t": "Latitude",
+        "d": "How far north or south of the equator a place is, in degrees: 0° at the equator, 90° at each pole."
+      },
+      {
+        "t": "Longitude",
+        "d": "How far east or west of the prime meridian a place is, in degrees: 0° to 180°."
+      },
+      {
+        "t": "Atmospheric pressure",
+        "d": "The push of the air on a surface, caused by the weight of the air above it. About 101.3 kPa at sea level."
+      },
+      {
+        "t": "High pressure system",
+        "d": "An area where cool, dense air sinks and spreads out. Winds blow outward and clockwise (northern hemisphere). Usually clear, dry weather."
+      },
+      {
+        "t": "Low pressure system",
+        "d": "An area where warm air rises. Winds blow inward and counterclockwise (northern hemisphere). Usually clouds and precipitation."
+      },
+      {
+        "t": "Air mass",
+        "d": "A very large body of air with nearly the same temperature and humidity throughout, taken from the surface it formed over."
+      },
+      {
+        "t": "Prevailing wind",
+        "d": "The usual direction from which the wind blows in a region."
+      },
+      {
+        "t": "Maritime polar air mass",
+        "d": "Forms over cold northern oceans: cold and humid in winter, cool and humid in summer."
+      },
+      {
+        "t": "Continental polar air mass",
+        "d": "A cold, dry air mass which forms over the land in the far north."
+      },
+      {
+        "t": "Maritime tropical air mass",
+        "d": "A warm, moist air mass which forms over the Caribbean (and the Gulf of Mexico)."
+      },
+      {
+        "t": "Continental tropical air mass",
+        "d": "Forms over hot, dry land (the southwestern U.S. and Mexico): warm and dry in winter, hot and dry in summer."
+      },
+      {
+        "t": "Wind",
+        "d": "A movement of air from a high pressure system to a low pressure system."
+      },
+      {
+        "t": "Coriolis effect",
+        "d": "The idea that an object moving straight across a rotating surface will have its path curve to the right or left."
+      },
+      {
+        "t": "Prevailing westerlies",
+        "d": "A large wind pattern in both the northern and southern hemispheres, between the latitudes of 30° and 60°."
+      },
+      {
+        "t": "Polar easterlies",
+        "d": "Cold winds between 60° and the poles that blow from the east."
+      },
+      {
+        "t": "Trade winds",
+        "d": "Winds between the equator and 30° that blow toward the equator from the east (from the north-east in the northern hemisphere)."
+      },
+      {
+        "t": "Jet stream",
+        "d": "High-speed winds high in the troposphere (about 10–12 km up), near the latitudes 30° and 60°; they steer weather systems."
+      },
+      {
+        "t": "Latent heat of fusion",
+        "d": "The energy a solid absorbs as it melts (and gives off as it freezes) without its temperature changing."
+      },
+      {
+        "t": "Latent heat of vapourization",
+        "d": "The energy a liquid absorbs as it evaporates (and gives off as it condenses) without its temperature changing."
+      },
+      {
+        "t": "Water cycle",
+        "d": "A cycle which not only transfers water, but is also important in transferring energy."
+      },
+      {
+        "t": "Evaporation",
+        "d": "Liquid to gas. Absorbs thermal energy."
+      },
+      {
+        "t": "Condensation",
+        "d": "The change of state from gas to liquid, which happens as clouds and precipitation form."
+      },
+      {
+        "t": "Sublimation",
+        "d": "The change of state from solid to gas (vapour), which happens when ice and snow absorb heat and the water enters the atmosphere without melting first."
+      },
+      {
+        "t": "Solidification (freezing)",
+        "d": "Liquid to solid. Releases thermal energy.",
+        "alt": [
+          "solidification",
+          "freezing"
+        ]
+      },
+      {
+        "t": "Gulf Stream",
+        "d": "The ocean current which forms near the Caribbean and follows the east coast of North America up to Newfoundland."
+      },
+      {
+        "t": "Labrador Current",
+        "d": "A cold ocean current flowing south from the Arctic past Labrador and Newfoundland. It brings icebergs and cools the coast."
+      },
+      {
+        "t": "Front",
+        "d": "The boundary between two air masses with different temperatures and humidity."
+      },
+      {
+        "t": "Cold front",
+        "d": "Cold air pushes under warm air and lifts it steeply. Map symbol: blue triangles."
+      },
+      {
+        "t": "Warm front",
+        "d": "Warm air slides up and over cold air. Map symbol: red semicircles."
+      },
+      {
+        "t": "Occluded front",
+        "d": "Forms when a cold front catches up to a warm front and lifts the warm air off the ground. Map symbol: purple triangles and semicircles on the same side."
+      },
+      {
+        "t": "Stationary front",
+        "d": "A boundary between two air masses that is not moving. Map symbol: blue triangles and red semicircles on opposite sides."
+      },
+      {
+        "t": "Melting",
+        "d": "Solid to liquid. Absorbs thermal energy."
+      }
     ]
   }
 }
@@ -502,6 +1174,8 @@ const STUDY = (() => {
 
   // Printable worksheet: a matching section (letters to definitions, with spare terms in the bank) and a write-the-term section
   function buildWorksheet(cards, r, nMatch = 10, nWrite = 6) {
+    // A short list (under 18 terms) still gets both parts and 2 spare terms in the bank: about 60% matching, the rest written.
+    if (arguments.length < 3 && cards.length < nMatch + nWrite + 2 && cards.length >= 5) { nMatch = Math.ceil((cards.length - 2) * 0.6); nWrite = cards.length - 2 - nMatch; }
     const s = shuffle(cards, r);
     const match = s.slice(0, Math.min(nMatch, s.length));
     const write = s.slice(match.length, match.length + Math.min(nWrite, Math.max(0, s.length - match.length)));
