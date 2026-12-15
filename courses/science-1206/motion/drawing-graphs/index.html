@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing Graphs Practice | Science 1206</title>
+<meta name="tw-titlecard" content="MOTION · SIM 10|DRAWING|GRAPHS.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --warm:#ff9a4d;
+  --radius:6px; --focus:#5df2a4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1180px;margin:0 auto;padding:8px 12px 26px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.lead{flex-basis:100%;margin:2px 0 0;font-size:.95rem}
+.card{padding:12px 14px;margin:0 0 10px}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:0 0 6px;font-weight:400}
+.wtitle.mint{color:var(--mint)}
+[hidden]{display:none!important}
+sup{font-size:.62em;line-height:0}
+
+/* plain words */
+.plain p{margin:4px 0;max-width:72ch}
+.plain summary{cursor:pointer;list-style:none;font-family:'Press Start 2P','Courier New',monospace;font-size:10px;color:var(--sky);padding:2px 0}
+.plain summary::-webkit-details-marker{display:none}
+.plain summary::before{content:'▶ '}
+.plain[open] summary::before{content:'▼ '}
+.plain .go{margin-top:8px}
+
+/* buttons */
+.btn,.tab,.segbtn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:4px 9px;min-height:32px;font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tab{padding:7px 10px}
+.modes{display:flex;gap:6px;align-items:center;margin-left:auto}
+.modes .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.toprow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 8px}
+.toprow .tabs{margin:0}
+
+/* tap-to-define words */
+.term{appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:help;
+  text-decoration:underline dotted var(--sky);text-underline-offset:3px;text-decoration-thickness:2px}
+#tip{position:absolute;z-index:50;max-width:300px;background:var(--panel);color:var(--ink);border:3px solid #000;
+  border-left:6px solid var(--sky);border-radius:4px;padding:7px 10px;font-size:.92rem;box-shadow:4px 4px 0 #000}
+
+/* question bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}
+.bar .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.pick{display:flex;flex-wrap:wrap;gap:4px}
+.pick button{min-width:28px;min-height:30px;padding:2px 5px;font:700 .9rem 'Atkinson Hyperlegible',system-ui,sans-serif;
+  background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94;cursor:pointer}
+.pick button.on{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.pick button.done::after{content:'✓';margin-left:2px;color:var(--mint)}
+.pick button.on.done::after{color:#0b5a32}
+.score{font:400 24px/1 'VT323','Courier New',monospace;color:var(--gold)}
+
+/* the question */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.qbox{background:var(--panel);border:3px solid #000;border-radius:4px;padding:10px 12px}
+.src{margin:0 0 2px;font-size:.8rem;color:var(--ink2)}
+.qtext{margin:0 0 6px;font-size:1.05rem}
+.big{font:400 44px/1.05 'VT323','Courier New',monospace;color:var(--gold);letter-spacing:.02em}
+.big sup{font-size:.55em}
+.big .arrow{color:var(--ink2);padding:0 6px}
+.one{border-bottom:3px solid var(--sky);padding:0 2px}
+.calc{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px;padding:3px 10px;background:#0e0820;border:2px solid var(--rim);border-radius:4px}
+.calc .k{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--ink2)}
+.calc .v{font:400 30px/1 'VT323','Courier New',monospace;color:var(--mint)}
+.calc .v sup{font-size:.55em}
+.ans{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.ans label{font-weight:700}
+.ans input{width:250px;height:42px;padding:0 10px;font:400 30px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;
+  border:2px solid var(--rim);border-radius:3px}
+.ans input:disabled{opacity:.7}
+.ans .albl{font-weight:700}
+.sbox{display:inline-flex;align-items:flex-start;gap:6px;padding-top:12px}
+.ans input.num{width:150px}
+.ans input.num.wide{width:210px}
+.ans input.exp{width:62px;height:34px;margin-top:-12px;font-size:24px;text-align:center}
+.ans input.unit{width:92px}
+.x10,.ulbl{font:400 30px/42px 'VT323','Courier New',monospace;color:var(--ink);white-space:nowrap}
+.ulbl{color:var(--gold)}
+@media(max-width:620px){.ans input.num{width:110px}.ans input.num.wide{width:170px}}
+.typehelp{margin:6px 0 0;font-size:.85rem;color:var(--ink2)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choices .btn{font:400 28px/1 'VT323','Courier New',monospace;min-width:110px}
+.choices .btn.picked{background:var(--mint);color:#1b1030}
+
+.say{background:var(--panel);border:3px solid #000;border-left:6px solid var(--sky);border-radius:4px;padding:8px 11px;margin:8px 0 0;font-size:.98rem}
+.say p{margin:3px 0}
+.say.good{border-left-color:var(--mint);background:#0f2219}
+.say.bad{border-left-color:var(--coral);background:#2a0f18}
+.say.warm{border-left-color:var(--warm);background:#24130f}
+.say.hint{border-left-color:var(--gold)}
+.say .tag{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;display:block;margin-bottom:3px;color:var(--gold)}
+.say.good .tag{color:var(--mint)} .say.bad .tag{color:var(--coral)} .say.warm .tag{color:var(--warm)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* worked steps */
+.steps{list-style:none;margin:0;padding:0}
+.steps ul{margin:4px 0;padding-left:1.2rem}
+.steps>li{background:var(--panel);border:3px solid #000;border-radius:4px;padding:7px 10px;margin:0 0 6px}
+.steps>li>.n{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--gold);display:block;margin-bottom:3px}
+.steps p{margin:3px 0}
+.vt{font:400 26px/1.1 'VT323','Courier New',monospace;color:var(--ink);white-space:nowrap}
+.vt sup{font-size:.55em}
+.cut{color:var(--coral);font-weight:700;padding:0 1px}
+.nexts{color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.helpwait{color:var(--ink2);font-size:.95rem;background:var(--panel);border:3px dashed #3a2463;border-radius:4px;padding:10px}
+kbd{font:700 .85rem 'Atkinson Hyperlegible',system-ui,sans-serif;background:#3a2463;color:var(--ink);border:2px solid #000;border-radius:3px;padding:0 5px;white-space:nowrap}
+kbd.ee{background:var(--gold);color:#1b1030}
+
+/* percent error: clue words, stages, the formula */
+.clue{border-radius:3px;padding:0 2px}
+.reveal .clue.t{background:#123a2a;color:var(--mint);box-shadow:inset 0 -2px 0 var(--mint)}
+.reveal .clue.e{background:#10283a;color:var(--sky);box-shadow:inset 0 -2px 0 var(--sky)}
+.cluekey{margin:6px 0 0;font-size:.85rem;color:var(--ink2)}
+.cluekey .clue{font-weight:700}
+.stage{margin-top:10px;padding-top:8px;border-top:2px dashed #3a2463}
+.stage .qtext{margin:0 0 4px}
+.choices .btn.right{background:var(--mint);color:#1b1030}
+.stage .note{margin:6px 0 0;font-size:.92rem;color:var(--mint)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0;padding:8px 12px;background:#0e0820;border:2px solid var(--rim);
+  border-radius:4px;font:400 26px/1.1 'VT323','Courier New',monospace}
+.formula.small{font-size:22px;padding:6px 10px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap}
+.fr .tp{padding:0 4px 2px;border-bottom:2px solid var(--ink)}
+.fr .bt{padding:2px 4px 0}
+.vt.wrap{white-space:normal}
+.learn .watch{border-left:6px solid var(--warm)}
+.learn.pe{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.tablewrap{overflow-x:auto;max-width:100%}
+.tablewrap .rules td{white-space:nowrap}
+
+/* learn cards */
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px}
+.learn .card{margin:0}
+.learn ol,.learn ul{margin:4px 0 0;padding-left:1.2rem}
+.learn li{margin:4px 0}
+.learn p{margin:4px 0}
+.learn .wide{grid-column:1/-1}
+.rules{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000;font-size:.95rem}
+.rules th{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;font-weight:400;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:2px solid #3a2463}
+.rules td{padding:5px 8px;border-bottom:1px solid #2a1850;vertical-align:top}
+.rules td.ex{font:400 22px/1.15 'VT323','Courier New',monospace;white-space:nowrap}
+.learn .ex{background:var(--panel);border:3px solid #000;border-radius:4px;padding:6px 8px;margin-top:8px}
+.ladder{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:400 26px/1 'VT323','Courier New',monospace;margin:6px 0}
+.ladder b{font-weight:400;background:#2a1850;border:2px solid #000;border-radius:4px;padding:3px 8px}
+.ladder span{font-size:18px;color:var(--gold)}
+.foot{margin:12px 4px 0;font-size:.82rem}
+@media(max-width:620px){.big{font-size:34px}.ans input{width:190px}}
+
+/* describing motion */
+/* Vector arrow drawn over a letter with CSS (U+20D7 renders badly on Chromebooks) */
+.vec{display:inline-block;position:relative;padding-top:.2em;line-height:1;font-style:italic}
+.vec::before{content:"";position:absolute;left:.02em;right:.1em;top:.07em;border-top:.075em solid currentColor}
+.vec::after{content:"";position:absolute;right:.04em;top:-.015em;width:.18em;height:.18em;border-top:.075em solid currentColor;border-right:.075em solid currentColor;transform:rotate(45deg)}
+.sc{font-style:italic}
+.panes>[hidden]{display:none!important}
+.walk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.walk{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:#0e0820;border:3px solid #000;border-radius:4px;padding:4px}
+.stagebox svg{display:block;width:100%;height:auto}
+.stagebox.vert svg{width:auto;max-width:100%;height:min(56vh,470px);margin:0 auto}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}
+.ctrls .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:32px;padding:2px 8px;font:700 .9rem 'Atkinson Hyperlegible',system-ui,sans-serif;background:#3a2463;color:var(--ink);
+  border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.stepper{display:inline-flex;align-items:center;gap:4px}
+.stepper input{width:78px;height:38px;padding:0 6px;text-align:center;font:400 28px/1 'VT323','Courier New',monospace;color:var(--gold);
+  background:#0e0820;border:2px solid var(--rim);border-radius:3px}
+.movebtns{display:flex;flex-wrap:wrap;gap:8px}
+.movebtns .btn{font:400 26px/1 'VT323','Courier New',monospace;min-width:150px}
+.read{background:var(--panel);border:3px solid #000;border-left-width:6px;border-radius:4px;padding:6px 10px;margin:0 0 6px}
+.read .k{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;display:block;margin-bottom:2px}
+.read .v{font:400 27px/1.15 'VT323','Courier New',monospace;color:var(--ink)}
+.read .s{margin:2px 0 0;font-size:.88rem;color:var(--ink2)}
+.read.pos{border-left-color:#6ad3ff}.read.pos .k{color:#6ad3ff}
+.read.dist{border-left-color:#c9a6ff}.read.dist .k{color:#c9a6ff}
+.read.disp{border-left-color:var(--gold)}.read.disp .k{color:var(--gold)}
+.moves{font:400 22px/1.2 'VT323','Courier New',monospace;color:var(--ink2);margin:2px 0 0;overflow-wrap:anywhere}
+.pic{background:#0e0820;border:2px solid var(--rim);border-radius:4px;padding:4px;margin:6px 0}
+.pic svg{display:block;width:100%;height:auto}
+.part{margin-top:10px;padding-top:8px;border-top:2px dashed #3a2463}
+.part:first-of-type{border-top:0;padding-top:0}
+.part .qtext{margin:0 0 4px}
+.part .note{margin:6px 0 0;font-size:.92rem;color:var(--mint)}
+.part .mark{font-weight:700;margin-left:4px}
+.part .mark.ok{color:var(--mint)} .part .mark.no{color:var(--coral)}
+.ans input.free{width:230px}
+.signkey{font:400 24px/1 'VT323','Courier New',monospace;color:var(--ink2);white-space:nowrap}
+/* scalar or vector cards */
+.sortbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.svc{background:var(--panel);border:3px solid #000;border-radius:4px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
+.svc .m{font:400 30px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.svc .m sup{font-size:.55em}
+.svc .c{font-size:.85rem;color:var(--ink2);margin:0}
+.svc .b{display:flex;gap:6px}
+.svc .b .btn{flex:1;min-height:32px;padding:3px 6px;font-size:.92rem}
+.svc .b .btn.right{background:var(--mint);color:#1b1030}
+.svc .b .btn.wrong{background:var(--coral);color:#1b1030}
+.svc .why{margin:0;font-size:.88rem}
+.svc.good{border-left:6px solid var(--mint)} .svc.bad{border-left:6px solid var(--coral)}
+.think summary{cursor:pointer;color:var(--sky);font-weight:700}
+.think p{margin:4px 0}
+</style>
+<style>
+/* drawing graphs */
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.gbox{background:#0e0820;border:3px solid #000;border-radius:4px;padding:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+.gbox svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px)}
+.gbox.click{cursor:crosshair}
+.gbox.drag{cursor:ns-resize}
+.mini{background:#0e0820;border:2px solid var(--rim);border-radius:4px;padding:2px;margin:0 0 8px}
+.mini svg{display:block;width:100%;height:auto}
+.probbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.probbar .lbl{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--ink2)}
+.probbar .pick button{padding:2px 8px}
+.data{border-collapse:collapse;background:var(--panel);border:3px solid #000;font:400 22px/1.05 'VT323','Courier New',monospace;margin:0}
+.data th{font:700 .8rem 'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink2);text-align:left;padding:4px 8px;border-bottom:2px solid #3a2463}
+.data td{padding:1px 8px;border-bottom:1px solid #2a1850;text-align:right}
+.data tr.cur td{background:#3a2463;color:var(--gold)}
+.data tr.got td:last-child::after{content:' ✓';color:var(--mint)}
+.side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.who{margin:0 0 6px;font-size:.95rem}
+.stepk{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--gold);margin:0 0 6px;display:block}
+.crow{margin:6px 0}
+.crow .k{font-weight:700;font-size:.92rem;display:block;margin-bottom:3px}
+.crow .opts{display:flex;flex-wrap:wrap;gap:5px}
+.crow .opts .btn{min-height:32px;padding:3px 9px;font-size:.95rem}
+.crow .opts .btn.right{background:var(--mint);color:#1b1030}
+.crow .opts .btn.wrong{background:var(--coral);color:#1b1030}
+.crow .fb{margin:3px 0 0;font-size:.88rem}
+.crow .fb.ok{color:var(--mint)} .crow .fb.no{color:var(--coral)}
+.nudge{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}
+.nudge span:not(:first-child){margin-left:8px}
+.nudge span{font-weight:700;font-size:.9rem}
+.nudge .btn{min-height:30px;padding:1px 7px}
+.qline{margin:8px 0 2px;font-weight:700}
+.inrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.inrow input{width:130px;height:38px;padding:0 8px;font:400 28px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;border:2px solid var(--rim);border-radius:3px}
+.inrow .u{font:400 24px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.inrow .mark{font-weight:700}
+.inrow .mark.ok{color:var(--mint)} .inrow .mark.no{color:var(--coral)}
+.vtab{width:100%;border-collapse:collapse;font-size:.95rem}
+.vtab td{padding:3px 4px;border-bottom:1px solid #2a1850;vertical-align:middle}
+.vtab .sec{font:400 22px/1 'VT323','Courier New',monospace;color:var(--ink2);white-space:nowrap}
+.vtab .fx{font:400 22px/1 'VT323','Courier New',monospace;white-space:nowrap}
+.vtab input{width:86px;height:34px;padding:0 6px;font:400 26px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;border:2px solid var(--rim);border-radius:3px}
+.vtab tr.ok input{border-color:var(--mint);color:var(--mint)}
+.vtab tr.no input{border-color:var(--coral)}
+.vtab .hintc{font:400 21px/1.1 'VT323','Courier New',monospace;color:var(--coral);border-bottom:0}
+.dbg{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;padding:4px;border:2px dashed var(--coral);border-radius:4px}
+.dbg .btn{min-height:28px;padding:1px 7px;font-size:.8rem}
+/* which line cards */
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.wc{background:var(--panel);border:3px solid #000;border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+.wc .src{margin:0}
+.wc .b{display:flex;flex-wrap:wrap;gap:4px}
+.wc .b .btn{flex:1 1 auto;min-height:30px;padding:2px 6px;font-size:.86rem}
+.wc .b .btn.right{background:var(--mint);color:#1b1030}
+.wc .b .btn.wrong{background:var(--coral);color:#1b1030}
+.wc .why{margin:0;font-size:.88rem}
+.wc.good{border-left:6px solid var(--mint)} .wc.bad{border-left:6px solid var(--coral)}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div id="app" class="app">
+  <header class="hd">
+    <h1>Drawing Graphs Practice</h1>
+    <span class="pill">SCIENCE 1206 · UNIT 3</span>
+  </header>
+
+  <details class="card plain" id="plain" open>
+    <summary>IN PLAIN WORDS</summary>
+    <p><b>Time</b> goes on the x-axis. Label both axes with units.</p>
+    <p>Pick a scale so the data fills <b>at least 75%</b> of the grid. Circle each point.</p>
+    <p>Draw a <b>best-fit line</b>, don't just connect the dots. If the motion changes (a stop, a new speed), each <b>section</b> gets its own straight line.</p>
+    <button class="btn primary go" id="goBtn" type="button">Start ▶</button>
+  </details>
+
+  <div id="lab" hidden>
+    <div class="toprow">
+      <div class="tabs" role="tablist" aria-label="What to do">
+        <button class="tab" role="tab" data-tab="which" type="button">Which line?</button>
+        <button class="tab" role="tab" data-tab="draw" type="button">Draw it</button>
+      </div>
+    </div>
+
+    <div class="panes">
+      <section class="card" id="whichPane" aria-label="Which line?">
+        <div class="sortbar">
+          <span class="wtitle" style="margin:0">BEST FIT, CURVE OR SECTIONS?</span>
+          <span id="whichScore" class="score"></span>
+          <button class="btn small" type="button" id="whichAgain">New cards</button>
+        </div>
+        <div class="wcards" id="wcards"></div>
+        <div class="acts"><button class="btn primary" type="button" id="toDraw">Next: draw it ▶</button></div>
+      </section>
+
+      <section class="card" id="drawPane" aria-label="Draw it" hidden>
+        <div class="probbar">
+          <span class="lbl">GRAPH</span>
+          <div class="pick" id="probPick"></div>
+          <span class="lbl">NEW</span>
+          <div class="pick" id="newPick">
+            <button type="button" data-new="trip">Trip</button>
+            <button type="button" data-new="d">Position-time</button>
+            <button type="button" data-new="v">Velocity-time</button>
+          </div>
+        </div>
+        <div class="dbg" id="dbg" hidden></div>
+        <div class="dgrid">
+          <div>
+            <div class="gbox" id="gbox"></div>
+          </div>
+          <div class="side">
+            <div id="tbl"></div>
+            <div>
+              <p class="src" id="src"></p>
+              <p class="who" id="who"></p>
+              <div id="miniBox"></div>
+              <div class="qbox" id="stepBox" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="learn">
+    <section class="card">
+      <h2 class="wtitle">DRAWING A GRAPH</h2>
+      <ol>
+        <li><b>Time</b> on the x-axis (independent). Position or velocity on the y-axis (dependent).</li>
+        <li>Title: <b>y vs. x</b>, e.g. Position vs. Time. Axis labels with units and direction.</li>
+        <li>Scale: every square is worth the same. The data fills <b>at least 75%</b> of the grid.</li>
+        <li>Plot each point with a circle.</li>
+        <li>Draw the line (next card).</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">WHICH LINE?</h2>
+      <ul>
+        <li>Points <b>scatter</b> around one straight trend → one straight <b>best-fit line</b> through the middle: some points above, some below. Don't connect the dots.</li>
+        <li>Points <b>bend</b> in a smooth curve → one smooth best-fit <b>curve</b>, no corners.</li>
+        <li>Points sit <b>exactly</b> on straight pieces with sharp changes (a stop, a new speed) → a straight line for each <b>section</b>.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2 class="wtitle">POSITION-TIME → VELOCITY-TIME</h2>
+      <ol>
+        <li>Split the position-time graph into sections (each straight part).</li>
+        <li>Velocity of each section = slope = <span class="vt">Δd ÷ Δt</span></li>
+        <li>On the velocity-time graph, draw a flat line at that velocity across the section.</li>
+        <li>Flat position-time line (stopped) → on the t-axis. Sloping down → below the t-axis.</li>
+      </ol>
+      <p>The vertical lines only join the steps: a real car needs a moment to change speed.</p>
+    </section>
+    <section class="card watch">
+      <h2 class="wtitle">READING YOUR GRAPH</h2>
+      <ul>
+        <li>Slope of a position-time line = velocity. Slope of a velocity-time line = acceleration.</li>
+        <li>Pick 2 points <b>on the line</b>, far apart (not data points off the line).</li>
+        <li><b>Interpolation</b>: reading between your data points. <b>Extrapolation</b>: reading beyond them by extending the line.</li>
+      </ul>
+    </section>
+  </div>
+  <p class="foot">Science 1206 · Unit 3 · Booklet #2 pp. 1–2, 13–17 · Worksheet #4 · Textbook 5.3, 6.1. Progress is saved on this device only.</p>
+</div>
+
+<script id="dg-core">
+(function (root) {
+'use strict';
+const SQ = 10;
+const NICE = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+const n = x => { if (Math.abs(x) < 1e-9) x = 0; return String(+x.toFixed(6)).replace('-', '−'); };
+const num = s => { s = String(s == null ? '' : s).replace(/[−–]/g, '-').replace(/,/g, '').replace(/\s+/g, ''); const m = s.match(/^[+-]?(\d+\.?\d*|\.\d+)/); return m ? parseFloat(m[0]) : NaN; };
+const rnd = (x, d) => Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
+const int = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* Scale: the value of one square. It must fit the data and the data must fill at least 75% of the axis. */
+function scaleInfo(max, squares = SQ) {
+  const ok = NICE.filter(s => max <= s * squares + 1e-9 && max >= 0.75 * s * squares - 1e-9);
+  let k = NICE.findIndex(s => s * squares >= max - 1e-9); if (k < 0) k = NICE.length - 1;
+  const lo = Math.max(0, Math.min(k - 2, NICE.length - 4));
+  return { ok, opts: NICE.slice(lo, lo + 4) };
+}
+function scaleWhy(s, max, squares, u) {
+  if (max > s * squares + 1e-9) return `With ${n(s)} ${u} per square the axis only reaches ${n(s * squares)} ${u}. The data goes to ${n(max)} ${u}: it won't fit.`;
+  const f = max / (s * squares);
+  if (f < 0.75 - 1e-9) return `With ${n(s)} ${u} per square the data fills only ${Math.round(f * 100)}% of the axis. Pick a smaller value so it fills at least 75%.`;
+  return `${n(s)} ${u} per square: the axis reaches ${n(s * squares)} ${u}, so the data fills ${Math.round(f * 100)}% of it.`;
+}
+
+/* Lines */
+function lsq(pts) {
+  const N = pts.length; let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  pts.forEach(([x, y]) => { sx += x; sy += y; sxx += x * x; sxy += x * y; });
+  const m = (N * sxy - sx * sy) / (N * sxx - sx * sx);
+  return { m, b: (sy - m * sx) / N };
+}
+function quad(pts) { // best-fit y = a + b x + c x²
+  const S = [0, 0, 0, 0, 0], T = [0, 0, 0];
+  pts.forEach(([x, y]) => { let p = 1; for (let k = 0; k < 5; k++) { S[k] += p; if (k < 3) T[k] += y * p; p *= x; } });
+  const M = [[S[0], S[1], S[2], T[0]], [S[1], S[2], S[3], T[1]], [S[2], S[3], S[4], T[2]]];
+  for (let i = 0; i < 3; i++) {
+    let p = i; for (let r = i + 1; r < 3; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r;
+    [M[i], M[p]] = [M[p], M[i]];
+    for (let r = 0; r < 3; r++) if (r !== i) { const f = M[r][i] / M[i][i]; for (let c = i; c < 4; c++) M[r][c] -= f * M[i][c]; }
+  }
+  const a = M[0][3] / M[0][0], b = M[1][3] / M[1][1], c = M[2][3] / M[2][2];
+  return x => a + b * x + c * x * x;
+}
+const slopeOf = (p, q) => (q[1] - p[1]) / (q[0] - p[0]);
+function sections(pts) {
+  const out = []; let s = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const v = slopeOf(pts[i - 1], pts[i]);
+    const last = i === pts.length - 1;
+    if (last || Math.abs(slopeOf(pts[i], pts[i + 1]) - v) > 1e-9) {
+      out.push({ i1: s, i2: i, t1: pts[s][0], t2: pts[i][0], d1: pts[s][1], d2: pts[i][1], v: slopeOf(pts[s], pts[i]) });
+      s = i;
+    }
+  }
+  return out;
+}
+const collinear = pts => sections(pts).length === 1;
+
+/* Problem setup: everything the page needs to check a graph */
+function prep(p) {
+  const P = Object.assign({}, p);
+  const ys = P.pts.map(q => q[1]);
+  P.tmax = P.pts[P.pts.length - 1][0];
+  P.ymax = Math.max(...ys);
+  P.xsc = scaleInfo(P.tmax);
+  P.ysc = scaleInfo(P.ymax);
+  P.Y = P.kind === 'd' ? 'Position' : 'Velocity';
+  P.xLabel = `Time (${P.tu})`;
+  P.yLabel = `${P.Y} (${P.yu} [${P.dir}])`;
+  P.title = `${P.Y} vs. Time`;
+  P.su = P.kind === 'd' ? `${P.yu}/${P.tu}` : (P.yu === 'm/s' && P.tu === 's' ? 'm/s²' : `${P.yu}/${P.tu}`);
+  P.slopeName = P.kind === 'd' ? 'velocity' : 'acceleration';
+  P.labelOpts = {
+    x: [P.xLabel, 'Time', P.yLabel],
+    y: [P.yLabel, P.Y, P.xLabel],
+    t: [P.title, `Time vs. ${P.Y}`]
+  };
+  P.fit = lsq(P.pts);
+  if (P.line === 'curve') P.curve = quad(P.pts);
+  if (P.line === 'sections') {
+    P.secs = sections(P.pts);
+    P.vmax = Math.max(...P.secs.map(s => Math.abs(s.v)));
+    P.neg = P.secs.some(s => s.v < -1e-9);
+    P.vsc = scaleInfo(P.vmax, P.neg ? SQ / 2 : SQ);
+    P.vu = P.su;
+  }
+  P.alsoOk = P.line === 'fit' && collinear(P.pts) ? ['sections'] : [];
+  return P;
+}
+
+/* The student's best-fit line runs from the first to the last time: ends (x1, y1) and (x2, y2). */
+function checkFit(P, y1, y2, sy) {
+  const x1 = P.pts[0][0], x2 = P.tmax, L = x => P.fit.m * x + P.fit.b;
+  const tol = 0.06 * sy * SQ, e1 = y1 - L(x1), e2 = y2 - L(x2);
+  const m = (y2 - y1) / (x2 - x1);
+  let above = 0, below = 0;
+  P.pts.forEach(([x, y]) => { const ly = y1 + m * (x - x1); if (y > ly + 1e-9) above++; else if (y < ly - 1e-9) below++; });
+  if (Math.abs(e1) <= tol && Math.abs(e2) <= tol) return { ok: true, above, below };
+  let why;
+  if (e1 > tol && e2 > tol) why = `Too high: ${below} of ${P.pts.length} points are below your line. Move it down.`;
+  else if (e1 < -tol && e2 < -tol) why = `Too low: ${above} of ${P.pts.length} points are above your line. Move it up.`;
+  else if (Math.abs(e2) <= tol) why = `Move the left end ${e1 > 0 ? 'down' : 'up'}.`;
+  else if (Math.abs(e1) <= tol) why = `Move the right end ${e2 > 0 ? 'down' : 'up'}.`;
+  else if (e2 - e1 > 0) why = 'Too steep. Lower the right end or raise the left end.';
+  else why = 'Not steep enough. Raise the right end or lower the left end.';
+  return { ok: false, why, above, below };
+}
+
+/* Sections: verts are indexes of the points the student joined, left to right. Every point must lie on the line. */
+function checkPoly(P, verts) {
+  const pts = P.pts, last = pts.length - 1;
+  if (!verts.length || verts[0] !== 0) return { ok: false, why: `Start at the first point (${n(pts[0][0])} ${P.tu}).` };
+  for (let j = 0; j + 1 < verts.length; j++) {
+    const a = pts[verts[j]], b = pts[verts[j + 1]];
+    for (let i = verts[j] + 1; i < verts[j + 1]; i++) {
+      const y = a[1] + slopeOf(a, b) * (pts[i][0] - a[0]);
+      if (Math.abs(y - pts[i][1]) > 1e-6 * Math.max(1, P.ymax)) {
+        const brk = sections(pts).map(s => s.i2).find(k => k > verts[j] && k < verts[j + 1]);
+        return { ok: false, bad: brk, why: `Your line misses the point at ${n(pts[i][0])} ${P.tu}. The motion changes at ${n(pts[brk][0])} ${P.tu}: end a section on that point.` };
+      }
+    }
+  }
+  if (verts[verts.length - 1] !== last) return { ok: false, why: `Keep going to the last point (${n(pts[last][0])} ${P.tu}).` };
+  return { ok: true };
+}
+
+const close = (a, b, rel, abs = 0) => Math.abs(a - b) <= Math.max(abs, rel * Math.abs(b)) + 1e-9;
+const sayVal = (x, step) => n(rnd(Math.round(x / step) * step, 6));
+
+/* Why each line type is right or wrong */
+const LINES = { fit: 'One straight best-fit line', curve: 'One smooth curve', sections: 'A straight line for each section' };
+const RIGHT = {
+  fit: P => P.alsoOk.length ? 'Every point sits on one straight line, so one straight line goes through all of them.' : 'The points scatter a little around one straight line (no measurement is perfect). Draw one line through the middle: some points above, some below.',
+  curve: () => 'The points bend in a smooth curve: the slope keeps changing. Draw one smooth curve through the middle, no corners.',
+  sections: P => `The motion changes partway${P.secs.some(s => s.v === 0) ? ' (flat = stopped)' : ''}. The points sit exactly on straight pieces, so draw a straight line for each section.`
+};
+const WRONG = {
+  'fit>curve': 'A straight line misses the bend: the points curve away from it.',
+  'fit>sections': 'One line can\'t show a stop or a change of speed. This motion has separate sections.',
+  'sections>fit': 'Joining the dots copies every measuring error into the graph. The points follow one trend: draw one best-fit line.',
+  'sections>curve': 'The slope changes a little at every point, not in sharp steps. Draw a smooth curve, not straight pieces.',
+  'curve>fit': 'The points don\'t bend: they follow one straight line.',
+  'curve>sections': 'The pieces are straight, with sharp changes where the motion changes. Draw a straight line for each section.'
+};
+function lineWhy(P, picked) {
+  if (picked === P.line || P.alsoOk.includes(picked)) return { ok: true, why: RIGHT[P.line](P) };
+  return { ok: false, why: WRONG[picked + '>' + P.line] };
+}
+
+/* Fixed problems: slides, Worksheet #4 and the textbook */
+const FIXED = [
+  { id: 'float', name: 'Parade float', src: 'Booklet #2 notes · the parade float', who: 'Positions of a parade float as it was pulled along the route.',
+    kind: 'd', line: 'fit', tu: 's', yu: 'm', dir: 'N',
+    pts: [[0, 0], [5, 14], [10, 27], [15, 34], [20, 50], [25, 64], [30, 73], [35, 88], [40, 100]],
+    qs: [{ type: 'slope' }, { type: 'readY', x: 23 }, { type: 'readX', y: 40 }] },
+  { id: 'car', name: 'Car trip', src: 'Worksheet #4 · question 2 (the car trip)', who: 'A car trip east. Draw the position-time graph, then the velocity-time graph.',
+    kind: 'd', line: 'sections', tu: 'h', yu: 'km', dir: 'E', subj: 'car',
+    pts: [[0, 0], [1, 50], [2, 100], [3, 100], [4, 100], [5, 200], [6, 300], [7, 400], [8, 400], [9, 400], [10, 450]] },
+  { id: 'tb11', name: 'Textbook Q11', src: 'Textbook 5.3 · questions 11 and 12', who: 'An object moving right. Include a best-fit line.',
+    kind: 'd', line: 'fit', tu: 's', yu: 'cm', dir: 'right',
+    pts: [[0, 0], [10, 33], [20, 60], [30, 97], [40, 118], [50, 155]],
+    qs: [{ type: 'slope' }, { type: 'readY', x: 25 }] },
+  { id: 'cyclist', name: 'Cyclist (v-t)', src: 'Textbook 6.1 · Table 6.2', who: 'A cyclist starts from rest and speeds up.',
+    kind: 'v', line: 'fit', tu: 's', yu: 'm/s', dir: 'E',
+    pts: [[0, 0], [1, 2], [2, 4], [3, 6], [4, 8]],
+    qs: [{ type: 'slope' }, { type: 'readY', x: 2.5 }] },
+  { id: 't63', name: 'Cyclist (d-t)', src: 'Textbook 6.1 · Table 6.3', who: 'The same cyclist: position each second.',
+    kind: 'd', line: 'curve', tu: 's', yu: 'm', dir: 'E', subj: 'the cyclist',
+    pts: [[0, 0], [1, 1], [2, 4], [3, 9], [4, 16]],
+    qs: [{ type: 'curve', ans: 'up' }] }
+];
+
+/* New graphs */
+const SUBJ_D = [
+  { who: 'a toy car', yu: 'cm', tu: 's', dir: 'E', steps: [1, 2], ys: [10, 20, 50] },
+  { who: 'a jogger', yu: 'm', tu: 's', dir: 'N', steps: [5, 10], ys: [10, 20, 50] },
+  { who: 'a canoe', yu: 'm', tu: 's', dir: 'E', steps: [5, 10], ys: [20, 50, 100] },
+  { who: 'a hiker', yu: 'km', tu: 'h', dir: 'N', steps: [0.5, 1], ys: [1, 2] },
+  { who: 'a robot', yu: 'cm', tu: 's', dir: 'W', steps: [1, 2], ys: [5, 10, 20] }
+];
+const SUBJ_V = [
+  { who: 'a cart rolling down a ramp', dir: 'E' }, { who: 'a sled on a hill', dir: 'S' },
+  { who: 'a sprinter leaving the blocks', dir: 'E' }, { who: 'a bus pulling away from a stop', dir: 'N' }
+];
+const SUBJ_T = [
+  { who: 'a car', yu: 'km', tu: 'h', dir: 'E', speeds: [20, 40, 50, 60, 80, 100] },
+  { who: 'a bus', yu: 'km', tu: 'h', dir: 'N', speeds: [20, 30, 40, 50, 60, 80] },
+  { who: 'a student walking', yu: 'm', tu: 's', dir: 'E', speeds: [0.5, 1, 1.5, 2] },
+  { who: 'a dog', yu: 'm', tu: 's', dir: 'N', speeds: [1, 2, 3, 4, 5] }
+];
+const SUBJ_C = [
+  { who: 'a ball rolling down a ramp', yu: 'cm', tu: 's', dir: 'E', up: true },
+  { who: 'a car leaving a stop sign', yu: 'm', tu: 's', dir: 'E', up: true },
+  { who: 'a skater gliding to a stop', yu: 'm', tu: 's', dir: 'N', up: false },
+  { who: 'a car braking for a moose', yu: 'm', tu: 's', dir: 'W', up: false }
+];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const maxResid = (pts, f) => Math.max(...pts.map(([x, y]) => Math.abs(y - f(x))));
+
+function genFitD() {
+  for (let k = 0; k < 500; k++) {
+    const S = pick(SUBJ_D), tStep = pick(S.steps), N = int(6, 9), tmax = tStep * (N - 1);
+    if (!scaleInfo(tmax).ok.length) continue;
+    const sy = pick(S.ys), top = sy * SQ * (0.8 + Math.random() * 0.17);
+    const dec = sy >= 5 ? 0 : 1, y0 = Math.random() < 0.3 ? rnd(top * (0.1 + Math.random() * 0.15), dec) : 0;
+    const v = +((top - y0) / tmax).toPrecision(2), amp = 0.035 * sy * SQ;
+    const pts = [];
+    for (let i = 0; i < N; i++) { const t = rnd(i * tStep, 6); pts.push([t, i === 0 ? y0 : rnd(y0 + v * t + (Math.random() * 2 - 1) * amp, dec)]); }
+    if (pts.some(p => p[1] < 0)) continue;
+    const P = prep({ id: 'rand', name: 'New', src: 'New graph', who: `Positions of ${S.who}.`, kind: 'd', line: 'fit', tu: S.tu, yu: S.yu, dir: S.dir, pts,
+      qs: [{ type: 'slope' }, { type: 'readY', x: rnd(tStep * (int(1, N - 3) + 0.5), 6) }] });
+    if (!P.xsc.ok.length || !P.ysc.ok.length) continue;
+    const r = maxResid(pts, x => P.fit.m * x + P.fit.b);
+    if (r < 0.01 * sy * SQ || r > 0.06 * sy * SQ) continue;
+    return P;
+  }
+  return prep(FIXED[0]);
+}
+function genFitV() {
+  for (let k = 0; k < 500; k++) {
+    const S = pick(SUBJ_V), tStep = pick([0.5, 1, 2]), N = int(5, 9), tmax = tStep * (N - 1);
+    if (!scaleInfo(tmax).ok.length) continue;
+    const a = pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), v0 = pick([0, 0, 0, 1, 2, 3]);
+    const top = v0 + a * tmax, sc = scaleInfo(top).ok; if (!sc.length) continue;
+    const amp = 0.03 * sc[0] * SQ, pts = [];
+    for (let i = 0; i < N; i++) { const t = rnd(i * tStep, 6); pts.push([t, i === 0 ? v0 : rnd(v0 + a * t + (Math.random() * 2 - 1) * amp, 1)]); }
+    if (pts.some(p => p[1] < 0)) continue;
+    const P = prep({ id: 'rand', name: 'New', src: 'New graph', who: `Velocity of ${S.who}.`, kind: 'v', line: 'fit', tu: 's', yu: 'm/s', dir: S.dir, pts,
+      qs: [{ type: 'slope' }, { type: 'readY', x: rnd(tStep * (int(1, N - 3) + 0.5), 6) }] });
+    if (!P.xsc.ok.length || !P.ysc.ok.length) continue;
+    const r = maxResid(pts, x => P.fit.m * x + P.fit.b);
+    if (r < 0.008 * P.ysc.ok[0] * SQ) continue;
+    return P;
+  }
+  return prep(FIXED[3]);
+}
+function genTrip() {
+  for (let k = 0; k < 2000; k++) {
+    const S = pick(SUBJ_T), total = int(8, 10), nSec = int(4, 5);
+    const dur = Array(nSec).fill(1); let left = total - nSec;
+    while (left > 0) { const i = int(0, nSec - 1); if (dur[i] < 4) { dur[i]++; left--; } }
+    const back = Math.random() < 0.3;
+    const ms = []; for (let i = 0; i < nSec; i++) ms.push(i === 0 || Math.random() < 0.7 ? pick(S.speeds) : 0);
+    if (back) ms[int(2, nSec - 1)] = -pick(S.speeds);
+    if (!ms.includes(0)) ms[int(1, nSec - 1)] = 0;
+    if (ms.some((m, i) => i && m === ms[i - 1])) continue;
+    const pts = [[0, 0]]; let d = 0, t = 0;
+    ms.forEach((m, i) => { for (let j = 0; j < dur[i]; j++) { t++; d = rnd(d + m, 6); pts.push([t, d]); } });
+    if (pts.some(p => p[1] < 0)) continue;
+    const P = prep({ id: 'rand', name: 'New', src: 'New graph', who: `${cap(S.who)} on a trip. Draw the position-time graph, then the velocity-time graph.`,
+      kind: 'd', line: 'sections', tu: S.tu, yu: S.yu, dir: S.dir, subj: S.who.replace(/^a /, ''), pts });
+    if (!P.xsc.ok.length || !P.ysc.ok.length || !P.vsc.ok.length || P.secs.length < 3) continue;
+    return P;
+  }
+  return prep(FIXED[1]);
+}
+function genCurve() {
+  for (let k = 0; k < 500; k++) {
+    const S = pick(SUBJ_C), tStep = pick([0.5, 1]), N = int(6, 9), tmax = tStep * (N - 1);
+    if (!scaleInfo(tmax).ok.length) continue;
+    const sy = pick([2, 5, 10, 20]), top = sy * SQ * (0.8 + Math.random() * 0.17), dec = sy >= 5 ? 0 : 1, amp = 0.012 * sy * SQ;
+    const f = S.up ? (t => top * Math.pow(t / tmax, 2)) : (t => top * (1 - Math.pow(1 - t / tmax, 2)));
+    const pts = [];
+    for (let i = 0; i < N; i++) { const t = rnd(i * tStep, 6); pts.push([t, i === 0 ? 0 : rnd(f(t) + (Math.random() * 2 - 1) * amp, dec)]); }
+    if (pts.some((p, i) => i && p[1] <= pts[i - 1][1])) continue;
+    const P = prep({ id: 'rand', name: 'New', src: 'New graph', who: `Positions of ${S.who}.`, kind: 'd', line: 'curve', tu: S.tu, yu: S.yu, dir: S.dir, subj: S.who, pts,
+      qs: [{ type: 'curve', ans: S.up ? 'up' : 'down' }] });
+    if (!P.xsc.ok.length || !P.ysc.ok.length) continue;
+    return P;
+  }
+  return prep(FIXED[4]);
+}
+const genD = () => Math.random() < 0.7 ? genFitD() : genCurve();
+function whichDeck() {
+  return shuffle([prep(FIXED[0]), prep(FIXED[1]), prep(FIXED[4]), genFitD(), genFitV(), genTrip(), genTrip(), genCurve(), genCurve()]);
+}
+
+/* Answers after the line is drawn */
+function lineAt(y1, y2, P) { const x1 = P.pts[0][0], m = (y2 - y1) / (P.tmax - x1); return { m, at: x => y1 + m * (x - x1), x: y => x1 + (y - y1) / m }; }
+function checkQ(P, q, raw, line, sc) {
+  const v = num(raw); if (isNaN(v)) return { ok: false, why: 'Type a number.' };
+  const L = lineAt(line[0], line[1], P);
+  if (q.type === 'slope') {
+    if (close(v, L.m, 0.03) || close(v, P.fit.m, 0.06)) return { ok: true };
+    if (close(-v, L.m, 0.03)) return { ok: false, why: 'Check the sign: the line goes up, so the slope is positive.' };
+    return { ok: false, why: 'Rise ÷ run, using two points on your line far apart.' };
+  }
+  if (q.type === 'readY') { const want = L.at(q.x); return close(v, want, 0, 0.04 * sc.y * SQ) || close(v, P.fit.m * q.x + P.fit.b, 0, 0.04 * sc.y * SQ) ? { ok: true } : { ok: false, why: `Go up from ${n(q.x)} ${P.tu} to your line, then across to the ${P.Y.toLowerCase()} axis.` }; }
+  if (q.type === 'readX') { const want = L.x(q.y); return close(v, want, 0, 0.04 * sc.x * SQ) || close(v, (q.y - P.fit.b) / P.fit.m, 0, 0.04 * sc.x * SQ) ? { ok: true } : { ok: false, why: `Go across from ${n(q.y)} ${P.yu} to your line, then down to the time axis.` }; }
+  return { ok: false };
+}
+function checkVel(sec, raw) {
+  const v = num(raw); if (isNaN(v)) return { ok: false, why: 'Type a number.' };
+  if (close(v, sec.v, 0.005, 1e-6)) return { ok: true };
+  if (sec.v < 0 && close(-v, sec.v, 0.005, 1e-6)) return { ok: false, why: 'The position goes down here, so the velocity is negative.' };
+  return { ok: false, why: `(${n(sec.d2)} − ${n(sec.d1)}) ÷ (${n(sec.t2)} − ${n(sec.t1)})` };
+}
+
+root.DG = { SQ, NICE, n, num, rnd, shuffle, scaleInfo, scaleWhy, lsq, quad, sections, collinear, prep, checkFit, checkPoly, lineWhy, LINES,
+  FIXED, genFitD, genFitV, genTrip, genCurve, genD, whichDeck, lineAt, checkQ, checkVel, sayVal, close };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const DEBUG = /[?&]debug\b/.test(location.search);
+const { n, SQ } = DG;
+
+const KEY = 'drawing-graphs:v1';
+let store = { seen: false, done: {}, whichBest: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* ================= the graph ================= */
+const GW = 620, GH = 440, GL = 70, GR = 22, GT = 44, GB = 52, PW = GW - GL - GR, PH = GH - GT - GB;
+function geo(o) {
+  const W = o.w || GW, H = o.h || GH, sm = !!o.small;
+  const L = sm ? 40 : GL, R = sm ? 10 : GR, T = sm ? 26 : GT, B = sm ? 22 : GB, pw = W - L - R, ph = H - T - B;
+  const neg = !!o.neg, xs = o.xs, ys = o.ys;
+  const X = t => L + t / (xs * SQ) * pw;
+  const Y = y => neg ? T + ph / 2 - y / (ys * SQ / 2) * (ph / 2) : T + ph - y / (ys * SQ) * ph;
+  const inv = (px, py) => ({ t: (px - L) / pw * xs * SQ, y: neg ? (T + ph / 2 - py) / (ph / 2) * ys * SQ / 2 : (T + ph - py) / ph * ys * SQ });
+  return { W, H, L, R, T, B, pw, ph, neg, xs, ys, X, Y, inv, sm };
+}
+function drawGraph(o) {
+  const g = geo(o), { W, H, L, T, pw, ph, X, Y, sm } = g, f = v => Math.round(v * 10) / 10;
+  const fs = sm ? 15 : 19;
+  const tx = (x, y, s, a = 'middle', c = '#c3b2e6', z = fs) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-family="VT323,monospace" font-size="${z}" fill="${c}">${s}</text>`;
+  let h = `<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="#0e0820"/>`;
+  for (let i = 1; i <= SQ; i++) h += `<line x1="${f(L + i * pw / SQ)}" y1="${T}" x2="${f(L + i * pw / SQ)}" y2="${T + ph}" stroke="#2f1d55" stroke-width="1"/>`;
+  for (let i = 0; i < SQ; i++) h += `<line x1="${L}" y1="${f(T + i * ph / SQ)}" x2="${L + pw}" y2="${f(T + i * ph / SQ)}" stroke="#2f1d55" stroke-width="1"/>`;
+  if (o.band && g.xs) h += `<rect x="${f(X(o.band[0]))}" y="${T}" width="${f(X(o.band[1]) - X(o.band[0]))}" height="${ph}" fill="rgba(255,210,63,.12)" stroke="rgba(255,210,63,.5)" stroke-dasharray="5 4"/>`;
+  const y0 = g.neg ? T + ph / 2 : T + ph;
+  h += `<line x1="${L}" y1="${T - 6}" x2="${L}" y2="${T + ph}" stroke="#f6efff" stroke-width="2"/><line x1="${L}" y1="${f(y0)}" x2="${L + pw + 8}" y2="${f(y0)}" stroke="#f6efff" stroke-width="2"/>`;
+  if (g.xs) for (let i = 1; i <= SQ; i++) if (!sm || i % 2 === 0) h += tx(L + i * pw / SQ, T + ph + 17, n(DG.rnd(i * g.xs, 6)));
+  if (g.ys) {
+    const lo = g.neg ? -SQ / 2 : 0, hi = g.neg ? SQ / 2 : SQ;
+    for (let i = lo; i <= hi; i++) if (!sm || i % 2 === 0) h += tx(L - 5, Y(i * g.ys) + 5, n(DG.rnd(i * g.ys, 6)), 'end');
+  }
+  if (o.yLabel) h += tx(L + 4, T - 9, esc(o.yLabel), 'start', '#f6efff');
+  if (o.xLabel) h += tx(L + pw, T + ph + (sm ? -6 : 40), esc(o.xLabel), 'end', '#f6efff');
+  if (o.title && !sm) h += tx(L + pw / 2, 18, esc(o.title), 'middle', '#ffd23f', 22);
+  if (g.xs && g.ys) {
+    const ln = (pts, col, w, dash) => `<polyline points="${pts.map(p => `${f(X(p[0]))},${f(Y(p[1]))}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+    if (o.curve) { const c = []; for (let i = 0; i <= 60; i++) { const t = o.curve.x1 + (o.curve.x2 - o.curve.x1) * i / 60; c.push([t, o.curve.f(t)]); } h += ln(c, '#6ad3ff', sm ? 3 : 3.5); }
+    if (o.poly && o.poly.length > 1) h += ln(o.poly, '#6ad3ff', sm ? 3 : 3.5);
+    if (o.fit) h += `<line id="fitLine" x1="${f(X(o.fit[0]))}" y1="${f(Y(o.fit[1]))}" x2="${f(X(o.fit[2]))}" y2="${f(Y(o.fit[3]))}" stroke="#6ad3ff" stroke-width="${sm ? 3 : 3.5}" stroke-linecap="round"/>`;
+    (o.bars || []).forEach((b, i, a) => {
+      h += ln([[b.t1, b.v], [b.t2, b.v]], '#ff9a4d', sm ? 3 : 4);
+      const nx = a[i + 1];
+      if (o.joins && nx && Math.abs(nx.t1 - b.t2) < 1e-9 && nx.v !== b.v) h += ln([[b.t2, b.v], [nx.t1, nx.v]], '#ff9a4d', sm ? 2 : 2.5);
+    });
+    (o.pts || []).forEach((p, i) => { h += `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="${sm ? 4 : 6}" fill="${o.hiPts && o.hiPts.includes(i) ? 'rgba(106,211,255,.55)' : 'none'}" stroke="#ffd23f" stroke-width="2"/>`; });
+    if (o.handles) o.handles.forEach((p, i) => { h += `<circle id="h${i}" cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="11" fill="#ffd23f" stroke="#000" stroke-width="3"/>`; });
+    if (o.miss) { const mx = X(o.miss[0]), my = Y(o.miss[1]); h += `<path d="M${f(mx - 7)},${f(my - 7)}L${f(mx + 7)},${f(my + 7)}M${f(mx - 7)},${f(my + 7)}L${f(mx + 7)},${f(my - 7)}" stroke="#ff5d73" stroke-width="3"/>`; }
+    if (o.ring != null && o.pts) { const p = o.pts[o.ring]; h += `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="12" fill="none" stroke="#ff5d73" stroke-width="3" stroke-dasharray="4 3"/>`; }
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Graph')}">${h}</svg>`;
+}
+
+/* ================= state ================= */
+const S = { tab: 'which', deck: null, P: null, st: null, drag: null };
+const fixed = DG.FIXED.map(p => DG.prep(p));
+function stepsOf(P) {
+  if (P.line === 'sections') return ['labels', 'scale', 'plot', 'line', 'draw', 'vel', 'vscale', 'vdraw', 'done'];
+  if (P.line === 'curve') return ['labels', 'scale', 'plot', 'line', 'use', 'done'];
+  return ['labels', 'scale', 'plot', 'line', 'draw', 'use', 'done'];
+}
+const NAMES = { labels: 'AXES AND TITLE', scale: 'SCALE', plot: 'PLOT THE POINTS', line: 'WHICH LINE?', draw: 'DRAW THE LINE', use: 'USE YOUR GRAPH',
+  vel: 'VELOCITY OF EACH SECTION', vscale: 'VELOCITY-TIME: SCALE', vdraw: 'VELOCITY-TIME: DRAW', done: 'DONE' };
+function load(P) {
+  S.P = P;
+  const mid = (P.ymax) / 2;
+  S.st = { step: 0, lab: { x: null, y: null, t: null }, labOpts: { x: DG.shuffle(P.labelOpts.x), y: DG.shuffle(P.labelOpts.y), t: DG.shuffle(P.labelOpts.t) },
+    sc: { x: null, y: null }, plotted: 0, miss: null, plotFb: null, ltype: null, lfb: null, fit: [mid, mid], fitFb: null, fitTries: 0,
+    verts: [], polyFb: null, polyTries: 0, ans: {}, afb: {}, atries: {}, vel: {}, vfb: {}, vtries: 0, vsc: null, bars: [], barFb: null, vmiss: null };
+  render();
+}
+const stepName = () => stepsOf(S.P)[S.st.step];
+function next() { S.st.step = Math.min(S.st.step + 1, stepsOf(S.P).length - 1); if (stepName() === 'done' && S.P.id !== 'rand') { store.done[S.P.id] = true; save(); } render(); }
+const scales = () => ({ x: S.st.sc.x, y: S.st.sc.y });
+const stepIs = (...a) => a.includes(stepName());
+const after = s => stepsOf(S.P).indexOf(stepName()) > stepsOf(S.P).indexOf(s);
+
+/* ================= rendering ================= */
+function render() { renderPick(); renderInfo(); renderGraph(); renderStep(); renderDbg(); }
+function renderPick() {
+  $('#probPick').innerHTML = fixed.map(p => `<button type="button" data-prob="${p.id}" class="${S.P && S.P.id === p.id ? 'on' : ''} ${store.done[p.id] ? 'done' : ''}">${esc(p.name)}</button>`).join('');
+}
+function renderInfo() {
+  const P = S.P, st = S.st;
+  $('#src').textContent = P.src;
+  $('#who').textContent = P.who;
+  const cur = stepName() === 'plot' ? st.plotted : -1;
+  $('#tbl').innerHTML = `<table class="data"><thead><tr><th>t (${esc(P.tu)})</th><th>${P.kind === 'd' ? 'Pos.' : 'v'} (${esc(P.yu)} [${esc(P.dir)}])</th></tr></thead><tbody>${P.pts.map((p, i) =>
+    `<tr class="${i === cur ? 'cur' : ''} ${i < st.plotted ? 'got' : ''}"><td>${n(p[0])}</td><td>${n(p[1])}</td></tr>`).join('')}</tbody></table>`;
+  // velocity-time steps: keep the finished position-time graph in view
+  if (vtView()) $('#miniBox').innerHTML = `<div class="wtitle">POSITION-TIME</div><div class="mini">${drawGraph(ptOpts({ w: 320, h: 200, small: true }))}</div>`;
+  else $('#miniBox').innerHTML = '';
+}
+function ptOpts(extra = {}) {
+  const P = S.P, st = S.st, o = Object.assign({ label: `${P.title} graph` }, extra);
+  if (after('labels')) { o.xLabel = P.xLabel; o.yLabel = P.yLabel; o.title = P.title; }
+  else { if (st.lab.x === P.xLabel) o.xLabel = P.xLabel; if (st.lab.y === P.yLabel) o.yLabel = P.yLabel; if (st.lab.t === P.title) o.title = P.title; }
+  o.xs = after('scale') || (stepIs('scale') && P.xsc.ok.includes(st.sc.x)) ? st.sc.x : null;
+  o.ys = after('scale') || (stepIs('scale') && P.ysc.ok.includes(st.sc.y)) ? st.sc.y : null;
+  if (after('scale')) {
+    o.xs = st.sc.x; o.ys = st.sc.y;
+    o.pts = P.pts.slice(0, after('plot') ? P.pts.length : st.plotted);
+  }
+  if (stepIs('plot') && st.miss) o.miss = st.miss;
+  if (after('line') || (stepIs('use') && P.line === 'curve')) {
+    if (P.line === 'curve') o.curve = { f: P.curve, x1: P.pts[0][0], x2: P.tmax };
+    if (P.line === 'fit') { o.fit = [P.pts[0][0], st.fit[0], P.tmax, st.fit[1]]; if (stepIs('draw')) o.handles = [[P.pts[0][0], st.fit[0]], [P.tmax, st.fit[1]]]; }
+    if (P.line === 'sections') { o.poly = st.verts.map(i => P.pts[i]); o.hiPts = st.verts; if (stepIs('draw') && st.polyFb && st.polyFb.bad != null) o.ring = st.polyFb.bad; }
+  }
+  return o;
+}
+function vtOpts(extra = {}) {
+  const P = S.P, st = S.st;
+  const o = Object.assign({ label: 'Velocity-time graph', xLabel: P.xLabel, yLabel: `Velocity (${P.vu} [${P.dir}])`, title: 'Velocity vs. Time', xs: st.sc.x, neg: P.neg }, extra);
+  o.ys = after('vscale') ? st.vsc : (P.vsc.ok.includes(st.vsc) ? st.vsc : null);
+  if (!o.ys) o.ys = null;
+  o.bars = st.bars.map(i => P.secs[i]);
+  const cur = curBar();
+  if (stepIs('vdraw') && cur != null) o.band = [P.secs[cur].t1, P.secs[cur].t2];
+  if (stepIs('vdraw') && st.vmiss) o.miss = st.vmiss;
+  o.joins = stepIs('done');
+  return o;
+}
+const curBar = () => { for (let i = 0; i < S.P.secs.length; i++) if (!S.st.bars.includes(i)) return i; return null; };
+const vtView = () => S.P.line === 'sections' && stepIs('vscale', 'vdraw', 'done');
+function renderGraph() {
+  const box = $('#gbox');
+  const o = vtView() ? vtOpts() : ptOpts();
+  if (!o.xs) o.xs = null;
+  box.innerHTML = drawGraph(o);
+  box.classList.toggle('click', stepIs('plot', 'vdraw') || (stepIs('draw') && S.P.line === 'sections'));
+  box.classList.toggle('drag', stepIs('draw') && S.P.line === 'fit');
+}
+
+/* step panels */
+const opt = (act, val, label, cls = '') => `<button class="btn ${cls}" type="button" data-act="${act}" data-val="${esc(val)}">${esc(label)}</button>`;
+const say = (cls, tag, body) => `<div class="say ${cls}"><span class="tag">${tag}</span>${body}</div>`;
+function renderStep() {
+  const P = S.P, st = S.st, name = stepName(), steps = stepsOf(P);
+  let h = `<span class="stepk">${name === 'done' ? '' : `STEP ${st.step + 1} OF ${steps.length - 1} · `}${NAMES[name]}</span>`;
+  if (name === 'labels') {
+    const row = (k, title) => {
+      const v = st.lab[k], right = k === 'x' ? P.xLabel : k === 'y' ? P.yLabel : P.title;
+      const why = !v ? '' : v === right ? '<p class="fb ok">✓</p>' : `<p class="fb no">${esc(labWhy(k, v))}</p>`;
+      return `<div class="crow"><span class="k">${title}</span><div class="opts">${st.labOpts[k].map(o => opt('lab-' + k, o, o, v === o ? (o === right ? 'right' : 'wrong') : '')).join('')}</div>${why}</div>`;
+    };
+    h += row('x', 'x-axis (independent)') + row('y', 'y-axis (dependent)') + row('t', 'Title');
+    if (st.lab.x === P.xLabel && st.lab.y === P.yLabel && st.lab.t === P.title) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: scale ▶</button></div>`;
+  }
+  if (name === 'scale') {
+    const row = (k, title, info, max, u) => {
+      const v = st.sc[k];
+      const why = v == null ? '' : `<p class="fb ${info.ok.includes(v) ? 'ok' : 'no'}">${esc(DG.scaleWhy(v, max, SQ, u))}</p>`;
+      return `<div class="crow"><span class="k">${title}</span><div class="opts">${info.opts.map(o => opt('sc-' + k, o, `${n(o)} ${u}`, v === o ? (info.ok.includes(o) ? 'right' : 'wrong') : '')).join('')}</div>${why}</div>`;
+    };
+    h += `<p class="typehelp" style="margin:0 0 4px">The grid is ${SQ} squares each way. What is one square worth?</p>`;
+    h += row('x', 'Time axis: one square =', P.xsc, P.tmax, P.tu) + row('y', `${P.Y} axis: one square =`, P.ysc, P.ymax, P.yu);
+    if (P.xsc.ok.includes(st.sc.x) && P.ysc.ok.includes(st.sc.y)) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: plot ▶</button></div>`;
+  }
+  if (name === 'plot') {
+    if (st.plotted < P.pts.length) {
+      const p = P.pts[st.plotted];
+      h += `<p class="qtext">Click where <b>(${n(p[0])} ${esc(P.tu)}, ${n(p[1])} ${esc(P.yu)})</b> goes.</p>`;
+      if (st.plotFb) h += say(st.plotFb.ok ? 'good' : 'bad', st.plotFb.ok ? '✓' : 'NOT QUITE', `<p>${st.plotFb.msg}</p>`);
+      if (st.plotted >= 3) h += `<div class="acts"><button class="btn small" type="button" data-act="plotRest">Plot the rest for me</button></div>`;
+    } else {
+      h += say('good', 'ALL PLOTTED', '<p>Every point has a circle.</p>') + `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: which line? ▶</button></div>`;
+    }
+  }
+  if (name === 'line') {
+    h += `<p class="qtext">Look at your points. Which line do they need?</p><div class="crow"><div class="opts">${Object.keys(DG.LINES).map(k => opt('ltype', k, DG.LINES[k], st.ltype === k ? (DG.lineWhy(P, k).ok ? 'right' : 'wrong') : '')).join('')}</div></div>`;
+    if (st.ltype) { const r = DG.lineWhy(P, st.ltype); h += say(r.ok ? 'good' : 'bad', r.ok ? 'RIGHT' : 'NOT THIS ONE', `<p>${esc(r.why)}</p>`); if (r.ok) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">${P.line === 'curve' ? 'Draw it ▶' : 'Next: draw it ▶'}</button></div>`; }
+  }
+  if (name === 'draw' && P.line === 'fit') {
+    h += `<p class="qtext">Drag the two gold ends until the line runs through the <b>middle</b> of the points.</p>
+      <div class="nudge"><span>Left end</span><button class="btn" type="button" data-act="nudge" data-val="0,1" aria-label="Left end up">▲</button><button class="btn" type="button" data-act="nudge" data-val="0,-1" aria-label="Left end down">▼</button>
+      <span>Right end</span><button class="btn" type="button" data-act="nudge" data-val="1,1" aria-label="Right end up">▲</button><button class="btn" type="button" data-act="nudge" data-val="1,-1" aria-label="Right end down">▼</button></div>
+      <div class="acts"><button class="btn primary" type="button" data-act="fitCheck">Check my line</button>${st.fitTries >= 2 ? '<button class="btn" type="button" data-act="fitShow">Show me</button>' : ''}</div>`;
+    if (st.fitFb) h += say(st.fitFb.ok ? 'good' : 'bad', st.fitFb.ok ? 'GOOD LINE' : 'NOT YET', `<p>${esc(st.fitFb.msg)}</p>`);
+    if (st.fitFb && st.fitFb.ok) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: use your graph ▶</button></div>`;
+  }
+  if (name === 'draw' && P.line === 'sections') {
+    h += `<p class="qtext">Click the first point, then each point where the motion <b>changes</b>, then the last point.</p>
+      <div class="acts"><button class="btn" type="button" data-act="undo"${st.verts.length ? '' : ' disabled'}>Undo</button><button class="btn primary" type="button" data-act="polyCheck"${st.verts.length > 1 ? '' : ' disabled'}>Check my line</button>${st.polyTries >= 2 ? '<button class="btn" type="button" data-act="polyShow">Show me</button>' : ''}</div>`;
+    if (st.polyFb) h += say(st.polyFb.ok ? 'good' : 'bad', st.polyFb.ok ? 'GOOD GRAPH' : 'NOT YET', `<p>${esc(st.polyFb.msg)}</p>`);
+    if (st.polyFb && st.polyFb.ok) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: velocities ▶</button></div>`;
+  }
+  if (name === 'use') {
+    if (P.line === 'curve') {
+      const q = P.qs[0], v = st.ans.c;
+      h += `<p class="qtext">Smooth curve drawn through the points. Is ${esc(P.subj || 'it')} speeding up or slowing down?</p>
+        <div class="crow"><div class="opts">${[['up', 'Speeding up'], ['down', 'Slowing down'], ['same', 'Steady speed']].map(([k, l]) => opt('curveAns', k, l, v === k ? (k === q.ans ? 'right' : 'wrong') : '')).join('')}</div></div>`;
+      if (v) h += say(v === q.ans ? 'good' : 'bad', v === q.ans ? 'RIGHT' : 'LOOK AGAIN', `<p>${v !== q.ans ? 'Slope = velocity. Is the curve getting steeper or flatter as time goes on?' : q.ans === 'up' ? 'The curve gets steeper: it covers more distance each second, so its velocity is increasing.' : 'The curve gets flatter: it covers less distance each second, so it is slowing down.'}</p>`);
+      if (v === q.ans) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Finish ▶</button></div>`;
+    } else {
+      P.qs.forEach((q, i) => { h += qHTML(q, i); });
+      if (P.qs.every((q, i) => st.afb[i] && st.afb[i].ok)) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Finish ▶</button></div>`;
+    }
+  }
+  if (name === 'vel') {
+    h += `<p class="qtext">Velocity of each section = slope = Δd ÷ Δt</p><table class="vtab">${P.secs.map((s, i) => {
+      const fb = st.vfb[i];
+      return `<tr class="${fb ? (fb.ok ? 'ok' : 'no') : ''}"><td class="sec">${n(s.t1)}–${n(s.t2)} ${esc(P.tu)}</td><td><input inputmode="decimal" data-vel="${i}" value="${esc(st.vel[i] || '')}" aria-label="Velocity from ${n(s.t1)} to ${n(s.t2)} ${esc(P.tu)}"${fb && fb.ok ? ' disabled' : ''}></td><td class="fx">${esc(P.vu)} ${fb && fb.ok ? '✓' : ''}</td></tr>${fb && !fb.ok ? `<tr class="no"><td></td><td colspan="2" class="hintc">${esc(fb.why)}</td></tr>` : ''}`;
+    }).join('')}</table>
+      <div class="acts"><button class="btn primary" type="button" data-act="velCheck">Check</button>${st.vtries >= 2 ? '<button class="btn" type="button" data-act="velShow">Show me</button>' : ''}</div>`;
+    if (P.secs.some(s => s.v === 0)) h += `<p class="typehelp">Flat section: Δd = 0, so v = 0.</p>`;
+    if (P.secs.every((s, i) => st.vfb[i] && st.vfb[i].ok)) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: velocity-time graph ▶</button></div>`;
+  }
+  if (name === 'vscale') {
+    const v = st.vsc, sq = P.neg ? SQ / 2 : SQ;
+    h += `<p class="typehelp" style="margin:0 0 4px">${P.neg ? `A velocity is negative, so the t-axis goes in the middle: ${sq} squares up, ${sq} down.` : `The time axis stays the same. Biggest velocity: ${n(P.vmax)} ${esc(P.vu)}.`}</p>
+      <div class="crow"><span class="k">Velocity axis: one square =</span><div class="opts">${P.vsc.opts.map(o => opt('vsc', o, `${n(o)} ${P.vu}`, v === o ? (P.vsc.ok.includes(o) ? 'right' : 'wrong') : '')).join('')}</div>
+      ${v == null ? '' : `<p class="fb ${P.vsc.ok.includes(v) ? 'ok' : 'no'}">${esc(DG.scaleWhy(v, P.vmax, sq, P.vu))}</p>`}</div>`;
+    if (P.vsc.ok.includes(v)) h += `<div class="acts"><button class="btn primary" type="button" data-act="next">Next: draw it ▶</button></div>`;
+  }
+  if (name === 'vdraw') {
+    const c = curBar(), s = P.secs[c];
+    h += `<p class="qtext">From <b>${n(s.t1)} to ${n(s.t2)} ${esc(P.tu)}</b> the velocity is <b>${n(s.v)} ${esc(P.vu)}</b>. Click that height in the gold band.</p>`;
+    if (st.barFb) h += say(st.barFb.ok ? 'good' : 'bad', st.barFb.ok ? '✓' : 'NOT QUITE', `<p>${st.barFb.msg}</p>`);
+  }
+  if (name === 'done') {
+    if (P.line === 'sections') h += say('good', 'BOTH GRAPHS DONE', `<p>Each straight section of the position-time graph became one flat line on the velocity-time graph.</p><p>Flat (stopped) → on the t-axis.${P.neg ? ' Sloping down → below the t-axis.' : ''} Steeper → higher.</p><p>The vertical lines only join the steps: a real ${esc(P.subj || 'object')} needs a moment to change speed.</p>`);
+    else if (P.line === 'curve') h += say('good', 'GRAPH DONE', `<p>Points that bend → one smooth curve. A curved position-time graph means the velocity is changing (nonuniform motion).</p>`);
+    else h += say('good', 'GRAPH DONE', `<p>Best-fit line through the middle of the points. Its slope is the ${P.slopeName}.</p>`);
+    h += `<div class="acts"><button class="btn primary" type="button" data-act="nextProb">Next graph ▶</button><button class="btn" type="button" data-act="again">Draw it again</button></div>`;
+  }
+  $('#stepBox').innerHTML = h;
+}
+function labWhy(k, v) {
+  const P = S.P;
+  if (k === 'x') return v === 'Time' ? 'Add the unit: Time (' + P.tu + ').' : 'Time is the independent variable: it always goes on the x-axis.';
+  if (k === 'y') return v === P.Y ? `Add the unit and direction: ${P.yLabel}.` : `${P.Y} goes on the y-axis: it depends on the time.`;
+  return `The title is "y vs. x": ${P.title}.`;
+}
+function qHTML(q, i) {
+  const P = S.P, st = S.st, fb = st.afb[i], L = DG.lineAt(st.fit[0], st.fit[1], P);
+  let text, unit;
+  if (q.type === 'slope') { text = `Slope of your line = the ${P.slopeName}?`; unit = `${P.su} [${P.dir}]`; }
+  if (q.type === 'readY') { text = `${P.Y} at ${n(q.x)} ${P.tu}?`; unit = `${P.yu} [${P.dir}]`; }
+  if (q.type === 'readX') { text = `When was it at ${n(q.y)} ${P.yu}?`; unit = P.tu; }
+  let h = `<p class="qline">${esc(text)}</p><div class="inrow"><input inputmode="decimal" data-q="${i}" value="${esc(st.ans[i] || '')}" aria-label="${esc(text)}"${fb && fb.ok ? ' disabled' : ''}><span class="u">${esc(unit)}</span>
+    ${fb && fb.ok ? '<span class="mark ok">✓</span>' : `<button class="btn small" type="button" data-act="qCheck" data-val="${i}">Check</button>`}</div>`;
+  if (fb && !fb.ok) h += `<p class="typehelp" style="color:var(--coral)">${esc(fb.why)}</p>`;
+  const sc = scales();
+  if ((fb && fb.ok) || (st.atries[i] || 0) >= 2) {
+    let w;
+    if (q.type === 'slope') {
+      const x1 = P.pts[0][0], x2 = P.tmax, y1 = DG.sayVal(st.fit[0], sc.y / 10), y2 = DG.sayVal(st.fit[1], sc.y / 10);
+      w = `Two points on your line: (${n(x1)}, ${y1}) and (${n(x2)}, ${y2}). Slope = (${y2} − ${y1}) ÷ (${n(x2)} − ${n(x1)}) ≈ ${n(+L.m.toPrecision(2))} ${P.su} [${P.dir}]`;
+    }
+    if (q.type === 'readY') w = `Up from ${n(q.x)} ${P.tu} to the line, then across: about ${DG.sayVal(L.at(q.x), sc.y / 10)} ${P.yu} [${P.dir}]. Between data points = interpolation.`;
+    if (q.type === 'readX') w = `Across from ${n(q.y)} ${P.yu} to the line, then down: about ${DG.sayVal(L.x(q.y), sc.x / 10)} ${P.tu}. Between data points = interpolation.`;
+    h += `<p class="typehelp">${esc(w)}</p>`;
+  }
+  return h;
+}
+
+/* ================= clicks on the step panel ================= */
+$('#stepBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act, val = b.dataset.val, P = S.P, st = S.st;
+  if (act === 'next') return next();
+  if (act.startsWith('lab-')) st.lab[act.slice(4)] = val;
+  if (act === 'sc-x') st.sc.x = +val;
+  if (act === 'sc-y') st.sc.y = +val;
+  if (act === 'plotRest') { st.plotted = P.pts.length; st.miss = null; st.plotFb = null; }
+  if (act === 'ltype') { st.ltype = val; if (DG.lineWhy(P, val).ok && P.line === 'fit') st.fit = [P.ymax * 0.5, P.ymax * 0.5]; }
+  if (act === 'nudge') { const [i, d] = val.split(',').map(Number); st.fit[i] += d * st.sc.y / 10 * 2; st.fitFb = null; }
+  if (act === 'fitCheck') { const r = DG.checkFit(P, st.fit[0], st.fit[1], st.sc.y); st.fitTries++; st.fitFb = { ok: r.ok, msg: r.ok ? `${r.above} points above, ${r.below} below: it follows the trend.` : r.why }; }
+  if (act === 'fitShow') { st.fit = [P.fit.m * P.pts[0][0] + P.fit.b, P.fit.m * P.tmax + P.fit.b]; st.fitFb = { ok: true, msg: 'This is the best-fit line: it follows the trend of the points.' }; }
+  if (act === 'undo') { st.verts.pop(); st.polyFb = null; }
+  if (act === 'polyCheck') { const r = DG.checkPoly(P, st.verts); st.polyTries++; st.polyFb = { ok: r.ok, bad: r.bad, msg: r.ok ? `${P.secs.length} sections. Every point is on the line.` : r.why }; }
+  if (act === 'polyShow') { st.verts = [0].concat(P.secs.map(s => s.i2)); st.polyFb = { ok: true, msg: `${P.secs.length} sections: a new one starts wherever the slope changes.` }; }
+  if (act === 'curveAns') st.ans.c = val;
+  if (act === 'qCheck') {
+    const i = +val, inp = $(`[data-q="${i}"]`); st.ans[i] = inp.value;
+    st.afb[i] = DG.checkQ(P, P.qs[i], inp.value, st.fit, scales());
+    if (!st.afb[i].ok) st.atries[i] = (st.atries[i] || 0) + 1;
+    render();
+    const nx = [...document.querySelectorAll('[data-q]')].find(x => !x.disabled); if (nx) nx.focus();
+    return;
+  }
+  if (act === 'velCheck') {
+    document.querySelectorAll('[data-vel]').forEach(inp => { const i = +inp.dataset.vel; st.vel[i] = inp.value; if (!(st.vfb[i] && st.vfb[i].ok)) st.vfb[i] = DG.checkVel(P.secs[i], inp.value); });
+    st.vtries++;
+  }
+  if (act === 'velShow') P.secs.forEach((s, i) => { st.vel[i] = n(s.v); st.vfb[i] = { ok: true }; });
+  if (act === 'vsc') st.vsc = +val;
+  if (act === 'nextProb') { const i = fixed.findIndex(p => p.id === P.id); return load(i >= 0 && i + 1 < fixed.length ? fixed[i + 1] : P.id === 'rand' ? newOf(P) : fixed[0]); }
+  if (act === 'again') return load(P.id === 'rand' ? P : fixed.find(p => p.id === P.id));
+  render();
+});
+$('#stepBox').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const q = e.target.closest('[data-q]'); if (q) { e.preventDefault(); const b = q.parentNode.querySelector('[data-act="qCheck"]'); if (b) b.click(); return; }
+  if (e.target.closest('[data-vel]')) { e.preventDefault(); const b = $('[data-act="velCheck"]'); if (b) b.click(); }
+});
+$('#stepBox').addEventListener('input', e => {
+  const q = e.target.closest('[data-q]'); if (q) S.st.ans[+q.dataset.q] = q.value;
+  const v = e.target.closest('[data-vel]'); if (v) S.st.vel[+v.dataset.vel] = v.value;
+});
+
+/* ================= clicks and drags on the graph ================= */
+function svgPt(e) {
+  const svg = $('#gbox svg'); if (!svg) return null;
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+const gbox = $('#gbox');
+gbox.addEventListener('pointerdown', e => {
+  const P = S.P, st = S.st, name = stepName(), sp = svgPt(e); if (!sp) return;
+  if (name === 'plot' && st.plotted < P.pts.length) {
+    const g = geo({ xs: st.sc.x, ys: st.sc.y }), d = g.inv(sp.x, sp.y), p = P.pts[st.plotted];
+    const okx = Math.abs(d.t - p[0]) <= 0.3 * st.sc.x, oky = Math.abs(d.y - p[1]) <= 0.3 * st.sc.y;
+    if (okx && oky) { st.plotted++; st.miss = null; st.plotFb = { ok: true, msg: `(${n(p[0])}, ${n(p[1])}) plotted.` }; }
+    else {
+      st.miss = [d.t, d.y];
+      const at = `That spot is about (${DG.sayVal(d.t, st.sc.x / 2)} ${esc(P.tu)}, ${DG.sayVal(d.y, st.sc.y / 2)} ${esc(P.yu)}).`;
+      st.plotFb = { ok: false, msg: `${at} ${!okx ? `Find ${n(p[0])} ${esc(P.tu)} on the time axis first.` : `Now go up to ${n(p[1])} ${esc(P.yu)}: one square is ${n(st.sc.y)} ${esc(P.yu)}.`}` };
+    }
+    return render();
+  }
+  if (name === 'draw' && P.line === 'fit') {
+    const g = geo({ xs: st.sc.x, ys: st.sc.y });
+    const ends = [[P.pts[0][0], st.fit[0]], [P.tmax, st.fit[1]]];
+    let best = -1, bd = 1e9;
+    ends.forEach(([t, y], i) => { const dd = Math.hypot(g.X(t) - sp.x, g.Y(y) - sp.y); if (dd < bd) { bd = dd; best = i; } });
+    if (bd > 60) best = Math.abs(sp.x - g.X(ends[0][0])) < Math.abs(sp.x - g.X(ends[1][0])) ? 0 : 1;
+    S.drag = { i: best, g }; gbox.setPointerCapture(e.pointerId); moveFit(sp); e.preventDefault();
+    return;
+  }
+  if (name === 'draw' && P.line === 'sections') {
+    const g = geo({ xs: st.sc.x, ys: st.sc.y });
+    let best = -1, bd = 1e9;
+    P.pts.forEach((p, i) => { const dd = Math.hypot(g.X(p[0]) - sp.x, g.Y(p[1]) - sp.y); if (dd < bd) { bd = dd; best = i; } });
+    if (bd > 26) return;
+    const last = st.verts.length ? st.verts[st.verts.length - 1] : -1;
+    if (best <= last) { st.polyFb = { ok: false, msg: 'Go left to right: pick a point after your last one (Undo to go back).' }; return render(); }
+    st.verts.push(best); st.polyFb = null;
+    return render();
+  }
+  if (name === 'vdraw') {
+    const c = curBar(); if (c == null) return;
+    const s = P.secs[c], g = geo({ xs: st.sc.x, ys: st.vsc, neg: P.neg }), d = g.inv(sp.x, sp.y);
+    if (Math.abs(d.y - s.v) <= 0.3 * st.vsc) {
+      st.bars.push(c); st.vmiss = null; st.barFb = { ok: true, msg: `${n(s.v)} ${esc(P.vu)} from ${n(s.t1)} to ${n(s.t2)} ${esc(P.tu)}.` };
+      if (curBar() == null) return next();
+    } else {
+      st.vmiss = [(s.t1 + s.t2) / 2, d.y];
+      st.barFb = { ok: false, msg: `That's about ${DG.sayVal(d.y, st.vsc / 2)} ${esc(P.vu)}. One square is ${n(st.vsc)} ${esc(P.vu)}${s.v === 0 ? ': 0 is the t-axis' : ''}.` };
+    }
+    return render();
+  }
+});
+function moveFit(sp) {
+  const st = S.st, P = S.P, g = S.drag.g;
+  const lo = 0, hi = st.sc.y * SQ;
+  let y = g.inv(sp.x, sp.y).y; y = Math.max(lo, Math.min(hi, y));
+  st.fit[S.drag.i] = y; st.fitFb = null;
+  const L = $('#fitLine'), H = $('#h' + S.drag.i);
+  if (L) { L.setAttribute(S.drag.i ? 'y2' : 'y1', g.Y(y)); }
+  if (H) H.setAttribute('cy', g.Y(y));
+}
+gbox.addEventListener('pointermove', e => { if (!S.drag) return; const sp = svgPt(e); if (sp) moveFit(sp); });
+const endDrag = () => { if (!S.drag) return; S.drag = null; renderStep(); };
+gbox.addEventListener('pointerup', endDrag);
+gbox.addEventListener('pointercancel', endDrag);
+
+/* ================= Which line? cards ================= */
+function newDeck() { S.deck = DG.whichDeck().map(P => ({ P, pick: null })); }
+function renderWhich() {
+  const got = S.deck.filter(c => c.pick && DG.lineWhy(c.P, c.pick).ok && !c.miss).length, done = S.deck.filter(c => c.solved).length;
+  $('#whichScore').textContent = `${got} / ${S.deck.length}`;
+  $('#wcards').innerHTML = S.deck.map((c, i) => {
+    const P = c.P, r = c.pick ? DG.lineWhy(P, c.pick) : null;
+    const o = { w: 320, h: 210, small: true, xs: P.xsc.ok[0], ys: P.ysc.ok[0], xLabel: `t (${P.tu})`, yLabel: P.yLabel, pts: P.pts, label: `${P.title} data` };
+    if (c.solved) {
+      if (P.line === 'fit') o.fit = [P.pts[0][0], P.fit.m * P.pts[0][0] + P.fit.b, P.tmax, P.fit.m * P.tmax + P.fit.b];
+      if (P.line === 'curve') o.curve = { f: P.curve, x1: P.pts[0][0], x2: P.tmax };
+      if (P.line === 'sections') o.poly = P.pts;
+    }
+    return `<div class="wc ${c.solved ? (c.miss ? 'bad' : 'good') : ''}"><p class="src">${esc(P.src)} · ${esc(P.title)}</p>${drawGraph(o)}
+      <div class="b">${Object.keys(DG.LINES).map(k => `<button class="btn ${c.pick === k ? (DG.lineWhy(P, k).ok ? 'right' : 'wrong') : ''}" type="button" data-card="${i}" data-val="${k}"${c.solved ? ' disabled' : ''}>${esc(DG.LINES[k])}</button>`).join('')}</div>
+      ${r ? `<p class="why">${esc(r.why)}</p>` : ''}</div>`;
+  }).join('');
+  if (done === S.deck.length && got > store.whichBest) { store.whichBest = got; save(); }
+}
+$('#wcards').addEventListener('click', e => {
+  const b = e.target.closest('[data-card]'); if (!b || b.disabled) return;
+  const c = S.deck[+b.dataset.card]; c.pick = b.dataset.val;
+  if (DG.lineWhy(c.P, c.pick).ok) c.solved = true; else c.miss = true;
+  renderWhich();
+});
+$('#whichAgain').addEventListener('click', () => { newDeck(); renderWhich(); });
+$('#toDraw').addEventListener('click', () => setTab('draw'));
+
+/* ================= tabs, picker, debug ================= */
+function setTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $('#whichPane').hidden = t !== 'which'; $('#drawPane').hidden = t !== 'draw';
+  if (t === 'which') { if (!S.deck) newDeck(); renderWhich(); }
+  if (t === 'draw') { if (!S.P) load(fixed[0]); else render(); }
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+$('#probPick').addEventListener('click', e => { const b = e.target.closest('[data-prob]'); if (b) load(fixed.find(p => p.id === b.dataset.prob)); });
+const newOf = P => P.line === 'sections' ? DG.genTrip() : P.kind === 'v' ? DG.genFitV() : DG.genD();
+$('#newPick').addEventListener('click', e => {
+  const b = e.target.closest('[data-new]'); if (!b) return;
+  load(b.dataset.new === 'trip' ? DG.genTrip() : b.dataset.new === 'v' ? DG.genFitV() : DG.genD());
+});
+
+/* Debug: jump straight to any step with the earlier ones done */
+function jump(target) {
+  const P = S.P, st = S.st, steps = stepsOf(P), k = steps.indexOf(target); if (k < 0) return;
+  load(P); const s = S.st;
+  if (k > 0) { s.lab = { x: P.xLabel, y: P.yLabel, t: P.title }; }
+  if (k > 1) { s.sc = { x: P.xsc.ok[0], y: P.ysc.ok[0] }; }
+  if (k > 2) s.plotted = P.pts.length;
+  if (k > 3) { s.ltype = P.line; }
+  if (k > 4 && P.line === 'fit') { s.fit = [P.fit.m * P.pts[0][0] + P.fit.b, P.fit.m * P.tmax + P.fit.b]; s.fitFb = { ok: true, msg: '' }; }
+  if (P.line === 'sections') {
+    if (k > 4) { s.verts = [0].concat(P.secs.map(x => x.i2)); s.polyFb = { ok: true, msg: '' }; }
+    if (k > 5) P.secs.forEach((x, i) => { s.vel[i] = n(x.v); s.vfb[i] = { ok: true }; });
+    if (k > 6) s.vsc = P.vsc.ok[0];
+    if (k > 7) s.bars = P.secs.map((x, i) => i);
+  }
+  s.step = k; render();
+}
+function renderDbg() {
+  if (!DEBUG) return;
+  const d = $('#dbg'); d.hidden = false;
+  d.innerHTML = 'DEBUG ' + stepsOf(S.P).map(s => `<button class="btn" type="button" data-jump="${s}">${s}</button>`).join('');
+}
+$('#dbg').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) jump(b.dataset.jump); });
+
+function startLab() { $('#lab').hidden = false; $('#plain').open = false; store.seen = true; save(); }
+$('#goBtn').addEventListener('click', () => { startLab(); const t = document.querySelector('.tab[aria-selected=true]'); if (t) t.focus(); });
+if (store.seen || DEBUG) startLab();
+setTab(DEBUG && /[?&]tab=draw/.test(location.search) ? 'draw' : 'which');
+if (DEBUG) window.__dg = { DG, S, load, jump, setTab, store };
+})();
+</script>
+</body>
+</html>
