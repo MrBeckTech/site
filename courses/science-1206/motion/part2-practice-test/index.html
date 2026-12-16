@@ -826,7 +826,11 @@ const TOPIC = {
   vt: { name: 'Velocity-time graphs: slope', links: [['motion/part2-review/#t-vs', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
   area: { name: 'Area and average velocity', links: [['motion/part2-review/#t-va', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
   match: { name: 'Matching position-time and velocity-time graphs', links: [['motion/part2-review/#t-mt', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
-  p1: { name: 'Part 1: sig figs, notation, conversions', links: [['motion/part1-review/', 'Review · Unit 3 Part 1'], ['quiz-rush/?set=motion-p1', 'Quiz Rush · Unit 3 Part 1']] }
+  sig: { name: 'Sig figs, rounding and calculating with sig figs', links: [['motion/sig-fig-practice/', 'Sig Fig Practice'], ['motion/part1-review/', 'Review · Unit 3 Part 1']] },
+  sn: { name: 'Scientific notation', links: [['motion/sci-notation/', 'Scientific Notation Practice']] },
+  cv: { name: 'Unit conversions', links: [['motion/unit-conversions/', 'Unit Conversions Practice']] },
+  um: { name: 'Uniform motion: v = d ÷ t', links: [['motion/uniform-motion/', 'Uniform Motion Practice']] },
+  p1: { name: 'Part 1: key ideas', links: [['motion/part1-review/', 'Review · Unit 3 Part 1'], ['quiz-rush/?set=motion-p1', 'Quiz Rush · Unit 3 Part 1']] }
 };
 
 /* ---------- small graphs for the matching questions ---------- */
@@ -907,7 +911,7 @@ function bankA(r) {
     ['p1', 'Which one is a vector?', ['velocity', 'speed', 'distance', 'time'], 'A vector has a direction: velocity, displacement, acceleration.']
   ].map(([topic, q, opts, why, g]) => ({ topic, q, opts, why, g }));
 }
-const PLAN_A = { acc: 2, neg: 2, calc: 1, uni: 3, pt: 2, vt: 2, area: 1, match: 2, p1: 2 };   // 17 questions
+const PLAN_A = { acc: 3, neg: 2, calc: 1, uni: 3, pt: 2, vt: 2, area: 1, match: 2, p1: 1 };   // 17 questions
 
 /* ---------- Part B: calculations (MEAS) ---------- */
 const vecAns = (r, unit, pos, neg) => { const b = r.best; return b.startsWith('-') ? `${b.slice(1)} ${unit} [${neg}]` : `${b} ${unit} [${pos}]`; };
@@ -999,6 +1003,60 @@ function partB(r) {
   return out;
 }
 
+/* ---------- Part B: Part 1 skills (new numbers every test) ---------- */
+function partP1(r) {
+  const out = [], d = () => 1 + Math.floor(r() * 9), z = () => Math.floor(r() * 10), U = () => r.pick(['m', 's', 'km', 'cm']);
+  // 1. count sig figs
+  { const a = d(), b = d(), c = d(), e = r.pick([3, 4, 5, -3, -4]);
+    const v = r.pick([`0.00${a}${b}0`, `${a}0${b}.${c}`, `${a}${b}000`, `${a}0.${b}0`, `0.${a}0${b}`, `${a}.${b}0 × 10^${e}`, `${a}00${b}`, `${a}${b}0.0`]);
+    const k = M.sigFigs(v), u = U();
+    out.push({ kind: 'sf', topic: 'sig', q: `How many significant figures are in <b>${show(v)} ${u}</b>?`, k, max: 1,
+      work: /×/.test(v) ? 'In scientific notation, every digit in front of × 10 counts.' : 'Non-zero digits count. Zeros between them count. Leading zeros never count. Trailing zeros count only with a decimal point.' }); }
+  // 2. rounding
+  { const a = d(), b = z(), c = z(), e = d(), n = r.pick([2, 3]);
+    const v = r.pick([`${a}.${b}${c}${e}${d()}`, `0.0${a}${b}${c}${e}`, `${a}${b}${c}${e}0`]), u = U(), res = M.roundSF(v, n);
+    out.push({ kind: 'num', topic: 'sig', q: `Round <b>${v} ${u}</b> to ${n} significant figures.`, exp: { answer: res.best + ' ' + u, unit: u, example: '2.35 ' + u }, traps: [], max: 1,
+      work: `Count ${n} sig figs from the first non-zero digit, then look at the next digit: 5 or more rounds up. <b>${show(res.best)} ${u}</b>.` }); }
+  // 3. scientific notation
+  { const a = d(), b = z(), c = d(), small = r() < 0.5, u = U();
+    const v = small ? `0.000${a}${b}${c}` : `${a}${b}${c}00`, res = M.toSci(v, 3);
+    out.push({ kind: 'num', form: 'sci', topic: 'sn', q: `Write <b>${v} ${u}</b> in scientific notation.`, exp: { answer: res.best + ' ' + u, unit: u, example: '3.1 x 10^-5 ' + u }, traps: [], max: 1,
+      work: `Put the decimal after the first non-zero digit and count how far it moved (${small ? 'right → negative power' : 'left → positive power'}): <b>${show(res.best)} ${u}</b>.` }); }
+  // 4. add or subtract
+  { const a = `${d()}${z()}.${z()}`, b = `${d()}.${z()}${d()}`, add = r() < 0.5, u = r.pick(['m', 'cm', 'km']);
+    const res = M.addSub(`${a} ${add ? '+' : '-'} ${b}`);
+    out.push({ kind: 'num', topic: 'sig', q: `${add ? 'Add' : 'Subtract'}, with the right sig figs: <b>${a} ${u} ${add ? '+' : '−'} ${b} ${u}</b>`,
+      exp: { answer: res.best + ' ' + u, exact: exactOf(res), unit: u, rule: 'addsub', example: '15.8 ' + u }, traps: [], max: 2,
+      work: `${a} ${add ? '+' : '−'} ${b} = ${M.plainStr(M.trim(res.exact || res.value))}. Adding or subtracting: keep the fewest decimal places (${a} has 1): <b>${res.best} ${u}</b>.` }); }
+  // 5. multiply or divide
+  for (let k = 0; k < 100; k++) {
+    const v = r.pick([`${d()}.${z()}`, `${d()}${z()}.${z()}`]), t = r.pick([`${d()}.${z()}`, `${d()}${z()}`, `${d()}.${z()}${z()}`]);
+    const res = M.mulDiv(`${v} × ${t}`); if (!plainOK(res)) continue;
+    const sv = M.sigFigs(v), st = M.sigFigs(t);
+    out.push({ kind: 'num', topic: 'sig', q: `${+v < 10 ? 'A cart' : 'A car'} moves at ${v} m/s for ${t} s. Multiply to find the distance, with the right sig figs: <b>${v} m/s × ${t} s</b>`,
+      exp: { answer: res.best + ' m', exact: exactOf(res), unit: 'm', rule: 'muldiv', example: '45 m' }, traps: [], max: 2,
+      work: `${v} × ${t} = ${M.plainStr(M.trim(res.exact || res.value))}. Multiplying or dividing: keep the fewest sig figs (${v} has ${sv}, ${t} has ${st}): <b>${res.best} m</b>.` });
+    break;
+  }
+  // 6. a conversion
+  { const c = r.pick([['km/h', 'm/s', [36.0, 54.0, 72.0, 90.0, 45.0, 63.0, 81.0]], ['m/s', 'km/h', [12.5, 15.0, 22.5, 8.50, 4.25]], ['h', 's', [1.25, 2.50, 0.750, 3.25]], ['min', 's', [2.5, 4.5, 12.5, 7.5]], ['m', 'km', [6420, 875, 12500, 3050]]]);
+    const n = r.pick(c[2]), v = c[0] === 'm' ? String(n) : n.toFixed(n < 10 && c[0] !== 'min' ? 2 : 1).replace(/^(\d\d)\.(\d)0$/, '$1.$2'), res = M.convert(v, c[0], c[1]);
+    const how = { 'km/h': '÷ 3.6', 'm/s': '× 3.6', h: '× 3600', min: '× 60', m: '÷ 1000' }[c[0]];
+    out.push({ kind: 'num', topic: 'cv', q: `Convert <b>${v} ${c[0]}</b> to ${c[1]}.`, exp: { answer: res.best + ' ' + c[1], exact: exactOf(res), unit: c[1], rule: 'muldiv', example: '12.5 ' + c[1] }, traps: [], max: 2,
+      work: `${v} ${how} = <b>${show(res.best)} ${c[1]}</b>. The conversion factor is exact, so keep the sig figs of ${v}.` }); }
+  // 7. uniform motion: average velocity
+  for (let k = 0; k < 100; k++) {
+    const [p, q] = r.pick(DIRS), dist = r.pick(['120', '245', '360', '84.0', '1.50 × 10^2', '96']), t = r.pick(['8.0', '12', '15.0', '6.0', '20.']);
+    const res = M.mulDiv(`${dist} ÷ ${t}`); if (!plainOK(res)) continue;
+    const who = r.pick(['A runner', 'A canoe', 'A drone', 'A horse']);
+    out.push({ kind: 'num', topic: 'um', q: `${who} moves ${show(dist)} m [${p}] in ${t} s at a constant velocity. What is its velocity?`,
+      exp: { answer: `${res.best} m/s [${p}]`, exact: exactOf(res), unit: 'm/s', rule: 'muldiv', vector: true, example: '6.5 m/s [E]' }, traps: [], max: 2,
+      work: `${V('v')} = ${V('d')} ÷ ${SC('t')} = ${show(dist)} m ÷ ${t} s = <b>${res.best} m/s [${p}]</b>.` });
+    break;
+  }
+  return out;
+}
+
 /* ---------- Part C: graphs ---------- */
 function gq(topic, g, q, key, work, extra) {
   if (extra && extra.traps) extra.traps = extra.traps.filter(t => Math.abs(Math.abs(t.v) - Math.abs(key.v)) > 1e-6);
@@ -1071,8 +1129,9 @@ function makeTest(seed) {
   const qc = partC(r).map(q => q.kind === 'mc' ? Object.assign(q, (() => { const order = r.shuffle(q.opts.map((o, i) => i)); return { opts: order.map(i => q.opts[i]), k: order.indexOf(0) }; })()) : q);
   const parts = [
     { id: 'A', title: 'Part A · Multiple choice', note: '1 mark each.', qs: qa },
-    { id: 'B', title: 'Part B · Calculations', note: '2 marks each. Give the unit, the direction (if it has one) and the right sig figs.', qs: partB(r) },
-    { id: 'C', title: 'Part C · Graphs', note: 'Read the graph. Sig figs are not marked here.', qs: qc }
+    { id: 'B', title: 'Part B · Part 1 skills', note: 'Give the unit and the right sig figs.', qs: partP1(r) },
+    { id: 'C', title: 'Part C · Acceleration', note: '2 marks each. Give the unit, the direction and the right sig figs.', qs: partB(r) },
+    { id: 'D', title: 'Part D · Graphs', note: 'Read the graph. Sig figs are not marked here.', qs: qc }
   ];
   let n = 0; parts.forEach(pt => pt.qs.forEach(q => { q.n = ++n; q.id = 'q' + n; }));
   return { seed, parts, qs: parts.flatMap(pt => pt.qs), max: parts.reduce((s, pt) => s + pt.qs.reduce((a, q) => a + q.max, 0), 0) };
@@ -1095,18 +1154,25 @@ function mark(q, raw) {
   raw = String(raw == null ? '' : raw).trim();
   if (raw === '') return { pts: 0, blank: true, msg: 'No answer.' };
   if (q.kind === 'mc') { const ok = +raw === q.k; return { pts: ok ? q.max : 0, ok, msg: ok ? 'Right.' : 'Not this one.' }; }
+  if (q.kind === 'sf') { const ok = /^\d+$/.test(raw) && +raw === q.k; return { pts: ok ? q.max : 0, ok, msg: ok ? 'Right.' : /^\d+$/.test(raw) ? 'Not this one.' : 'Type a whole number, like 3.' }; }
+  const half = q.max > 1 ? 1 : 0;
   const r = judge(q, raw);
+  if (r.ok && q.form === 'sci') {
+    const p = M.parse(GK.clean(raw)), c = p.sci ? parseFloat(p.mant) : NaN;
+    if (!p.sci) return { pts: half, part: !!half, msg: 'Right value, but it must be in scientific notation, like 4.5 x 10^3.' };
+    if (!(c >= 1 && c < 10)) return { pts: half, part: !!half, msg: 'The number in front of × 10 must be at least 1 and less than 10.' };
+  }
   if (r.ok) return { pts: q.max, ok: true, msg: 'Right.' };
-  if (r.level === 'nodir') return { pts: 1, part: true, msg: 'Right number and unit, but it needs a direction, like [E].' };
-  if (HALF.includes(r.level)) return { pts: 1, part: true, msg: r.msg };
+  if (r.level === 'nodir') return { pts: half, part: !!half, msg: 'Right number and unit, but it needs a direction, like [E].' };
+  if (HALF.includes(r.level)) return { pts: half, part: !!half, msg: r.msg };
   if (r.level === 'unit' && !/[a-z]/i.test(GK.clean(raw).replace(/\[[^\]]*\]|\b(north|south|east|west|left|right|up|down|positive|negative)\b/gi, ''))) {
     const fixed = raw.replace(/^(\s*[-−+]?[\d.,]+(?:\s*[x×]\s*10\s*\^?\s*[-−]?\d+)?)/, `$1 ${unitOf(q)} `);
     const r2 = judge(q, fixed);
-    if (r2.ok || HALF.includes(r2.level)) return { pts: 1, part: true, msg: `Missing unit: ${GK.UNIT(unitOf(q))}.` };
+    if (r2.ok || HALF.includes(r2.level)) return { pts: half, part: !!half, msg: `Missing unit: ${GK.UNIT(unitOf(q))}.` };
   }
   return { pts: 0, msg: r.msg };
 }
-const answerOf = q => q.kind === 'mc' ? q.opts[q.k] : q.kind === 'g' ? q.show : q.exp.answer;
+const answerOf = q => q.kind === 'mc' ? q.opts[q.k] : q.kind === 'sf' ? String(q.k) : q.kind === 'g' ? q.show : q.exp.answer;
 function score(test, answers) {
   const marks = {}; let got = 0; const byTopic = {};
   for (const q of test.qs) {
@@ -1132,7 +1198,7 @@ const G_KIT = PT.GK;
 const T = s => PT.show(s);
 const link = (p, l) => `<a href="${SITE}${p}" target="_blank" rel="noopener">${l} ↗</a>`;
 
-const KEY = 'motion-p2-practice-test:v1';
+const KEY = 'motion-p2-practice-test:v2';
 let store = { cur: null, best: null, tries: 0 };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
@@ -1186,7 +1252,7 @@ const used = () => cur().done ? cur().time : Date.now() - cur().start + (cur().b
 
 function renderStart() {
   const t = PT.makeTest(1);
-  $('#startInfo').innerHTML = `${t.qs.length} questions · ${t.max} marks · 3 parts: multiple choice, calculations, graphs.`;
+  $('#startInfo').innerHTML = `${t.qs.length} questions · ${t.max} marks · 4 parts: multiple choice, Part 1 skills, acceleration, graphs.`;
   $('#best').textContent = store.best ? `Your best: ${store.best.got} / ${store.best.max} (${Math.round(100 * store.best.got / store.best.max)}%) · tests done: ${store.tries}` : '';
   $('#contBtn').hidden = !(cur() && !cur().done);
 }
@@ -1228,7 +1294,7 @@ function qHTML(q, prev) {
       return `<button class="segbtn ${cls}" type="button" data-mc="${i}" aria-pressed="${String(a) === String(i)}"${c.done ? ' disabled' : ''}>${T(esc(o))}</button>`;
     }).join('')}</div>`;
   } else {
-    const ph = 'e.g. ' + (q.kind === 'g' ? q.like : q.exp.example);
+    const ph = 'e.g. ' + (q.kind === 'sf' ? '3' : q.kind === 'g' ? q.like : q.exp.example);
     body = `<div class="acts ansin"><input aria-label="Answer to question ${q.n}" autocomplete="off" spellcheck="false" placeholder="${esc(T(ph))}" value="${esc(a || '')}" data-in="${q.id}"${c.done ? ' disabled' : ''}></div>`;
   }
   let r = '';
