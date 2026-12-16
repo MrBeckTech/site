@@ -1116,7 +1116,7 @@ function renderMenu() {
     return `<a class="mitem ${all ? 'all' : ''}" href="#t-${t.id}"><span class="mn">${i + 1}</span><span class="mt">${t.titleHTML ? T(t.titleHTML) : esc(t.title)}</span>${count}</a>`;
   }).join('');
 }
-$('#keylink').innerHTML = `Missed a class? ${link('motion/part2-crash-course/', 'Crash Course · Unit 3 Part 2')} · Test #2 covers: <ul class="savelist">${RV.SAVE.map(s => `<li>${T(s)}</li>`).join('')}</ul>`;
+$('#keylink').innerHTML = `Missed a class? ${link('motion/part2-crash-course/', 'Crash Course · Unit 3 Part 2')} · Ready? ${link('motion/part2-practice-test/', 'Practice Test · Unit 3 Part 2')} · Test #2 covers: <ul class="savelist">${RV.SAVE.map(s => `<li>${T(s)}</li>`).join('')}</ul>`;
 
 /* ================= key words ================= */
 function renderVocab() {

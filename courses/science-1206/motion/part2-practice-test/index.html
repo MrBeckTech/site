@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Test · Unit 3 Part 2 | Science 1206</title>
+<meta name="tw-titlecard" content="UNIT 3 PART 2 · TEST #2|PRACTICE|TEST.">
+<meta name="tw-canvas" content="off">
+<style>:root{
+  --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0;
+  --gold:#ffd23f; --mint:#5df2a4; --sky:#6ad3ff; --coral:#ff5d73; --warm:#ff9a4d;
+  --radius:6px; --focus:#5df2a4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif}
+.app{max-width:1000px;margin:0 auto;padding:8px 12px 26px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.hd h1{margin:0}
+.lead{flex-basis:100%;margin:2px 0 0;font-size:.95rem}
+.card{padding:12px 16px;margin:0 0 12px}
+.part{font-family:'Press Start 2P','Courier New',monospace;font-size:11px;line-height:1.6;color:#1b1030;background:var(--gold);display:inline-block;padding:6px 10px;border:3px solid #000;box-shadow:4px 4px 0 #000;margin:4px 0 10px;font-weight:400}
+.wtitle{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;line-height:1.6;color:var(--sky);margin:0 0 6px;font-weight:400}
+[hidden]{display:none!important}
+sub,sup{font-size:.68em;line-height:0}
+.vec{display:inline-block;position:relative;padding-top:.2em;line-height:1;font-style:italic}
+.vec::before{content:"";position:absolute;left:.02em;right:.1em;top:.07em;border-top:.075em solid currentColor}
+.vec::after{content:"";position:absolute;right:.04em;top:-.015em;width:.18em;height:.18em;border-top:.075em solid currentColor;border-right:.075em solid currentColor;transform:rotate(45deg)}
+.sc{font-style:italic}
+
+.plain p{margin:4px 0;max-width:76ch}
+.btn,.segbtn{appearance:none;font:inherit;font-weight:700;padding:7px 12px;min-height:38px;cursor:pointer}
+.btn.small{padding:4px 9px;min-height:32px;font-size:.9rem}
+.segbtn{text-align:left;font-size:.95rem;padding:6px 10px;min-height:36px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.links{margin:8px 0 0;font-size:.92rem}
+
+/* progress bar */
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:0 0 6px}
+.prog .bar{height:16px;border:3px solid #000;border-radius:4px;background:var(--panel);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.prog .txt{font-size:.85rem;color:var(--ink2);margin-top:2px}
+
+/* key words */
+.vocab{width:100%;border-collapse:collapse;background:var(--panel);border:3px solid #000}
+.vocab th{font-family:'Press Start 2P','Courier New',monospace;font-size:8px;font-weight:400;color:var(--ink2);text-align:left;padding:7px 8px;border-bottom:2px solid #3a2463}
+.vocab td{padding:6px 8px;border-bottom:1px solid #2a1850;vertical-align:top}
+.vocab td.t{width:230px}
+.vocab .term{font-weight:700;color:var(--mint)}
+
+/* topic menu */
+.menu{padding:10px 14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:6px}
+.mitem{display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid #000;border-radius:4px;padding:5px 8px;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.25}
+.mitem:hover{border-color:var(--gold)}
+.mitem .mn{font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold);min-width:18px}
+.mitem .mt{flex:1}
+.mitem .mc{font-size:.82rem;color:var(--ink2);white-space:nowrap}
+.mitem.all .mc{color:var(--mint);font-weight:700}
+/* topic cards */
+.topic{scroll-margin-top:44px}
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px}
+.thead .tnum{font-family:'Press Start 2P','Courier New',monospace;font-size:12px;color:#1b1030;background:var(--gold);border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 8px}
+.thead h2{margin:0;font-size:1.2rem;color:var(--sky)}
+.thead .ttest{font-size:.82rem;color:var(--ink2);margin-left:auto}
+.remember{background:#0e0820;border:3px solid var(--gold);border-radius:4px;padding:6px 10px 4px;margin:0 0 10px}
+.remember .rk{font-family:'Press Start 2P','Courier New',monospace;font-size:9px;color:var(--gold);margin:2px 0 4px}
+.remember table{border-collapse:collapse;width:100%}
+.remember td{padding:4px 0;border-top:1px solid #2a1850;vertical-align:top}
+.remember tr:first-child td{border-top:0}
+.remember td.ex{color:var(--gold);padding-left:14px;width:40%}
+.note{margin:-4px 0 10px;font-size:.9rem;color:var(--warm)}
+.say{margin:0 0 6px}
+.words summary{cursor:pointer;font-weight:700;color:var(--mint);padding:4px 0}
+@media(max-width:640px){.remember td.ex{display:block;width:auto;padding:0 0 4px;border:0}}
+/* questions */
+.q{display:flex;gap:10px;background:var(--panel);border:3px solid #000;border-left:6px solid #3a2463;border-radius:4px;padding:9px 12px;margin:0 0 8px}
+.q .qb{flex:1;min-width:0}
+.q.done{border-left-color:var(--mint)}
+.q .num{font:400 26px/1 'VT323','Courier New',monospace;color:var(--gold);min-width:16px}
+.q.done .num{color:var(--mint)}
+.q .stem{font-weight:700;margin:0 0 6px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px}
+.q .fb{margin-top:6px;font-size:.95rem}
+.q .fb.good{color:var(--mint)} .q .fb.bad{color:#ffb3bd}
+.q .fb .why{color:var(--ink)}
+.q .fb .hint{display:block;color:var(--ink2);margin-top:3px}
+.ansin input{width:220px;height:38px;font:400 24px/1 'VT323','Courier New',monospace;color:var(--gold);background:#0e0820;border:2px solid var(--rim);border-radius:3px;padding:0 8px}
+.ansin .tip{font-size:.82rem;color:var(--ink2)}
+
+/* end card: '90s anime episode ending */
+.endcard{position:fixed;inset:0;z-index:9998;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;cursor:pointer;overflow:hidden}
+.endcard .stripes{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(-28deg,transparent 0 46px,rgba(255,210,63,.9) 46px 58px,transparent 58px 120px,rgba(255,93,115,.85) 120px 128px,transparent 128px 190px,rgba(106,211,255,.8) 190px 196px);
+  opacity:.22;animation:slide 6s linear infinite}
+@keyframes slide{to{transform:translateX(190px)}}
+.endcard .k{font:400 clamp(10px,1.4vw,14px)/1.6 'Press Start 2P','Courier New',monospace;color:var(--gold);position:relative;letter-spacing:.06em}
+.endcard .big{font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.92;position:relative;transform-origin:left;transform:scaleX(.72);white-space:nowrap}
+.endcard .l1{font-size:clamp(40px,8vw,96px)}
+.endcard .l2{font-size:clamp(52px,11vw,132px);color:var(--gold)}
+.endcard .sub{position:relative;font:italic 700 clamp(14px,2vw,22px)/1.3 'Atkinson Hyperlegible',sans-serif;color:var(--sky);margin-top:14px}
+.endcard .close{position:absolute;right:18px;bottom:14px;font-size:13px;color:#888}
+.endcard .in{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.endcard .in.d2{animation-delay:.25s} .endcard .in.d3{animation-delay:.5s} .endcard .in.d4{animation-delay:.8s}
+@keyframes pop{from{opacity:0;transform:translateX(-40px) scaleX(.72)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.endcard .stripes,.endcard .in{animation:none}}
+.foot{margin:12px 4px 0;font-size:.82rem}
+@media print{.prog,.acts,.endcard{display:none!important}}
+</style>
+<style>
+/* practice test */
+svg.graph{display:block;width:100%;max-width:520px;height:auto;margin:4px 0 8px;background:#0e0820;border:3px solid #000;border-radius:4px}
+svg.graph.small{max-width:300px}
+.startgrid p{margin:4px 0}
+.parthead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px}
+.parthead h2{margin:0;font-family:'Press Start 2P','Courier New',monospace;font-size:12px;line-height:1.6;color:var(--gold);font-weight:400}
+.parthead .pn{font-size:.9rem;color:var(--ink2)}
+.q .mk{font-size:.8rem;color:var(--ink2);font-weight:400;margin-left:6px;white-space:nowrap}
+.q .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.q .opts .segbtn[aria-pressed=true]{background:var(--gold);color:#1b1030;box-shadow:inset 0 -3px 0 #c99a00}
+.q.r-ok{border-left-color:var(--mint)} .q.r-part{border-left-color:var(--warm)} .q.r-no{border-left-color:var(--coral)}
+.q .res{margin-top:6px;font-size:.95rem;background:#0e0820;border:2px solid #2a1850;border-radius:4px;padding:6px 9px}
+.q .res .got{font-weight:700}
+.q.r-ok .res .got{color:var(--mint)} .q.r-part .res .got{color:var(--warm)} .q.r-no .res .got{color:var(--coral)}
+.q .res p{margin:3px 0}
+.q .res .key{color:var(--gold)}
+.q .opts .segbtn.right{background:var(--mint);color:#1b1030}
+.q .opts .segbtn.wrong{background:var(--coral);color:#1b1030}
+.testbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--bg);padding:6px 0;margin:0 0 6px;border-bottom:2px solid #2a1850}
+.testbar .clock{font:400 26px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.testbar .cnt{font-size:.9rem;color:var(--ink2)}
+.testbar .sp{flex:1}
+.score .big{font:400 64px/1 'VT323','Courier New',monospace;color:var(--gold)}
+.score .pct{font:400 30px/1 'VT323','Courier New',monospace;color:var(--mint);margin-left:10px}
+.score table{border-collapse:collapse;margin:8px 0;min-width:280px}
+.score td{padding:3px 10px 3px 0;border-bottom:1px solid #2a1850}
+.score td.n{font:400 22px/1 'VT323','Courier New',monospace;color:var(--gold);text-align:right}
+.score ul{margin:4px 0;padding-left:20px}
+.score li{margin:3px 0}
+.warn{color:var(--warm);font-weight:700}
+</style>
+<!--twilight:start-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Atkinson+Hyperlegible:wght@400;700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Twilight Menu theme: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   It sits AFTER each sim's own <style>, so it overrides the old light look without touching sim logic. */
+:root{
+  --bg:#1b1030; --card:#2a1850; --ink:#f6efff; --ink2:#c3b2e6; --line:#4a3478;
+  --brand:#ffd23f; --brand2:#3a2463; --cool:#6ad3ff; --warm:#ff9a4d; --good:#5df2a4; --bad:#ff5d73;
+  --focus:#5df2a4; --radius:6px;
+  --tw-win:linear-gradient(180deg,#3b2468 0%,#2a1850 55%,#1f1240 100%);
+  --tw-panel:#160d2b; --tw-rim:#8a6fd0; --tw-gold:#ffd23f; --tw-mint:#5df2a4; --tw-sky:#6ad3ff; --tw-coral:#ff5d73;
+  --tw-pix:'Press Start 2P','Courier New',monospace;
+  --tw-term:'VT323','Courier New',monospace;
+  --tw-body:'Atkinson Hyperlegible',system-ui,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+html,body{background-color:var(--bg);color:var(--ink);font-family:var(--tw-body);
+  background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:6px 6px}
+
+/* header */
+.hd h1{font-family:var(--tw-pix);font-weight:400;font-size:clamp(14px,2.2vw,20px);line-height:1.5;color:var(--tw-gold);
+  text-shadow:3px 3px 0 #000}
+.pill{font-family:var(--tw-pix);font-size:9px;font-weight:400;letter-spacing:0;background:var(--tw-mint);color:#1b1030;
+  border:3px solid #000;border-radius:0;padding:5px 8px}
+.lead{color:var(--ink2)}
+
+/* windows */
+.card{background:var(--tw-win);border:4px solid #000;border-radius:var(--radius);
+  box-shadow:inset 0 0 0 3px var(--tw-rim),5px 5px 0 #000;padding:14px}
+.stagecard{padding:10px}
+.stage canvas,.stage svg{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.caption{color:var(--ink2)} .caption b{color:var(--ink)}
+
+/* headings inside windows */
+.ctl-head h2,.learn h2,.sub{font-family:var(--tw-pix);font-weight:400;font-size:10px;line-height:1.6;letter-spacing:0;color:var(--tw-mint)}
+.learn h2{color:var(--tw-sky)}
+
+/* tabs and buttons: chunky menu buttons */
+.tab,.btn,.segbtn{background:#3a2463;color:var(--ink);border:3px solid #000;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #5b3f94;font-family:var(--tw-body);font-weight:700}
+.tab:hover,.btn:hover,.segbtn:hover{border-color:#000;box-shadow:inset 0 0 0 2px var(--tw-gold)}
+.tab[aria-selected=true],.btn.primary{background:var(--tw-gold);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #c99a00}
+.tab[aria-selected=true]::before{content:'▶ ';font-size:.75em}
+.segbtn[aria-pressed=true]{background:var(--tw-mint);color:#1b1030;border-color:#000;box-shadow:inset 0 -3px 0 #2fae6f}
+.btn:active,.tab:active,.segbtn:active{transform:translate(1px,1px)}
+
+/* controls */
+.ctl-row{flex-wrap:wrap}
+.ctl-row output{font-family:var(--tw-term);font-size:1.35rem;font-weight:400;color:var(--tw-gold);line-height:1;white-space:nowrap;margin-left:auto}
+.hint{color:var(--ink2)}
+input[type=range],.chk input{accent-color:var(--tw-gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* readouts: terminal-style panel */
+.ro{background:var(--tw-panel);border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2463}
+.ro .k{color:var(--ink2)} .ro .v{font-family:var(--tw-term);font-size:1.25rem;color:var(--tw-mint);line-height:1.1}
+
+/* callouts: dialogue-box style */
+.callout{background:var(--tw-panel);border:3px solid #000;border-left:6px solid var(--tw-sky);border-radius:4px;color:var(--ink)}
+.callout.warm{background:#24130f;border-left-color:var(--warm)}
+.callout.good{background:#0f2219;border-left-color:var(--tw-mint)}
+.callout.bad{background:#2a0f18;border-left-color:var(--tw-coral)}
+
+/* learn / quiz */
+.learn dd,.learn .ans{color:var(--ink2)}
+.learn details{background:var(--tw-panel);border:3px solid #000;border-radius:4px}
+.learn summary::before{background:var(--tw-gold);color:#1b1030;border-radius:0}
+.learn details[open] summary::before{background:var(--tw-mint);color:#1b1030}
+.foot{color:var(--ink2)}
+a{color:var(--tw-sky)}
+
+/* World Map button */
+.tw-back-wrap{max-width:1120px;margin:0 auto;padding:10px 12px 0}
+.tw-back{display:inline-block;font-family:var(--tw-pix);font-size:10px;line-height:1;color:var(--tw-gold);background:#3a2463;
+  text-decoration:none;padding:8px 10px;border:3px solid #000;border-radius:4px;box-shadow:inset 0 0 0 2px #5b3f94}
+.tw-back:hover{box-shadow:inset 0 0 0 2px var(--tw-gold)}
+@media print{.tw-back-wrap{display:none}}
+
+/* anime title card */
+.tw-card{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;font-family:'Shippori Mincho B1','Times New Roman',serif;font-weight:800;line-height:.95;cursor:pointer;
+  transition:opacity .45s}
+.tw-card.out{opacity:0;pointer-events:none}
+.tw-card div{transform-origin:left;white-space:nowrap}
+.tw-card .l1{font-size:clamp(18px,3.4vw,34px);transform:scaleX(.82)}
+.tw-card .l2{font-size:clamp(44px,9vw,104px);transform:scaleX(.7);letter-spacing:-.02em;margin:.08em 0}
+.tw-card .l3{font-size:clamp(20px,4vw,44px);transform:scaleX(.8)}
+.tw-card .skip{position:absolute;right:16px;bottom:12px;font:12px var(--tw-body);font-weight:400;color:#777;transform:none}
+@media(prefers-reduced-motion:reduce){.tw-card{display:none}}
+</style>
+<script>
+/* Twilight Menu theme runtime: shared by every sim. Edit here, then run tools/apply-theme.mjs.
+   1) Canvas colour remap: the sims were drawn for a light background. Rather than hand-editing ~400
+      colour literals across 18 sims, this rewrites colours as they are assigned to the canvas:
+        light, greyish backgrounds -> dark twilight panels (same hue)
+        dark, greyish ink/text     -> light ink
+        dark saturated accents     -> lightened so they read on dark
+        white halos behind labels  -> dark halos
+      Mid/bright science colours (warm reds, cold blues, etc.) pass through unchanged.
+      Shape-aware: pale colours filling round shapes (clouds, snow, droplets) stay pale; pale boxes go dark.
+      Per-sim control: <meta name="tw-white" content="panel"> darkens everything pale regardless of shape;
+      content="keep" never touches pure white. <meta name="tw-map" content="old=new; old=new"> forces exact colours.
+      <meta name="tw-canvas" content="off"> turns the remap off: for new sims drawn in theme colours.
+   2) Title card: reads <meta name="tw-titlecard" content="LINE 1|LINE 2|LINE 3">. Shown once per tab session.
+   NEW sims should use the theme colours directly; the remap is there to convert the existing ones. */
+(function(){
+  const meta=n=>{const m=document.querySelector(`meta[name="${n}"]`);return m?m.content:null;};
+  // tw-white: "auto" (default) | "panel" (dark-mode everything) | "keep" (never touch white)
+  const whiteMode=meta('tw-white')||'auto';
+  const cache=new Map();
+  // Per-sim exact overrides: <meta name="tw-map" content="rgba(255,255,255,.92)=#241845; #e3e9f1=#3a2c5c">
+  const norm=c=>String(c).toLowerCase().replace(/\s+/g,'');
+  const overrides=new Map((meta('tw-map')||'').split(';').map(x=>x.split('=').map(y=>y.trim())).filter(x=>x.length===2&&x[0]).map(([a,b])=>[norm(a),b]));
+  function parse(c){
+    if(typeof c!=='string')return null; c=c.trim().toLowerCase();
+    let m;
+    if(c[0]==='#'){let h=c.slice(1);if(h.length===3||h.length===4)h=[...h].map(x=>x+x).join('');
+      if(h.length!==6&&h.length!==8)return null;
+      return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];}
+    if((m=c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/)))
+      return [+m[1],+m[2],+m[3],m[4]==null?1:+m[4]];
+    if(c==='white')return [255,255,255,1];
+    if(c==='black')return [0,0,0,1];
+    return null;
+  }
+  function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
+      h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}
+    return [h,s,l];}
+  function hsl(h,s,l,a){const f=n=>{const k=(n+h*12)%12,q=s*Math.min(l,1-l);return Math.round(255*(l-q*Math.max(-1,Math.min(k-3,9-k,1))));};
+    return `rgba(${f(0)},${f(8)},${f(4)},${a})`;}
+  const isWhite=p=>p&&p[0]>=250&&p[1]>=250&&p[2]>=250;
+  const chromaOf=p=>(Math.max(p[0],p[1],p[2])-Math.min(p[0],p[1],p[2]))/255;
+  // "pale" = white or a washed-out tint: these are the colours that are either backgrounds or clouds/snow
+  function isPale(c){const p=parse(c);if(!p)return false;if(isWhite(p))return true;const l=toHsl(p[0],p[1],p[2])[2];return l>=.72&&chromaOf(p)<.4;}
+  function remap(c,kind){
+    if(overrides.has(norm(c)))return overrides.get(norm(c));
+    const key=kind+c; if(cache.has(key))return cache.get(key);
+    const p=parse(c); let out=c;
+    if(p){const [r,g,b,a]=p,[h,s,l]=toHsl(r,g,b);
+      const chroma=chromaOf(p);
+      const TH=.73;                                        // theme hue (twilight purple)
+      if(isWhite(p)){
+        if(whiteMode==='keep') out=c;
+        else if(a<1) out=`rgba(22,13,43,${a})`;           // label halos (strokes) / veils over backgrounds
+        else out=kind==='stroke'?c:'#241845';               // white panels -> dark; white outlines stay
+      }
+      else if(l>=.72&&chroma<.4) out=chroma<.05                                         // pale backgrounds, grid lines
+        ? hsl(TH,.3,.09+(1-l)*.95,a) : hsl(h,Math.min(s,.32),.1+(1-l)*.95,a);
+      else if(l<.5&&chroma<.3) out=chroma<.12                                           // ink, labels, grey strokes
+        ? hsl(TH,.3,Math.min(.93,1.02-l*.8),a) : hsl(h,.35,Math.min(.9,1-l*.7),a);
+      else if(l<.47) out=hsl(h,s,Math.min(.78,Math.max(.66,l+.25)),a);                 // dark accents -> lighter
+    }
+    cache.set(key,out); return out;
+  }
+  const C2=meta('tw-canvas')!=='off'&&window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const ORIG='__twFill', STACK='__twStack';
+    const fd=Object.getOwnPropertyDescriptor(C2,'fillStyle');
+    Object.defineProperty(C2,'fillStyle',{configurable:true,enumerable:fd.enumerable,get:fd.get,
+      set(v){this[ORIG]=v;fd.set.call(this,typeof v==='string'?remap(v,'fill'):v);}});
+    ['strokeStyle','shadowColor'].forEach(k=>{
+      const d=Object.getOwnPropertyDescriptor(C2,k); if(!d||!d.set)return;
+      Object.defineProperty(C2,k,{configurable:true,enumerable:d.enumerable,get:d.get,set(v){d.set.call(this,typeof v==='string'?remap(v,'stroke'):v);}});
+    });
+    // keep the remembered original fill colour in step with save()/restore()
+    const sv=C2.save,rs=C2.restore;
+    C2.save=function(){(this[STACK]||(this[STACK]=[])).push(this[ORIG]);return sv.call(this);};
+    C2.restore=function(){if(this[STACK]&&this[STACK].length)this[ORIG]=this[STACK].pop();return rs.call(this);};
+    // Shape awareness: round things (paths made only of arc/ellipse: clouds, snow, droplets, particles) keep their
+    // pale colour; boxy things (rects, lines, rounded rects: panels, cards, backgrounds) go dark.
+    const bp=C2.beginPath; C2.beginPath=function(){this.__twArc=false;this.__twBox=false;return bp.call(this);};
+    ['arc','ellipse'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twArc=true;return f.apply(this,a);};});
+    ['lineTo','rect','roundRect','arcTo','bezierCurveTo','quadraticCurveTo'].forEach(k=>{const f=C2[k];if(f)C2[k]=function(...a){this.__twBox=true;return f.apply(this,a);};});
+    const fill=C2.fill;
+    C2.fill=function(...a){
+      const o=this[ORIG];
+      if(whiteMode!=='panel'&&!(a[0]&&typeof a[0]==='object')&&this.__twArc&&!this.__twBox&&typeof o==='string'&&isPale(o)&&!overrides.has(norm(o))){
+        const cur=fd.get.call(this); fd.set.call(this,o); const r=fill.apply(this,a); fd.set.call(this,cur); return r;}
+      return fill.apply(this,a);
+    };
+    const fr=C2.fillRect;  // tiny white squares are snow/stars, not panels
+    C2.fillRect=function(x,y,w,h){const o=this[ORIG];
+      if(whiteMode!=='panel'&&Math.abs(w*h)<=36&&typeof o==='string'&&isPale(o)){const cur=fd.get.call(this);fd.set.call(this,o);const r=fr.call(this,x,y,w,h);fd.set.call(this,cur);return r;}
+      return fr.call(this,x,y,w,h);};
+    const G=window.CanvasGradient&&CanvasGradient.prototype;
+    if(G){const add=G.addColorStop;G.addColorStop=function(o,c){return add.call(this,o,remap(c,'fill'));};}
+  }
+  window.twilightRemap=remap;
+
+  /* World Map button: back to the site's landing page, above the sim */
+  const addBack=()=>{if(document.querySelector('.tw-back'))return;
+    const w=document.createElement('div');w.className='tw-back-wrap';
+    w.innerHTML='<a class="tw-back" href="https://mrbecktech.github.io/site/">&#9664; WORLD MAP</a>';
+    const app=document.getElementById('app');app?app.before(w):document.body.prepend(w);};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',addBack):addBack();
+
+  /* title card */
+  const tc=meta('tw-titlecard');
+  if(tc){let seen=false;try{seen=sessionStorage.getItem('tw-card:'+location.pathname+tc)==='1';}catch(e){}
+    if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const show=()=>{const el=document.createElement('div');el.className='tw-card';el.setAttribute('role','presentation');
+        const [a,b,c]=tc.split('|');el.innerHTML=`<div class="l1"></div><div class="l2"></div><div class="l3"></div><div class="skip">click to skip</div>`;
+        el.querySelector('.l1').textContent=a||'';el.querySelector('.l2').textContent=b||'';el.querySelector('.l3').textContent=c||'';
+        document.body.appendChild(el);
+        const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);};
+        el.addEventListener('click',close);setTimeout(close,2200);
+        try{sessionStorage.setItem('tw-card:'+location.pathname+tc,'1');}catch(e){}};
+      document.readyState==='loading'?document.addEventListener('DOMContentLoaded',show):show();}}
+})();
+</script>
+<!--twilight:end-->
+</head>
+<body>
+<div id="app" class="app">
+  <header class="hd">
+    <h1>Practice Test · Unit 3 Part 2</h1>
+    <span class="pill">SCIENCE 1206 · UNIT 3</span>
+  </header>
+
+  <section class="card startgrid" id="start">
+    <h2 class="wtitle">TEST #2 PRACTICE</h2>
+    <p id="startInfo"></p>
+    <p>No hints until you hand it in. Then you get your mark, the answers and the working.</p>
+    <p>Type the unit and direction, like <b>2.5 m/s^2 [E]</b> (type m/s² as m/s^2). Every test has new numbers.</p>
+    <p id="best"></p>
+    <div class="acts"><button class="btn primary" type="button" id="goBtn">Start the test ▶</button><button class="btn" type="button" id="contBtn" hidden>Continue my test ▶</button></div>
+  </section>
+
+  <div id="test" hidden>
+    <div class="testbar">
+      <span class="clock" id="clock" aria-label="Time used"></span>
+      <span class="cnt" id="cnt"></span>
+      <span class="sp"></span>
+      <span class="warn" id="blankWarn" hidden></span>
+      <button class="btn primary" type="button" id="handIn">Hand in</button>
+    </div>
+    <div id="scoreBox"></div>
+    <div id="parts"></div>
+    <div class="acts" id="endActs"></div>
+  </div>
+  <p class="foot">Science 1206 · Unit 3 Part 2 · Test #2 covers the slides' Save Point (slide 68). Your test and best mark are saved on this device only.</p>
+</div>
+
+<!--meas:start-->
+<script id="meas-core">
+/* MEAS: measurement maths for the Motion pages. Pure functions, no DOM.
+   Canonical copy: shared/meas-core.js. tools/inline-meas.mjs copies it into each page between
+   the meas start and end comment markers, and tools/test-meas.mjs tests it in Node.
+   (Never write the markers themselves in this file: the inliner would stop at them.)
+   All arithmetic is exact decimal (BigInt digits × a power of ten), never floats, so 0.0305 to 2 SF is 0.031.
+   Conventions: NL Science 1206 Appendix A (see docs/motion-part1-plan.md §2.1). */
+const MEAS = (() => {
+  'use strict';
+  const B = BigInt, TEN = 10n;
+  const pow10 = k => TEN ** B(k);
+  const absB = n => n < 0n ? -n : n;
+
+  /* ---------- exact decimals: { n: BigInt, e: int } means n × 10^e ---------- */
+  const D = (n, e) => ({ n: B(n), e });
+  const isZero = d => d.n === 0n;
+  const digitsOf = d => absB(d.n).toString();
+  // exponent of the most significant digit (0.0072 -> -3, 1500 -> 3)
+  const msd = d => isZero(d) ? -Infinity : digitsOf(d).length - 1 + d.e;
+  function align(a, b) { const e = Math.min(a.e, b.e); return [a.n * pow10(a.e - e), b.n * pow10(b.e - e), e]; }
+  const add = (a, b) => { const [x, y, e] = align(a, b); return D(x + y, e); };
+  const sub = (a, b) => { const [x, y, e] = align(a, b); return D(x - y, e); };
+  const mul = (a, b) => D(a.n * b.n, a.e + b.e);
+  const neg = a => D(-a.n, a.e);
+  const absD = a => D(absB(a.n), a.e);
+  const cmp = (a, b) => { const [x, y] = align(a, b); return x < y ? -1 : x > y ? 1 : 0; };
+  const eq = (a, b) => cmp(a, b) === 0;
+  // Division to 40 significant digits (truncated). .inexact marks a quotient that did not end.
+  function div(a, b) {
+    if (b.n === 0n) throw new Error('divide by zero');
+    const k = Math.max(0, 40 - (digitsOf(a).length - digitsOf(b).length));
+    const num = a.n * pow10(k), q = num / b.n;
+    const out = D(q, a.e - b.e - k);
+    out.inexact = num % b.n !== 0n;
+    return out;
+  }
+  // Round to the place 10^p, half away from zero ("5 or more, let it soar")
+  function roundAt(d, p) {
+    if (d.e >= p) return D(d.n * pow10(d.e - p), p);
+    const k = pow10(p - d.e), a = absB(d.n);
+    let q = a / k; if ((a % k) * 2n >= k) q += 1n;
+    return D(d.n < 0n ? -q : q, p);
+  }
+  // Strip trailing zeros from n (same value, shortest form)
+  function trim(d) { let { n, e } = d; if (n === 0n) return D(0n, 0); while (n % TEN === 0n) { n /= TEN; e++; } return D(n, e); }
+
+  // Plain decimal string of n × 10^e, showing digits down to 10^e
+  function plainStr(d) {
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    if (d.e >= 0) return sign + (d.n === 0n ? '0' : s + '0'.repeat(d.e));
+    const k = -d.e, pad = s.padStart(k + 1, '0');
+    return sign + pad.slice(0, pad.length - k) + '.' + pad.slice(pad.length - k);
+  }
+  // Scientific-notation string with every digit of n shown: "3.20 × 10^3"
+  function sciStr(d) {
+    if (isZero(d)) return plainStr(d);
+    const s = digitsOf(d), sign = d.n < 0n ? '-' : '';
+    return `${sign}${s[0]}${s.length > 1 ? '.' + s.slice(1) : ''} × 10^${msd(d)}`;
+  }
+  // Calculator display: up to 9 significant digits, "…" when digits were cut off
+  function calcStr(d) {
+    const t = trim(d);
+    if (isZero(t)) return '0';
+    const s = digitsOf(t);
+    if (s.length <= 9 && !d.inexact) return plainStr(t);
+    return plainStr(trim(D(t.n / pow10(s.length - 9), t.e + s.length - 9))) + '…';
+  }
+
+  /* ---------- reading what a student typed ---------- */
+  const SUPS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+' };
+  const DIRS = {
+    e: ['EW', 1, 'E'], east: ['EW', 1, 'E'], w: ['EW', -1, 'W'], west: ['EW', -1, 'W'],
+    n: ['NS', 1, 'N'], north: ['NS', 1, 'N'], s: ['NS', -1, 'S'], south: ['NS', -1, 'S'],
+    right: ['LR', 1, 'right'], left: ['LR', -1, 'left'], up: ['UD', 1, 'up'], down: ['UD', -1, 'down'],
+    forward: ['FB', 1, 'forward'], forwards: ['FB', 1, 'forward'], backward: ['FB', -1, 'backward'], backwards: ['FB', -1, 'backward']
+  };
+  const UNITS = {
+    mm: 'mm', millimetre: 'mm', millimetres: 'mm', millimeter: 'mm', millimeters: 'mm',
+    cm: 'cm', centimetre: 'cm', centimetres: 'cm', centimeter: 'cm', centimeters: 'cm',
+    m: 'm', metre: 'm', metres: 'm', meter: 'm', meters: 'm',
+    km: 'km', kilometre: 'km', kilometres: 'km', kilometer: 'km', kilometers: 'km',
+    s: 's', sec: 's', secs: 's', second: 's', seconds: 's',
+    min: 'min', mins: 'min', minute: 'min', minutes: 'min',
+    h: 'h', hr: 'h', hrs: 'h', hour: 'h', hours: 'h',
+    'm/s': 'm/s', 'km/h': 'km/h', 'km/hr': 'km/h', kph: 'km/h',
+    g: 'g', kg: 'kg', '%': '%', step: 'steps', steps: 'steps', lap: 'laps', laps: 'laps'
+  };
+  const normUnit = u => { const k = u.replace(/\s+/g, ''); return UNITS[k] || UNITS[k.toLowerCase()] || k; };
+
+  // The number part of a string: mantissa text, exponent, and what is left over
+  const NUM = /^([+-]?)\s*(\d{1,3}(?:[   ,]\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)(?:\s*(?:[x×X*]\s*10\s*(?:\^|\*\*)?\s*\(?\s*([+-]?\d+)\s*\)?|[eE]([+-]?\d+)))?/;
+
+  function parse(str) {
+    let s = String(str == null ? '' : str).trim()
+      .replace(/[−–—]/g, '-')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, m => '^' + [...m].map(c => SUPS[c]).join(''))
+      .replace(/\^\^/g, '^');
+    const out = { raw: String(str == null ? '' : str), ok: false };
+    // direction: anything in [ ] wins; otherwise a trailing direction word
+    let dir = null;
+    const br = s.match(/\[\s*([^\]]*?)\s*\]/);
+    if (br) {
+      const w = br[1].toLowerCase();
+      if (!DIRS[w]) { out.error = 'dir'; out.dirText = br[1]; return out; }
+      dir = DIRS[w]; s = (s.slice(0, br.index) + ' ' + s.slice(br.index + br[0].length)).trim();
+    }
+    const m = s.match(NUM);
+    if (!m) { out.error = 'nan'; return out; }
+    let rest = s.slice(m[0].length).trim();
+    if (!dir) {
+      const words = rest.split(/\s+/);
+      const last = words[words.length - 1] || '', lw = last.toLowerCase();
+      // single letters N/E/S/W only count as a direction after a unit ("5.0 m S"), so "4.0 s" stays seconds
+      if (DIRS[lw] && (lw.length > 1 || (words.length > 1 && /^[NESW]$/.test(last)))) { dir = DIRS[lw]; words.pop(); rest = words.join(' '); }
+    }
+    if (/\d/.test(rest.replace(/[²³]|\^\s*-?\d/g, ''))) { out.error = 'nan'; return out; }
+    const mant = m[2].replace(/[   ,]/g, '');
+    const exp = m[3] != null ? +m[3] : m[4] != null ? +m[4] : 0;
+    const sci = m[3] != null || m[4] != null;
+    const hasPoint = mant.includes('.');
+    const digs = mant.replace('.', '').replace(/^0+(?=\d)/, '') || '0';
+    const decimals = hasPoint ? mant.length - mant.indexOf('.') - 1 : 0;
+    const sign = m[1] === '-' ? -1 : 1;
+    const val = D(B(digs) * B(sign), exp - decimals);
+    return Object.assign(out, {
+      ok: true, sign, explicitSign: !!m[1], mant, exp, sci, hasPoint, decimals,
+      value: val, sf: sigFigs(mant), lsd: lsdOf(mant) + exp,
+      unit: rest ? normUnit(rest) : '', dir: dir ? { axis: dir[0], sgn: dir[1], label: dir[2] } : null
+    });
+  }
+  // Exact value of a numeric string (no units)
+  const val = x => typeof x === 'object' ? x : parse(x).value;
+
+  /* ---------- counting sig figs (rule numbers from the slides: 1, 2A, 2B, 2C) ---------- */
+  function breakdown(input) {
+    const p = typeof input === 'string' ? parse(input) : input;
+    const mant = p.mant, hasPoint = mant.includes('.');
+    const chars = [...mant];
+    const isD = c => /\d/.test(c);
+    const firstNZ = chars.findIndex(c => /[1-9]/.test(c));
+    let lastNZ = -1; chars.forEach((c, i) => { if (/[1-9]/.test(c)) lastNZ = i; });
+    return chars.map((c, i) => {
+      if (!isD(c)) return { ch: c, counts: null, rule: '', why: 'decimal point' };
+      if (c !== '0') return { ch: c, counts: true, rule: '1', why: 'Non-zero digits always count.' };
+      if (firstNZ < 0) return hasPoint
+        ? { ch: c, counts: false, rule: '2B', why: 'A zero with no non-zero digit before it is a placeholder.' }
+        : { ch: c, counts: true, rule: '', why: 'The number zero.' };
+      if (i < firstNZ) return { ch: c, counts: false, rule: '2B', why: 'Leading zero: in front of the first non-zero digit, so it is only a placeholder.' };
+      if (i < lastNZ) return { ch: c, counts: true, rule: '2A', why: 'Middle zero: between non-zero digits, so it counts.' };
+      return hasPoint
+        ? { ch: c, counts: true, rule: '2C', why: 'Trailing zero with a decimal point, so it counts.' }
+        : { ch: c, counts: false, rule: '2C', why: 'Trailing zero with no decimal point, so it does not count.' };
+    });
+  }
+  // Count SF from the mantissa string (rule 2). "1500" -> 2, "1500." -> 4, "0.0072" -> 2.
+  function sigFigs(str) {
+    const p = /^[\d.]+$/.test(str) ? { mant: str } : parse(str);
+    if (!p.mant) return NaN;
+    const n = breakdown(p).filter(x => x.counts).length;
+    return n;
+  }
+  // Exponent of the last significant digit of a mantissa string (before any × 10^)
+  function lsdOf(mant) {
+    if (mant.includes('.')) return -(mant.length - mant.indexOf('.') - 1);
+    if (/^0+$/.test(mant)) return 0;
+    return mant.length - mant.replace(/0+$/, '').length;
+  }
+
+  /* ---------- rounding and formatting ---------- */
+  // A rounded result: shows the plain form when it shows the right number of SF, else scientific notation
+  function result(d, p, sf) {
+    const r = roundAt(d, p);
+    const plain = plainStr(r), sci = sciStr(r);
+    const sfShown = isZero(r) ? 0 : sigFigs(plain.replace('-', ''));
+    const best = isZero(r) || sfShown === sf ? plain : sci;
+    return { value: r, place: p, sf, plain, sci, best, plainOK: best === plain };
+  }
+  // Round to n sig figs. 3468 -> "3500"; 99.96 to 3 SF -> "1.00 × 10^2"; 0.0305 to 2 SF -> "0.031"
+  function roundSF(x, n) {
+    const d = val(x);
+    if (isZero(d)) return result(d, 0, 1);
+    let p = msd(d) - n + 1;
+    let r = roundAt(d, p);
+    if (msd(r) > msd(d)) p++; // 9.96 -> 10.0: the rounded number gained a digit
+    return result(d, p, n);
+  }
+  // Round to the place 10^p (p = -2 means hundredths)
+  function roundPlace(x, p) {
+    const d = val(x), r = roundAt(d, p);
+    return result(d, p, isZero(r) ? 0 : msd(r) - p + 1);
+  }
+
+  const PLACE = { 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths',
+    '-4': 'ten-thousandths', '-5': 'hundred-thousandths', '-6': 'millionths' };
+  const placeName = p => PLACE[p] || `10^${p} place`;
+
+  /* ---------- the two calculation rules ---------- */
+  // terms: [{ v: '25.5' }, { op: '+', v: '34.270' }, ...] or a string "25.5 + 34.270"
+  function terms(x, ops) {
+    if (Array.isArray(x)) return x.map((t, i) => typeof t === 'string' ? { op: i ? ops[0] : null, v: t } : t);
+    const s = String(x).replace(/[−–]/g, '-').replace(/[()]/g, ' ');
+    const out = []; const re = new RegExp(`\\s*([${ops.join('').replace('-', '\\-')}])?\\s*(-?[\\d.]+(?:\\s*×\\s*10\\^-?\\d+)?)`, 'g');
+    let m; while ((m = re.exec(s))) {
+      if (!m[2]) break;
+      // a minus in front of the first number is its sign, not an operation
+      out.push(out.length ? { op: m[1] || ops[0], v: m[2] } : { op: null, v: (m[1] === '-' ? '-' : '') + m[2] });
+    }
+    return out;
+  }
+  // Adding and subtracting: round to the least precise place (fewest decimal places)
+  function addSub(x) {
+    const ts = terms(x, ['+', '-']).map(t => Object.assign({}, t, { p: parse(t.v) }));
+    let sum = D(0n, 0);
+    ts.forEach((t, i) => { sum = i && t.op === '-' ? sub(sum, t.p.value) : add(sum, t.p.value); });
+    const place = Math.max(...ts.map(t => t.p.lsd));
+    const least = ts.findIndex(t => t.p.lsd === place);
+    return Object.assign(roundPlace(sum, place), {
+      exact: sum, calc: calcStr(sum), placeName: placeName(place), least,
+      terms: ts.map(t => ({ op: t.op, v: t.v, place: t.p.lsd, decimals: Math.max(0, -t.p.lsd), placeName: placeName(t.p.lsd) }))
+    });
+  }
+  // Multiplying and dividing: round to the fewest SF. Terms marked exact (counted numbers, 3.6, 1000 ...) don't count.
+  function mulDiv(x, exactFlags) {
+    const ts = terms(x, ['×', '÷', '*', '/', 'x']).map((t, i) => Object.assign({}, t, { p: parse(t.v), exact: t.exact || !!(exactFlags && exactFlags[i]) }));
+    let r = D(1n, 0), inexact = false;
+    ts.forEach((t, i) => {
+      if (i && /[÷/]/.test(t.op)) { r = div(r, t.p.value); inexact = inexact || r.inexact; r = trim(r); r.inexact = inexact; }
+      else { r = mul(r, t.p.value); r.inexact = inexact; }
+    });
+    const counted = ts.filter(t => !t.exact);
+    const sf = counted.length ? Math.min(...counted.map(t => t.p.sf)) : Infinity;
+    // every number exact: nothing limits the answer, so keep it as it is
+    const res = sf === Infinity ? result(trim(r), trim(r).e, digitsOf(trim(r)).length) : roundSF(r, sf);
+    return Object.assign(res, {
+      exact: r, calc: calcStr(r), least: ts.findIndex(t => !t.exact && t.p.sf === sf),
+      terms: ts.map(t => ({ op: t.op, v: t.v, sf: t.p.sf, exact: t.exact }))
+    });
+  }
+
+  /* ---------- scientific notation and units ---------- */
+  function toSci(x, n) { const r = roundSF(x, n); return Object.assign(r, { best: r.sci }); }
+  function fromSci(x) { const p = parse(x); return { plain: plainStr(p.value), sf: p.sf, value: p.value }; }
+  // Exact conversion factors to base units, as fractions [num, den]
+  const FACT = { mm: [1n, 1000n], cm: [1n, 100n], m: [1n, 1n], km: [1000n, 1n], s: [1n, 1n], min: [60n, 1n], h: [3600n, 1n],
+    'm/s': [1n, 1n], 'km/h': [1000n, 3600n] };
+  const KIND = { mm: 'L', cm: 'L', m: 'L', km: 'L', s: 'T', min: 'T', h: 'T', 'm/s': 'V', 'km/h': 'V' };
+  function convert(x, from, to) {
+    const p = parse(x);
+    if (!FACT[from] || !FACT[to] || KIND[from] !== KIND[to]) throw new Error(`can't convert ${from} to ${to}`);
+    const [a, b] = FACT[from], [c, d] = FACT[to];
+    const r = div(mul(p.value, D(a * d, 0)), D(b * c, 0));
+    return Object.assign(roundSF(r, p.sf), { exact: r, calc: calcStr(r), from, to });
+  }
+  // Percent error = |theoretical − empirical| ÷ theoretical × 100%. Subtraction rule, then division rule; round only at the end.
+  // opts.theoExact: the theoretical value is exact (a label or nominal size, like a 12 inch record), so it limits nothing.
+  function pctError(theo, emp, opts) {
+    const t = parse(theo), e = parse(emp), tx = !!(opts && opts.theoExact);
+    const diff = absD(sub(t.value, e.value));
+    const place = tx ? e.lsd : Math.max(t.lsd, e.lsd);
+    const dr = roundAt(diff, place);
+    if (isZero(dr)) return Object.assign(result(D(0n, 0), 0, 1), { diff, diffPlace: place, diffSF: 0, steps: [] });
+    const diffSF = msd(dr) - place + 1;
+    const sf = tx ? diffSF : Math.min(diffSF, t.sf);
+    const q = mul(div(diff, t.value), D(100n, 0));
+    const res = roundSF(q, sf);
+    return Object.assign(res, {
+      diff, diffShown: plainStr(dr), diffCalc: calcStr(diff), diffPlace: place, diffSF, theoSF: tx ? Infinity : t.sf, theoExact: tx, exact: q, calc: calcStr(q),
+      steps: [
+        `|${theo} − ${emp}| = ${calcStr(diff)} (subtracting: keep the ${placeName(place)} place, so ${diffSF} SF)`,
+        `${calcStr(diff)} ÷ ${theo} × 100% = ${calcStr(q)}%`,
+        `Fewest SF: the difference has ${diffSF}, ${theo} has ${tx ? 'no limit (exact)' : t.sf}, and 100 is exact → ${sf} SF → ${res.best}%`
+      ]
+    });
+  }
+
+  /* ---------- grading: the shared feedback ladder ---------- */
+  // expected: { answer: '330', exact?: '332.5', rule: 'addsub' | 'muldiv' | 'sf' (default), unit?: 'm',
+  //             vector?: true, scalar?: true }   For a vector, answer carries its direction: '8 m [W]' or '-8'.
+  function grade(student, expected) {
+    const s = parse(student);
+    const want = parse(expected.answer);
+    if (!s.ok) return { level: 'nan', ok: false, msg: s.error === 'dir' ? `"${s.dirText}" isn't a direction. Use [N], [S], [E], [W], left, right, up or down.` : `Type a number, like ${expected.example || '97.8 m'}.` };
+    if (expected.unit && s.unit !== expected.unit) {
+      return { level: 'unit', ok: false, hint: true, msg: s.unit
+        ? `Check the unit. This answer is in ${expected.unit}, not ${s.unit}.`
+        : `Add the unit (${expected.unit}). Every final answer needs one.` };
+    }
+    if (!expected.unit && s.unit && s.unit !== '%') return { level: 'unit', ok: false, hint: true, msg: `This answer has no unit. Leave "${s.unit}" off.` };
+    const mag = absD(s.value), wantMag = absD(want.value);
+    const precise = expected.rule === 'addsub' ? 'place' : 'sf';
+    const sameP = precise === 'place' ? s.lsd === want.lsd : s.sf === want.sf;
+    if (!eq(mag, wantMag)) {
+      // Right value, wrong rounding? (unrounded calculator value, or rounded to the wrong precision)
+      const ex = expected.exact != null ? absD(val(String(expected.exact))) : null;
+      if (ex && (eq(mag, ex) || eq(roundAt(ex, s.lsd), mag))) return sfMsg(s, want, expected, eq(mag, ex));
+      return { level: 'value', ok: false, msg: 'Not yet. Check your working one step at a time.' };
+    }
+    if (!sameP) return sfMsg(s, want, expected, false);
+    if (expected.scalar && s.dir) return { level: 'scalar', ok: false, msg: 'That is a scalar. Leave the direction off.' };
+    if (expected.vector) {
+      const wantSigned = want.dir ? want.sign * want.dir.sgn : want.sign;
+      if (!s.dir && !(want.dir == null && s.explicitSign)) return { level: 'nodir', ok: false, msg: "That's a speed or a distance. Velocity and displacement need a direction." };
+      if (s.dir && want.dir && s.dir.axis !== want.dir.axis) return { level: 'dir', ok: false, msg: `Use the same kind of direction as the question (${want.dir.label}).` };
+      const got = s.sign * (s.dir ? s.dir.sgn : 1);
+      if (!isZero(want.value) && got !== wantSigned) return { level: 'dir', ok: false, msg: 'Check the sign. A negative answer means the negative direction ([W], [S], left or down).' };
+    }
+    return { level: 'correct', ok: true, msg: '✓ Correct.' };
+  }
+  function sfMsg(s, want, expected, unrounded) {
+    if (expected.rule === 'addsub') {
+      const d = n => n <= 0 ? `${-n} decimal place${n === -1 ? '' : 's'}` : `the ${placeName(n)} place`;
+      return { level: 'sf', ok: false, msg: unrounded
+        ? `That's the calculator answer. Adding or subtracting: round to the least precise measurement (${d(want.lsd)}).`
+        : `Right idea, wrong rounding. Adding or subtracting: round to the least precise measurement, which is ${d(want.lsd)}. Yours shows ${d(s.lsd)}.` };
+    }
+    if (!s.sci && !s.hasPoint && s.sf < want.sf && eq(absD(s.value), absD(want.value))) {
+      // 45 → 45.0 can be shown with a decimal point; 900 → 9.0 × 10^2 needs scientific notation
+      const plainFix = !want.sci && want.hasPoint;
+      const fix = plainFix ? want.mant : sciStr(roundAt(want.value, want.lsd));
+      return { level: 'sf', ok: false, msg: `${s.mant} has only ${s.sf} sig fig${s.sf === 1 ? '' : 's'}. Write ${fix}${expected.unit ? ' ' + expected.unit : ''} to show ${want.sf}.`, sciNeeded: !plainFix };
+    }
+    const why = expected.rule === 'muldiv' ? 'Multiplying or dividing: the answer gets the fewest sig figs of the measurements.' : 'Count the sig figs again.';
+    return { level: 'sf', ok: false, msg: unrounded
+      ? `That's the calculator answer. ${why} That means ${want.sf} SF.`
+      : `Right idea, wrong rounding. ${why} The answer needs ${want.sf} SF; yours has ${s.sf}.` };
+  }
+
+  return { parse, sigFigs, breakdown, lsdOf, roundSF, roundPlace, addSub, mulDiv, toSci, fromSci, convert, pctError, grade,
+    placeName, plainStr, sciStr, calcStr, msd, D, add, sub, mul, div, roundAt, eq, trim };
+})();
+if (typeof module !== 'undefined') module.exports = MEAS;
+</script>
+<!--meas:end-->
+<script id="pt-core">
+/* The practice test's questions and marking: no DOM, so tools/test-practice-test.mjs can run it in Node with MEAS.
+   Covers the Part 2 slides' Save Point (slide 68) for Test #2. Every test is built from a seed: new numbers each time,
+   and the same seed always gives the same test (so a test in progress survives a reload).
+   Calculated answers are worked out by MEAS (sig figs marked, as in the slides). Graph answers are worked out from the graph
+   (sig figs not marked, as in the slides' graph key). Marks: multiple choice 1; written answers 2, or 1 when the number is
+   right but the unit, direction or sig figs are not. */
+const PT = (() => {
+'use strict';
+const M = MEAS;
+  const GK = (() => {
+    const OPP = { E: 'W', W: 'E', N: 'S', S: 'N', right: 'left', left: 'right', up: 'down', down: 'up' };
+    const r6 = x => Math.round(x * 1e6) / 1e6;
+    const minus = s => String(s).replace(/(^|[\s(=])-(?=[\d.])/g, '$1−');
+    const n = x => minus(String(r6(x)));
+    const UNIT = u => String(u).replace('^2', '²');
+    const at = (pts, t) => {
+      for (let i = 1; i < pts.length; i++) {
+        const [t1, y1] = pts[i - 1], [t2, y2] = pts[i];
+        if (t >= t1 - 1e-9 && t <= t2 + 1e-9) return t2 === t1 ? y2 : y1 + (y2 - y1) * (t - t1) / (t2 - t1);
+      }
+      return null;
+    };
+    const yLabel = g => `${g.kind === 'd' ? 'd' : 'v'} (${UNIT(g.yu)}${g.pos ? ` [${g.pos}]` : ''})`;
+    // the area between a v-t line and the t-axis from t1 to t2, as rectangles and triangles
+    function shapes(pts, t1, t2) {
+      const out = [];
+      for (let i = 1; i < pts.length; i++) {
+        let [a, ya] = pts[i - 1], [b, yb] = pts[i];
+        if (b <= t1 + 1e-9 || a >= t2 - 1e-9 || b === a) continue;
+        if (a < t1) { ya = at(pts, t1); a = t1; }
+        if (b > t2) { yb = at(pts, t2); b = t2; }
+        const w = b - a;
+        if (Math.abs(ya - yb) < 1e-9) { if (Math.abs(ya) > 1e-9) out.push({ k: 'rect', w, h: ya, A: w * ya, poly: [[a, 0], [a, ya], [b, yb], [b, 0]] }); continue; }
+        const lo = Math.abs(ya) < Math.abs(yb) ? ya : yb, hi = lo === ya ? yb : ya;
+        if (Math.abs(lo) > 1e-9) out.push({ k: 'rect', w, h: lo, A: w * lo, poly: [[a, 0], [a, lo], [b, lo], [b, 0]] });
+        out.push({ k: 'tri', w, h: hi - lo, A: w * (hi - lo) / 2, poly: lo === ya ? [[a, lo], [b, hi], [b, lo]] : [[a, hi], [b, lo], [a, lo]] });
+      }
+      return out;
+    }
+    const area = (pts, t1, t2) => shapes(pts, t1, t2).reduce((s, p) => s + p.A, 0);
+    const slope = (pts, t1, t2) => (at(pts, t2) - at(pts, t1)) / (t2 - t1);
+    const clean = raw => String(raw == null ? '' : raw)
+      .replace(/(?:metres?|meters?)\s+per\s+second\s+(?:squared|per\s+second)/gi, 'm/s^2')
+      .replace(/m\s*\/\s*s\s*(?:\^\s*2|²|2(?![\d.])|\/\s*s\b)/gi, 'm/s^2')
+      .replace(/(?:metres?|meters?)\s+per\s+second/gi, 'm/s')
+      .replace(/(?:centimetres?|centimeters?)\s+per\s+second/gi, 'cm/s')
+      .replace(/(?:kilometres?|kilometers?)\s+per\s+hour/gi, 'km/h')
+      .replace(/km\s*\/\s*hr?\b/gi, 'km/h').replace(/cm\s*\/\s*s\b/gi, 'cm/s')
+      .replace(/[()~≈]/g, ' ').replace(/\b(in|the|to|towards?|direction|about|approximately|approx|roughly|around)\b\.?/gi, ' ').replace(/\s+/g, ' ').trim();
+    // q: { g, key: { v (signed: + is g.pos), u, tol, vec (false: a direction is not needed), time (a time: no direction allowed), why },
+    //      traps: [{ v, msg }], like, unitWhy }
+    function check(q, raw) {
+      const g = q.g, k = q.key, pos = g.pos, ng = pos && OPP[pos];
+      let r = clean(raw), wsign = 0;
+      if (!r) return { ok: false, level: 'nan', hint: true, msg: `Type a number and its unit, like ${q.like}.` };
+      if (/\bnegative\b/i.test(r)) { wsign = -1; r = r.replace(/\bnegative\b/gi, ' ').trim(); }
+      if (/\bpositive\b/i.test(r)) { wsign = 1; r = r.replace(/\bpositive\b/gi, ' ').trim(); }
+      const p = M.parse(r);
+      if (!p.ok) return { ok: false, level: 'nan', hint: true, msg: p.error === 'dir' ? `"${p.dirText}" isn't a direction${pos ? `. Use [${pos}] or [${ng}].` : '. Use + or −.'}` : `Type a number and its unit, like ${q.like}.` };
+      let s = Number(M.plainStr(p.value)), dirGiven = false;
+      if (p.dir) {
+        if (k.time) return { ok: false, level: 'scalar', msg: 'Time has no direction. Leave the direction off.' };
+        if (pos && p.dir.label === pos) dirGiven = true;
+        else if (pos && p.dir.label === ng) { s = -s; dirGiven = true; }
+        else return { ok: false, level: 'dirword', hint: true, msg: pos ? `This graph uses [${pos}] and [${ng}].` : 'This graph has no compass direction: use + or − (or "negative").' };
+      }
+      if (wsign < 0 && s > 0) s = -s;
+      if (!p.unit) return { ok: false, level: 'unit', hint: true, msg: `Add the unit: ${UNIT(k.u)}.` };
+      if (p.unit !== k.u) return { ok: false, level: 'unit', msg: `Check the unit. ${q.unitWhy || `It is in ${UNIT(k.u)}.`}` };
+      const u = 10 ** p.lsd, rd = x => Math.round(Math.abs(x) / u + 1e-7);
+      const near = x => k.tol ? Math.abs(Math.abs(s) - Math.abs(x)) <= k.tol + 1e-9 : rd(x) === rd(s);
+      if (!near(k.v)) {
+        for (const t of q.traps || []) if (Math.abs(Math.abs(t.v) - Math.abs(k.v)) > 1e-9 && near(t.v)) return { ok: false, level: 'trap', msg: t.msg };
+        return { ok: false, level: 'value', msg: 'Not yet.' };
+      }
+      if (!k.tol && p.sf < 2 && Math.abs(Math.abs(s) - Math.abs(k.v)) > 1e-9) return { ok: false, level: 'sf', hint: true, msg: 'Close. Give at least 2 sig figs.' };
+      if (Math.abs(k.v) > 1e-9 && !k.time) {
+        if (k.vec !== false && pos && !dirGiven && !p.explicitSign && wsign === 0) return { ok: false, level: 'nodir', hint: true, msg: `Add the direction: [${pos}] or [${ng}].` };
+        if ((s < 0) !== (k.v < 0)) return { ok: false, level: 'dir', msg: `Check the direction. ${k.why || ''}`.trim() };
+      }
+      return { ok: true, level: 'correct' };
+    }
+    // what the answer looks like: 5.0 m/s [E], or 2.0 m/s² (negative direction) on a graph with no compass direction
+    const show = (g, v, u, txt) => (txt || `${n(Math.abs(v))} ${UNIT(u)}`) + (Math.abs(v) < 1e-9 ? '' : g.pos ? ` [${v > 0 ? g.pos : OPP[g.pos]}]` : v < 0 ? ' (negative direction)' : '');
+    return { OPP, n, UNIT, at, yLabel, shapes, area, slope, clean, check, show };
+  })();
+const V = s => `<span class="vec">${s}</span>`, SC = s => `<span class="sc">${s}</span>`;
+const A = V('a'), V1 = V('v') + '<sub>1</sub>', V2 = V('v') + '<sub>2</sub>', DT = 'Δ' + SC('t');
+
+/* seeded random numbers (mulberry32) */
+function rng(seed) {
+  let a = seed >>> 0;
+  const r = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  r.pick = arr => arr[Math.floor(r() * arr.length)];
+  r.shuffle = arr => { const b = arr.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  return r;
+}
+const DIRS = [['E', 'W'], ['N', 'S']];
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1);
+
+/* ---------- topics: where to practise after the test ---------- */
+const TOPIC = {
+  acc: { name: 'What acceleration means', links: [['motion/part2-review/#t-am', 'Review'], ['motion/acceleration/', 'Acceleration Practice']] },
+  calc: { name: 'Calculating acceleration (convert first)', links: [['motion/part2-review/#t-ca', 'Review'], ['motion/acceleration/', 'Acceleration Practice']] },
+  neg: { name: 'Negative acceleration', links: [['motion/part2-review/#t-ng', 'Review'], ['motion/acceleration/', 'Acceleration Practice']] },
+  re: { name: 'Final velocity, initial velocity or time', links: [['motion/part2-review/#t-re', 'Review'], ['motion/acceleration/', 'Acceleration Practice']] },
+  uni: { name: 'Uniform motion and graphing', links: [['motion/part2-review/#t-un', 'Review'], ['motion/drawing-graphs/', 'Drawing Graphs Practice']] },
+  pt: { name: 'Position-time graphs', links: [['motion/part2-review/#t-pt', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
+  vt: { name: 'Velocity-time graphs: slope', links: [['motion/part2-review/#t-vs', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
+  area: { name: 'Area and average velocity', links: [['motion/part2-review/#t-va', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
+  match: { name: 'Matching position-time and velocity-time graphs', links: [['motion/part2-review/#t-mt', 'Review'], ['motion/motion-graphs/', 'Motion Graphs Practice']] },
+  p1: { name: 'Part 1: sig figs, notation, conversions', links: [['motion/part1-review/', 'Review · Unit 3 Part 1'], ['quiz-rush/?set=motion-p1', 'Quiz Rush · Unit 3 Part 1']] }
+};
+
+/* ---------- small graphs for the matching questions ---------- */
+const curve = f => Array.from({ length: 13 }, (_, i) => [i / 2, Math.round(f(i / 12) * 1000) / 1000]);
+const SG = {
+  dUp: { kind: 'd', x: [6, 1], y: [0, 30, 10], tu: 's', yu: 'm', pos: null, lines: [{ pts: [[0, 0], [6, 24]] }], label: 'Position-time graph: a straight line sloping up.' },
+  dFlat: { kind: 'd', x: [6, 1], y: [0, 30, 10], tu: 's', yu: 'm', pos: null, lines: [{ pts: [[0, 20], [6, 20]] }], label: 'Position-time graph: a flat line at 20 m.' },
+  dSteeper: { kind: 'd', x: [6, 1], y: [0, 40, 10], tu: 's', yu: 'm', pos: null, lines: [{ pts: curve(u => 36 * u * u) }], label: 'Position-time graph: a curve going up and getting steeper.' },
+  dFlatter: { kind: 'd', x: [6, 1], y: [0, 40, 10], tu: 's', yu: 'm', pos: null, lines: [{ pts: curve(u => 36 * (1 - (1 - u) * (1 - u))) }], label: 'Position-time graph: a curve going up and getting flatter.' },
+  vUp: { kind: 'v', x: [6, 1], y: [0, 12, 2], tu: 's', yu: 'm/s', pos: null, lines: [{ pts: [[0, 0], [6, 12]] }], label: 'Velocity-time graph: a straight line from 0 sloping up.' },
+  vFlat: { kind: 'v', x: [6, 1], y: [0, 4, 1], tu: 's', yu: 'm/s', pos: null, lines: [{ pts: [[0, 3], [6, 3]] }], label: 'Velocity-time graph: a flat line at 3 m/s.' }
+};
+
+/* ---------- Part A: multiple choice. [topic, question, [right, ...wrong], why, graph?] ---------- */
+function bankA(r) {
+  const [p, ng] = r.pick(DIRS);
+  const a0 = r.pick([0.5, 1.5, 2.0, 2.5, 3.0]), t0 = r.pick([2.0, 3.0, 4.0, 6.0]);
+  const neg = r.pick(['1.5', '2.5', '3.5', '4.0']);
+  return [
+    ['acc', 'Which one is NOT accelerating?', ['A jogger running at a steady 3 m/s on a straight path', 'A car going around a corner at a steady 50 km/h', 'A ball slowing down as it rolls uphill', 'A plane speeding up on a runway'],
+      'Steady speed in a straight line → constant velocity → zero acceleration. Turning is a change of direction, so it is acceleration.'],
+    ['acc', 'What is the unit of acceleration?', ['m/s²', 'm/s', 'm', 's/m²'], 'Acceleration is the change in velocity (m/s) each second: (m/s) ÷ s = m/s².'],
+    ['acc', `A car accelerates at 4.0 m/s² [${p}]. This means…`, [`its velocity changes by 4.0 m/s [${p}] every second`, 'it moves 4.0 m every second', 'its speed is always 4.0 m/s', 'it moves 4.0 m farther every second'],
+      'm/s² is (m/s) per second: the velocity changes by 4.0 m/s each second.'],
+    ['acc', `An object starts from rest and accelerates at ${f1(a0)} m/s² [${p}] for ${f1(t0)} s. What is its final velocity?`,
+      [...new Set([a0 * t0, a0 + t0, a0, t0 / a0, 2 * a0 * t0, t0].map(f1))].slice(0, 4).map(v => `${v} m/s [${p}]`),
+      `It gains ${f1(a0)} m/s every second for ${f1(t0)} s: ${V2} = 0 + (${f1(a0)})(${f1(t0)}) = ${f1(a0 * t0)} m/s [${p}].`],
+    ['neg', `Which is the same as −${neg} m/s² [${p}]?`, [`${neg} m/s² [${ng}]`, `${neg} m/s² [${p}]`, `−${neg} m/s² [${ng}]`, `${neg} m/s [${ng}]`],
+      `A negative sign means the opposite direction: −${neg} m/s² [${p}] = ${neg} m/s² [${ng}].`],
+    ['neg', `A cyclist is moving [${p}]. The acceleration points [${ng}]. The cyclist is…`, ['slowing down', 'speeding up', 'moving at a constant velocity', 'at rest'],
+      'Acceleration opposite to the motion → slowing down.'],
+    ['neg', `A car is moving [${p}] and its acceleration points [${p}]. The car is…`, ['speeding up', 'slowing down', 'moving at a constant velocity', 'turning around'],
+      'Acceleration in the same direction as the motion → speeding up.'],
+    ['neg', 'Does a negative acceleration always mean slowing down?', ['No: it depends on the direction of the motion', 'Yes, always', 'Only when the object is moving east', 'Only on a velocity-time graph'],
+      'Negative only means the negative direction. An object moving in the negative direction and speeding up has a negative acceleration.'],
+    ['calc', 'A question gives 72 km/h and 5.0 s. Before using a = (v₂ − v₁) ÷ Δt you should…', ['change 72 km/h to 20 m/s (÷ 3.6)', 'change 5.0 s to minutes', 'multiply 72 by 3.6', 'change nothing'],
+      'm/s² only works with m/s and s: km/h ÷ 3.6 = m/s.'],
+    ['calc', '"The car comes to a stop." What does that tell you?', ['v₂ = 0', 'v₁ = 0', 'a = 0', 'Δt = 0'], 'It ends at rest, so the final velocity is 0. "Starts from rest" would mean v₁ = 0.'],
+    ['uni', 'Uniform motion means…', ['a constant velocity: same speed, same direction', 'a constant acceleration that is not zero', 'speeding up at a steady rate', 'being at rest only'],
+      'Uniform motion: constant velocity, equal displacements in equal times, acceleration = 0.'],
+    ['uni', 'Which one is nonuniform motion?', ['A car going around a curve at a steady 50 km/h', 'A puck sliding straight at a steady 4.0 m/s', 'A train on cruise control on a straight track', 'An escalator moving at a steady speed'],
+      'Changing direction changes the velocity, even at a steady speed: nonuniform.'],
+    ['uni', 'On a motion graph, time goes on…', ['the x-axis: it is the independent variable', 'the y-axis: it is the dependent variable', 'either axis', 'the y-axis, if the times are large'],
+      'Time is the independent variable, so it always goes on the x-axis.'],
+    ['uni', 'Using a best-fit line to estimate a value between your data points is…', ['interpolation', 'extrapolation', 'finding the slope', 'finding the area'], 'Between the data = interpolation. Beyond the data = extrapolation.'],
+    ['uni', 'Extending a best-fit line to estimate a value beyond your data is…', ['extrapolation', 'interpolation', 'finding the slope', 'finding the area'], 'Beyond the data = extrapolation.'],
+    ['uni', 'A good best-fit line…', ['follows the trend, with some points above and some below', 'passes through every point', 'joins each point to the next one', 'always starts at the last point'],
+      'A best-fit line shows the trend. It does not just connect the dots.'],
+    ['pt', 'On a position-time graph, the slope gives the…', ['velocity', 'acceleration', 'displacement', 'time'], 'Slope = rise ÷ run = Δd ÷ Δt = velocity.'],
+    ['pt', 'A horizontal line on a position-time graph means the object is…', ['at rest', 'moving at a constant velocity', 'speeding up', 'slowing down'], 'The position does not change: at rest.'],
+    ['pt', `Positive = [${p}]. A straight position-time line slopes down. The object is moving…`, [`[${ng}] at a constant velocity`, `[${p}] at a constant velocity`, `[${ng}] and speeding up`, 'nowhere: it is at rest'],
+      `Negative slope → negative direction, [${ng}]. Straight line → constant velocity.`],
+    ['pt', 'Two straight position-time lines: line A is steeper than line B. Which object is faster?', ['A', 'B', 'They have the same speed', 'You can\'t tell'], 'Steeper slope → bigger velocity → faster.'],
+    ['pt', 'A position-time curve going up gets steeper and steeper. The object is…', ['speeding up', 'slowing down', 'moving at a constant velocity', 'at rest'], 'Slope = velocity. Steeper → the velocity is getting bigger.'],
+    ['vt', 'On a velocity-time graph, the slope gives the…', ['acceleration', 'velocity', 'displacement', 'position'], 'Slope = Δv ÷ Δt = acceleration.'],
+    ['vt', 'A horizontal line above the t-axis on a velocity-time graph means the object is…', ['moving at a constant velocity', 'at rest', 'speeding up', 'slowing down'],
+      'The velocity stays the same (a = 0), but it is not 0: still moving.'],
+    ['vt', 'A line ON the t-axis of a velocity-time graph means the object is…', ['at rest', 'moving at a constant velocity', 'accelerating', 'moving in the negative direction'], 'v = 0 the whole time: at rest.'],
+    ['vt', `Positive = [${p}]. A velocity-time line is below the t-axis and moving toward it. The object is…`, [`moving [${ng}] and slowing down`, `moving [${p}] and slowing down`, `moving [${ng}] and speeding up`, 'at rest'],
+      `Below the t-axis → [${ng}]. Getting closer to v = 0 → slowing down.`],
+    ['area', 'On a velocity-time graph, the area under the line gives the…', ['displacement', 'acceleration', 'velocity', 'time'], 'Area = velocity × time = displacement.'],
+    ['area', 'On a velocity-time graph, area below the t-axis counts as…', ['negative displacement', 'positive displacement', 'nothing', 'acceleration'], 'Below the t-axis the velocity is negative, so that displacement is negative.'],
+    ['area', 'Average velocity for a whole trip is…', ['total displacement ÷ total time', 'the average of the speeds', 'the final velocity ÷ 2', 'the biggest velocity'], 'v_ave = total displacement ÷ total time.'],
+    ['match', 'This is a position-time graph. Which velocity-time graph shows the same motion?', ['a flat line above the t-axis', 'a line sloping up from 0', 'a line on the t-axis', 'a line sloping down to 0'],
+      'Straight position-time line sloping up → constant positive velocity → a flat line above the t-axis.', SG.dUp],
+    ['match', 'This is a position-time graph. Which velocity-time graph shows the same motion?', ['a line on the t-axis (v = 0)', 'a flat line at 20 m/s', 'a line sloping up', 'a line sloping down'],
+      'Flat position-time line → at rest → v = 0.', SG.dFlat],
+    ['match', 'This is a velocity-time graph. Which position-time graph shows the same motion?', ['a curve that gets steeper', 'a straight line sloping up', 'a flat line', 'a curve that gets flatter'],
+      'The velocity grows steadily → the position-time slope keeps getting steeper: a curve.', SG.vUp],
+    ['match', 'This is a velocity-time graph. Which position-time graph shows the same motion?', ['a straight line sloping up', 'a flat line', 'a curve that gets steeper', 'a straight line sloping down'],
+      'Constant positive velocity → position goes up at a steady rate: a straight line sloping up.', SG.vFlat],
+    ['match', 'This is a position-time graph. Which velocity-time graph shows the same motion?', ['a line sloping down toward the t-axis, above it', 'a line sloping up, above the t-axis', 'a flat line above the t-axis', 'a line on the t-axis'],
+      'Getting flatter → slowing down in the positive direction → the velocity drops toward 0.', SG.dFlatter],
+    ['p1', 'How many significant figures are in 0.04050 m?', ['4', '3', '5', '6'], 'Leading zeros never count. The zero between 4 and 5 counts, and the final zero after the decimal counts: 4050 → 4.'],
+    ['p1', 'What is 90.0 km/h in m/s?', ['25.0 m/s', '324 m/s', '1.50 m/s', '250 m/s'], '90.0 ÷ 3.6 = 25.0 m/s (3.6 is exact, so keep 3 sig figs).'],
+    ['p1', 'What is 0.00052 s in scientific notation?', ['5.2 × 10⁻⁴ s', '5.2 × 10⁴ s', '52 × 10⁻⁵ s', '5.2 × 10⁻³ s'], 'Move the decimal 4 places right to get 5.2, so the exponent is −4.'],
+    ['p1', '12.5 m + 3.25 m = ?', ['15.8 m', '15.75 m', '16 m', '15.7 m'], 'Adding: keep the fewest decimal places (12.5 has 1). 15.75 → 15.8.'],
+    ['p1', 'Which one is a vector?', ['velocity', 'speed', 'distance', 'time'], 'A vector has a direction: velocity, displacement, acceleration.']
+  ].map(([topic, q, opts, why, g]) => ({ topic, q, opts, why, g }));
+}
+const PLAN_A = { acc: 2, neg: 2, calc: 1, uni: 3, pt: 2, vt: 2, area: 1, match: 2, p1: 2 };   // 17 questions
+
+/* ---------- Part B: calculations (MEAS) ---------- */
+const vecAns = (r, unit, pos, neg) => { const b = r.best; return b.startsWith('-') ? `${b.slice(1)} ${unit} [${neg}]` : `${b} ${unit} [${pos}]`; };
+const exactOf = r => M.plainStr(M.trim(r.exact || r.value));
+const ACC = (r, pos, neg) => ({ answer: vecAns(r, 'm/s^2', pos, neg), exact: exactOf(r), unit: 'm/s^2', rule: 'muldiv', vector: true, example: '2.5 m/s^2 [E]' });
+const VEL = (r, pos, neg) => ({ answer: vecAns(r, 'm/s', pos, neg), exact: exactOf(r), unit: 'm/s', rule: 'addsub', vector: true, example: '6.5 m/s [E]' });
+const TIME = r => ({ answer: r.best + ' s', exact: exactOf(r), unit: 's', rule: 'muldiv', scalar: true, example: '4.0 s' });
+const show = s => String(s).replace(/m\/s\^2/g, 'm/s²').replace(/×\s*10\^(-?\d+)/g, (m, e) => `× 10<sup>${e.replace('-', '−')}</sup>`);
+const plainOK = r => !/×/.test(r.best);
+const ADDED = 'That added the velocities. Subtract: final − initial.';
+
+function partB(r) {
+  const out = [];
+  const num = (topic, q, exp, work, traps) => {
+    const key = Math.abs(Number(M.plainStr(M.parse(exp.exact).value)));
+    out.push({ kind: 'num', topic, q, exp, work, traps: (traps || []).filter(t => Math.abs(Math.abs(Number(t.v)) - key) > 1e-6), max: 2 });
+  };
+  for (let k = 0; k < 200 && out.length < 1; k++) {   // 1. find a (or from rest, with minutes)
+    const [p, ng] = r.pick(DIRS);
+    if (r() < 0.35) {
+      const v2 = f1(r.pick([6, 7.5, 8, 9, 10.5, 12])), tm = r.pick(['0.050', '0.10', '0.20']);
+      const res = M.mulDiv([{ v: v2 }, { op: '÷', v: tm }, { op: '÷', v: '60', exact: true }]);
+      if (!plainOK(res)) continue;
+      const ts = M.mulDiv([{ v: tm }, { op: '×', v: '60', exact: true }]).best;
+      num('calc', `A sprinter starts from rest and reaches ${v2} m/s [${p}] in ${tm} min. What is her average acceleration?`, ACC(res, p, ng),
+        `Convert first: ${tm} min × 60 = ${ts} s. "From rest": ${V1} = 0. ${A} = (${v2} − 0) ÷ ${ts} = ${show(vecAns(res, 'm/s^2', p, ng))}.`,
+        [{ v: M.plainStr(M.mulDiv(`${v2} ÷ ${tm}`).value), msg: 'That kept minutes. Change min to s first (× 60).' }]);
+    } else {
+      const v1 = f1(r.pick([2, 2.5, 3, 4, 4.5, 5, 6])), inc = r.pick([6, 8, 9, 12, 15, 18]), v2 = f1(+v1 + inc), t = r.pick(['0.60', '1.5', '2.0', '2.5', '3.0', '4.0']);
+      const d = M.addSub(`${v2} - ${v1}`).best, res = M.mulDiv(`${d} ÷ ${t}`);
+      if (!plainOK(res)) continue;
+      const who = r.pick(['A hockey puck', 'A skateboarder', 'A cyclist', 'A toboggan']);
+      num('calc', `${who} speeds up from ${v1} m/s [${p}] to ${v2} m/s [${p}] in ${t} s. What is its average acceleration?`, ACC(res, p, ng),
+        `${A} = (${V2} − ${V1}) ÷ ${DT} = (${v2} − ${v1}) ÷ ${t} = ${d} ÷ ${t} = ${show(vecAns(res, 'm/s^2', p, ng))}.`,
+        [{ v: M.plainStr(M.mulDiv(`${v2} ÷ ${t}`).value), msg: `That used only ${V2}. Acceleration is the change in velocity: ${V2} − ${V1}.` },
+         { v: M.plainStr(M.mulDiv(`${M.addSub(`${v2} + ${v1}`).best} ÷ ${t}`).value), msg: ADDED }]);
+    }
+  }
+  for (let k = 0; k < 200 && out.length < 2; k++) {   // 2. km/h
+    const [p, ng] = r.pick(DIRS), K = [18, 36, 54, 72, 90, 108];
+    const a = r.pick(K), b = r.pick(K); if (b <= a || (b - a) % 10 === 0) continue;
+    const t = r.pick(['4.0', '5.0', '6.0', '8.0', '12']);
+    const res = M.mulDiv([{ v: String(b - a) }, { op: '÷', v: '3.6', exact: true }, { op: '÷', v: t }]);
+    if (!plainOK(res)) continue;
+    const who = r.pick(['A car', 'A bus', 'A snowmobile', 'A truck']);
+    num('calc', `${who} speeds up from ${a} km/h [${p}] to ${b} km/h [${p}] in ${t} s. What is its average acceleration?`, ACC(res, p, ng),
+      `Convert first: ${a} ÷ 3.6 = ${a / 3.6} m/s; ${b} ÷ 3.6 = ${b / 3.6} m/s. ${A} = (${b / 3.6} − ${a / 3.6}) ÷ ${t} = ${show(vecAns(res, 'm/s^2', p, ng))}.`,
+      [{ v: M.plainStr(M.mulDiv(`${b - a} ÷ ${t}`).value), msg: 'That kept km/h. Change km/h to m/s first: ÷ 3.6.' }]);
+  }
+  for (let k = 0; k < 200 && out.length < 3; k++) {   // 3. slowing down: negative acceleration
+    const [p, ng] = r.pick(DIRS), stop = r() < 0.4;
+    const v1 = f1(r.pick([12, 15, 18, 20, 24, 27])), v2 = stop ? '0' : f1(+v1 - r.pick([6, 9, 12])), t = r.pick(['3.0', '4.0', '6.0', '9.0', '2.5']);
+    if (+v2 < 0) continue;
+    const d = stop ? '-' + v1 : M.addSub(`${v2} - ${v1}`).best, res = M.mulDiv(`${d} ÷ ${t}`);
+    if (!plainOK(res)) continue;
+    const who = r.pick(['A train', 'A car', 'A bobsled', 'A boat']);
+    num('neg', stop ? `${who} moving at ${v1} m/s [${p}] comes to a stop in ${t} s. What is its acceleration?` : `${who} slows from ${v1} m/s [${p}] to ${v2} m/s [${p}] in ${t} s. What is its average acceleration?`,
+      ACC(res, p, ng),
+      `${stop ? `"Comes to a stop": ${V2} = 0. ` : ''}${A} = (${v2} − ${v1}) ÷ ${t} = ${d.replace('-', '−')} ÷ ${t} = −${res.best.replace('-', '')} m/s² [${p}] = ${show(vecAns(res, 'm/s^2', p, ng))}. Opposite to the motion: slowing down.`,
+      stop ? [] : [{ v: M.plainStr(M.mulDiv(`${M.addSub(`${v2} + ${v1}`).best} ÷ ${t}`).value), msg: ADDED }]);
+  }
+  for (let k = 0; k < 200 && out.length < 4; k++) {   // 4. final velocity
+    const [p, ng] = r.pick(DIRS), v1 = f1(r.pick([1, 1.5, 2, 2.5, 3, 4, 5])), a = r.pick(['0.50', '0.80', '1.2', '1.5', '2.0', '2.5']), t = r.pick(['3.0', '4.0', '5.0', '6.0']);
+    const pr = M.mulDiv(`${a} × ${t}`); if (!plainOK(pr) || !pr.best.includes('.')) continue;
+    const res = M.addSub(`${v1} + ${pr.best}`);
+    const who = r.pick(['A skateboarder', 'A cyclist', 'A sled', 'An elevator']);
+    num('re', `${who} moving at ${v1} m/s [${p}] accelerates at ${a} m/s² [${p}] for ${t} s. What is its final velocity?`, VEL(res, p, ng),
+      `${V2} = ${V1} + ${A}${DT} = ${v1} + (${a})(${t}) = ${v1} + ${pr.best} = ${show(vecAns(res, 'm/s', p, ng))}.`,
+      [{ v: pr.best, msg: `That is only the change (${A}${DT}). Add it to ${V1}.` }]);
+  }
+  for (let k = 0; k < 200 && out.length < 5; k++) {   // 5. time
+    const [p] = r.pick(DIRS), rest = r() < 0.5, v1 = rest ? '0' : f1(r.pick([2, 3, 4, 5])), v2 = f1(+v1 + r.pick([4.8, 6, 7.2, 9, 12])), a = r.pick(['0.60', '1.2', '1.5', '2.0', '2.4', '3.0']);
+    const d = rest ? v2 : M.addSub(`${v2} - ${v1}`).best, res = M.mulDiv(`${d} ÷ ${a}`);
+    if (!plainOK(res)) continue;
+    const who = r.pick(['a ball rolling down a ramp', 'a cart', 'a runner', 'a go-kart']);
+    num('re', `${who[0].toUpperCase() + who.slice(1)} ${rest ? 'starts from rest' : `moving at ${v1} m/s [${p}]`} and accelerates at ${a} m/s² [${p}]. How long until it reaches ${v2} m/s [${p}]?`, TIME(res),
+      `${DT} = (${V2} − ${V1}) ÷ ${A} = (${v2} − ${v1}) ÷ ${a} = ${d} ÷ ${a} = ${res.best} s. Time has no direction.`,
+      [{ v: M.plainStr(M.mulDiv(`${a} ÷ ${d}`).value), msg: `That is upside down: ${DT} = (${V2} − ${V1}) ÷ ${A}.` }]);
+  }
+  for (let k = 0; k < 200 && out.length < 6; k++) {   // 6. initial velocity
+    const [p, ng] = r.pick(DIRS), a = r.pick(['0.50', '1.5', '2.0', '2.5', '3.0']), t = r.pick(['2.0', '3.0', '4.0', '6.0']), v2 = f1(r.pick([18, 22, 25, 28.5, 30]));
+    const pr = M.mulDiv(`${a} × ${t}`); if (!plainOK(pr) || !pr.best.includes('.')) continue;
+    const res = M.addSub(`${v2} - ${pr.best}`); if (res.best.startsWith('-')) continue;
+    const who = r.pick(['A plane', 'A race car', 'A motorcycle', 'A train']);
+    num('re', `${who} accelerates at ${a} m/s² [${p}] for ${t} s and reaches ${v2} m/s [${p}]. What was its initial velocity?`, VEL(res, p, ng),
+      `${V1} = ${V2} − ${A}${DT} = ${v2} − (${a})(${t}) = ${v2} − ${pr.best} = ${show(vecAns(res, 'm/s', p, ng))}.`,
+      [{ v: M.plainStr(M.addSub(`${v2} + ${pr.best}`).value), msg: `${V1} = ${V2} − ${A}${DT}: subtract, don't add.` }]);
+  }
+  return out;
+}
+
+/* ---------- Part C: graphs ---------- */
+function gq(topic, g, q, key, work, extra) {
+  if (extra && extra.traps) extra.traps = extra.traps.filter(t => Math.abs(Math.abs(t.v) - Math.abs(key.v)) > 1e-6);
+  return Object.assign({ kind: 'g', topic, g, q, key, work, max: 2,
+    like: `2.0 ${GK.UNIT(key.u)}${g.pos && key.vec !== false && !key.time ? ` [${g.pos}]` : ''}`, show: GK.show(g, key.v, key.u) }, extra || {});
+}
+const ng = x => GK.n(x);
+function partC(r) {
+  const out = [];
+  // A car trip: position-time
+  { const [p, q] = r.pick(DIRS), t1 = r.pick([1, 2]), va = r.pick([40, 50, 60, 80]), stop = 1, t3 = r.pick([2, 3]), vc = r.pick([40, 60, 80, 100]);
+    const d1 = va * t1, T = t1 + stop + t3, D = d1 + vc * t3, ystep = D > 300 ? 100 : 50;
+    const g = { kind: 'd', x: [T, 1], y: [0, Math.ceil(D / ystep) * ystep + ystep, ystep], tu: 'h', yu: 'km', pos: p, lines: [{ pts: [[0, 0], [t1, d1], [t1 + stop, d1], [T, D]] }],
+      label: `Position-time graph of a car trip, positive is ${p}: 0 km to ${d1} km in the first ${t1} h, flat at ${d1} km until ${t1 + stop} h, then up to ${D} km at ${T} h.` };
+    const segs = [`0 h to ${t1} h`, `${t1} h to ${t1 + stop} h`, `${t1 + stop} h to ${T} h`];
+    out.push({ kind: 'mc', topic: 'pt', q: `A car trip (positive = [${p}]). When was the car stopped?`, opts: [segs[1], segs[0], segs[2], 'It never stopped'], why: `From ${segs[1]} the line is flat: the position stays at ${d1} km.`, g, max: 1 });
+    const which = r() < 0.5;
+    out.push(which
+      ? gq('pt', g, `What was the car's velocity from 0 h to ${t1} h?`, { v: va, u: 'km/h', why: `Positive slope → [${p}].` },
+        `(${d1} km − 0 km) ÷ (${t1} h − 0 h) = <b>${va} km/h [${p}]</b>.`, { traps: [{ v: d1, msg: 'That is the position. Velocity = rise ÷ run.' }] })
+      : gq('pt', g, `What was the car's velocity from ${t1 + stop} h to ${T} h?`, { v: vc, u: 'km/h', why: `Positive slope → [${p}].` },
+        `(${D} km − ${d1} km) ÷ (${T} h − ${t1 + stop} h) = ${D - d1} ÷ ${t3} = <b>${vc} km/h [${p}]</b>.`,
+        { traps: [{ v: D / T, msg: 'Use only the part of the trip the question asks about.' }, { v: D / t3, msg: `Subtract the starting position: (${D} − ${d1}).` }] }));
+    out.push(gq('area', g, 'What was the car\'s average velocity for the whole trip?', { v: D / T, u: 'km/h', why: `Positive → [${p}].` },
+      `${V('v')}<sub>ave</sub> = total displacement ÷ total time = ${D} km ÷ ${T} h = <b>${ng(Math.round(D / T * 10) / 10)} km/h [${p}]</b>.`,
+      { traps: [{ v: (va + vc) / 2, msg: 'That is the average of the speeds. Use total displacement ÷ total time.' }, { v: (va + vc) / 3, msg: 'Use total displacement ÷ total time, not an average of the speeds.' }] }));
+  }
+  // A velocity-time graph: speed up, steady, slow down
+  { const [p, q] = r.pick(DIRS), top = r.pick([8, 10, 12, 15, 20]), tA = r.pick([5, 10]), tB = r.pick([5, 10]), tC = r.pick([5, 10]);
+    const ystep = top % 5 === 0 && top > 12 ? 5 : 2, end = r.pick([0, ystep, 2 * ystep].filter(v => v < top)), T = tA + tB + tC;
+    const pts = [[0, 0], [tA, top], [tA + tB, top], [T, end]];
+    const g = { kind: 'v', x: [T, 5], y: [0, top + ystep, ystep], tu: 's', yu: 'm/s', pos: p, lines: [{ pts }], tags: [[tA / 2, 'A'], [tA + tB / 2, 'B'], [tA + tB + tC / 2, 'C']],
+      label: `Velocity-time graph, positive is ${p}. A: 0 to ${top} m/s from 0 s to ${tA} s. B: flat at ${top} m/s until ${tA + tB} s. C: down to ${end} m/s at ${T} s.` };
+    const aA = top / tA, aC = (end - top) / tC, disp = GK.area(pts, 0, T);
+    out.push(gq('vt', g, 'What is the acceleration in section A?', { v: aA, u: 'm/s^2', why: `Positive slope → [${p}].` },
+      `(${top} m/s − 0 m/s) ÷ (${tA} s − 0 s) = <b>${ng(aA)} m/s² [${p}]</b>.`, { traps: [{ v: tA / top, msg: 'That is run ÷ rise. Slope = rise ÷ run.' }] }));
+    out.push(gq('vt', g, 'What is the acceleration in section C?', { v: aC, u: 'm/s^2', why: `Negative slope → [${q}].` },
+      `(${end} m/s − ${top} m/s) ÷ (${T} s − ${tA + tB} s) = ${ng(end - top)} ÷ ${tC} = ${ng(aC)} m/s². Negative slope → <b>${ng(-aC)} m/s² [${q}]</b>: slowing down.`,
+      { traps: [{ v: end / tC, msg: `Subtract: (${V2} − ${V1}) ÷ (t₂ − t₁).` }] }));
+    const pieces = [`A: ½(${tA} s)(${top} m/s) = ${ng(tA * top / 2)} m`, `B: (${tB} s)(${top} m/s) = ${ng(tB * top)} m`,
+      `C: ${end ? `rectangle (${tC} s)(${end} m/s) = ${ng(tC * end)} m, plus triangle ` : 'triangle '}½(${tC} s)(${top - end} m/s) = ${ng(tC * (top - end) / 2)} m`];
+    out.push(gq('area', g, `What is the displacement from 0 s to ${T} s?`, { v: disp, u: 'm', why: `Above the t-axis → [${p}].` },
+      `${pieces.join('. ')}. Total: <b>${ng(disp)} m [${p}]</b>.`, { traps: [{ v: tA * top + tB * top + tC * top, msg: 'A triangle is half a rectangle: ½ × base × height.' }] }));
+    out.push(gq('area', g, `What is the average velocity from 0 s to ${T} s?`, { v: disp / T, u: 'm/s', why: `Same direction as the displacement: [${p}].` },
+      `${V('v')}<sub>ave</sub> = total displacement ÷ total time = ${ng(disp)} m ÷ ${T} s = <b>${ng(Math.round(disp / T * 100) / 100)} m/s [${p}]</b>.`,
+      { traps: [{ v: disp, msg: `That is the displacement. Divide by the total time, ${T} s.` }] }));
+  }
+  // Measured data with a best-fit line: interpolation
+  { const [p] = r.pick(DIRS), v = r.pick([2, 3, 4, 5]), ystep = v <= 3 ? 25 : 50, top = v * 40;
+    const wob = [0, r.pick([-3, -2, 2, 3]), r.pick([-4, 2, 3]), r.pick([-3, 3, 4]), 0].map(x => x * v / 2);
+    const dots = [0, 10, 20, 30, 40].map((t, i) => [t, Math.round(v * t + wob[i])]);
+    const g = { kind: 'd', x: [50, 10], y: [0, Math.ceil(top / ystep) * ystep + ystep, ystep], tu: 's', yu: 'm', pos: p, dots, lines: [{ pts: [[0, 0], [40, top]], fit: true }],
+      label: `Position-time graph: data points every 10 s from 0 s to 40 s, close to a dashed best-fit line from 0 m to ${top} m [${p}].` };
+    const t = r.pick([15, 25, 35]);
+    out.push(gq('uni', g, `A boat's position was measured every 10 s. Use the best-fit line: about where was the boat at ${t} s?`, { v: v * t, u: 'm', tol: ystep * 0.16, vec: false },
+      `Go up from ${t} s to the line, then across: <b>about ${v * t} m [${p}]</b>. Reading between data points is interpolation.`, { show: `about ${v * t} m [${p}]`, like: '50 m' }));
+  }
+  return out;
+}
+
+/* ---------- a whole test ---------- */
+function makeTest(seed) {
+  const r = rng(seed);
+  const bank = bankA(r), A = [];
+  for (const [t, k] of Object.entries(PLAN_A)) A.push(...r.shuffle(bank.filter(b => b.topic === t)).slice(0, k));
+  const qa = r.shuffle(A).map(b => {
+    const order = r.shuffle(b.opts.map((o, i) => i));
+    return { kind: 'mc', topic: b.topic, q: b.q, opts: order.map(i => b.opts[i]), k: order.indexOf(0), why: b.why, g: b.g, max: 1 };
+  });
+  const qc = partC(r).map(q => q.kind === 'mc' ? Object.assign(q, (() => { const order = r.shuffle(q.opts.map((o, i) => i)); return { opts: order.map(i => q.opts[i]), k: order.indexOf(0) }; })()) : q);
+  const parts = [
+    { id: 'A', title: 'Part A · Multiple choice', note: '1 mark each.', qs: qa },
+    { id: 'B', title: 'Part B · Calculations', note: '2 marks each. Give the unit, the direction (if it has one) and the right sig figs.', qs: partB(r) },
+    { id: 'C', title: 'Part C · Graphs', note: 'Read the graph. Sig figs are not marked here.', qs: qc }
+  ];
+  let n = 0; parts.forEach(pt => pt.qs.forEach(q => { q.n = ++n; q.id = 'q' + n; }));
+  return { seed, parts, qs: parts.flatMap(pt => pt.qs), max: parts.reduce((s, pt) => s + pt.qs.reduce((a, q) => a + q.max, 0), 0) };
+}
+
+/* ---------- marking ---------- */
+const unitOf = q => q.kind === 'g' ? q.key.u : q.exp.unit;
+function judge(q, raw) {
+  if (q.kind === 'g') return GK.check(q, raw);
+  const c = GK.clean(raw), g = M.grade(c, q.exp);
+  if (!g.ok && g.level === 'value') {
+    const s = M.parse(c);
+    const abs = d => d.n < 0n ? M.D(-d.n, d.e) : d;
+    if (s.ok && s.sf >= 2) for (const t of q.traps) if (M.eq(M.roundAt(abs(M.parse(String(t.v)).value), s.lsd), abs(s.value))) return { ok: false, level: 'trap', msg: t.msg };
+  }
+  return g;
+}
+const HALF = ['sf', 'nodir'];
+function mark(q, raw) {
+  raw = String(raw == null ? '' : raw).trim();
+  if (raw === '') return { pts: 0, blank: true, msg: 'No answer.' };
+  if (q.kind === 'mc') { const ok = +raw === q.k; return { pts: ok ? q.max : 0, ok, msg: ok ? 'Right.' : 'Not this one.' }; }
+  const r = judge(q, raw);
+  if (r.ok) return { pts: q.max, ok: true, msg: 'Right.' };
+  if (r.level === 'nodir') return { pts: 1, part: true, msg: 'Right number and unit, but it needs a direction, like [E].' };
+  if (HALF.includes(r.level)) return { pts: 1, part: true, msg: r.msg };
+  if (r.level === 'unit' && !/[a-z]/i.test(GK.clean(raw).replace(/\[[^\]]*\]|\b(north|south|east|west|left|right|up|down|positive|negative)\b/gi, ''))) {
+    const fixed = raw.replace(/^(\s*[-−+]?[\d.,]+(?:\s*[x×]\s*10\s*\^?\s*[-−]?\d+)?)/, `$1 ${unitOf(q)} `);
+    const r2 = judge(q, fixed);
+    if (r2.ok || HALF.includes(r2.level)) return { pts: 1, part: true, msg: `Missing unit: ${GK.UNIT(unitOf(q))}.` };
+  }
+  return { pts: 0, msg: r.msg };
+}
+const answerOf = q => q.kind === 'mc' ? q.opts[q.k] : q.kind === 'g' ? q.show : q.exp.answer;
+function score(test, answers) {
+  const marks = {}; let got = 0; const byTopic = {};
+  for (const q of test.qs) {
+    const m = mark(q, answers[q.id]); marks[q.id] = m; got += m.pts;
+    const t = byTopic[q.topic] = byTopic[q.topic] || { got: 0, max: 0 }; t.got += m.pts; t.max += q.max;
+  }
+  return { got, max: test.max, marks, byTopic };
+}
+
+const out = { makeTest, mark, score, answerOf, TOPIC, GK, M, show, rng, PLAN_A };
+if (typeof module !== 'undefined') module.exports = out;
+return out;
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SITE = 'https://mrbecktech.github.io/site/courses/science-1206/';
+const DEBUG = /[?&]debug\b/.test(location.search);
+const G_KIT = PT.GK;
+const T = s => PT.show(s);
+const link = (p, l) => `<a href="${SITE}${p}" target="_blank" rel="noopener">${l} ↗</a>`;
+
+const KEY = 'motion-p2-practice-test:v1';
+let store = { cur: null, best: null, tries: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+const PAL = ['#ffd23f', '#6ad3ff', '#ff5d73', '#c9a6ff'];
+function graphSVG(g, o = {}) {
+  const GK = G_KIT, n = GK.n;
+  const small = !!o.small, W = o.w || (small ? 300 : 560), H = o.h || (small ? 190 : 300);
+  const L = small ? 34 : 58, R = small ? 10 : 22, T = small ? 24 : 30, B = small ? 22 : 34;
+  const [xMax, xStep] = g.x, [yMin, yMax, yStep] = g.y;
+  const X = t => L + t / xMax * (W - L - R), Y = y => T + (yMax - y) / (yMax - yMin) * (H - T - B);
+  const f = v => Math.round(v * 10) / 10;
+  let h = `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="#0e0820"/>`;
+  if (!g.bare) {
+    for (let t = xStep; t <= xMax + 1e-9; t += xStep) h += `<line x1="${f(X(t))}" y1="${T}" x2="${f(X(t))}" y2="${H - B}" stroke="#2f1d55" stroke-width="1"/>`;
+    for (let y = yMin; y <= yMax + 1e-9; y += yStep) h += `<line x1="${L}" y1="${f(Y(y))}" x2="${W - R}" y2="${f(Y(y))}" stroke="#2f1d55" stroke-width="1"/>`;
+  }
+  (o.shade || []).forEach(poly => {
+    const neg = poly.some(p => p[1] < -1e-9);
+    h += `<polygon points="${poly.map(p => `${f(X(p[0]))},${f(Y(p[1]))}`).join(' ')}" fill="${neg ? 'rgba(255,93,115,.35)' : 'rgba(93,242,164,.3)'}" stroke="${neg ? '#ff5d73' : '#5df2a4'}" stroke-width="1.5"/>`;
+  });
+  const y0 = yMin <= 0 && yMax >= 0 ? Y(0) : H - B;
+  h += `<line x1="${L}" y1="${T - 6}" x2="${L}" y2="${H - B}" stroke="#f6efff" stroke-width="2"/><line x1="${L}" y1="${f(y0)}" x2="${W - R + 6}" y2="${f(y0)}" stroke="#f6efff" stroke-width="2"/>`;
+  const fs = small ? 16 : 19, tx = (x, y, s, a = 'middle', c = '#c3b2e6') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-family="VT323,monospace" font-size="${fs}" fill="${c}">${s}</text>`;
+  if (!g.bare) {
+    for (let t = xStep; t <= xMax + 1e-9; t += xStep) h += tx(X(t), H - B + 16, n(t));
+    for (let y = yMin; y <= yMax + 1e-9; y += yStep) h += tx(L - 5, Y(y) + 5, n(y), 'end');
+  }
+  h += tx(L + 4, T - 9, esc(GK.yLabel(g)), 'start', '#f6efff');
+  h += tx(W - R, f(y0) - 6, `t (${g.tu})`, 'end', '#f6efff');
+  (g.dots || []).forEach(p => { h += `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="5" fill="none" stroke="#ffd23f" stroke-width="2"/>`; });
+  const one = g.lines.length === 1;
+  g.lines.forEach((Ln, i) => {
+    const col = one ? (g.kind === 'd' ? '#6ad3ff' : '#ff9a4d') : PAL[i % PAL.length];
+    h += `<polyline points="${Ln.pts.map(p => `${f(X(p[0]))},${f(Y(p[1]))}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${small ? 3 : 3.5}" stroke-linejoin="round" stroke-linecap="round"${Ln.fit ? ' stroke-dasharray="9 6"' : ''}/>`;
+    if (Ln.name) { const e = Ln.pts[Ln.pts.length - 1]; h += `<text x="${f(X(e[0]) + 4)}" y="${f(Y(e[1]) + 5)}" font-family="VT323,monospace" font-size="20" fill="${col}">${esc(Ln.name)}</text>`; }
+  });
+  (g.tags || []).forEach(([t, s]) => { h += tx(X(t), Y(GK.at(g.lines[0].pts, t)) - 10, s, 'middle', '#ffd23f'); });
+  (o.marks || []).forEach(([t, y]) => {
+    h += `<line x1="${f(X(t))}" y1="${f(Y(y))}" x2="${f(X(t))}" y2="${f(y0)}" stroke="#5df2a4" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="${L}" y1="${f(Y(y))}" x2="${f(X(t))}" y2="${f(Y(y))}" stroke="#5df2a4" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    h += `<circle cx="${f(X(t))}" cy="${f(Y(y))}" r="6" fill="#5df2a4" stroke="#000" stroke-width="2"/>`;
+  });
+  (o.notes || []).forEach(([t, y, s]) => { h += tx(X(t), Y(y), esc(s), 'middle', '#ffd23f'); });
+  return `<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || (g.kind === 'd' ? 'Position-time graph' : 'Velocity-time graph'))}">${h}</svg>`;
+}
+
+let test = null, timer = null;
+const cur = () => store.cur;
+const fmtTime = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const used = () => cur().done ? cur().time : Date.now() - cur().start + (cur().before || 0);
+
+function renderStart() {
+  const t = PT.makeTest(1);
+  $('#startInfo').innerHTML = `${t.qs.length} questions · ${t.max} marks · 3 parts: multiple choice, calculations, graphs.`;
+  $('#best').textContent = store.best ? `Your best: ${store.best.got} / ${store.best.max} (${Math.round(100 * store.best.got / store.best.max)}%) · tests done: ${store.tries}` : '';
+  $('#contBtn').hidden = !(cur() && !cur().done);
+}
+function begin(seed) {
+  store.cur = { seed, ans: {}, start: Date.now(), before: 0, done: false };
+  save(); open();
+}
+function open() {
+  test = PT.makeTest(cur().seed);
+  $('#start').hidden = true; $('#test').hidden = false;
+  if (!cur().done) { cur().start = Date.now(); save(); }
+  render();
+  clearInterval(timer);
+  timer = setInterval(tick, 1000); tick();
+  window.scrollTo(0, 0);
+}
+function tick() {
+  if (!cur()) return;
+  $('#clock').textContent = '⏱ ' + fmtTime(used());
+  const n = test.qs.filter(q => String(cur().ans[q.id] == null ? '' : cur().ans[q.id]).trim() !== '').length;
+  $('#cnt').textContent = cur().done ? '' : `${n} of ${test.qs.length} answered`;
+}
+// keep the time used across a reload: bank it when the page hides
+document.addEventListener('visibilitychange', () => {
+  const c = cur(); if (!c || c.done) return;
+  if (document.hidden) { c.before = (c.before || 0) + Date.now() - c.start; c.start = Date.now(); save(); }
+  else { c.start = Date.now(); save(); }
+});
+window.addEventListener('pagehide', () => { const c = cur(); if (c && !c.done) { c.before = (c.before || 0) + Date.now() - c.start; c.start = Date.now(); save(); } });
+
+function qHTML(q, prev) {
+  const c = cur(), a = c.ans[q.id], res = c.done ? c.res.marks[q.id] : null;
+  const fig = q.g && !(prev && prev.g === q.g) ? graphSVG(q.g, { label: q.g.label, small: q.kind === 'mc' && q.topic === 'match' }) : '';
+  const mk = `<span class="mk">(${q.max} mark${q.max > 1 ? 's' : ''})</span>`;
+  let body;
+  if (q.kind === 'mc') {
+    body = `<div class="opts" role="group" aria-label="Answers">${q.opts.map((o, i) => {
+      const cls = c.done ? (i === q.k ? 'right' : String(a) === String(i) ? 'wrong' : '') : '';
+      return `<button class="segbtn ${cls}" type="button" data-mc="${i}" aria-pressed="${String(a) === String(i)}"${c.done ? ' disabled' : ''}>${T(esc(o))}</button>`;
+    }).join('')}</div>`;
+  } else {
+    const ph = 'e.g. ' + (q.kind === 'g' ? q.like : q.exp.example);
+    body = `<div class="acts ansin"><input aria-label="Answer to question ${q.n}" autocomplete="off" spellcheck="false" placeholder="${esc(T(ph))}" value="${esc(a || '')}" data-in="${q.id}"${c.done ? ' disabled' : ''}></div>`;
+  }
+  let r = '';
+  if (res) {
+    const why = q.kind === 'mc' ? q.why : q.work;
+    r = `<div class="res"><p><span class="got">${res.pts} / ${q.max}</span> · ${esc(res.msg).replace(/m\/s\^2/g, 'm/s²')}</p>
+      ${res.pts < q.max ? `<p>Answer: <span class="key">${T(esc(PT.answerOf(q)))}</span></p>` : ''}<p>${T(why)}</p></div>`;
+  }
+  const cls = res ? (res.pts === q.max ? 'r-ok' : res.pts ? 'r-part' : 'r-no') : '';
+  return `<div class="q ${cls}" data-id="${q.id}" id="${q.id}"><span class="num">${q.n}</span><div class="qb">${fig}<p class="stem">${T(q.kind === 'mc' ? esc(q.q) : q.q)}${mk}</p>${body}${r}</div></div>`;
+}
+function render() {
+  const c = cur();
+  $('#parts').innerHTML = test.parts.map(pt => `<section class="card"><div class="parthead"><h2>${esc(pt.title)}</h2><span class="pn">${esc(pt.note)}</span></div>
+    ${pt.qs.map((q, i) => qHTML(q, pt.qs[i - 1])).join('')}</section>`).join('');
+  $('#handIn').hidden = c.done; $('#blankWarn').hidden = true; c.confirm = false;
+  $('#scoreBox').innerHTML = c.done ? scoreHTML() : '';
+  $('#endActs').innerHTML = c.done ? `<button class="btn primary" type="button" data-act="new">New test (new numbers) ▶</button><button class="btn" type="button" data-act="top">Back to top</button>` : '';
+}
+function scoreHTML() {
+  const c = cur(), r = c.res, pct = Math.round(100 * r.got / r.max);
+  const part = test.parts.map(pt => { const g = pt.qs.reduce((s, q) => s + r.marks[q.id].pts, 0), m = pt.qs.reduce((s, q) => s + q.max, 0); return `<tr><td>${esc(pt.title)}</td><td class="n">${g} / ${m}</td></tr>`; }).join('');
+  const weak = Object.entries(r.byTopic).filter(([, t]) => t.got < t.max).sort((a, b) => a[1].got / a[1].max - b[1].got / b[1].max);
+  return `<section class="card score"><h2 class="wtitle">YOUR MARK</h2><div><span class="big">${r.got} / ${r.max}</span><span class="pct">${pct}%</span></div>
+    <p>Time: ${fmtTime(c.time)}</p><table>${part}</table>
+    ${weak.length ? `<h2 class="wtitle">PRACTISE THESE</h2><ul>${weak.map(([k, t]) => `<li><b>${esc(PT.TOPIC[k].name)}</b> (${t.got} / ${t.max}): ${PT.TOPIC[k].links.map(([p, l]) => link(p, l)).join(' · ')}</li>`).join('')}</ul>` : '<p>Every mark. You are ready for Test #2.</p>'}
+    <p>Scroll down to see each answer and the working.</p></section>`;
+}
+
+$('#parts').addEventListener('click', e => {
+  const b = e.target.closest('[data-mc]'); if (!b || b.disabled) return;
+  const q = b.closest('.q').dataset.id; cur().ans[q] = b.dataset.mc; save();
+  b.parentNode.querySelectorAll('[data-mc]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  tick();
+});
+$('#parts').addEventListener('input', e => { const i = e.target.closest('[data-in]'); if (i) { cur().ans[i.dataset.in] = i.value; save(); tick(); } });
+$('#parts').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches('[data-in]')) return;
+  e.preventDefault();
+  const all = [...document.querySelectorAll('[data-in]')], i = all.indexOf(e.target);
+  if (all[i + 1]) all[i + 1].focus();
+});
+$('#handIn').addEventListener('click', () => {
+  const c = cur(), blank = test.qs.filter(q => String(c.ans[q.id] == null ? '' : c.ans[q.id]).trim() === '');
+  if (blank.length && !c.confirm) {
+    c.confirm = true; $('#blankWarn').hidden = false;
+    $('#blankWarn').textContent = `${blank.length} blank (question${blank.length > 1 ? 's' : ''} ${blank.map(q => q.n).join(', ')}).`;
+    $('#handIn').textContent = 'Hand in anyway';
+    return;
+  }
+  c.time = used(); c.done = true; c.res = PT.score(test, c.ans);
+  store.tries++;
+  if (!store.best || c.res.got / c.res.max > store.best.got / store.best.max) store.best = { got: c.res.got, max: c.res.max };
+  save(); $('#handIn').textContent = 'Hand in'; render(); tick(); window.scrollTo(0, 0);
+});
+$('#endActs').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'new') begin(newSeed());
+  if (b.dataset.act === 'top') window.scrollTo(0, 0);
+});
+const newSeed = () => (Math.random() * 4294967296) >>> 0;
+$('#goBtn').addEventListener('click', () => begin(newSeed()));
+$('#contBtn').addEventListener('click', open);
+
+renderStart();
+if (cur() && cur().done) open();
+if (DEBUG) window.__pt = { PT, store, begin, open, get test() { return test; }, fill(right = true) {
+  test.qs.forEach(q => { cur().ans[q.id] = right ? (q.kind === 'mc' ? String(q.k) : PT.answerOf(q).replace(/<[^>]+>/g, '').replace(/about /, '').replace('m/s²', 'm/s^2')) : ''; }); save(); render(); tick(); } };
+})();
+</script>
+</body>
+</html>
