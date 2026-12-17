@@ -63,7 +63,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .hud .ridebtn.locked{background:#3a2463;color:var(--ink2);box-shadow:inset 0 0 0 2px #5b3f94;cursor:not-allowed}
 .ridebtn.locked::before{content:'\1F512  '}
 .drivehud{display:none;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);text-align:center;padding:8px 16px}
-.drivehud #kmh{font:400 44px/1 var(--tw-term);color:var(--tw-gold)} .drivehud .unit{font:400 9px var(--tw-pix);color:#ffb347;margin-left:8px}
+.drivehud #kmh{font:400 44px/1 var(--tw-term);color:var(--tw-gold)} #lapHud{font:400 20px var(--tw-term);color:var(--tw-mint);margin:2px 0} .drivehud .unit{font:400 9px var(--tw-pix);color:#ffb347;margin-left:8px}
 .drivehud p{margin:4px 0 6px;font-size:13px;color:var(--ink2)}
 .riding .left,.riding .shopwrap,.riding .ridebtn,.riding .hint,.riding .nav,.riding #compass{display:none}
 .riding .drivehud{display:block}
@@ -481,9 +481,9 @@ a{color:var(--tw-sky)}
     <button class="btn primary ridebtn" id="ride">Ride the three-wheeler</button>
     <button class="btn ridebtn huntbtn" id="huntBtn">Go moose hunting</button>
     <button class="btn ridebtn fishbtn" id="fishBtn">Go fishing</button>
-    <div class="drivehud win"><div><span id="kmh">0</span><span class="unit">KM/H</span></div>
+    <div class="drivehud win"><div><span id="kmh">0</span><span class="unit">KM/H</span></div><div id="lapHud" hidden></div>
       <div id="wbar" hidden title="Wheelie angle. The line is the balance point: the centre of mass is right over the rear axle."><span class="unit">WHEELIE</span><div class="wtrack"><div id="wfill"></div><div id="wmark"></div></div></div>
-      <p>&uarr; / W go &middot; &darr; / S brake &middot; &larr; &rarr; / A D steer &middot; Shift: wheelie</p>
+      <p>&uarr; / W go &middot; &darr; / S brake &middot; &larr; &rarr; / A D steer<span id="wheelieKey"> &middot; Shift: wheelie</span></p>
       <button class="btn" id="park">Park (Esc)</button></div>
     <div class="hint">Drag to turn. Right-drag to slide. Scroll to zoom. Click to place. Each block is 1 m.</div>
     <div id="compass" aria-hidden="true">N</div>
@@ -493,6 +493,6 @@ a{color:var(--tw-sky)}
   </div>
 </div>
 <div class="modalwrap" id="modal" hidden><div class="win modal" id="modalWin"><div id="modalBody"></div></div></div>
-<script src="js/game-WKCXT5HP.js"></script>
+<script src="js/game-NKSENC57.js"></script>
 </body>
 </html>
