@@ -92,6 +92,8 @@ html,body{margin:0;height:100%;overflow:hidden}
 .sortl .srow{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed #3a2463} .sortl .srow span{flex:1}
 .morning td,.morning th{text-align:center} .morning td:first-child{text-align:left} .cellbtn{width:58px;height:30px;border:2px solid #000;border-radius:3px;background:#2a1850;color:var(--ink);font:700 11px var(--tw-body);cursor:pointer}
 .cellbtn.on{background:var(--tw-gold);color:#1b1030} .cellbtn:disabled{opacity:.3;cursor:default} .morning td.bad{color:var(--tw-coral)} .morning td.good{color:var(--tw-mint)}
+.cellbtn.base{display:inline-flex;align-items:center;justify-content:center;background:#3a2a5e;color:var(--ink2);cursor:default;border-style:dashed} .morning td small{display:block;font-size:11px;font-weight:400} .morning .err b{color:inherit}
+.lcount{font-weight:700;margin:4px 0 8px} .lcount .good{color:var(--tw-mint)} .presets .btn.listed{opacity:.6} .ltable .why0{color:var(--tw-coral);font-size:11px;display:block}
 .repair{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin-top:8px}
 .repair .tlist .btn,.btn.block{display:block;width:100%;text-align:left;margin:0 0 5px} .repair .btn.done{opacity:.55}
 .repair .notes{max-height:330px;overflow:auto} .repair .notes p{margin:0 0 9px;font-size:14px}
@@ -191,6 +193,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 .ltable table{width:100%;border-collapse:collapse;font-size:14px} .ltable th{position:sticky;top:0;background:#2a1850;text-align:left;padding:5px;font-weight:700}
 .ltable td{padding:3px 5px;border-top:1px dashed #3a2463} .ltable input.dn{width:180px} .ltable input.num{width:72px}
 .ltable td.wh{font:400 19px var(--tw-term);color:var(--tw-mint)}
+.ltable tr.fresh td{background:#3d2a12;animation:fresh 1.6s ease-out} @keyframes fresh{from{background:var(--tw-gold)}} .ltable .sub{color:var(--ink2);font:400 12px var(--tw-body,system-ui);display:block;margin-top:2px} .ltable select.tsel{font:inherit;padding:6px;background:#140b2a;color:var(--ink);border:2px solid #5a3ea8;border-radius:4px}
 .badge{font-size:11px;padding:2px 5px;border:1px solid #5b3f94;border-radius:3px;color:var(--ink2)} .badge.mine{background:var(--tw-mint);color:#1b1030;border-color:#000}
 .ltot{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-top:8px} .ltot .k{color:var(--ink2);margin-right:6px} .ltot .v{font:400 24px var(--tw-term);color:var(--tw-gold)}
 .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -490,6 +493,6 @@ a{color:var(--tw-sky)}
   </div>
 </div>
 <div class="modalwrap" id="modal" hidden><div class="win modal" id="modalWin"><div id="modalBody"></div></div></div>
-<script src="js/game-I5LZF25Z.js"></script>
+<script src="js/game-WKCXT5HP.js"></script>
 </body>
 </html>
