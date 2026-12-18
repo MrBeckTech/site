@@ -729,7 +729,7 @@ const XM = (() => {
           hints: [`<b>Know:</b> ${V('v', 1)} = 0 (from rest), ${V('v', 2)} = 4.5 m/s, Δt = 0.20 s. <b>Find:</b> a.`, `<b>Formula:</b> a = (${V('v', 2)} − ${V('v', 1)}) ÷ Δt`, '<b>Plug in:</b> (4.5 − 0) ÷ 0.20 = 22.5 m/s². 2 sig figs: 22.5 rounds up ("5 or more, let it soar").'],
           traps: [{ v: 0.0444, msg: 'Upside down? a = Δv ÷ Δt: the change in velocity goes on top.' }] }
       ],
-      graph: { part: '1b', kind: 'vt', prompt: 'The raccoon starts from rest, so the graph starts at (0, 0). Click to plot its velocity at the end of the jump.',
+      graph: { part: '1b', kind: 'vt', prompt: 'The jump starts from rest at (0, 0). Plot one point: the raccoon\'s velocity at the end of the jump, 4.5 m/s at 0.20 s.',
         t: [0, 0.25, 0.05, 0.01], y: [0, 5, 1, 0.5], snap: [0.01, 0.1], tol: [0.011, 0.15], pts: [[0.20, 4.5]],
         sprite: '🦝', goal: '🧝', track: 'h', motion: 'acc',
         slope: ['Slope = rise ÷ run = 4.5 m/s ÷ 0.20 s = <b>23 m/s²</b>', 'On a velocity-time graph, slope = acceleration.', 'A straight line means the acceleration stays the same.'] },
@@ -742,7 +742,7 @@ const XM = (() => {
           hints: [`<b>Know:</b> ${V('v', 1)} = 0 (from rest), a = −11 m/s², Δt = 2.9 s. Down is negative. <b>Find:</b> ${V('v', 2)}.`, `<b>Formula:</b> rearrange a = (${V('v', 2)} − ${V('v', 1)}) ÷ Δt to get ${V('v', 2)} = ${V('v', 1)} + a × Δt`, '<b>Plug in:</b> 0 + (−11 m/s²)(2.9 s) = −31.9 m/s. 2 sig figs. Keep the minus sign (or write [down]): velocity needs a direction.'],
           traps: [{ v: 3.793, msg: 'You divided. To find the final velocity, multiply: a × Δt.' }, { v: 0.2636, msg: 'You divided. To find the final velocity, multiply: a × Δt.' }] }
       ],
-      graph: { part: '2', kind: 'vt', prompt: 'Kevin starts from rest, so the graph starts at (0, 0). Click to plot his velocity at 2.9 s. Down is negative.',
+      graph: { part: '2', kind: 'vt', prompt: 'Kevin starts from rest at (0, 0). Plot one point: his velocity at 2.9 s (your answer). Down is negative.',
         t: [0, 3.5, 0.5, 0.1], y: [-35, 0, 5, 1], snap: [0.1, 1], tol: [0.11, 1.15], pts: [[2.9, -31.9]],
         sprite: '🛷', goal: '🚪', track: 'v', motion: 'acc',
         slope: ['Slope = −31.9 m/s ÷ 2.9 s = <b>−11 m/s²</b>', 'The line goes down: the velocity gets more negative every second (faster and faster, downward).'] },
@@ -759,7 +759,7 @@ const XM = (() => {
           hints: ['<b>Know:</b> d = 8.5 m, t = 13 s. <b>Find:</b> average speed, v.', '<b>Formula:</b> v = d ÷ t', '<b>Plug in:</b> 8.5 m ÷ 13 s = 0.6538… m/s. 2 sig figs.'],
           traps: [{ v: 1.529, msg: 'Upside down? Speed = distance ÷ time: metres on top.' }] }
       ],
-      graph: { part: '3a', kind: 'vt', prompt: 'Santa starts from rest, so the graph starts at (0, 0). Click to plot his velocity when he lands.',
+      graph: { part: '3a', kind: 'vt', prompt: 'Santa starts from rest at (0, 0). Plot one point: his velocity when he lands at 6.1 s (your answer).',
         t: [0, 7, 1, 0.5], y: [-70, 0, 10, 5], snap: [0.1, 1], tol: [0.11, 1.3], pts: [[6.1, -59.78]],
         sprite: '🎅', goal: '🏠', track: 'v', motion: 'acc',
         slope: ['Slope = −59.78 m/s ÷ 6.1 s = <b>−9.8 m/s²</b>', 'Every falling object (ignoring air) has this same slope: 9.8 m/s² down.'] },
@@ -772,7 +772,7 @@ const XM = (() => {
           hints: ['<b>Know:</b> v = 65 km/h, t = 55 s. <b>Find:</b> distance, d. Watch out: hours and seconds don\'t match.', '<b>Convert:</b> 65 km/h ÷ 3.6 = 18.05… m/s. <b>Formula:</b> d = v × t', '<b>Plug in:</b> 18.05… m/s × 55 s = 993.05… m. 2 sig figs (3.6 is exact).'],
           traps: [{ v: 3575, msg: '65 km/h is per hour, but the time is in seconds. Convert km/h to m/s first (÷ 3.6).' }, { v: 1.1818, msg: 'Distance = speed × time. Multiply, don\'t divide.' }, { v: 0.846, msg: 'Distance = speed × time. Multiply, don\'t divide.' }, { v: 12870, msg: 'To go from km/h to m/s, divide by 3.6 (don\'t multiply).' }] }
       ],
-      graph: { part: '4', kind: 'dt', prompt: 'Clark starts at 0 m. Click to plot where he is at the end of the run (use your answer).',
+      graph: { part: '4', kind: 'dt', prompt: 'Clark starts at 0 m. Plot one point: how far he has gone at the end of the run, at 55 s (your answer, in metres).',
         t: [0, 60, 10, 5], y: [0, 1000, 200, 100], snap: [1, 10], tol: [1.1, 15], pts: [[55, 993.06]],
         sprite: '🛷', goal: '🏪', track: 'h', motion: 'uni',
         slope: ['Slope = rise ÷ run = 993 m ÷ 55 s = <b>18 m/s</b> (= 65 km/h)', 'On a position-time graph, slope = velocity.', 'This is his average: the real sled speeds up and slows down.'] },
@@ -807,7 +807,7 @@ const XM = (() => {
           hints: ['<b>Know:</b> v = 2.1 m/s (your answer above).', '<b>Convert:</b> m/s → km/h: × 3.6 (3.6 is exact).', '<b>Plug in:</b> 2.1 × 3.6 = 7.56 km/h. 2 sig figs.'],
           traps: [{ v: 0.5833, msg: 'm/s → km/h: multiply by 3.6. (The km/h number is always the bigger one.)' }] }
       ],
-      graph: { part: '6bi', kind: 'dt', prompt: '4.2 m every 2.0 s. The Grinch starts at 0 m. Click to plot where he is at 2.0 s, 4.0 s and 6.0 s.',
+      graph: { part: '6bi', kind: 'dt', prompt: 'The Grinch starts at 0 m and goes 4.2 m every 2.0 s. Plot 3 points: how far he has gone at 2.0 s, 4.0 s and 6.0 s.',
         t: [0, 8, 1, 0.5], y: [0, 14, 2, 1], snap: [0.1, 0.1], tol: [0.11, 0.25], pts: [[2.0, 4.2], [4.0, 8.4], [6.0, 12.6]],
         sprite: '🚶', goal: '🏘', track: 'h', motion: 'uni',
         slope: ['The points make a straight line: uniform motion.', 'Slope = 12.6 m ÷ 6.0 s = <b>2.1 m/s</b>', 'On a position-time graph, slope = velocity.'] },
@@ -820,7 +820,7 @@ const XM = (() => {
           hints: ['<b>Know:</b> d = 775 m, t = 1 min 27 s. <b>Find:</b> v in km/h. (d ÷ t gives the average speed across the ice.)', '<b>Convert:</b> 1 min 27 s = 60 s + 27 s = 87 s. <b>Formula:</b> v = d ÷ t, then m/s × 3.6 = km/h.', '<b>Plug in:</b> 775 m ÷ 87 s = 8.908… m/s, × 3.6 = 32.06… km/h. 87 s has 2 sig figs, so 2.'],
           traps: [{ v: 8.908, msg: 'That\'s m/s. Multiply by 3.6 to get km/h.' }, { v: 2.474, msg: 'm/s → km/h: multiply by 3.6 (don\'t divide).' }, { v: 610.2, msg: '1 min 27 s is not 1.27 min. Change it to seconds: 60 s + 27 s = 87 s.' }, { v: 2197, msg: '1 min 27 s is not 1.27 min. Change it to seconds: 60 s + 27 s = 87 s.' }] }
       ],
-      graph: { part: '7', kind: 'dt', prompt: 'The train starts at 0 m. Click to plot where it is when it reaches the tracks.',
+      graph: { part: '7', kind: 'dt', prompt: 'The train starts at 0 m. Plot one point: the end of the ice, 775 m after 87 s (1 min 27 s). The line\'s slope is the train\'s speed.',
         t: [0, 100, 10, 5], y: [0, 800, 100, 50], snap: [1, 5], tol: [1.1, 8], pts: [[87, 775]],
         sprite: '🚂', goal: '🛤', track: 'h', motion: 'uni',
         slope: ['Slope = 775 m ÷ 87 s = <b>8.9 m/s</b> (= 32 km/h)', 'On a position-time graph, slope = velocity.', 'This straight line shows the average. The real train changes speed on the ice.'] },
@@ -1069,7 +1069,7 @@ if (typeof module !== 'undefined') module.exports = XM;
     const placed = S.gp[sc.id] || (S.gp[sc.id] = []);
     const vt = g.kind === 'vt';
     card.innerHTML = `<p class="wtitle">📈 GRAPH IT 🎁 ${vt ? 'VELOCITY-TIME' : 'POSITION-TIME'}</p>
-      <p class="gprompt">${done ? '🎁 Present earned! Press play to watch it move.' : g.prompt}</p>
+      <p class="gprompt">${done ? '🎁 Present earned! Press play to watch it move.' : `${g.prompt}<br><span class="pbk">Time goes across. ${vt ? 'Velocity' : 'Position'} goes up. Point at the graph to read where you are.</span>`}</p>
       <div class="gwrap">
         <div class="gmain">${graphSVG(g, placed, { done, bad, col: sc.col })}
           <div class="gctl">${done ? `<button class="btn primary" type="button" id="gplay">▶ Play</button><span class="pbk" id="pbk"></span>`
