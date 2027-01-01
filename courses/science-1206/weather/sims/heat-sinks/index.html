@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heat Sinks and Coastal Breezes | Science 1206</title>
 <meta name="tw-titlecard" content="WEATHER · SIM 03|HEAT SINKS|AND COASTAL BREEZES.">
+<meta name="tw-canvas" content="off">
 <meta name="tw-white" content="panel">
 <style>:root{
   --bg:#f4f7fb; --card:#ffffff; --ink:#14202e; --ink2:#465569; --line:#d6dfea;
@@ -29,6 +30,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
 .tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:40px}
 .tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .ctlcard{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1000px){.stagecard{position:sticky;top:8px;align-self:start}}
 .ctl-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ctl-head h2,.learn h2{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:0}
 .ctl-actions{display:flex;gap:6px}
@@ -75,7 +77,7 @@ input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:var(--brand
 @media(max-width:520px){.app{padding:8px 8px 20px}.hd h1{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 2px 2px;align-items:start}.info:empty{display:none}.info .callout{margin:0}.info .ro{margin:0}
+.info{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.info:empty{display:none}.info .callout{margin:0}.info .ro{margin:0}
 </style>
 <!--twilight:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,7 +325,7 @@ G.heat=(t,al)=>{const c=heatRGB(t);return al==null?`rgb(${c})`:`rgba(${c},${al})
 
 /* canvas drawing helpers */
 const FONT='system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans","Noto Sans Symbols 2","DejaVu Sans","Segoe UI Symbol",sans-serif';
-G.txt=(g,str,x,y,o)=>{o=o||{};const size=o.size||16,lines=String(str).split('\n');
+G.txt=(g,str,x,y,o)=>{o=o||{};const size=Math.max(12,o.size||16),lines=String(str).split('\n');
   g.font=`${o.weight||600} ${size}px ${FONT}`;g.textAlign=o.align||'left';g.textBaseline=o.base||'alphabetic';g.lineJoin='round';
   lines.forEach((ln,i)=>{const yy=y+i*size*1.2;
     if(o.halo!==false){g.lineWidth=o.haloW||4;g.strokeStyle=o.haloColor||'rgba(255,255,255,.88)';g.strokeText(ln,x,yy);}
@@ -395,7 +397,7 @@ G.Sim=(cfg)=>{
   const syncPlay=()=>{playBtn.textContent=state.paused?'Play':'Pause';};syncPlay();
   const resetBtn=h('button',{type:'button',class:'btn small',onclick:()=>ctx.onReset&&ctx.onReset()},'↺ Reset');
   const ctlCard=h('aside',{class:'card ctlcard','aria-label':'Controls'},
-    h('div',{class:'ctl-head'},h('h2',null,'Controls'),h('div',{class:'ctl-actions'},cfg.static?null:playBtn,resetBtn)),ctlBody);
+    h('div',{class:'ctl-head'},h('h2',null,'Controls'),h('div',{class:'ctl-actions'},cfg.static?null:playBtn,resetBtn)),ctlBody,info);
   if(cfg.tabs){cfg.tabs.forEach(([id,label])=>{const b=h('button',{type:'button',class:'tab',role:'tab','aria-selected':String(id===curTab),onclick:()=>{
       curTab=id;[...tabBar.children].forEach(x=>x.setAttribute('aria-selected',String(x===b)));
       panels.forEach(p=>{p.hidden=!!p._ids&&!p._ids.includes(curTab);});ctx.onTab&&ctx.onTab(id);}},label);b._id=id;tabBar.append(b);});}
@@ -406,7 +408,7 @@ G.Sim=(cfg)=>{
     card('Check your understanding',(cfg.questions||[]).map(([q,a])=>h('details',null,h('summary',{html:q}),h('p',{class:'ans',html:a})))));
   app.append(
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
-    h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
+    h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption),ctlCard),
     learn,
     h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
@@ -478,7 +480,7 @@ Sim({
     const at=(d)=>{d=((d%loop.len)+loop.len)%loop.len;let i=1;while(loop.cum[i]<d)i++;const a=loop.pts[i-1],b=loop.pts[i],t=(d-loop.cum[i-1])/(loop.cum[i]-loop.cum[i-1]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,i];};
     const tr=[];for(let i=0;i<34;i++)tr.push(i/34*loop.len);
     const thermo=(x,y0,y1,T,lo,hi,lab)=>{const f=clamp((T-lo)/(hi-lo),0,1);g.fillStyle='#fff';rr(g,x-6,y0,12,y1-y0,6);g.fill();g.strokeStyle='#5b6b7d';g.lineWidth=1.5;g.stroke();
-      g.fillStyle=heat(.25+.6*f);const hgt=(y1-y0-8)*f+8;rr(g,x-3.5,y1-hgt-2,7,hgt,3);g.fill();g.beginPath();g.arc(x,y1+3,8,0,TAU);g.fill();g.stroke();
+      g.fillStyle='#d03a2a';const hgt=(y1-y0-8)*f+8;rr(g,x-3.5,y1-hgt-2,7,hgt,3);g.fill();g.beginPath();g.arc(x,y1+3,8,0,TAU);g.fill();g.stroke();
       if(lab)txt(g,lab,x,y0-6,{size:12,align:'center',weight:500});};
     ctx.loop((dt,tm)=>{
       C.begin();
@@ -547,7 +549,7 @@ Sim({
       if(daylight<.4){g.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<30;i++)g.fillRect((i*137)%800,(i*59)%150,1.6,1.6);}
       /* land and sea */
       const lc=heat(clamp((T.L+12)/40,0,1));
-      g.fillStyle='#4f8a4f';g.beginPath();g.moveTo(0,380);g.lineTo(0,330);g.quadraticCurveTo(150,300,280,340);g.lineTo(400,372);g.lineTo(400,500);g.lineTo(0,500);g.fill();
+      g.fillStyle=season==='winter'?'#e9eff4':'#4f8a4f';g.beginPath();g.moveTo(0,380);g.lineTo(0,330);g.quadraticCurveTo(150,300,280,340);g.lineTo(400,372);g.lineTo(400,500);g.lineTo(0,500);g.fill();
       g.fillStyle=lc;g.globalAlpha=.55;g.fillRect(0,372,400,128);g.globalAlpha=1;
       const sc=heat(clamp((T.S+12)/40,0,1));g.fillStyle='#2d78b8';g.fillRect(400,372,400,128);g.fillStyle=sc;g.globalAlpha=.35;g.fillRect(400,372,400,128);g.globalAlpha=1;
       g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2;for(let i=0;i<4;i++){g.beginPath();for(let x=400;x<=800;x+=8)g.lineTo(x,380+i*16+Math.sin(x/14+tm*2+i)*2.5);g.stroke();}
@@ -564,7 +566,7 @@ Sim({
           const warmSide=dir>0?x<400:x>400;const col=(y<200||y>340)&&false?0:0;
           const c=heat(dir>0?(x<330?.8:x>480?.2:.5):(x>480?.8:x<330?.2:.5));
           g.beginPath();g.arc(x,y,5.5,0,TAU);g.fillStyle=c;g.fill();g.strokeStyle='rgba(20,32,46,.55)';g.lineWidth=1.2;g.stroke();}
-        const A=(x0,y0,x1,y1)=>arrow(g,x0,y0,x1,y1,{color:'#14202e',w:4,alpha:.55+.4*str});
+        const A=(x0,y0,x1,y1)=>arrow(g,x0,y0,x1,y1,{color:daylight<.4?'#ffffff':'#14202e',w:4,alpha:.55+.4*str});
         const s=dir;A(500,352,500-90*s*1,352);A(300,352,300-90*s,352);
         A(300,150,300+90*s,150);
         if(s>0){A(215,290,215,225);A(600,225,600,290);}else{A(215,225,215,290);A(600,290,600,225);}
@@ -574,7 +576,7 @@ Sim({
         txt(g,'air flows back aloft',400,132,{size:14,align:'center'});}
       else{txt(g,'Land and sea are about the same temperature: little wind',400,250,{size:16,align:'center'});}
       thermo(60,395,470,T.L,-15,32,'');thermo(730,395,470,T.S,-15,32,'');
-      txt(g,'Land '+T.L.toFixed(1)+' °C',88,470,{size:16,color:'#fff',halo:false});txt(g,'Sea '+T.S.toFixed(1)+' °C',700,470,{size:16,color:'#fff',halo:false,align:'right'});
+      txt(g,'Land '+T.L.toFixed(1)+' °C',88,470,{size:16});txt(g,'Sea '+T.S.toFixed(1)+' °C',700,470,{size:16,align:'right'});
       
       const wname=sea==='sea'?'Sea breeze (onshore)':sea==='land'?'Land breeze (offshore)':'Calm';
       brows.set('h',document.title&&String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.round((hour%1)*60)%60).padStart(2,'0'));brows.set('l',T.L.toFixed(1)+' °C');brows.set('s',T.S.toFixed(1)+' °C');brows.set('w',wname);

@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hurricanes | Science 1206</title>
 <meta name="tw-titlecard" content="WEATHER · SIM 17|HURRICANES|FUELLED BY WARM WATER.">
+<meta name="tw-canvas" content="off">
 <style>:root{
   --bg:#f4f7fb; --card:#ffffff; --ink:#14202e; --ink2:#465569; --line:#d6dfea;
   --brand:#1d5fbf; --brand2:#e4eefc; --cool:#2a78d6; --warm:#eb6834; --good:#137a3a; --bad:#b42318;
@@ -28,6 +29,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
 .tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:40px}
 .tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .ctlcard{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1000px){.stagecard{position:sticky;top:8px;align-self:start}}
 .ctl-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ctl-head h2,.learn h2{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:0}
 .ctl-actions{display:flex;gap:6px}
@@ -74,7 +76,7 @@ input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:var(--brand
 @media(max-width:520px){.app{padding:8px 8px 20px}.hd h1{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 2px 2px;align-items:start}.info:empty{display:none}.info .callout{margin:0}.info .ro{margin:0}
+.info{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.info:empty{display:none}.info .callout{margin:0}.info .ro{margin:0}
 </style>
 <!--twilight:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +324,7 @@ G.heat=(t,al)=>{const c=heatRGB(t);return al==null?`rgb(${c})`:`rgba(${c},${al})
 
 /* canvas drawing helpers */
 const FONT='system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans","Noto Sans Symbols 2","DejaVu Sans","Segoe UI Symbol",sans-serif';
-G.txt=(g,str,x,y,o)=>{o=o||{};const size=o.size||16,lines=String(str).split('\n');
+G.txt=(g,str,x,y,o)=>{o=o||{};const size=Math.max(12,o.size||16),lines=String(str).split('\n');
   g.font=`${o.weight||600} ${size}px ${FONT}`;g.textAlign=o.align||'left';g.textBaseline=o.base||'alphabetic';g.lineJoin='round';
   lines.forEach((ln,i)=>{const yy=y+i*size*1.2;
     if(o.halo!==false){g.lineWidth=o.haloW||4;g.strokeStyle=o.haloColor||'rgba(255,255,255,.88)';g.strokeText(ln,x,yy);}
@@ -394,7 +396,7 @@ G.Sim=(cfg)=>{
   const syncPlay=()=>{playBtn.textContent=state.paused?'Play':'Pause';};syncPlay();
   const resetBtn=h('button',{type:'button',class:'btn small',onclick:()=>ctx.onReset&&ctx.onReset()},'↺ Reset');
   const ctlCard=h('aside',{class:'card ctlcard','aria-label':'Controls'},
-    h('div',{class:'ctl-head'},h('h2',null,'Controls'),h('div',{class:'ctl-actions'},cfg.static?null:playBtn,resetBtn)),ctlBody);
+    h('div',{class:'ctl-head'},h('h2',null,'Controls'),h('div',{class:'ctl-actions'},cfg.static?null:playBtn,resetBtn)),ctlBody,info);
   if(cfg.tabs){cfg.tabs.forEach(([id,label])=>{const b=h('button',{type:'button',class:'tab',role:'tab','aria-selected':String(id===curTab),onclick:()=>{
       curTab=id;[...tabBar.children].forEach(x=>x.setAttribute('aria-selected',String(x===b)));
       panels.forEach(p=>{p.hidden=!!p._ids&&!p._ids.includes(curTab);});ctx.onTab&&ctx.onTab(id);}},label);b._id=id;tabBar.append(b);});}
@@ -405,7 +407,7 @@ G.Sim=(cfg)=>{
     card('Check your understanding',(cfg.questions||[]).map(([q,a])=>h('details',null,h('summary',{html:q}),h('p',{class:'ans',html:a})))));
   app.append(
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
-    h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
+    h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption),ctlCard),
     learn,
     h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
@@ -474,7 +476,7 @@ Sim({
     '<b>Growth.</b> A storm needs warm ocean water (about 26.5 °C or more) and about 5° of latitude for the Coriolis effect to spin it. Change either one and watch.',
     '<b>Season.</b> Late summer to early fall, when the oceans have stored the most thermal energy. The textbook gives 240 km/h as a typical top speed; the strongest go higher (Category 5 starts at 252 km/h).',
     '<b>Decay.</b> Over cold water or land the storm loses its energy supply and weakens. Compare the three tracks.',
-    '<b>Newfoundland.</b> Storms that reach us have usually weakened over the cold Labrador Current, but can still bring strong wind and heavy rain. Igor (September 2010) is the example.'],
+    '<b>Newfoundland.</b> Storms that reach us have usually weakened over the cold Labrador Current, but can still bring strong wind and heavy rain. Igor (September 2010) and Fiona (September 2022) are examples.'],
   terms:[
     ['Hurricane','A tropical cyclone with sustained winds of at least 119 km/h. The same kind of storm is called a typhoon in the northwest Pacific and a cyclone in the Indian Ocean and South Pacific.'],
     ['Eye','The calm, often clear centre of the storm, where air is sinking.'],
@@ -528,7 +530,7 @@ Sim({
     /* ---------- storm drawing (top-down) ---------- */
     function drawStorm(cx,cy,R,w,dir,rad,circleBg){
       const org=clamp((w-30)/60,0,1),strong=clamp((w-100)/180,0,1);
-      const Re=w<63?R*.06:R*lerp(.2,.05,strong);
+      const Re=w<119?R*.06:R*lerp(.2,.11,strong);
       g.save();g.beginPath();g.arc(cx,cy,R,0,TAU);g.clip();
       if(circleBg){g.fillStyle=rad?'#0c2a4a':'#17457a';g.fillRect(cx-R,cy-R,2*R,2*R);}
       const om=.25+w/260;
@@ -545,13 +547,16 @@ Sim({
             else g.fillStyle='rgba(255,255,255,'+(.16+.34*dens)+')';
             g.beginPath();g.arc(x,y,sz,0,TAU);g.fill();}}}
       /* eyewall ring */
-      if(w>=63){for(let i=0;i<70;i++){const ang=i/70*TAU,r=Re*(1+.12*Math.sin(ang*3+clock*.6)),x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;g.fillStyle=rad?(i%4?'rgba(235,60,40,.8)':'rgba(215,60,220,.85)'):'rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,R*.05+2,0,TAU);g.fill();}
+      if(w>=119){for(let i=0;i<70;i++){const ang=i/70*TAU,r=Re*(1+.12*Math.sin(ang*3+clock*.6)),x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;g.fillStyle=rad?(i%4?'rgba(235,60,40,.8)':'rgba(215,60,220,.85)'):'rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,R*.05+2,0,TAU);g.fill();}
         g.fillStyle=rad?'#0c2a4a':'rgba(23,69,122,.95)';g.beginPath();g.arc(cx,cy,Re*.78,0,TAU);g.fill();}
       else{g.fillStyle=rad?'rgba(60,200,80,.5)':'rgba(255,255,255,.7)';g.beginPath();g.arc(cx,cy,R*.08,0,TAU);g.fill();}
       g.restore();
       g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();
       return Re;
     }
+    /* typical Atlantic central pressure for a maximum wind (Dvorak table), km/h to kPa */
+    const KP=[[40,100.8],[65,100.5],[83,100],[102,99.4],[120,98.7],[143,97.9],[167,97],[189,96],[213,94.8],[235,93.5],[259,92.1],[290,90.4]];
+    const kPa=w=>{let i=1;while(i<KP.length-1&&KP[i][0]<w)i++;const a=KP[i-1],b=KP[i];return lerp(a[1],b[1],clamp((w-a[0])/(b[0]-a[0]),0,1));};
     /* ---------- struct tab ---------- */
     function drawStruct(){
       const cx=210,cy=214,R=186;
@@ -561,7 +566,7 @@ Sim({
       /* direction arrow around */
       const dirTxt=hemi>0?'counter-clockwise':'clockwise';
       txt(g,dirTxt,cx,cy+R+22,{size:13,align:'center',color:'#14202e',weight:800,halo:false});
-      if(v>=63){const pr=(a,t)=>{const x=cx+Math.cos(a)*(Re*.3),y=cy+Math.sin(a)*(Re*.3);};
+      if(v>=119){
         txt(g,'Eye',cx,cy+4,{size:12,align:'center',color:'#fff',weight:800,haloColor:'rgba(0,0,0,.45)'});}
       /* cross-section */
       const X0=430,X1=790,mx=(X0+X1)/2,sea=346,scale=.6*(R/186)*1.1;/* px per km */
@@ -570,21 +575,21 @@ Sim({
       const sk=g.createLinearGradient(0,60,0,sea);sk.addColorStop(0,'#e6ecf6');sk.addColorStop(1,'#cfe0f0');g.fillStyle=sk;g.fillRect(X0,60,X1-X0,sea-60);
       const og=g.createLinearGradient(0,sea,0,414);og.addColorStop(0,'#e88a4a');og.addColorStop(.25,'#3d78b9');og.addColorStop(1,'#1a3f78');g.fillStyle=og;g.fillRect(X0,sea,X1-X0,414-sea);
       txt(g,'Warm ocean water: the energy source',X0+8,sea+30,{size:11,color:'#fff',weight:800,haloColor:'rgba(15,40,90,.6)'});
-      const ReKm=v<63?15:lerp(70,16,clamp((v-80)/200,0,1)),rex=Math.max(14,ReKm*scale*1.9),W=(X1-X0)/2;
+      const ReKm=v<119?15:lerp(70,16,clamp((v-80)/200,0,1)),rex=Math.max(42,ReKm*scale*1.9),W=(X1-X0)/2;
       const tower=(x,h,w2,dark)=>{const n=Math.round(h/16);for(let i=0;i<n;i++){const y=sea-8-i*16;const f=i/n;const c=Math.round(lerp(110,245,f));g.fillStyle='rgb('+c+','+(c+4)+','+(c+10)+')';for(let k=0;k<3;k++){g.beginPath();g.arc(x+(hash(i*3+k+x)-.5)*w2*.9,y,lerp(w2*.8,w2*.55,f),0,TAU);g.fill();}}};
       const towerH=clamp(120+v*.5,130,220);
       /* outer bands */
       [-1,1].forEach(sg=>{[2.4,3.6].forEach((m,k)=>{const x=mx+sg*Math.min(W-16,rex*m+20);tower(x,90-k*20+v*.2,16,0);if(v>=63)for(let i=0;i<10;i++){const rx=x+(hash(i+k*11+sg)-.5)*30,ph=((clock*.9+i*.31)%1),y=sea-70+ph*70;g.strokeStyle='rgba(28,88,184,.65)';g.lineWidth=1.3;g.beginPath();g.moveTo(rx,y);g.lineTo(rx-2,y+8);g.stroke();}});});
       /* eyewall towers */
-      if(v>=63){[-1,1].forEach(sg=>{tower(mx+sg*rex,towerH,26,1);for(let i=0;i<18;i++){const rx=mx+sg*rex+(hash(i+sg*7)-.5)*54,ph=((clock*1.1+i*.23)%1),y=sea-100+ph*98;g.strokeStyle='rgba(28,88,184,.85)';g.lineWidth=1.6;g.beginPath();g.moveTo(rx,y);g.lineTo(rx-3,y+10);g.stroke();}});
+      if(v>=119){[-1,1].forEach(sg=>{tower(mx+sg*rex,towerH,26,1);for(let i=0;i<18;i++){const rx=mx+sg*rex+(hash(i+sg*7)-.5)*54,ph=((clock*1.1+i*.23)%1),y=sea-100+ph*98;g.strokeStyle='rgba(28,88,184,.85)';g.lineWidth=1.6;g.beginPath();g.moveTo(rx,y);g.lineTo(rx-3,y+10);g.stroke();}});
         /* sinking air in eye */
         g.globalAlpha=.9;for(let i=0;i<3;i++){const x=mx-rex*.4+i*rex*.4;arrow(g,x,sea-towerH*.85,x,sea-42,{color:'#1a56b0',w:3,head:9});}g.globalAlpha=1;
         txt(g,'Eye: calm',mx,sea-22,{size:11,align:'center',color:'#1a3f80',weight:800});
         /* eyewall label */
         {const ex=Math.min(mx+rex+24,X1-96);txt(g,'Eyewall:',ex,sea-towerH*.55-6,{size:11,color:'#7a1f0a',weight:800});txt(g,'strongest winds,',ex,sea-towerH*.55+7,{size:11,color:'#7a1f0a',weight:800});txt(g,'heaviest rain',ex,sea-towerH*.55+20,{size:11,color:'#7a1f0a',weight:800});}
-      }else txt(g,'No eye yet',mx,sea-100,{size:12,align:'center',color:'#1a3f80',weight:800});
+      }else{tower(mx,towerH*.85,30,1);txt(g,'No eye yet',mx,sea-100,{size:12,align:'center',color:'#1a3f80',weight:800});}
       /* inflow at the surface */
-      const al=Math.min(60,20+v*.2);[-1,1].forEach(sg=>{const xs=mx+sg*(rex+120);arrow(g,xs,sea-6,xs-sg*al,sea-6,{color:'#0f3f96',w:4,head:11});});
+      const al=Math.min(60,20+v*.2);[-1,1].forEach(sg=>{const xs=mx+sg*Math.min(W-4,rex+120);arrow(g,xs,sea-6,xs-sg*al,sea-6,{color:'#0f3f96',w:4,head:11});});
       txt(g,'Air spirals in',mx-W+4,sea-18,{size:11,color:'#0f3f96',weight:800});
       /* outflow at top */
       [-1,1].forEach(sg=>{arrow(g,mx+sg*(rex+20),102,mx+sg*(rex+80),102,{color:'#9a3c0c',w:4,head:11});});
@@ -594,9 +599,9 @@ Sim({
       g.beginPath();for(let x=X0;x<=X1;x+=4){const d=Math.abs(x-mx),f=d<rex?Math.pow(d/rex,1.3):Math.exp(-(d-rex)/(W*.55));g.lineTo(x,py0-f*ph*(v/290));}g.strokeStyle='#c0201c';g.lineWidth=2.5;g.stroke();
       txt(g,'Wind speed (red line)',X1-4,py0+14,{size:10,align:'right',color:'#8f1a10',weight:800});
       /* readouts */
-      const c=cat(v),P=Math.round(1010-.36*v),eye=v<63?'none':Math.round(ReKm*2)+' km';
+      const c=cat(v),P=kPa(v).toFixed(1),eye=v<119?'none':'about '+Math.round(ReKm*.85/5)*5+' km';
       const nm={atl:'Hurricane',pac:'Typhoon',ind:'Cyclone'}[basin];
-      roS.set('a',c[0]);roS.set('b',Math.round(v)+' km/h');roS.set('c',v<40?'about 1005 hPa':'about '+P+' hPa');roS.set('d',eye);roS.set('e',hemi>0?'Counter-clockwise':'Clockwise');roS.set('f',v>=119?nm:v>=63?'Tropical storm':'Not yet a '+nm.toLowerCase());
+      roS.set('a',c[0]);roS.set('b',Math.round(v)+' km/h');roS.set('c','about '+P+' kPa');roS.set('d',eye);roS.set('e',hemi>0?'Counter-clockwise':'Clockwise');roS.set('f',v>=119?nm:v>=63?'Tropical storm':'Not yet a '+nm.toLowerCase());
       say('s'+(v<63?0:v<119?1:2),v>=119?'A '+nm.toLowerCase()+' (sustained winds of at least 119 km/h)':v>=63?'A tropical storm':'A tropical depression','Pressure is lowest at the centre, and the winds get stronger as the pressure drops. Lower the maximum wind to see the eye disappear as the storm weakens.'+(v>=119?' The storm surge and the rain are as dangerous as the wind.':''),v>=119?'bad':'');
     }
     /* ---------- form tab ---------- */
@@ -618,7 +623,7 @@ Sim({
       tick(126,okL,'Far enough from the equator','Now '+lat+'° N. Needs about 5° N or more.');
       /* thermometer gauge */
       /* history chart */
-      const gx0=X0+44,gx1=X1-24,gy0=190,gy1=380;
+      const gx0=X0+96,gx1=X1-24,gy0=190,gy1=380;
       txt(g,'STORM STRENGTH OVER TIME',X0+16,166,{size:11,color:'#465569',weight:800,halo:false});
       const wy=w=>gy1-(w/300)*(gy1-gy0);
       const bands=[[0,63,'Depression'],[63,119,'Tropical storm'],[119,154,'Cat 1'],[154,178,'Cat 2'],[178,209,'Cat 3'],[209,252,'Cat 4'],[252,300,'Cat 5']];
@@ -637,7 +642,7 @@ Sim({
     const LB=[[-55,60],[-52,55],[-50,50],[-49,46.6],[-53,43.6],[-60,42],[-67,40.4]];
     const dSeg=(x,y,pts)=>{let m=1e9;for(let i=0;i<pts.length-1;i++){const [ax,ay]=pts[i],[bx,by]=pts[i+1],dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1),px=ax+t*dx,py=ay+t*dy;m=Math.min(m,Math.hypot((x-px)*Math.cos(y*Math.PI/180),y-py));}return m;};
     const SST=(lo,la)=>{let t=30-.16*Math.max(0,Math.min(la,25)-10)-.30*Math.max(0,la-25)-.35*Math.max(0,la-38);t+=4.5*Math.exp(-Math.pow(dSeg(lo,la,GS)/3.2,2));t-=8*Math.exp(-Math.pow(dSeg(lo,la,LB)/3.5,2))*clamp((la-34)/6,0,1);return clamp(t,2,31);};
-    let sstCv=null;
+    let sstCv=null,isoP=null;
     function buildSst(){sstCv=document.createElement('canvas');const W2=196,H2=95;sstCv.width=W2;sstCv.height=H2;const c2=sstCv.getContext('2d'),im=c2.createImageData(W2,H2);
       for(let j=0;j<H2;j++)for(let i=0;i<W2;i++){const lo=BOX.lon0+(i+.5)/W2*(BOX.lon1-BOX.lon0),la=BOX.lat1-(j+.5)/H2*(BOX.lat1-BOX.lat0),T=SST(lo,la),rgb=heatRGB(clamp((T-4)/28,0,1)).map?heatRGB(clamp((T-4)/28,0,1)):[128,128,128];
         const k=(j*W2+i)*4;im.data[k]=rgb[0];im.data[k+1]=rgb[1];im.data[k+2]=rgb[2];im.data[k+3]=255;}
@@ -647,7 +652,8 @@ Sim({
       const sp=Geo.spline(TR[track],14),m=Geo.measure(sp.map(([lo,la])=>[lo,la])),N=200,arr=[];let w=40;
       const isLand=(lo,la)=>{const p=[lo,la];for(const k of ['namerica','cuba','hispaniola','newfoundland','baja']){const poly=Geo.LAND[k];let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi))inside=!inside;}if(inside)return true;}return false;};
       for(let i=0;i<=N;i++){const [lo,la]=Geo.at(m,m.len*i/N),T=SST(lo,la),land=isLand(lo,la);
-        const vp=T<26?Math.max(35,50+ (T-20)*10):Math.min(290,100+40*(T-26.5));
+        /* north of 35° N the storm also draws on the contrast between warm and cold air, so it does not simply die (Igor reached us near 140 km/h) */
+        const vp=T<26?Math.max(la>35?145:35,50+ (T-20)*10):Math.min(290,100+40*(T-26.5));
         const k=land?.16:(T<26.5?.055:.045);w+=(land?35-w:(vp-w))*k*(land?1:1)*1;w=Math.max(30,w);
         arr.push({lo,la,T,land,w:Math.round(w)});}
       return cache[track]=arr;};
@@ -657,13 +663,13 @@ Sim({
       g.fillStyle='#cfe4f6';g.fillRect(0,0,800,430);
       g.save();g.beginPath();g.rect(BOX.x,BOX.y,BOX.w,BOX.h);g.clip();
       g.imageSmoothingEnabled=true;g.drawImage(sstCv,BOX.x,BOX.y,BOX.w,BOX.h);
-      /* 26.5 contour (marching squares, drawn under the land) */
-      g.strokeStyle='rgba(90,8,8,.95)';g.lineWidth=2.4;g.lineCap='round';g.beginPath();
-      {const st=.5,f=(lo,la)=>SST(lo,la)-26.5;for(let la=BOX.lat0;la<BOX.lat1;la+=st)for(let lo=BOX.lon0;lo<BOX.lon1;lo+=st){const v0=f(lo,la),v1=f(lo+st,la),v2=f(lo+st,la+st),v3=f(lo,la+st),pts=[];
+      /* 26.5 contour (marching squares, worked out once, drawn under the land) */
+      g.strokeStyle='rgba(90,8,8,.95)';g.lineWidth=2.4;g.lineCap='round';
+      if(!isoP){isoP=new Path2D();const st=.5,f=(lo,la)=>SST(lo,la)-26.5;for(let la=BOX.lat0;la<BOX.lat1;la+=st)for(let lo=BOX.lon0;lo<BOX.lon1;lo+=st){const v0=f(lo,la),v1=f(lo+st,la),v2=f(lo+st,la+st),v3=f(lo,la+st),pts=[];
         const ed=(a,b,pa,pb)=>{if((a>=0)!==(b>=0)){const t=a/(a-b);pts.push([pa[0]+(pb[0]-pa[0])*t,pa[1]+(pb[1]-pa[1])*t]);}};
         ed(v0,v1,[lo,la],[lo+st,la]);ed(v1,v2,[lo+st,la],[lo+st,la+st]);ed(v2,v3,[lo+st,la+st],[lo,la+st]);ed(v3,v0,[lo,la+st],[lo,la]);
-        if(pts.length>=2){const a=P(pts[0][0],pts[0][1]),b=P(pts[1][0],pts[1][1]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);}}}
-      g.stroke();
+        if(pts.length>=2){const a=P(pts[0][0],pts[0][1]),b=P(pts[1][0],pts[1][1]);isoP.moveTo(a[0],a[1]);isoP.lineTo(b[0],b[1]);}}}
+      g.stroke(isoP);
       g.setLineDash([]);
       Geo.fillLand(g,P,'#eef1e2','rgba(90,110,85,.75)');
       g.restore();
@@ -688,7 +694,7 @@ Sim({
       roT.set('a',cur.la.toFixed(0)+'° N');roT.set('b',cur.T.toFixed(0)+' °C');roT.set('c',Math.round(cur.w)+' km/h');roT.set('d',st);
       const key='t'+(cur.land?'L':cur.T>=26.5?'W':'C')+cat(cur.w)[1]+(cur.la>44?'n':'');
       const nl=arr[arr.length-1];
-      say(key,cur.land?'Cut off from the ocean':cur.T>=26.5?'Feeding on warm water':'Losing energy over cool water',cur.land?'Over land, the storm has no warm water to evaporate. Friction also slows the winds, so it weakens quickly.':cur.T>=26.5?'Warm water gives the storm the heat energy it needs, so it stays strong or grows.':(cur.la>40?'North of the Gulf Stream, the sea is cold. The storm loses its heat energy and turns into a post-tropical storm, but it can still bring strong winds and heavy rain to Newfoundland. Igor in 2010 is an example.':'Over cooler water the storm has less energy and weakens.'),cur.land?'':cur.T>=26.5?'warm':'');
+      say(key,cur.land?'Cut off from the ocean':cur.T>=26.5?'Feeding on warm water':cur.la>40?'Changing over cold water':'Losing energy over cool water',cur.land?'Over land, the storm has no warm water to evaporate. Friction also slows the winds, so it weakens quickly.':cur.T>=26.5?'Warm water gives the storm the heat energy it needs, so it stays strong or grows.':(cur.la>40?'North of the Gulf Stream, the sea is cold. The storm loses its warm-water energy and turns into a post-tropical storm. But warm and cold air meeting here can keep its winds strong, with heavy rain. Igor in 2010 reached us with winds near 140 km/h.':'Over cooler water the storm has less energy and weakens.'),cur.land?'':cur.T>=26.5?'warm':'');
     }
     ctx.loop((dt)=>{
       if(dt>0)clock+=dt;

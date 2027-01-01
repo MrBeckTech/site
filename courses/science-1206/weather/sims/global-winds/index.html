@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Global Wind Systems | Science 1206</title>
 <meta name="tw-titlecard" content="WEATHER · SIM 10|GLOBAL WINDS|CELLS AND BELTS.">
+<meta name="tw-canvas" content="off">
 <meta name="tw-white" content="panel">
 <style>:root{
   --bg:#f4f7fb; --card:#ffffff; --ink:#14202e; --ink2:#465569; --line:#d6dfea;
@@ -29,6 +30,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
 .tab{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:40px}
 .tab[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .ctlcard{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1000px){.stagecard{position:sticky;top:8px;align-self:start}}
 .ctl-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ctl-head h2,.learn h2{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin:0}
 .ctl-actions{display:flex;gap:6px}
@@ -75,7 +77,7 @@ input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:var(--brand
 @media(max-width:520px){.app{padding:8px 8px 20px}.hd h1{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:8px 2px 2px;align-items:start}.info:empty{display:none}.info .callout{margin:0}.info .ro{margin:0}
+.info{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}.info:empty{display:none}.info .callout{margin:0}.info .ro{margin:0}
 </style>
 <!--twilight:start-->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,7 +325,7 @@ G.heat=(t,al)=>{const c=heatRGB(t);return al==null?`rgb(${c})`:`rgba(${c},${al})
 
 /* canvas drawing helpers */
 const FONT='system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans","Noto Sans Symbols 2","DejaVu Sans","Segoe UI Symbol",sans-serif';
-G.txt=(g,str,x,y,o)=>{o=o||{};const size=o.size||16,lines=String(str).split('\n');
+G.txt=(g,str,x,y,o)=>{o=o||{};const size=Math.max(12,o.size||16),lines=String(str).split('\n');
   g.font=`${o.weight||600} ${size}px ${FONT}`;g.textAlign=o.align||'left';g.textBaseline=o.base||'alphabetic';g.lineJoin='round';
   lines.forEach((ln,i)=>{const yy=y+i*size*1.2;
     if(o.halo!==false){g.lineWidth=o.haloW||4;g.strokeStyle=o.haloColor||'rgba(255,255,255,.88)';g.strokeText(ln,x,yy);}
@@ -395,7 +397,7 @@ G.Sim=(cfg)=>{
   const syncPlay=()=>{playBtn.textContent=state.paused?'Play':'Pause';};syncPlay();
   const resetBtn=h('button',{type:'button',class:'btn small',onclick:()=>ctx.onReset&&ctx.onReset()},'↺ Reset');
   const ctlCard=h('aside',{class:'card ctlcard','aria-label':'Controls'},
-    h('div',{class:'ctl-head'},h('h2',null,'Controls'),h('div',{class:'ctl-actions'},cfg.static?null:playBtn,resetBtn)),ctlBody);
+    h('div',{class:'ctl-head'},h('h2',null,'Controls'),h('div',{class:'ctl-actions'},cfg.static?null:playBtn,resetBtn)),ctlBody,info);
   if(cfg.tabs){cfg.tabs.forEach(([id,label])=>{const b=h('button',{type:'button',class:'tab',role:'tab','aria-selected':String(id===curTab),onclick:()=>{
       curTab=id;[...tabBar.children].forEach(x=>x.setAttribute('aria-selected',String(x===b)));
       panels.forEach(p=>{p.hidden=!!p._ids&&!p._ids.includes(curTab);});ctx.onTab&&ctx.onTab(id);}},label);b._id=id;tabBar.append(b);});}
@@ -406,7 +408,7 @@ G.Sim=(cfg)=>{
     card('Check your understanding',(cfg.questions||[]).map(([q,a])=>h('details',null,h('summary',{html:q}),h('p',{class:'ans',html:a})))));
   app.append(
     h('header',{class:'hd'},h('span',{class:'pill'},cfg.tag),h('h1',null,cfg.title),h('p',{class:'lead'},cfg.lead)),
-    h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption,info),ctlCard),
+    h('main',{class:'main'},h('section',{class:'card stagecard'},cfg.tabs?tabBar:null,stageBox,caption),ctlCard),
     learn,
     h('p',{class:'foot'},cfg.source+' Simplified models: real weather is messier.'));
   cfg.init(ctx);
@@ -427,7 +429,7 @@ Sim({
     '<b>Two views of one parcel.</b> Through space the air travels in a <b>straight line</b>. But the ground turns underneath it, so its <b>track over the ground curves</b>. Nothing pushes the air sideways.',
     'Set <b>Earth’s spin to 0</b> and the two views become identical: the air would blow straight north or south and there would be no belts.',
     'Air heading <b>toward the equator</b> ends up coming from the north-east: the <b>trade winds</b> and the <b>polar easterlies</b>. Air heading <b>toward the pole</b> ends up coming from the south-west: the <b>prevailing westerlies</b>.',
-    'On the belt tab, step from a small non-spinning Earth (one cell) to real size (air sinks at <b>30°</b> and <b>60°</b>, three cells) to real size with spin (the belts get their names).',
+    'On the belt tab, step from a small non-spinning Earth (one cell) to real size (three cells: air rises at the equator and <b>60°</b>, and sinks at <b>30°</b> and the poles) to real size with spin (the belts get their names).',
     'At <b>St. John’s</b> (47.5° N) we sit in the prevailing westerlies, which is why most of our weather arrives from the west.'],
   terms:[
     ['Coriolis effect','The curving of moving air, water or objects because Earth rotates underneath them. Right in the northern hemisphere, left in the southern.'],
@@ -504,7 +506,7 @@ Sim({
       roB.set('b',mode==='A'?'One per hemisphere':'Three per hemisphere');
       roB.set('c',mode==='C'?'From the south-west':(vec(47.56)[1]>0?'Straight toward the pole':'Straight toward the equator'));
       nk='';const T={A:['Step 1 · One cell in each hemisphere','Warm air rises at the equator, flows to the poles high up, cools, sinks and returns along the surface. The surface wind blows straight from each pole to the equator.'],
-        B:['Step 2 · Three cells in each hemisphere','On an Earth of actual size, air sinks at 30° and 60°, long before it reaches the poles. Surface winds still blow straight north or south.'],
+        B:['Step 2 · Three cells in each hemisphere','On an Earth of actual size, the air from the equator sinks at 30°, long before it reaches the poles. Air rises again at 60° and sinks at the poles. (Earth’s spin, added in step 3, is also a reason there are three cells.)'],
         C:['Step 3 · The Coriolis effect names the belts','Winds swerve right in the northern hemisphere and left in the southern. The trade winds and polar easterlies come from the east; the prevailing westerlies come from the west.']}[mode];
       note.say(T[0],T[1],mode==='C'?'good':'');}
 
@@ -627,26 +629,27 @@ Sim({
       else{lab(45,'toward the equator','#a04012');lab(-45,'toward the equator','#a04012');}
       /* side view card */
       g.fillStyle='#fff';rr(g,460,MY,330,MH,12);g.fill();g.strokeStyle='#d6dfea';g.lineWidth=1;g.stroke();
-      txt(g,'SIDE VIEW OF THE AIR',625,MY-12,{size:11,align:'center',color:'#465569',weight:800,halo:false});
+      txt(g,'Surface',SX,MY-9,{size:12,align:'center',color:'#465569',weight:700,halo:false});txt(g,'High up',TX+8,MY-9,{size:12,align:'right',color:'#465569',weight:700,halo:false});
+      txt(g,'SIDE VIEW OF THE AIR',625,MY-27,{size:11,align:'center',color:'#465569',weight:800,halo:false});
       g.fillStyle='#e8eee5';g.fillRect(SX-14,MY+8,14,MH-16);
-      g.save();g.translate(SX-5,MY+MH/2);g.rotate(-Math.PI/2);txt(g,'THE SURFACE',0,0,{size:9.5,align:'center',halo:false,color:'#5b6b7d',weight:700});g.restore();
+      g.save();g.translate(SX-5,MY+MH/2);g.rotate(-Math.PI/2);g.restore();
       g.fillStyle='#eef2f7';g.fillRect(TX,MY+8,12,MH-16);
-      g.save();g.translate(TX+9,MY+MH/2);g.rotate(-Math.PI/2);txt(g,'TOP OF THE TROPOSPHERE',0,0,{size:9.5,align:'center',halo:false,color:'#5b6b7d',weight:700});g.restore();
+      g.save();g.translate(TX+9,MY+MH/2);g.rotate(-Math.PI/2);g.restore();
       const cells=mode==='A'?[loop(0,90),loop(0,-90)]:[loop(0,30),loop(0,-30),loop(60,30),loop(-60,-30),loop(60,90),loop(-60,-90)];
       cells.forEach(lp=>{
         g.strokeStyle='rgba(90,107,125,.45)';g.lineWidth=2;g.beginPath();
         for(let i=0;i<=60;i++){const p=lp.at(lp.len*i/60);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}g.stroke();
         for(const d of [.12,.38,.62,.88]){const a=lp.at(d*lp.len),b=lp.at(d*lp.len+9);arrow(g,a[0],a[1],b[0],b[1],{color:'rgba(70,85,105,.8)',w:2,head:8});}
         for(const d of dots){const p=lp.at(d*lp.len+tm*55),f=(p[0]-SX)/(TX-SX);
-          g.beginPath();g.arc(p[0],p[1],4.5,0,TAU);g.fillStyle=heat(clamp(.25+.5*f,0,1));g.fill();g.strokeStyle='rgba(20,32,46,.55)';g.lineWidth=1;g.stroke();}});
+          g.beginPath();g.arc(p[0],p[1],4.5,0,TAU);g.fillStyle=heat(clamp(.8-.65*f,0,1));g.fill();g.strokeStyle='rgba(20,32,46,.55)';g.lineWidth=1;g.stroke();}});
       const mk=(l,t,c)=>{const y=latY(l);g.fillStyle='#fff';g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(TX+28,y,11,0,TAU);g.fill();g.stroke();
         txt(g,t,TX+28,y+5,{size:13,align:'center',color:c,weight:800,halo:false});};
       (mode==='A'?[[0,'L','#2a3fa8'],[90,'H','#b5480f'],[-90,'H','#b5480f']]
         :[[0,'L','#2a3fa8'],[30,'H','#b5480f'],[-30,'H','#b5480f'],[60,'L','#2a3fa8'],[-60,'L','#2a3fa8'],[90,'H','#b5480f'],[-90,'H','#b5480f']]).forEach(a=>mk(...a));
       const lx=TX+48,ly=MY+MH/2;
-      txt(g,'L = low pressure',lx,ly-26,{size:10,color:'#2a3fa8',weight:800,halo:false});
+      txt(g,'L = low',lx,ly-26,{size:10,color:'#2a3fa8',weight:800,halo:false});
       txt(g,'air is rising',lx,ly-13,{size:10,color:'#5b6b7d',weight:600,halo:false});
-      txt(g,'H = high pressure',lx,ly+13,{size:10,color:'#b5480f',weight:800,halo:false});
+      txt(g,'H = high',lx,ly+13,{size:10,color:'#b5480f',weight:800,halo:false});
       txt(g,'air is sinking',lx,ly+26,{size:10,color:'#5b6b7d',weight:600,halo:false});
     }
 
