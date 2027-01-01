@@ -362,7 +362,7 @@ a{color:var(--tw-sky)}
     <p>No hints until you hand it in. Then you get your mark, the answers and the working.</p>
     <p>Type the unit and direction, like <b>2.5 m/s^2 [E]</b> (type m/s² as m/s^2). Every test has new numbers.</p>
     <p id="best"></p>
-    <div class="acts"><button class="btn primary" type="button" id="goBtn">Start the test ▶</button><button class="btn" type="button" id="contBtn" hidden>Continue my test ▶</button></div>
+    <div class="acts"><button class="btn primary" type="button" id="contBtn" hidden>Continue my test ▶</button><button class="btn primary" type="button" id="goBtn">Start the test ▶</button></div>
   </section>
 
   <div id="test" hidden>
@@ -987,7 +987,7 @@ function partB(r) {
     const d = rest ? v2 : M.addSub(`${v2} - ${v1}`).best, res = M.mulDiv(`${d} ÷ ${a}`);
     if (!plainOK(res)) continue;
     const who = r.pick(['a ball rolling down a ramp', 'a cart', 'a runner', 'a go-kart']);
-    num('re', `${who[0].toUpperCase() + who.slice(1)} ${rest ? 'starts from rest' : `moving at ${v1} m/s [${p}]`} and accelerates at ${a} m/s² [${p}]. How long until it reaches ${v2} m/s [${p}]?`, TIME(res),
+    num('re', `${who[0].toUpperCase() + who.slice(1)} ${rest ? 'starts from rest and accelerates' : `moving at ${v1} m/s [${p}] accelerates`} at ${a} m/s² [${p}]. How long until it reaches ${v2} m/s [${p}]?`, TIME(res),
       `${DT} = (${V2} − ${V1}) ÷ ${A} = (${v2} − ${v1}) ÷ ${a} = ${d} ÷ ${a} = ${res.best} s. Time has no direction.`,
       [{ v: M.plainStr(M.mulDiv(`${a} ÷ ${d}`).value), msg: `That is upside down: ${DT} = (${V2} − ${V1}) ÷ ${A}.` }]);
   }
@@ -1254,7 +1254,10 @@ function renderStart() {
   const t = PT.makeTest(1);
   $('#startInfo').innerHTML = `${t.qs.length} questions · ${t.max} marks · 4 parts: multiple choice, Part 1 skills, acceleration, graphs.`;
   $('#best').textContent = store.best ? `Your best: ${store.best.got} / ${store.best.max} (${Math.round(100 * store.best.got / store.best.max)}%) · tests done: ${store.tries}` : '';
-  $('#contBtn').hidden = !(cur() && !cur().done);
+  const going = !!(cur() && !cur().done);   // a test in progress: Continue is the gold button, and a new test asks first
+  $('#contBtn').hidden = !going;
+  $('#goBtn').classList.toggle('primary', !going);
+  if (going) $('#goBtn').textContent = 'Start a new test';
 }
 function begin(seed) {
   store.cur = { seed, ans: {}, start: Date.now(), before: 0, done: false };
@@ -1356,7 +1359,11 @@ $('#endActs').addEventListener('click', e => {
   if (b.dataset.act === 'top') window.scrollTo(0, 0);
 });
 const newSeed = () => (Math.random() * 4294967296) >>> 0;
-$('#goBtn').addEventListener('click', () => begin(newSeed()));
+$('#goBtn').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (cur() && !cur().done && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Erase my test and start a new one?'; return; }
+  begin(newSeed());
+});
 $('#contBtn').addEventListener('click', open);
 
 renderStart();
