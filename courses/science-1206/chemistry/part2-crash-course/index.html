@@ -346,7 +346,7 @@ a{color:var(--tw-sky)}
     <h2 class="wtitle mint" style="margin-top:0">IN PLAIN WORDS</h2>
     <p>Do the lessons <b>in order</b> (about 10 minutes each).</p>
     <p>Get the <b>quick check</b> right → the lesson is ticked off.</p>
-    <p>Shaky on formulas or naming? Brush up with <a href="https://mrbecktech.github.io/site/courses/science-1206/chemistry/ionic-compounds/" target="_blank" rel="noopener">Ionic Compounds</a> and <a href="https://mrbecktech.github.io/site/courses/science-1206/chemistry/molecular-naming/" target="_blank" rel="noopener">Naming Molecular Compounds</a>.</p>
+    <p>Shaky on formulas or naming? Brush up with <a href="https://mrbecktech.github.io/site/courses/science-1206/chemistry/ionic-compounds/" target="_blank" rel="noopener">Ionic Compounds Practice</a> and <a href="https://mrbecktech.github.io/site/courses/science-1206/chemistry/molecular-naming/" target="_blank" rel="noopener">Molecular Compounds Practice</a>.</p>
     <h2 class="wtitle">LESSONS</h2>
     <div class="menu" id="menu" role="group" aria-label="Lessons"></div>
     <div class="acts"><button class="btn small" type="button" id="printAll">Print all lessons</button></div>
@@ -1112,9 +1112,9 @@ function wireQs(root) {
 }
 
 /* Lab links show only once that lab is live on the site, so a lesson never links to a page that isn't up yet. */
-const LAB_NAME = { 'balancing-lab': 'Balancing Equations Lab', 'mass-balance': 'Conservation of Mass Bench', 'word-equations': 'Words to Balanced Equation',
-  'ionic-compounds': 'Ionic Compounds', 'molecular-naming': 'Naming Molecular Compounds', 'reaction-types': 'Reaction Types',
-  'acid-base-lab': 'Acids and Bases Test Bench', 'neutralization-lab': 'Neutralization Lab', 'collision-lab': 'Reaction Rates: Collision Lab', 'part2-review': 'Review · Unit 2 Part 2' };
+const LAB_NAME = { 'balancing-lab': 'Balancing Equations Practice', 'mass-balance': 'Conservation of Mass Lab', 'word-equations': 'Word Equations Practice',
+  'ionic-compounds': 'Ionic Compounds Practice', 'molecular-naming': 'Molecular Compounds Practice', 'reaction-types': 'Reaction Types Practice',
+  'acid-base-lab': 'Acids and Bases Lab', 'neutralization-lab': 'Neutralization Lab', 'collision-lab': 'Reaction Rates Lab', 'part2-review': 'Review · Unit 2 Part 2' };
 const live = {};
 function checkLive(slug) {
   if (slug in live) return;

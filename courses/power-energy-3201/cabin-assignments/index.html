@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cabin Work | Power &amp; Energy 3201</title>
-<meta name="tw-titlecard" content="POWER &amp; ENERGY 3201|CABIN|WORK.">
+<title>Cabin Research Task | Power &amp; Energy 3201</title>
+<meta name="tw-titlecard" content="POWER &amp; ENERGY 3201|CABIN|RESEARCH TASK.">
 <meta name="tw-canvas" content="off">
 <style>:root{
   --bg:#1b1030; --ink:#f6efff; --ink2:#c3b2e6; --panel:#160d2b; --rim:#8a6fd0; --line:#3a2463;
@@ -286,7 +286,7 @@ a{color:var(--tw-sky)}
 </head>
 <body>
 <div class="app">
-  <header class="hd"><h1>CABIN WORK</h1><span class="pill">POWER &amp; ENERGY 3201</span></header>
+  <header class="hd"><h1>CABIN RESEARCH TASK</h1><span class="pill">POWER &amp; ENERGY 3201</span></header>
 
   <section class="card who" aria-label="Your name">
     <label>Your name <input type="text" id="sName" maxlength="40" autocomplete="off"></label>
@@ -531,7 +531,7 @@ if (typeof module !== 'undefined') module.exports = WorkCore;
   $('#fileIn').onchange = async e => {
     try {
       const d = JSON.parse(await e.target.files[0].text());
-      if (d.app !== 'cabin-work') throw new Error('That is not a Cabin Work file.');
+      if (d.app !== 'cabin-work') throw new Error('That is not a Cabin Research Task file.');
       store = { name: d.name || '', cls: d.cls || '', work: d.work || {} }; save();
       $('#sName').value = store.name; $('#sClass').value = store.cls; flash('Opened.');
       open(cur ? cur.id : null, false);

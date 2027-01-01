@@ -371,10 +371,9 @@ a{color:var(--tw-sky)}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SITE = 'https://mrbecktech.github.io/site/courses/science-1206/weather/';
-const LINKS = { 'thunderstorms-tornadoes': ['sims/thunderstorms-tornadoes/', 'Sim 16 Thunderstorms'], hurricanes: ['sims/hurricanes/', 'Sim 17 Hurricanes'],
-  'noreasters-blizzards': ['sims/noreasters-blizzards/', 'Sim 18 Nor’easters'], 'el-nino-la-nina': ['sims/el-nino-la-nina/', 'Sim 15 El Niño'],
-  'weather-fronts': ['sims/weather-fronts/', 'Sim 12 Fronts'], maplab: ['weather-map-lab/', 'Weather Map Lab'], 'energy-budget': ['sims/energy-budget/', 'Sim 01 Energy Budget'],
-  'deep-currents': ['sims/deep-currents/', 'Sim 14 Deep Currents'], pt1: ['u1-review-pt1/', 'Part 1 review'] };
+const LAB_NAME = { 'thunderstorms-tornadoes': 'Thunderstorms and Tornadoes', 'hurricanes': 'Hurricanes', 'noreasters-blizzards': "Nor'easters and Blizzards", 'el-nino-la-nina': 'El Niño and La Niña', 'weather-fronts': 'Weather Fronts',
+  'weather-map-lab': 'Canada Weather Map Lab', 'energy-budget': 'Energy Budget and Albedo', 'deep-currents': 'Deep Ocean Currents', 'u1-review-pt1': 'Review · Unit 1 Part 1' };
+const LINKS = { maplab: 'weather-map-lab', pt1: 'u1-review-pt1' };  // the others are sims
 
 /* Progress: this device only */
 const KEY = 'wx-review-2:v1';
@@ -618,7 +617,7 @@ const CARDS = [
     links: [] }
 ];
 const CARD_OF = {}; CARDS.forEach(c => { CARD_OF[c.id] = c; });
-const linkHTML = l => `<a href="${SITE}${LINKS[l][0]}" target="_blank" rel="noopener">${esc(LINKS[l][1])} ↗</a>`;
+const linkHTML = l => `<a href="${SITE}${LINKS[l] || 'sims/' + l}/" target="_blank" rel="noopener">${esc(LAB_NAME[LINKS[l] || l])} ↗</a>`;
 const cardLabel = id => id === 'R' ? 'Part 1 refresher' : /^E/.test(id) ? 'Extreme weather' : id === 'L' ? 'Land and health' : 'Concept ' + id;
 
 /* ================= PART 3: practice questions ================= */

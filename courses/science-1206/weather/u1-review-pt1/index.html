@@ -377,9 +377,9 @@ a{color:var(--tw-sky)}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SIMS = 'https://mrbecktech.github.io/site/courses/science-1206/weather/sims/';
-const SIM_NAME = { 'energy-budget': '01 Energy Budget', 'heat-transfer': '02 Heat Transfer', 'heat-sinks': '03 Heat Sinks', 'atmosphere-pressure': '04 Atmosphere',
-  'water-cycle': '06 Water Cycle', 'air-masses': '07 Air Masses', 'pressure-systems': '08 Pressure Systems', 'coriolis-effect': '09 Coriolis Effect',
-  'global-winds': '10 Global Winds', 'jet-streams': '11 Jet Streams', 'weather-fronts': '12 Fronts', 'surface-currents': '13 Surface Currents', 'deep-currents': '14 Deep Currents' };
+const LAB_NAME = { 'energy-budget': 'Energy Budget and Albedo', 'heat-transfer': 'Conduction, Convection and Radiation', 'heat-sinks': 'Heat Sinks and Coastal Breezes', 'atmosphere-pressure': 'Layers of the Atmosphere',
+  'water-cycle': 'The Water Cycle and Energy', 'air-masses': 'Air Masses of North America', 'pressure-systems': 'High and Low Pressure Systems', 'coriolis-effect': 'The Coriolis Effect',
+  'global-winds': 'Global Wind Systems', 'jet-streams': 'Jet Streams', 'weather-fronts': 'Weather Fronts', 'surface-currents': 'Ocean Surface Currents', 'deep-currents': 'Deep Ocean Currents' };
 
 /* Progress: this device only */
 const KEY = 'wx-review-1:v1';
@@ -734,7 +734,7 @@ const CARDS = [
     links: ['deep-currents'] }
 ];
 const CARD_OF = {}; CARDS.forEach(c => { CARD_OF[c.id] = c; });
-const linkHTML = s => `<a href="${SIMS}${s}/" target="_blank" rel="noopener">Sim ${esc(SIM_NAME[s])} ↗</a>`;
+const linkHTML = s => `<a href="${SIMS}${s}/" target="_blank" rel="noopener">${esc(LAB_NAME[s])} ↗</a>`;
 const cardLabel = id => id === 'B' ? 'Weather basics' : 'Concept ' + id;
 
 /* ================= PART 3: practice questions ================= */
