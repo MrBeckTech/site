@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Niño and La Niña | Science 1206</title>
 <meta name="tw-titlecard" content="WEATHER · SIM 15|EL NIÑO|AND LA NIÑA.">
+<meta name="tw-canvas" content="off">
 <style>:root{
   --bg:#f4f7fb; --card:#ffffff; --ink:#14202e; --ink2:#465569; --line:#d6dfea;
   --brand:#1d5fbf; --brand2:#e4eefc; --cool:#2a78d6; --warm:#eb6834; --good:#137a3a; --bad:#b42318;
@@ -459,233 +460,281 @@ function at(m,d){d=clamp(d,0,m.len);let lo=0,hi=m.cum.length-1;while(hi-lo>1){co
   const a=m.poly[lo],b=m.poly[hi],seg=m.cum[hi]-m.cum[lo]||1,t=(d-m.cum[lo])/seg;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])];}
 window.Geo={LAND,proj,pathD,fillLand,spline,measure,at,STJOHNS:[-52.7,47.56]};
 })();
+</script>
+<script id="en-core">
+/* What El Niño and La Niña do. No drawing here. e = -1 (strong La Niña) … 0 (normal) … +1 (strong El Niño).
+   Wording follows the textbook (page 38) and the Unit 1 Part 2 Review. Test: node tools/test-weather-sims.mjs */
+const EN=(()=>{
+  const mixn=(a,b,t)=>a+(b-a)*t;
+  /* trade winds: 1 = normal, blowing west. 0 = stopped. Below 0 = reversed, blowing east. */
+  const wind=e=>e>=0?mixn(1,-.6,e):mixn(1,1.6,-e);
+  const upwelling=e=>e>=0?mixn(1,.05,e):mixn(1,1.6,-e);
+  const tempWest=e=>e>=0?mixn(29.3,28.7,e):mixn(29.3,30,-e);
+  const tempEast=e=>e>=0?mixn(23,28,e):mixn(23,20.5,-e);
+  const kind=e=>e>.15?'n':e<-.15?'l':'0';
+  const name=e=>({n:'El Niño',l:'La Niña',0:'Normal'})[kind(e)];
+  const words=e=>{const w=wind(e),u=upwelling(e),k=kind(e);return{
+    winds:w<-.12?'Reversed: blow east':w<.12?'Almost stopped':w<.85?'Weak, blow west':w<=1.15?'Normal, blow west':'Strong, blow west',
+    water:k==='n'?'Spreads east':k==='l'?'Piled up in west':'Stays in the west',
+    upwelling:u<.3?'Almost stopped':u<.85?'Weaker':u<=1.15?'Normal':'Stronger',
+    fish:u<.3?'Very few':u<.85?'Fewer':u<=1.15?'Plenty':'Plenty',
+    rain:k==='n'?(e>.5?'Peru, mid-Pacific':'Moving east'):k==='l'?'Heavy in the west':'In the west'};};
+  const america=e=>({
+    n:{jet:'Farther south',west:'Warm, wet, floods',east:'Near normal',hurricanes:'Fewer, weaker',tornadoes:'Fewer, weaker'},
+    l:{jet:'Weaker, farther north',west:'Colder in Canada',east:'Colder, snowier',hurricanes:'Longer, stronger',tornadoes:'Longer, stronger'},
+    0:{jet:'Near average',west:'Near normal',east:'Near normal',hurricanes:'Near normal',tornadoes:'Near normal'}})[kind(e)];
+  const START=['A normal year','Trade winds blow west and hold the warm water there. Cold water rises off Peru and feeds the fish.'];
+  const STEPS={
+    n:[START,
+      ['The winds reverse','The trade winds weaken, then reverse and blow east. Scientists have not yet pinpointed exactly why this starts.'],
+      ['Warm water moves east','Nothing holds the warm water in the west now, so it spreads back toward South America.'],
+      ['Upwelling weakens','The warm layer off Peru is now thick. Cold, nutrient-rich water can’t reach the surface, so there is less food and fewer fish.'],
+      ['The rain moves east','Air rises and makes rain over the warmest water. Peru gets floods. Indonesia and Australia get drought.'],
+      ['The jet stream shifts south','The storms now heat the air in a different place. That moves the jet stream, the fast wind high above us, farther south.'],
+      ['Winter changes','The jet stream steers storms. The Pacific coast gets an unusually warm, wet winter, often with flooding. Western and central Canada are milder.'],
+      ['Storm season changes','Strong winds high over the Atlantic tear hurricanes apart, so there are fewer, weaker ones. Tornadoes in the east are fewer and weaker too.']],
+    l:[START,
+      ['The trade winds get stronger','They blow west harder than normal. Scientists have not yet pinpointed exactly why this starts.'],
+      ['Warm water piles up in the west','The warm layer gets thicker near Indonesia and thinner near Peru.'],
+      ['Upwelling gets stronger','Cold water reaches the surface easily off Peru, so the eastern Pacific cools.'],
+      ['Rain gets heavier in the west','Indonesia and Australia get heavy rain and floods. The coast of Peru stays very dry.'],
+      ['The jet stream shifts north','It gets weaker and stays farther north over the Pacific.'],
+      ['Winter changes','Eastern North America gets a colder, snowier winter. Western Canada is colder too, and the southern U.S. is drier.'],
+      ['Storm season changes','Winds high over the Atlantic are weaker, so hurricanes can grow. Hurricane and tornado seasons are longer and more powerful.']]};
+  return{wind,upwelling,tempWest,tempEast,kind,name,words,america,STEPS};
+})();
+</script>
+<script>
+/* Drawing kit for the rebuilt weather sims (copied into Weather Fronts and El Niño: fix a bug in both).
+   These pages draw in their own real-sky colours, so tw-canvas is off. */
+const Paint=(()=>{
+  const FONT='"Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,sans-serif';
+  const rng=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+  const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1)).toString(16).padStart(2,'0')).join('');};
+  const ramp=(stops,v)=>{let i=0;while(i<stops.length-2&&v>stops[i+1][0])i++;const a=stops[i],b=stops[i+1];return mix(a[1],b[1],(v-a[0])/(b[0]-a[0]));};
+  /* light text with a dark edge: readable on sky, cloud, land and water */
+  const lab=(g,str,x,y,o)=>{o=o||{};const size=o.size||14,L=String(str).split('\n');g.save();g.globalAlpha=o.alpha==null?1:o.alpha;
+    g.font=`700 ${size}px ${FONT}`;g.textAlign=o.align||'center';g.textBaseline='alphabetic';g.lineJoin='round';
+    L.forEach((s,i)=>{const yy=y+i*size*1.18;g.lineWidth=4.5;g.strokeStyle='rgba(22,13,43,.85)';g.strokeText(s,x,yy);g.fillStyle=o.color||'#ffffff';g.fillText(s,x,yy);});g.restore();};
+  const pill=(g,str,x,y,o)=>{o=o||{};const size=o.size||13;g.save();g.globalAlpha=o.alpha==null?1:o.alpha;g.font=`700 ${size}px ${FONT}`;
+    const L=String(str).split('\n'),w=Math.max(...L.map(s=>g.measureText(s).width))+16,hh=L.length*size*1.2+8;x=clamp(x,w/2+4,(o.W||800)-w/2-4);
+    rr(g,x-w/2,y-hh/2,w,hh,6);g.fillStyle=o.bg||'#160d2b';g.fill();g.lineWidth=2;g.strokeStyle=o.rim||'#000';g.stroke();
+    g.fillStyle=o.fg||'#f6efff';g.textAlign='center';g.textBaseline='alphabetic';L.forEach((s,i)=>g.fillText(s,x,y-hh/2+4+size*(.95+i*1.2)));g.restore();return[x-w/2,y-hh/2,w,hh];};
+  /* clouds are painted once into a small picture, then stamped: cheap enough for a Chromebook */
+  const sprite=(w,hh,fn)=>{const c=document.createElement('canvas');c.width=w*2;c.height=hh*2;const q=c.getContext('2d');q.scale(2,2);fn(q,w,hh);return{c,w,h:hh};};
+  const stamp=(g,s,x,y,k,a)=>{k=k||1;g.save();g.globalAlpha=a==null?1:a;g.drawImage(s.c,x-s.w*k/2,y-s.h*k,s.w*k,s.h*k);g.restore();}; /* x = middle, y = base */
+  const puff=(q,x,y,r,col,hi)=>{const gr=q.createRadialGradient(x-r*.35,y-r*.45,r*.08,x,y,r);gr.addColorStop(0,hi);gr.addColorStop(.86,col);gr.addColorStop(1,col+'00');q.fillStyle=gr;q.beginPath();q.arc(x,y,r,0,TAU);q.fill();};
+  /* cumulonimbus: flat dark base, white tower, optional anvil blown downwind (right) */
+  const tower=(w,hh,anvil)=>sprite(w,hh,(q)=>{const R=rng(7),cx=anvil?w*.4:w*.5,half=w*(anvil?.21:.34);
+    if(anvil){for(let i=0;i<46;i++){const u=i/45,x=w*.06+u*w*.88;puff(q,x,hh*.1+R()*hh*.05+u*hh*.015,hh*(.075-.035*u),mix('#dfe7ef','#eef3f8',R()),'#ffffff');}}
+    const rows=Math.round(hh/15);for(let pass=0;pass<2;pass++)for(let i=0;i<rows;i++){const v=i/(rows-1),y=hh-half*.42-v*(hh*(anvil?.84:.8)-half*.42),wd=half*(1.06-.35*Math.sin(v*2.6)+(v>.8?(v-.8)*1.1:0)),n=5;
+      const col=ramp([[0,'#4d5663'],[.22,'#77828f'],[.5,'#b4bfca'],[.8,'#e3eaf1'],[1,'#f4f8fb']],v),hi=ramp([[0,'#687380'],[.22,'#98a3af'],[.5,'#dbe3ea'],[.8,'#ffffff'],[1,'#ffffff']],v);
+      for(let k=0;k<n;k++){const x=cx+(k/(n-1)-.5)*2*wd*(pass?.72:1)+(R()-.5)*8;puff(q,x,y+(R()-.5)*8,half*(pass?.42:.4)*(.85+R()*.35),col,hi);}}
+    q.globalCompositeOperation='destination-out';q.fillRect(0,hh-3,w,3);});
+  /* a wide rain cloud with a domed, lumpy top and a flat dark base */
+  const heap=(w,hh)=>sprite(w,hh,(q)=>{const R=rng(11),L=[];for(let i=0;i<46;i++){const u=i/45,dome=Math.pow(Math.sin(Math.PI*(.06+u*.88)),.6)*(.8+.2*Math.sin(u*17+1));for(let k=0;k<4;k++){const v=k/3;L.push([w*.11+u*w*.78+(R()-.5)*6,hh*.84-v*dome*hh*.62+(R()-.5)*5,hh*(.15+.03*R()),v*dome]);}}
+    L.sort((a,b)=>a[3]-b[3]);for(const [x,y,r,v] of L)puff(q,x,y,r,ramp([[0,'#4f5966'],[.3,'#8b96a3'],[.6,'#cfd8e0'],[1,'#eef3f7']],v),ramp([[0,'#6b7683'],[.3,'#aeb8c2'],[.6,'#f2f6f9'],[1,'#ffffff']],v));
+    q.globalCompositeOperation='destination-out';q.fillRect(0,hh-4,w,4);});
+  /* fair-weather cumulus */
+  const cumulus=()=>sprite(70,36,(q)=>{const R=rng(3);[[14,24,11],[28,18,15],[44,17,14],[57,25,10],[35,25,13],[22,26,11],[49,26,11]].forEach(([x,y,r])=>puff(q,x,y,r,'#dfe8f0','#ffffff'));q.globalCompositeOperation='destination-out';q.fillRect(0,33,70,3);});
+  return{FONT,rng,mix,ramp,lab,pill,sprite,stamp,puff,tower,heap,cumulus};
+})();
 
 /* @needs world */
 Sim({
   title:'El Niño and La Niña',
   tag:'Section 1.2 · page 38',
-  lead:'Every few years the tropical Pacific and the air above it change together.',
-  source:'Based on Science 1206, Chapter 1, page 38 (the El Niño, La Niña feature). Effects on North America are seasonal tendencies, not guarantees, and vary from one event to the next. The wording follows the textbook; forecasters today describe the La Niña jet stream as wavier and displaced north rather than simply weaker, and Pacific-coast winters vary a good deal from event to event.',
-  alt:'Side view of the equatorial Pacific showing trade winds, warm water, thermocline, upwelling and rain for El Niño, normal and La Niña conditions; a map of North America with the jet stream; and a step-by-step chain reaction.',
-  tabs:[['pac','Pacific Ocean (side view)'],['na','Effects on North America'],['chain','Chain reaction']],
+  lead:'Every few years the winds and water of the Pacific change, and so does weather around the world.',
+  source:'Based on Science 1206, Chapter 1, page 38. These are what usually happens, not guarantees: every event is different. The wording follows the textbook. Forecasters today describe the La Niña jet stream as wavier and farther north rather than simply weaker.',
+  alt:'Side view of the Pacific Ocean at the equator showing winds, warm water, upwelling and rain for El Niño, normal and La Niña years; a map of North America with the effects; and a step-by-step view.',
+  tabs:[['pac','Pacific Ocean'],['na','North America'],['step','Step by step']],
   notice:[
-    '<b>Normal:</b> strong trade winds push warm surface water west toward Indonesia, and cold, nutrient-rich water rises (upwelling) off South America.',
-    '<b>El Niño:</b> the trade winds weaken or reverse, warm water flows back east, upwelling off Peru shrinks and the rain moves east.',
-    '<b>La Niña:</b> the trade winds strengthen. More warm water piles up in the west, upwelling grows and the east gets even cooler.',
-    '<b>Storms:</b> El Niño years bring fewer and weaker hurricanes and tornadoes on the Atlantic coast. La Niña does the opposite: colder, snowier eastern winters, and hurricane and tornado seasons that can be longer and stronger.',
-    'About <b>25% of the world’s weather patterns</b> are affected in an El Niño year, but the effect on Newfoundland and Labrador is weak and uncertain.'],
+    '<b>Normal:</b> trade winds blow west and hold the warm water near Indonesia. Cold, nutrient-rich water rises off Peru.',
+    '<b>El Niño:</b> the winds reverse and blow east. Warm water spreads to Peru, upwelling weakens and fish catches drop.',
+    '<b>La Niña:</b> the opposite. The trade winds get stronger and the eastern Pacific gets cooler.',
+    'The rain follows the warm water.',
+    'About <b>25% of the world’s weather patterns</b> change in an El Niño year. The effect on Newfoundland and Labrador is weak and uncertain.'],
   terms:[
-    ['El Niño','A periodic warming of the surface water in the central and eastern tropical Pacific, with weaker trade winds. Spanish for “the boy”: Peruvian fishers named it for the Christ child because it appears near Christmas. (Your textbook translates the pair as “little brother” and “little sister”.)'],
-    ['La Niña','A periodic cooling of the surface water in the central and eastern tropical Pacific, with stronger trade winds.'],
-    ['Trade winds','Steady winds that blow from east to west near the equator.'],
-    ['Thermocline','The layer of ocean where temperature drops quickly with depth, separating warm surface water from cold deep water.'],
-    ['Upwelling','Cold, nutrient-rich deep water rising to the surface. It feeds huge fish populations off Peru.'],
-    ['ENSO','El Niño–Southern Oscillation: the full name for the El Niño and La Niña cycle. It returns irregularly, about every 2 to 7 years.']],
+    ['El Niño','Every few years the winds across the South Pacific reverse and flow east, and the surface water of the eastern Pacific near the equator warms.'],
+    ['La Niña','The opposite of El Niño: the winds flowing west get stronger, and the surface water near the equator cools.'],
+    ['Trade winds','Winds near the equator that blow from east to west.'],
+    ['Upwelling','Cold, nutrient-rich deep water rising to the surface. It feeds the fish off Peru.'],
+    ['Thermocline','The boundary between warm surface water and cold deep water.']],
   questions:[
-    ['What happens to the trade winds during an El Niño?','They weaken, and in places they reverse and blow eastward. Warm surface water then moves east across the Pacific.'],
-    ['Why do fishers off Peru suffer during an El Niño?','Upwelling of cold, nutrient-rich water weakens, so the warm surface water contains far less food for fish.'],
-    ['How is La Niña different from El Niño?','It is the opposite phase. The trade winds are stronger, the eastern Pacific is cooler than normal, and the jet stream and rainfall patterns shift the other way. La Niña tends to magnify the usual patterns, so eastern North America gets colder, snowier winters.']],
+    ['What happens to the winds during an El Niño?','The trade winds weaken, then reverse and blow east. Warm surface water moves east with them.'],
+    ['Why do fish catches off Peru drop during an El Niño?','Upwelling weakens, so less cold, nutrient-rich water reaches the surface. There is less food for the fish.'],
+    ['How do El Niño and La Niña change North America’s weather?','El Niño: unusually warm, wet winters on the Pacific coast, often with flooding, and fewer, weaker hurricanes and tornadoes on the Atlantic side. La Niña: colder, snowier winters in the east, and longer, more powerful hurricane and tornado seasons.']],
   init(ctx){
-    const C=ctx.canvas(800,430),g=C.g;
-    let e=0,cyc=0,clock=0,step=6,phase='n',stepT=0,autoStep=false;
+    const W=800,H=430,C=ctx.canvas(W,H),g=C.g,{lab,pill,mix,ramp,stamp}=Paint;
+    let e=0,goal=0,cyc=-1,clock=0,season='w',kind='n',step=0,prog=1,auto=false,wait=0;
+    const still=()=>ctx.state.paused;
     /* ---- controls ---- */
-    const sState=Seg({label:'Ocean state',value:'0',options:[['-1','La Niña'],['0','Normal'],['1','El Niño']],onChange:v=>{cyc=0;setE(+v);}});
-    const sE=Slider({label:'Fine-tune: La Niña ↔ El Niño',min:-1,max:1,step:.05,value:0,fmt:v=>v>.15?'El Niño '+Math.round(v*100)+'%':v<-.15?'La Niña '+Math.round(-v*100)+'%':'Normal',onInput:v=>{cyc=0;e=v;sync();}});
-    const bCyc=Btn('▶ Run one full cycle',()=>{cyc=1;cycT=0;},'wide');
-    let cycT=0;
-    const pE=ctx.panel(['pac','na']);pE.append(sState,sE,bCyc);
-    function setE(v){e=v;sE.set(v,true);sync();}
-    function sync(){sState.set(e>.6?'1':e<-.6?'-1':Math.abs(e)<.05?'0':sState.get(),true);}
-    /* chain tab controls */
-    const sPh=Seg({label:'Show the chain reaction for',value:'n',options:[['n','El Niño'],['l','La Niña']],onChange:v=>{phase=v;step=1;stepT=0;}});
-    const bPrev=Btn('◀ Back',()=>{step=Math.max(1,step-1);autoStep=false;},'');
-    const bNext=Btn('Next step ▶',()=>{step=Math.min(6,step+1);autoStep=false;},'primary');
-    const bAuto=Btn('Play all steps',()=>{step=1;stepT=0;autoStep=true;},'wide');
-    const pCh=ctx.panel(['chain']);pCh.append(sPh,h('div',{class:'seg'},bPrev,bNext),h('div',{style:{height:'6px'}}),bAuto);
-    const ro=Readout([['a','Ocean state'],['b','Trade winds'],['c','Warm water'],['d','Upwelling off Peru'],['e','Heavy rain']]);
-    const roN=Readout([['a','Jet stream'],['b','Western & central Canada'],['c','Southern U.S.'],['d','Newfoundland & Labrador']]);
-    const note=Callout();
-    ctx.info.append(ro,roN,note);
-    const stateName=()=>e>.15?(e>.7?'Strong El Niño':'El Niño'):e<-.15?(e<-.7?'Strong La Niña':'La Niña'):'Normal';
-    let lastKey='';
+    const sState=Seg({label:'Pacific Ocean',value:'0',options:[['-1','La Niña'],['0','Normal'],['1','El Niño']],onChange:v=>{cyc=-1;goal=+v;if(still())e=goal;}});
+    const sE=Slider({label:'Strength',min:-1,max:1,step:.05,value:0,fmt:v=>EN.kind(v)==='0'?'Normal':EN.name(v)+' '+Math.round(Math.abs(v)*100)+'%',onInput:v=>{cyc=-1;e=goal=v;}});
+    const sSeason=Seg({label:'Show',value:'w',options:[['w','Winter'],['s','Storm season']],onChange:v=>{season=v;}});
+    ctx.panel(['pac','na']).append(sState,sE);
+    ctx.panel(['na']).append(sSeason);
+    ctx.panel(['pac']).append(Btn('▶ Run one full cycle',()=>{cyc=0;if(ctx.state.paused)playBtn().click();},'wide'));
+    const playBtn=()=>[...document.querySelectorAll('.ctl-actions .btn')].find(b=>/Play|Pause/.test(b.textContent));
+    const go=(s,anim)=>{step=clamp(s,0,7);prog=anim&&!still()?0:1;wait=0;say();};
+    const sKind=Seg({label:'Follow',value:'n',options:[['n','El Niño'],['l','La Niña']],onChange:v=>{kind=v;auto=false;go(0);}});
+    const bBack=Btn('◀ Back',()=>{auto=false;go(step-1);}),bNext=Btn('Next step ▶',()=>{auto=false;go(step===7?0:step+1,true);},'primary');
+    const bAll=Btn('Play all steps',()=>{if(still())playBtn().click();auto=true;go(0);},'wide');
+    const pStep=ctx.panel(['step']);pStep.append(sKind,h('div',{class:'seg',style:{margin:'0 0 8px'}},bBack,bNext),bAll);
+    /* ---- readings sit beside the picture, so they are on screen while you move the slider ---- */
+    const roP=Readout([['a','Winds'],['b','Warm water'],['c','Upwelling'],['d','Fish off Peru'],['e','Rain']]);
+    const roN=Readout([['a','Jet stream'],['b','Pacific coast'],['c','The east']]),roS=Readout([['d','Hurricanes'],['e','Tornadoes']]);
+    const note=Callout();note.style.margin='8px 0 0';
+    ctx.controls.append(roP,roN,roS,note);
+    const css=(r)=>{r.style.gridTemplateColumns='auto 1fr';return r;};css(roP);css(roN);css(roS);
+    let last='';
+    function say(){
+      if(ctx.tab!=='step')return;const s=EN.STEPS[kind][step];
+      note.say((step?step+' of 7 · ':'Start · ')+s[0],s[1],kind==='n'?'warm':'');
+      bBack.disabled=step===0;bBack.style.opacity=step?1:.45;bNext.textContent=step===7?'↺ Start again':'Next step ▶';
+    }
     function upd(){
-      ro.hidden=ctx.tab!=='pac';roN.hidden=ctx.tab!=='na';note.hidden=ctx.tab==='chain';
-      const w=e>=0?lerp(1,.1,e):lerp(1,1.5,-e),u=e>=0?lerp(1,.05,e):lerp(1,1.6,-e);
-      ro.set('a',stateName());ro.set('b',w>1.15?'Stronger than normal':w<.7?'Weak':w<.95?'Weaker than normal':'Normal');
-      ro.set('c',e>.15?'Moves east':e<-.15?'Piled up in the west':'Pooled in the west');ro.set('d',u>1.15?'Stronger':u<.5?'Weak':u<.95?'Weaker':'Normal');
-      ro.set('e',e>.3?'Central Pacific, Peru':e<-.3?'Indonesia, Australia':'Western Pacific');
-      roN.set('a',e>.3?'Farther south':e<-.3?'Weaker, farther north':'Near average');
-      roN.set('b',e>.3?'Milder winter':e<-.3?'Colder, snowier winter':'Near normal');
-      roN.set('c',e>.3?'Wetter than normal':e<-.3?'Drier than normal':'Near normal');
-      roN.set('d','Weak, uncertain effect');
-      const key=ctx.tab+(e>.3?'n':e<-.3?'l':'0');
-      if(key!==lastKey){lastKey=key;
-        if(ctx.tab==='pac'){
-          if(e>.3)note.say('El Niño','Weak trade winds let the warm water flow east. Rising cold water off Peru is cut off, fish disappear, and the rain moves east. Indonesia and Australia get drought.','warm');
-          else if(e<-.3)note.say('La Niña','Strong trade winds pile up warm water in the west and strengthen upwelling in the east. Rain is heavy in Indonesia and Australia and the Peruvian coast is very dry.','');
-          else note.say('Normal','Trade winds push warm water west. The thermocline is deep in the west and shallow in the east. Rain falls over the warm water in the west.','good');}
-        else if(ctx.tab==='na'){
-          if(e>.3)note.say('El Niño winter','The jet stream shifts south over the Pacific. The Pacific coast often gets warm, wet winters, sometimes with flooding. Western and central Canada are often milder than normal, and the southern U.S. is wetter. Effects on Newfoundland and Labrador are weak.','warm');
-          else if(e<-.3)note.say('La Niña winter','The jet stream is weaker and stays farther north. Cold air pushes into western and central Canada, so winters tend to be colder and snowier. The southern U.S. is drier. Effects on Newfoundland and Labrador are weak.','');
-          else note.say('Normal winter','Move the slider toward El Niño or La Niña to see how the jet stream and winter weather shift.','good');}
-      }
+      roP.hidden=ctx.tab!=='pac';roN.hidden=ctx.tab!=='na'||season!=='w';roS.hidden=ctx.tab!=='na'||season==='w';
+      if(ctx.tab==='step')return;
+      const w=EN.words(e),n=EN.america(e),k=EN.kind(e);
+      roP.set('a',w.winds);roP.set('b',w.water);roP.set('c',w.upwelling);roP.set('d',w.fish);roP.set('e',w.rain);
+      roN.set('a',n.jet);roN.set('b',n.west);roN.set('c',n.east);roS.set('d',n.hurricanes);roS.set('e',n.tornadoes);
+      const key=ctx.tab+k+(ctx.tab==='na'?season:'')+(k==='n'&&EN.wind(e)<-.12);
+      if(key===last)return;last=key;
+      if(ctx.tab==='pac')note.say(EN.name(e),k==='n'?(EN.wind(e)<-.12?'The winds reverse over the west and middle of the Pacific. Warm water and rain move east.':'The trade winds weaken. Warm water starts to spread east.'):k==='l'?'Strong trade winds pile warm water in the west. Cold water rises off Peru.':'Trade winds hold the warm water, and the rain, in the west.',k==='n'?'warm':k==='l'?'':'good');
+      else if(season==='w')note.say(k==='0'?'A normal winter':EN.name(e)+' winter',k==='0'?'Pick El Niño or La Niña to see what changes.':'The jet stream steers storms, so when it moves, winter weather moves too.',k==='n'?'warm':k==='l'?'':'good');
+      else note.say(k==='0'?'A normal storm season':EN.name(e)+' storm season',k==='n'?'Strong winds high over the Atlantic tear hurricanes apart.':k==='l'?'Winds high over the Atlantic are weaker, so hurricanes can grow.':'Pick El Niño or La Niña to see what changes.',k==='n'?'warm':k==='l'?'':'good');
     }
-    ctx.onTab=(id)=>{lastKey='';upd();ctx.setCaption(CAP[id]);};
-    ctx.onReset=()=>{cyc=0;setE(0);phase='n';sPh.set('n',true);step=6;autoStep=false;};
-    const CAP={pac:'<b>Side view of the equatorial Pacific.</b> West is on the left (Indonesia and Australia), east is on the right (South America). Move the slider or run a full cycle.',na:'<b>Winter effects on North America.</b> The jet stream and typical winter temperatures change with El Niño and La Niña.',chain:'<b>Chain reaction.</b> Step through the events. Each step causes the next.'};
+    const CAP={pac:'<b>Side view along the equator.</b> Water colour shows temperature.',na:'<b>What usually happens in North America.</b>',step:'<b>Each step causes the next.</b> Press Next step.'};
     ctx.setCaption(CAP.pac);
-    /* ---- helpers ---- */
-    const S=smooth;
-    const xL=62,xR=738,y0=205,ppm=.7;
-    /* ---- Pacific side view ---- */
-    function drawPac(dt){
-      const w=e>=0?lerp(1,.1,e):lerp(1,1.5,-e),u=e>=0?lerp(1,.05,e):lerp(1,1.6,-e);
-      const dW=e>=0?lerp(150,120,e):lerp(150,190,-e),dE=e>=0?lerp(45,110,e):lerp(45,25,-e);
-      const xc=e>=0?lerp(230,470,e):lerp(230,140,-e),xs=e>=0?lerp(660,610,e):lerp(660,715,-e);
-      const Tw=e>=0?lerp(29.5,29,e):lerp(29.5,30,-e),Te=e>=0?lerp(23,28,e):lerp(23,20.5,-e);
-      const fx=x=>(x-xL)/(xR-xL);
-      const tcY=x=>y0+ppm*(dW+(dE-dW)*fx(x));
-      const sY=x=>y0+(fx(x)-.5)*8*(1-.8*e);
-      /* sky */
-      const sk=g.createLinearGradient(0,0,0,y0);sk.addColorStop(0,'#c9def2');sk.addColorStop(1,'#eaf4fb');g.fillStyle=sk;g.fillRect(0,0,800,y0+10);
-      /* ocean base */
-      const NP=60;
-      g.beginPath();g.moveTo(xL,sY(xL));for(let i=0;i<=NP;i++){const x=xL+(xR-xL)*i/NP;g.lineTo(x,sY(x));}g.lineTo(xR,412);g.lineTo(xL,412);g.closePath();
-      const dg=g.createLinearGradient(0,y0,0,412);dg.addColorStop(0,'#3a7bc4');dg.addColorStop(1,'#16346b');g.fillStyle=dg;g.fill();
-      /* warm layer */
-      g.save();g.beginPath();g.moveTo(xL,sY(xL));for(let i=0;i<=NP;i++){const x=xL+(xR-xL)*i/NP;g.lineTo(x,sY(x));}for(let i=NP;i>=0;i--){const x=xL+(xR-xL)*i/NP;g.lineTo(x,tcY(x));}g.closePath();g.clip();
-      const wg=g.createLinearGradient(xL,0,xR,0);const tt=T=>heat(clamp((T-19)/12,0,1));
-      const Tx=x=>Tw+(Te-Tw)*S(clamp((fx(x)-.15)/.8,0,1));
-      for(let k=0;k<=10;k++){wg.addColorStop(k/10,tt(Tx(xL+(xR-xL)*k/10)));}
-      g.fillStyle=wg;g.fillRect(xL,y0-20,xR-xL,260);
-      g.restore();
-      /* thermocline line */
-      g.beginPath();for(let i=0;i<=NP;i++){const x=xL+(xR-xL)*i/NP;i?g.lineTo(x,tcY(x)):g.moveTo(x,tcY(x));}g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2.5;g.setLineDash([9,6]);g.stroke();g.setLineDash([]);
-      txt(g,'Thermocline',xL+200,tcY(xL+200)+24,{size:12,color:'#fff',weight:800,haloColor:'rgba(15,40,90,.75)'});
-      txt(g,'Warm surface water',xL+240,y0+30,{size:12,color:'#5a1a02',weight:800,halo:false});
-      txt(g,'Cold deep water',xR-190,400,{size:12,color:'#dcebff',weight:800,halo:false});
-      txt(g,Math.round(Tw)+' °C',xL+14,y0-8,{size:12,color:'#5a1a02',weight:800,halo:false});
-      txt(g,Math.round(Te)+' °C',xR-14,y0-8,{size:12,align:'right',color:'#14202e',weight:800,halo:false});
-      txt(g,'about '+Math.round(dW)+' m',xL+14,tcY(xL)+18,{size:11,color:'#fff',weight:700,haloColor:'rgba(15,40,90,.6)'});
-      txt(g,'about '+Math.round(dE)+' m',xR-14,tcY(xR)+18,{size:11,align:'right',color:'#fff',weight:700,haloColor:'rgba(15,40,90,.6)'});
-      /* land */
-      g.fillStyle='#8a7a52';g.beginPath();g.moveTo(0,y0+2);g.lineTo(0,412);g.lineTo(xL,412);g.lineTo(xL,y0-6);g.lineTo(xL-14,y0-12);g.lineTo(xL-30,y0-8);g.lineTo(10,y0-1);g.closePath();g.fill();
-      g.fillStyle='#6e6350';g.beginPath();g.moveTo(800,y0+1);g.lineTo(800,y0-90);g.lineTo(790,y0-70);g.lineTo(778,y0-98);g.lineTo(770,y0-60);g.lineTo(760,y0-30);g.lineTo(xR,y0-6);g.lineTo(xR,412);g.lineTo(800,412);g.closePath();g.fill();
-      g.fillStyle='#fff';g.beginPath();g.moveTo(778,y0-98);g.lineTo(772,y0-80);g.lineTo(784,y0-80);g.closePath();g.fill();
-      txt(g,'Indonesia\nAustralia',8,395,{size:11,color:'#fff',weight:800,haloColor:'rgba(0,0,0,.4)',halo:true});
-      txt(g,'South\nAmerica',xR+2,395,{size:11,color:'#fff',weight:800,haloColor:'rgba(0,0,0,.4)'});
-      /* land badges */
-      const badge=(x,y,s,col)=>{g.font='800 11px system-ui';const wd=g.measureText(s).width+12;x=clamp(x,wd/2+3,797-wd/2);g.fillStyle=col;rr(g,x-wd/2,y-11,wd,20,9);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(s,x,y+4);};
-      if(e>.3){badge(30,y0-30,'Drought','#b3560f');badge(770,y0-108,'Floods','#1a56b0');}
-      else if(e<-.3){badge(30,y0-30,'Heavy rain','#1a56b0');badge(770,y0-108,'Dry coast','#b3560f');}
-      /* clouds and rain */
-      const ci=e>=0?lerp(1,.85,e):lerp(1,1.25,-e);
-      const cb=(x,sc,dark)=>{for(let k=0;k<3;k++)cloud(g,x-30*sc,y0-78-k*22*sc,sc*(1-.12*k),k===0?(dark?'#7d8996':'#a7b1bd'):k===1?'#c9d1da':'#eef2f6');};
-      cb(xc,.8*ci,true);
-      const rain=(x0,x1,str)=>{g.strokeStyle='rgba(28,88,184,'+(.35+.4*str)+')';g.lineWidth=1.5;g.lineCap='round';const n=Math.round(30*str);for(let i=0;i<n;i++){const x=x0+(x1-x0)*((i*53%n)/n),ph=((clock*.9+i*.37)%1),y=y0-88+ph*82;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+9);g.stroke();}};
-      rain(xc-52*ci,xc+52*ci,ci*.9);
-      if(e>.5){const s2=(e-.5)*2;cb(690,.5*s2+.2,true);rain(650,730,s2*.7);}
-      /* Walker circulation loop */
-      const top=64,bot=y0-24;
-      const lp=PolyPath([[xc,bot],[xc,top],[xs,top],[xs,bot],[xc,bot]]);
-      g.lineWidth=14;g.lineCap='round';g.lineJoin='round';g.strokeStyle='rgba(255,255,255,'+(.25+.15*w)+')';g.beginPath();g.moveTo(xc,bot);g.lineTo(xc,top);g.lineTo(xs,top);g.lineTo(xs,bot);g.lineTo(xc,bot);g.stroke();
-      const ND=16,sp=.03+.10*w;
-      for(let i=0;i<ND;i++){const d=(((i/ND)+clock*sp*(60/Math.max(200,lp.len))*3)%1)*lp.len,pp=lp.at(d);g.beginPath();g.arc(pp[0],pp[1],4.5,0,TAU);g.fillStyle='#fff';g.fill();g.strokeStyle='#4a6a8f';g.lineWidth=1.5;g.stroke();}
-      txt(g,'Air rises',xc-8,(top+bot)/2,{size:11,align:'right',color:'#1a3f80',weight:800});
-      txt(g,'Air sinks',xs+8,(top+bot)/2,{size:11,color:'#1a3f80',weight:800});
-      /* pressure */
-      const pill=(x,s,col)=>{g.font='800 12px system-ui';const wd=g.measureText(s).width+14;g.fillStyle=col;rr(g,x-wd/2,16,wd,22,8);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(s,x,32);};
-      pill(xc,'Low pressure','#2a3fa8');pill(xs,'High pressure','#b5480f');
-      const dp=e>=0?lerp(1,.25,e):lerp(1,1.4,-e);
-      /* trade wind arrows along the surface return flow */
-      {const ay=bot-13,len=64*w+8,n=Math.max(2,Math.floor((xs-xc)/120));for(let i=0;i<n;i++){const xx=xc+(i+.5)*(xs-xc)/n;arrow(g,xx+len/2,ay,xx-len/2,ay,{color:'#2f4c73',w:4,head:12});}
-      txt(g,'Trade winds: '+(w>1.15?'strong':w<.5?'very weak':w<.9?'weak':'normal'),(xc+xs)/2,ay-14,{size:12,align:'center',color:'#1e3556',weight:800});}
-      /* upwelling */
-      g.globalAlpha=1;
-      for(let i=0;i<4;i++){const x=xR-130+i*32,len=Math.max(0,70*u);if(len>6){const yb=tcY(x)+8;arrow(g,x,yb,x,yb-Math.min(len,yb-y0-6),{color:'#7fe0ff',w:3,head:10});}}
-      txt(g,'Upwelling',xR-82,tcY(xR-82)+38,{size:11,align:'center',color:'#e8faff',weight:800,haloColor:'rgba(10,40,90,.7)'});
-      /* fish */
-      const nf=Math.round(7*Math.pow(u,1.2)),fs=[[600,y0+30],[640,y0+42],[690,y0+26],[720,y0+52],[668,y0+58],[620,y0+62],[705,y0+72],[585,y0+48]];
-      for(let i=0;i<Math.min(nf,fs.length);i++){const [fx0,fy0]=fs[i],fx1=fx0+Math.sin(clock*1.2+i)*8;g.fillStyle='#f3f6fa';g.beginPath();g.ellipse(fx1,fy0,8,4,0,0,TAU);g.fill();g.beginPath();g.moveTo(fx1+7,fy0);g.lineTo(fx1+13,fy0-4);g.lineTo(fx1+13,fy0+4);g.closePath();g.fill();}
-      /* west and east labels */
-      txt(g,'WEST',xL+4,y0-124,{size:10,color:'#465569',weight:800,halo:false});txt(g,'EAST',xR-4,y0-124,{size:10,align:'right',color:'#465569',weight:800,halo:false});
-    }
-    /* ---- North America map ---- */
-    const BOX={lon0:-170,lon1:-40,lat0:8,lat1:72,x:8,y:22,w:784,h:388},P=Geo.proj(BOX);
-    const JN=[[-170,42],[-150,45],[-135,48],[-120,47],[-105,45],[-90,43],[-75,45],[-60,47],[-45,50]];
-    const JE=[[-170,35],[-150,35],[-135,33],[-120,33],[-105,34],[-90,37],[-75,40],[-60,44],[-45,48]];
-    const JL=[[-170,48],[-150,54],[-135,58],[-122,53],[-108,48],[-96,45],[-82,49],[-68,53],[-52,52],[-42,52]];
-    const jetPts=()=>{const A=e>=0?JE:JL,t=Math.abs(e);return JN.map((p,i)=>{const q=A[Math.min(i,A.length-1)];return[p[0],lerp(p[1],q[1],t)];});};
-    const REG={
-      mild:[[-140,65],[-115,66],[-95,62],[-88,52],[-95,46],[-120,44],[-128,50],[-138,58]],
-      wet:[[-125,32],[-100,27],[-82,27],[-78,34],[-90,36],[-108,36],[-120,38]],
-      pnw:[[-132,44],[-118,44],[-118,52],[-134,56]]
-    };
-    const poly=(pts,fill,alpha,stroke)=>{g.beginPath();pts.forEach(([lo,la],i)=>{const p=P(lo,la);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});g.closePath();g.globalAlpha=alpha;g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=1.5;g.setLineDash([6,4]);g.stroke();g.setLineDash([]);}g.globalAlpha=1;};
-    function drawNA(dt){
-      g.fillStyle='#cfe4f6';g.fillRect(BOX.x,BOX.y,BOX.w,BOX.h);
-      g.save();g.beginPath();g.rect(BOX.x,BOX.y,BOX.w,BOX.h);g.clip();
-      Geo.fillLand(g,P,'#eef1e2','rgba(90,110,85,.65)');
-      const ep=Math.max(e,0),en=Math.max(-e,0);
-      poly(REG.mild,'#f08a3c',.5*ep,ep>.3?'#c05010':null);poly(REG.wet,'#2b9a6b',.55*ep,ep>.3?'#17663f':null);
-      poly(REG.mild,'#3b78d6',.5*en,en>.3?'#1a4faa':null);poly(REG.wet,'#d7b24a',.55*en,en>.3?'#8a6a10':null);poly(REG.pnw,'#8fbdf2',.6*en,null);
-      /* jet */
-      const jp=Geo.spline(jetPts(),12).map(([lo,la])=>P(lo,la)),m=Geo.measure(jp);
-      g.lineCap='round';g.lineJoin='round';g.beginPath();jp.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=15;g.stroke();g.strokeStyle='#5a2b86';g.lineWidth=8;g.stroke();
-      const spc=34,off=(clock*70)%spc;for(let d=off;d<m.len;d+=spc){const [x,y,a]=Geo.at(m,d);g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(6,0);g.lineTo(-5,-5);g.lineTo(-2,0);g.lineTo(-5,5);g.closePath();g.fillStyle='#fff';g.fill();g.restore();}
-      g.restore();
-      g.strokeStyle='#8494a8';g.lineWidth=1.5;g.strokeRect(BOX.x,BOX.y,BOX.w,BOX.h);
-      /* labels */
-      const lab=(lon,lat,s,col)=>{const p=P(lon,lat);txt(g,s,p[0],p[1],{size:12,align:'center',color:col,weight:800,haloColor:'rgba(255,255,255,.8)'});};
-      const jm=jetPts()[1];lab(-160,jm[1]+11-(e>=0?0:0),'Jet stream','#4a2273');
-      if(ep>.3){lab(-108,56,'Milder\nwinter','#8f3a08');lab(-98,32,'Wetter than\nnormal','#0f5a35');}
-      if(en>.3){lab(-108,56,'Colder, snowier\nwinter','#1a3f80');lab(-98,32,'Drier than\nnormal','#6a5008');lab(-127,47,'Wetter,\nmore snow','#1a3f80');}
-      lab(-108,22,'Mexico','#7a8798');lab(-125,15,'Pacific Ocean','#4a6a8f');lab(-58,20,'Atlantic Ocean','#4a6a8f');
-      const sj=P(...Geo.STJOHNS);g.fillStyle='#b42318';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(sj[0],sj[1],6,0,TAU);g.fill();g.stroke();
-      txt(g,'St. John’s',sj[0]-9,sj[1]-9,{size:12,align:'right',color:'#8f1a10',weight:800});
-      txt(g,'Weak, uncertain\neffect here',sj[0]-8,sj[1]+18,{size:11,align:'right',color:'#8f1a10',weight:700});
-      txt(g,stateName()+' winter (December to February)',BOX.x+8,BOX.y+BOX.h-8,{size:13,color:'#14202e',weight:800});
-    }
-    /* ---- chain reaction ---- */
-    const CH={n:[
-      ['Trade winds weaken','The pressure difference across the Pacific shrinks, so the steady east-to-west winds weaken.','#2f4c73'],
-      ['Warm water moves east','The warm pool that was piled up near Indonesia and Australia flows back toward South America.','#b3400f'],
-      ['Upwelling weakens','Cold, nutrient-rich water stops rising off Peru. Fish leave and fisheries suffer.','#1a56b0'],
-      ['Rain moves east','Heavy rain and floods reach Peru and Ecuador. Indonesia and Australia get drought and fires.','#1a56b0'],
-      ['The jet stream shifts','The jet stream over the Pacific and North America sags south.','#5a2b86'],
-      ['North American weather changes','Winters tend to be milder in western and central Canada and wetter in the southern U.S. Effects on Newfoundland and Labrador are weaker and uncertain.','#8f3a08']],
-      l:[
-      ['Trade winds strengthen','The pressure difference across the Pacific grows, so the east-to-west winds blow harder.','#2f4c73'],
-      ['More warm water piles up in the west','Stronger winds push extra warm water toward Indonesia and Australia.','#b3400f'],
-      ['Upwelling strengthens','More cold, nutrient-rich water rises off Peru. The eastern Pacific is cooler than normal.','#1a56b0'],
-      ['Rain shifts west','Heavy rain and floods fall on Indonesia and Australia. The Peruvian coast is very dry.','#1a56b0'],
-      ['The jet stream shifts','The jet stream weakens and stays farther north over North America.','#5a2b86'],
-      ['North American weather changes','Winters tend to be colder and snowier in western and central Canada and drier in the southern U.S. Effects on Newfoundland and Labrador are weaker and uncertain.','#1a3f80']]};
-    const wrapText=(s,maxW,size)=>{g.font='500 '+size+'px system-ui';const words=s.split(' '),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}if(cur)lines.push(cur);return lines;};
-    function drawChain(dt){
-      if(autoStep&&dt>0){stepT+=dt;if(stepT>3.2){stepT=0;if(step<6)step++;else autoStep=false;}}
-      g.fillStyle='#f4f8fc';g.fillRect(0,0,800,430);
-      const data=CH[phase],col0=phase==='n'?'#e2571f':'#1f63c9';
-      txt(g,phase==='n'?'El Niño: how one change leads to the next':'La Niña: how one change leads to the next',400,28,{size:17,align:'center',color:'#14202e',weight:800,halo:false});
-      const cw=244,ch=166,gx=16,gy=24,x0=(800-(3*cw+2*gx))/2,y0c=52;
-      for(let i=0;i<6;i++){const r=Math.floor(i/3),c=i%3,x=x0+c*(cw+gx),y=y0c+r*(ch+gy),on=i<step,cur=i===step-1;
-        g.globalAlpha=on?1:.32;
-        g.fillStyle='#fff';rr(g,x,y,cw,ch,14);g.fill();g.lineWidth=cur?4:2;g.strokeStyle=cur?data[i][2]:'#c9d6e6';g.stroke();
-        g.fillStyle=data[i][2];g.beginPath();g.arc(x+26,y+28,16,0,TAU);g.fill();txt(g,String(i+1),x+26,y+34,{size:17,align:'center',color:'#fff',weight:800,halo:false});
-        const tl=wrapText(data[i][0],cw-70,15);g.font='800 15px system-ui';tl.forEach((l,k)=>txt(g,l,x+50,y+26+k*18,{size:15,color:'#14202e',weight:800,halo:false}));
-        const bl=wrapText(data[i][1],cw-28,13),by=y+62+(tl.length>1?14:0);bl.forEach((l,k)=>txt(g,l,x+14,by+k*16,{size:13,color:'#34465c',weight:500,halo:false}));
-        g.globalAlpha=1;
-        if(i%3<2){const ax=x+cw+2,ay=y+ch/2;g.globalAlpha=on&&i<step-1?1:.3;arrow(g,ax,ay,ax+gx-4,ay,{color:'#5b6b7d',w:3,head:9});g.globalAlpha=1;}
+    ctx.onTab=id=>{last='';auto=false;ctx.setCaption(CAP[id]);upd();if(id==='step')go(0);};
+    ctx.onReset=()=>{cyc=-1;goal=e=0;sState.set('0',true);sE.set(0,true);season='w';sSeason.set('w',true);kind='n';sKind.set('n',true);auto=false;last='';go(0);};
+    /* ================= Pacific side view ================= */
+    const xL=72,xR=728,y0=212,yB=430;
+    const SST=[[20,'#2f86dd'],[22,'#3fb3d8'],[24,'#7fd0a0'],[26,'#ffd65a'],[28,'#ff9838'],[30,'#e5432b']];
+    const cloudA=Paint.heap(190,100);
+    /* winds, water, upwelling and rain each get their own value, so Step by step can change one at a time */
+    function pacific(ew,et,eu,er,hot){
+      const w=EN.wind(ew),u=EN.upwelling(eu),P=(a,b,c,t)=>t>=0?lerp(b,c,t):lerp(b,a,-t);
+      const dW=P(150,118,84,et),dE=P(14,32,78,et),Tw=EN.tempWest(et),Te=EN.tempEast(et);
+      const f=x=>(x-xL)/(xR-xL),Tx=x=>Tw+(Te-Tw)*smooth((f(x)-P(.15,.3,.3,et))/(P(.62,.7,.7,et)));
+      const ty=x=>y0+dW+(dE-dW)*Math.pow(f(x),.9),sy=x=>y0+(f(x)-.5)*P(12,8,-3,et)+Math.sin(x*.05+clock*1.6)*1.2;
+      const sk=g.createLinearGradient(0,0,0,y0);sk.addColorStop(0,'#3f8fd6');sk.addColorStop(1,'#bfe3f7');g.fillStyle=sk;g.fillRect(0,0,W,y0+14);
+      /* cold deep water, then the warm layer on top */
+      const surf=()=>{g.moveTo(xL-4,sy(xL));for(let x=xL;x<=xR+4;x+=8)g.lineTo(x,sy(x));};
+      const deep=g.createLinearGradient(0,y0,0,yB);deep.addColorStop(0,'#1f6fc0');deep.addColorStop(1,'#0c2c63');
+      g.beginPath();surf();g.lineTo(xR+4,yB);g.lineTo(xL-4,yB);g.closePath();g.fillStyle=deep;g.fill();
+      const wg=g.createLinearGradient(xL,0,xR,0);for(let i=0;i<=16;i++)wg.addColorStop(i/16,ramp(SST,Tx(xL+(xR-xL)*i/16)));
+      g.beginPath();surf();for(let x=xR+4;x>=xL-4;x-=8)g.lineTo(x,ty(clamp(x,xL,xR)));g.closePath();g.fillStyle=wg;g.fill();
+      g.beginPath();for(let x=xL;x<=xR;x+=8)g.lineTo(x,ty(x));g.strokeStyle='#ffffff';g.lineWidth=2.5;g.setLineDash([8,6]);g.stroke();g.setLineDash([]);
+      /* land: the west dries out in El Niño; Peru floods */
+      const dry=clamp(er*1.3,0,1),grass=mix('#4f9a4a','#c2a25a',dry);
+      g.fillStyle='#8a6a48';g.beginPath();g.moveTo(0,y0-16);g.quadraticCurveTo(36,y0-30,xL-8,y0-6);g.lineTo(xL,y0+4);g.lineTo(xL,yB);g.lineTo(0,yB);g.closePath();g.fill();
+      g.strokeStyle=grass;g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(0,y0-15);g.quadraticCurveTo(36,y0-29,xL-9,y0-5);g.stroke();
+      for(const [x,y,s] of [[18,y0-22,1],[44,y0-21,.85]]){g.strokeStyle='#6b4a2c';g.lineWidth=3*s;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+4*s,y-14*s,x+2*s,y-26*s);g.stroke();
+        g.strokeStyle=mix('#2f7d3a','#a8813c',dry);g.lineWidth=3*s;for(const a of [-2.8,-2.2,-1,-.3]){g.beginPath();g.moveTo(x+2*s,y-26*s);g.quadraticCurveTo(x+2*s+Math.cos(a)*9*s,y-30*s+Math.sin(a)*6*s,x+2*s+Math.cos(a)*16*s,y-22*s+Math.sin(a)*4*s);g.stroke();}}
+      g.fillStyle='#8d7355';g.beginPath();g.moveTo(xR,y0+4);g.lineTo(742,y0-14);g.lineTo(756,y0-58);g.lineTo(764,y0-44);g.lineTo(778,y0-96);g.lineTo(788,y0-70);g.lineTo(W,y0-88);g.lineTo(W,yB);g.lineTo(xR,yB);g.closePath();g.fill();
+      g.fillStyle='#ffffff';g.beginPath();g.moveTo(778,y0-96);g.lineTo(772,y0-74);g.lineTo(777,y0-79);g.lineTo(783,y0-73);g.lineTo(784,y0-81);g.closePath();g.fill();
+      const flood=clamp((er-.5)*2,0,1);if(flood>0){g.globalAlpha=flood;g.strokeStyle='#3fa0f0';g.lineWidth=4;g.beginPath();g.moveTo(774,y0-60);g.quadraticCurveTo(756,y0-34,758,y0-20);g.quadraticCurveTo(750,y0-6,xR+4,y0+2);g.stroke();g.globalAlpha=1;}
+      lab(g,'Indonesia\nAustralia',xL/2,yB-30,{size:13});lab(g,'Peru\n(South\nAmerica)',(xR+W)/2,yB-42,{size:13});
+      /* air circulation: rises over the warmest water, sinks far away */
+      const xc=P(96,132,505,er),xs=w>=0?P(655,640,640,ew):140,top=66,bot=y0-20,pow=clamp(Math.abs(w)*1.5,0,1);
+      if(pow>.06&&Math.abs(xs-xc)>90){
+        const path=PolyPath([[xc,bot],[xc,top],[xs,top],[xs,bot],[xc,bot]]);g.save();g.globalAlpha=pow;
+        g.strokeStyle='rgba(255,255,255,.38)';g.lineWidth=13;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(xc,bot);g.lineTo(xc,top);g.lineTo(xs,top);g.lineTo(xs,bot);g.lineTo(xc,bot);g.stroke();
+        const gap=38,off=(clock*46*Math.abs(w))%gap;g.fillStyle='#2d4f7c';
+        for(let d=off;d<path.len;d+=gap){const a=path.at(d),b=path.at(d+1.5),t=Math.atan2(b[1]-a[1],b[0]-a[0]);if(a[1]>bot-4)continue;g.save();g.translate(a[0],a[1]);g.rotate(t);g.beginPath();g.moveTo(6,0);g.lineTo(-4,-5);g.lineTo(-1,0);g.lineTo(-4,5);g.closePath();g.fill();g.restore();}
+        g.restore();
       }
-      /* arrow from card 3 to 4 */
-      const ax=x0+2*cw+2*gx+cw/2,ay=y0c+ch+2,bx=x0+cw/2;g.globalAlpha=step>3?1:.3;g.strokeStyle='#5b6b7d';g.lineWidth=3;g.lineJoin='round';g.beginPath();g.moveTo(ax,ay);g.lineTo(ax,ay+gy/2);g.lineTo(bx,ay+gy/2);g.lineTo(bx,ay+gy-9);g.stroke();arrow(g,bx,ay+gy-12,bx,ay+gy-2,{color:'#5b6b7d',w:3,head:9});g.globalAlpha=1;
-      txt(g,'Step '+step+' of 6',400,424,{size:13,align:'center',color:col0,weight:800,halo:false});
+      /* rain clouds */
+      const big=P(1.14,.95,.95,er);
+      const rain=(x0,x1,s)=>{g.strokeStyle='rgba(20,70,170,'+(.35+.45*s)+')';g.lineWidth=2;g.lineCap='round';const n=Math.round((x1-x0)/6*s);for(let i=0;i<n;i++){const x=x0+(x1-x0)*((i*.618)%1),ph=(clock*1.1+i*.37)%1,yy=y0-82+ph*80;g.beginPath();g.moveTo(x,yy);g.lineTo(x-3,Math.min(yy+11,y0));g.stroke();}};
+      rain(xc-50*big,xc+50*big,clamp(big,.6,1));stamp(g,cloudA,xc,y0-74,big);
+      if(pow>.06&&Math.abs(xs-xc)>90){pill(g,'Low pressure: air rises',xc,17,{bg:'#2b3fae',alpha:pow});pill(g,'High pressure: air sinks',xs,17,{bg:'#a8420f',alpha:pow});}
+      if(flood>0){g.globalAlpha=flood;rain(672,770,flood);g.globalAlpha=1;stamp(g,cloudA,718,y0-88,.62,flood);}
+      /* surface winds: big arrows, gold when they blow the wrong way */
+      const a0=w>=0?Math.min(xc,200)+74:xs+26,a1=w>=0?xs-6:xc>380?xc-66:520,n=3,len=clamp(Math.abs(w)*86,0,118);
+      if(len>20)for(let i=0;i<n;i++){const m=lerp(a0,a1,(i+.5)/n),d=w>=0?-1:1;arrow(g,m-d*len/2,bot+2,m+d*len/2,bot+2,{color:'rgba(22,13,43,.75)',w:11,head:24});arrow(g,m-d*(len/2-2),bot+2,m+d*(len/2-3),bot+2,{color:w>=0?'#ffffff':'#ffd23f',w:6,head:17});}
+      const wl=w<-.12?'Winds reverse: blow EAST':w<.12?'Winds almost stop':w<.85?'Weak trade winds: blow west':w<=1.15?'Trade winds: blow WEST':'Strong trade winds: blow WEST';
+      lab(g,wl,(a0+a1)/2,bot-17,{size:16,color:w<-.12?'#ffd23f':'#ffffff'});
+      /* upwelling and fish */
+      const ua=clamp(u*1.1-.1,0,1);if(ua>.05)for(const x of [xR-26,xR-58,xR-90]){const yt=Math.max(lerp(372,y0+22,clamp(.25+u*.55,0,1)),dE>45?ty(x)+8:0);arrow(g,x,388,x,yt,{color:'#9fe8ff',w:5,head:15,alpha:ua});}
+      lab(g,u<.3?'Upwelling almost stops':u<.85?'Upwelling weakens':u<=1.15?'Upwelling (cold water rises)':'Strong upwelling',xR-10,408,{size:14,align:'right',color:'#9fe8ff'});
+      const nf=Math.round(8*clamp(u,0,1.25)),FX=[[600,26],[650,40],[636,58],[570,46],[596,60],[690,66],[545,24],[710,82],[660,84],[592,82]];
+      for(let i=0;i<nf;i++){const x=FX[i][0]+Math.sin(clock*.9+i*1.7)*10,y=y0+FX[i][1],d=Math.cos(clock*.9+i*1.7)>0?1:-1;g.save();g.translate(x,y);g.scale(d,1);g.fillStyle='#eef3f8';g.strokeStyle='#37506e';g.lineWidth=1.2;g.beginPath();g.moveTo(-8,0);g.lineTo(-15,-5);g.lineTo(-15,5);g.closePath();g.fill();g.stroke();g.beginPath();g.ellipse(0,0,10,5,0,0,TAU);g.fill();g.stroke();g.fillStyle='#14202e';g.beginPath();g.arc(5,-1,1.3,0,TAU);g.fill();g.restore();}
+      /* water labels */
+      const wx=P(190,210,400,et);lab(g,'Warm water',wx,y0+Math.min(54,(ty(wx)-y0)*.62),{size:16});
+      const cx=P(330,300,250,et);lab(g,'Cold deep water',cx,356,{size:14,color:'#bfe0ff'});
+      const tx=P(430,440,560,et);lab(g,'Thermocline',tx,ty(tx)+24,{size:13,color:'#dfeaf6'});
+      lab(g,Math.round(Tw)+' °C',xL+8,y0+26,{size:15,align:'left'});lab(g,Math.round(Te)+' °C',xR-8,y0+ (er>.5?26:18),{size:15,align:'right'});
+      /* what people on each side get */
+      if(er>.3)pill(g,'Drought',34,y0-74,{bg:'#b3560f'});else pill(g,er<-.3?'Floods':'Rainy',34,y0-112+ (er<-.3?-6:0),{bg:'#1a56b0',alpha:1});
+      if(er>.5)pill(g,'Floods',770,y0-124,{bg:'#1a56b0'});else pill(g,er<-.3?'Very dry':'Dry coast',764,y0-116,{bg:'#b3560f'});
+      lab(g,'WEST',8,60,{size:12,align:'left',color:'#e9f4ff'});lab(g,'EAST',W-8,56,{size:12,align:'right',color:'#e9f4ff'});
+      if(hot)ring(hot==='w'?[(a0+a1)/2,bot-6,Math.abs(a1-a0)/2+16,34]:hot==='t'?[400,y0+46,322,62]:hot==='u'?[xR-60,304,66,88]:er>0?[612,y0-66,178,92]:[106,y0-66,112,96]);
     }
-    ctx.loop((dt)=>{
-      if(dt>0){clock+=dt;if(cyc){cycT+=dt;const T=cycT/18;if(T>=1){cyc=0;e=0;}else{e=T<.25?T*4:T<.5?1-(T-.25)*4:T<.75?-(T-.5)*4:-1+(T-.75)*4;}sE.set(e,true);sync();}}
-      C.begin();g.fillStyle='#f4f8fc';g.fillRect(0,0,800,430);
-      upd();
-      if(ctx.tab==='pac')drawPac(dt);else if(ctx.tab==='na')drawNA(dt);else drawChain(dt);
+    /* a gold ring shows where to look in Step by step */
+    function ring([x,y,rx,ry]){g.save();g.strokeStyle='#ffd23f';g.lineWidth=3.5;g.setLineDash([12,8]);g.lineDashOffset=-clock*18;g.beginPath();rr(g,clamp(x-rx,3,W),y-ry,Math.min(W-3,x+rx)-clamp(x-rx,3,W),ry*2,18);g.stroke();g.restore();}
+    /* ================= North America ================= */
+    const P=Geo.proj({lon0:-170,lon1:-40,lat0:10,lat1:72,x:0,y:0,w:W,h:H});
+    const JN=[[-172,42],[-150,45],[-135,48],[-120,47],[-105,45],[-90,43],[-75,45],[-60,47],[-38,50]];
+    const JE=[[-172,34],[-150,34],[-135,33],[-120,33],[-105,34],[-90,36],[-75,40],[-60,44],[-38,48]];
+    const JL=[[-172,48],[-150,54],[-135,58],[-120,54],[-105,48],[-90,45],[-75,48],[-60,52],[-38,54]];
+    const Z={coast:[[-134,57],[-123,57],[-118,49],[-117,40],[-114,33],[-119,31],[-126,39],[-127,48]],
+      prair:[[-119,61],[-94,61],[-89,51],[-96,48.5],[-116,48.5],[-120,54]],
+      south:[[-113,35.5],[-96,35.5],[-79,35],[-79,25],[-98,25],[-106,30],[-114,31]],
+      east:[[-92,51],[-69,52],[-62,47.5],[-66,42],[-76,36.5],[-89,39.5]]};
+    const zpath=pts=>{g.beginPath();const q=pts.map(p=>P(p[0],p[1])),n=q.length;for(let i=0;i<n;i++){const A=q[i],B=q[(i+1)%n],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];i?g.quadraticCurveTo(A[0],A[1],m[0],m[1]):g.moveTo(m[0],m[1]);}const A=q[0],B=q[1];g.quadraticCurveTo(A[0],A[1],(A[0]+B[0])/2,(A[1]+B[1])/2);g.closePath();};
+    const zone=(pts,col,a)=>{if(a<=.02)return;g.save();zpath(pts);g.globalAlpha=a*.72;g.fillStyle=col;g.fill();g.globalAlpha=a;g.strokeStyle='#ffffff';g.lineWidth=2;g.setLineDash([7,5]);g.stroke();g.restore();};
+    const at=(lo,la)=>P(lo,la);
+    function falling(pts,snow,a){if(a<.05)return;g.save();zpath(pts);g.clip();g.globalAlpha=a;const xs=pts.map(p=>P(p[0],p[1])),x0=Math.min(...xs.map(p=>p[0]))+14,x1=Math.max(...xs.map(p=>p[0]))-14,yA=Math.min(...xs.map(p=>p[1]))+10,yZ=Math.max(...xs.map(p=>p[1]))-16;
+      for(let i=0;i<40;i++){const x=x0+(x1-x0)*((i*.618)%1),y=yA+(yZ-yA)*((i*.37+clock*(snow?.12:.5))%1);if(snow){g.fillStyle='#ffffff';g.beginPath();g.arc(x+Math.sin(clock+i)*4,y,2.6,0,TAU);g.fill();}else{g.strokeStyle='#d8efff';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+9);g.stroke();}}g.restore();}
+    function hurricane(x,y,r,a){if(r<2)return;g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(-clock*1.1);g.lineCap='round';
+      const gr=g.createRadialGradient(0,0,r*.1,0,0,r*.85);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.6,'rgba(240,246,251,.85)');gr.addColorStop(1,'rgba(240,246,251,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,r*.85,0,TAU);g.fill();
+      for(let k=0;k<4;k++)for(let i=0;i<14;i++){const s=.45+.62*i/14,t=k*TAU/4+Math.log(s/.45)*2;g.fillStyle='rgba(255,255,255,'+(.95-.05*i)+')';g.beginPath();g.arc(Math.cos(t)*r*s,Math.sin(t)*r*s,r*(.17-.009*i),0,TAU);g.fill();}
+      g.beginPath();g.arc(0,0,r*.12,0,TAU);g.fillStyle='#1d5b93';g.fill();g.restore();}
+    function tornado(x,y,s,a){g.save();g.globalAlpha=a;g.translate(x,y);g.strokeStyle='#2c3138';g.lineCap='round';for(let i=0;i<8;i++){const v=i/7;g.lineWidth=5.6*s*(1-.35*v);g.beginPath();const ww=14*s*Math.pow(1-v,1.3)+1.5*s,dx=Math.sin(clock*4+i*.7)*1.8*s+v*6*s;g.moveTo(dx-ww,-20*s+v*40*s);g.lineTo(dx+ww,-20*s+v*40*s);g.stroke();}g.restore();}
+    function america(ej,ef,view,hot){
+      g.fillStyle='#1d5b93';g.fillRect(0,0,W,H);Geo.fillLand(g,P,'#6f9461','rgba(20,40,25,.55)');
+      const n=clamp(ef,0,1),l=clamp(-ef,0,1),on=x=>clamp((x-.15)/.35,0,1);
+      if(view==='w'){
+        zone(Z.prair,'#ff9a4d',n*.8);zone(Z.south,'#2fae7a',n);zone(Z.coast,'#f2701d',n);falling(Z.coast,false,n);
+        zone(Z.prair,'#4d8fe8',l*.8);zone(Z.south,'#d9b24a',l);zone(Z.east,'#2f6fdd',l);falling(Z.east,true,l);
+        const A=ej>=0?JE:JL,t=Math.abs(ej),pts=JN.map((p,i)=>[p[0],lerp(p[1],A[i][1],t)]),m=Geo.measure(Geo.spline(pts,12).map(q=>P(q[0],q[1]))),wd=ej>=0?lerp(9,11,ej):lerp(9,6,-ej);
+        const draw=(c,w)=>{g.beginPath();m.poly.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.stroke();};draw('#160d2b',wd+6);draw('#b06bff',wd);
+        for(let d=(clock*70)%36;d<m.len;d+=36){const [x,y,a]=Geo.at(m,d);g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#ffffff';g.beginPath();g.moveTo(7,0);g.lineTo(-4,-5);g.lineTo(-1,0);g.lineTo(-4,5);g.closePath();g.fill();g.restore();}
+        const j=Geo.at(m,70);lab(g,'Jet stream',j[0]+12,j[1]+(ej<-.3?-16:26),{size:15,color:'#e2c8ff'});
+        if(n>.15){pill(g,'Warm, wet winter:\nfloods',at(-142,45)[0]-10,at(-142,44)[1]+ (ej>.5?0:0),{bg:'#a8420f',size:14,alpha:on(n)});pill(g,'Milder',at(-106,56)[0],at(-106,56)[1],{bg:'#a8420f',alpha:on(n)});pill(g,'Wetter',at(-97,30)[0],at(-97,30)[1],{bg:'#12704a',alpha:on(n)});}
+        if(l>.15){pill(g,'Colder,\nsnowier winter',at(-77,44)[0],at(-77,43)[1]+10,{bg:'#1a4fb0',size:14,alpha:on(l)});pill(g,'Colder',at(-107,58)[0],at(-107,58)[1],{bg:'#1a4fb0',alpha:on(l)});pill(g,'Drier',at(-97,30)[0],at(-97,30)[1],{bg:'#8a6410',alpha:on(l)});}
+      }else{
+        const HX=[[-62,27,1],[-76,31,.82],[-52,20,.9],[-84,24,.8],[-70.5,37.5,.72]],TX=[[-97,37,1],[-88,34,.9],[-92,42,.85],[-82,38,.8]];
+        const hc=ef>=0?lerp(3,1,ef):lerp(3,5,-ef),hr=ef>=0?lerp(23,15,ef):lerp(23,31,-ef),tc=ef>=0?lerp(2,1,ef):lerp(2,4,-ef),ts=ef>=0?lerp(1,.72,ef):lerp(1,1.3,-ef);
+        HX.forEach((q,i)=>{const a=clamp(hc-i,0,1);if(a>.02){const p=at(q[0]+Math.sin(clock*.25+i)*1.2,q[1]);hurricane(p[0],p[1],hr*q[2],a);}});
+        TX.forEach((q,i)=>{const a=clamp(tc-i,0,1);if(a>.02){const p=at(q[0],q[1]);tornado(p[0],p[1],ts*q[2],a);}});
+        const t=EN.kind(ef);pill(g,t==='n'?'Fewer, weaker\nhurricanes':t==='l'?'Longer, stronger\nhurricane season':'Hurricanes',at(-54,31)[0]+8,at(-54,t==='l'?33:31)[1]+(t==='l'?-44:-36),{bg:t==='n'?'#a8420f':t==='l'?'#1a4fb0':'#160d2b',size:14});
+        pill(g,t==='n'?'Fewer, weaker\ntornadoes':t==='l'?'Longer, stronger\ntornado season':'Tornadoes',at(-112,38)[0]-6,at(-112,38)[1],{bg:t==='n'?'#a8420f':t==='l'?'#1a4fb0':'#160d2b',size:14});
+      }
+      const s=at(...Geo.STJOHNS);g.fillStyle='#ff5d73';g.strokeStyle='#ffffff';g.lineWidth=2.5;g.beginPath();g.arc(s[0],s[1],7,0,TAU);g.fill();g.stroke();
+      const sy0=view==='w'&&ej<-.3?24:-32;lab(g,'St. John’s',s[0]+2,s[1]+sy0,{size:14});lab(g,'weak effect here',s[0]+2,s[1]+sy0+16,{size:12,color:'#ffd9df'});
+      lab(g,'Pacific Ocean',at(-145,20)[0],at(-145,18)[1],{size:13,color:'#bfe0ff'});lab(g,'Atlantic Ocean',at(-50,14)[0]-20,at(-50,13)[1],{size:13,color:'#bfe0ff'});
+      if(hot)banner(hot);
+    }
+    const banner=(s,x)=>pill(g,s,x||W/2,H-20,{size:16,bg:'#160d2b',fg:'#ffd23f',rim:'#8a6fd0'});
+    /* ================= step by step ================= */
+    function steps(dt){
+      if(dt>0){prog=Math.min(1,prog+dt/1.8);if(auto&&prog>=1){wait+=dt;if(wait>3.4){if(step<7)go(step+1,true);else auto=false;}}}
+      const s=kind==='n'?1:-1,q=i=>s*(step>i?1:step===i?smooth(prog):0),t=(step?step+' · ':'')+EN.STEPS[kind][step][0];
+      if(step<5){pacific(q(1),q(2),q(3),q(4),{1:'w',2:'t',3:'u',4:'r'}[step]);banner(t,310);}
+      else america(q(5),step===5?0:q(step),step===7?'s':'w',t);
+    }
+    ctx.loop(dt=>{
+      if(dt>0){clock+=dt;
+        if(cyc>=0){cyc+=dt/20;const T=cyc;if(T>=1){cyc=-1;goal=0;}else goal=e=Math.sin(T*TAU);sE.set(Math.round(e*20)/20,true);}
+        else if(Math.abs(goal-e)>.001){e+=clamp(goal-e,-dt*.8,dt*.8);sE.set(Math.round(e*20)/20,true);}}
+      const b=String(e>.6?1:e<-.6?-1:Math.abs(e)<=.15?0:'x');if(b!==sState._b){sState._b=b;sState.set(b,true);}
+      C.begin();upd();
+      if(ctx.tab==='pac')pacific(e,e,e,e);else if(ctx.tab==='na')america(e,e,season);else steps(dt);
     });
   }
 });

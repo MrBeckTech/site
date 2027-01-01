@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weather Fronts | Science 1206</title>
 <meta name="tw-titlecard" content="WEATHER · SIM 12|WEATHER FRONTS|WHERE AIR MASSES MEET.">
-<meta name="tw-map" content="#f8c8a2=#6e2a26; #9ec5f0=#1d3d6e; #cfe3f8=#2f5486">
+<meta name="tw-canvas" content="off">
 <style>:root{
   --bg:#f4f7fb; --card:#ffffff; --ink:#14202e; --ink2:#465569; --line:#d6dfea;
   --brand:#1d5fbf; --brand2:#e4eefc; --cool:#2a78d6; --warm:#eb6834; --good:#137a3a; --bad:#b42318;
@@ -415,259 +415,263 @@ G.Sim=(cfg)=>{
   return ctx;
 };
 })();
+</script>
+<script id="fr-core">
+/* Where each front is, what is above it, and what the house feels. No drawing here.
+   d = how far the house is ahead of the front (pixels in the side view; below 0 = the front has passed).
+   The same zones place the clouds, the rain and the readings, so they always agree. Test: node tools/test-weather-sims.mjs */
+const FR=(()=>{
+  const HT=240,HOUSE=500;                                  /* 240 px = 12 km, the top of the troposphere */
+  const cf=h=>-(.18*h+.0012*h*h);                          /* cold front: steep, leans back over the cold air */
+  const wf=h=>2.9*h-.002*h*h;                              /* warm front: gentle slope out over the cold air */
+  const wInv=dx=>dx<=0?0:dx>=wf(HT)?HT:(2.9-Math.sqrt(8.41-.008*dx))/.004;
+  const meet=gap=>{let a=0,b=HT;for(let i=0;i<30;i++){const m=(a+b)/2;wf(m)-cf(m)<gap?a=m:b=m;}return a;};  /* height of the lifted warm air */
+  const L=(a,b,t)=>a+(b-a)*t,S=(t)=>{t=t<0?0:t>1?1:t;return t*t*(3-2*t);};
+  const DECK=[[0,215,'Nimbostratus'],[215,385,'Altostratus'],[385,500,'Cirrostratus'],[500,600,'Cirrus']];
+  const TOWER=[-22,66];                                    /* rain falls only from under the cumulonimbus */
+  const pos=(tab,t)=>tab==='cold'?{xc:L(-90,760,t)}:tab==='warm'?{xw:L(-140,640,t)}:tab==='stat'?{xw:380}:{xc:L(-160,620,t),xw:L(200,440,t)};
+  const deckAt=d=>{const z=DECK.find(z=>d>=z[0]&&d<z[1]);return z?z[2]:null;};
+  const hours=(tab,t)=>{const p=pos(tab,t),d=HOUSE-(tab==='cold'?p.xc:p.xw),hh=Math.round(Math.abs(d)/(tab==='cold'?55:26));return hh===0?'Front is here':hh+(d>0?' h before front':' h after front');};
+  function read(tab,t,winter,house){
+    const p=pos(tab,t),W=winter,T=(a,b,k)=>Math.round(L(a,b,S(k)));let r;
+    if(tab==='cold'){const d=HOUSE-p.xc,temp=T(W?-9:6,W?1:17,(d+60)/70);
+      if(d>230)r=['Warm, humid','Small cumulus','None','Falling slowly','Southwest','Before the front','Warm, humid air. The cold front is coming from the west.','warm'];
+      else if(d>TOWER[1])r=['Warm, humid','Dark cloud to the west','None yet','Falling','Southwest, gusty','The front is close','Cold air is wedging under the warm air and forcing it up fast.','warm'];
+      else if(d>=TOWER[0])r=[d>0?'Warm, then cold':'Turning cold','Cumulonimbus',W?'Heavy snow':'Heavy rain, thunder','Lowest',d>0?'Gusts, shifting':'Shifts to northwest','The cold front is here','Warm air forced up quickly makes tall clouds and a short burst of heavy '+(W?'snow.':'rain.'),'bad'];
+      else if(d>-150)r=['Cold','Clearing','Ending','Rising','Northwest, gusty','Just after the front','The temperature drops and the pressure rises. The sky clears.',''];
+      else r=['Cold, dry','Clear','None','High','Northwest','Behind the front','Cold, dense air now covers the area.',''];
+      r.push(temp);}
+    else if(tab==='warm'){const d=HOUSE-p.xw,c=deckAt(d),temp=T(W?3:14,W?-5:5,(d+75)/90);
+      if(!c&&d>0)r=['Cold','Clear','None','Steady','Southeast','Long before the front','The warm front is still far to the west.',''];
+      else if(c==='Cirrus')r=['Cold',c,'None','Falling slowly','Southeast','The first sign','Thin, wispy cirrus: warm air is already sliding over the cold air, high above you.',''];
+      else if(c==='Cirrostratus')r=['Cold',c,'None','Falling','Southeast','Cloud is moving in','A thin white sheet covers the sky. The sun can have a ring around it.',''];
+      else if(c==='Altostratus')r=['Cold',c,'None yet','Falling','Southeast, stronger','The cloud thickens','The sloping front is lower over you now, so the cloud is lower and thicker.',''];
+      else if(c)r=['Cold',c,W?(d<60?'Freezing rain':'Steady snow'):'Steady rain','Falling',d<60?'Southeast, strong':'Southeast',W&&d<60?'Freezing rain':'Long, steady '+(W?'snow':'rain'),W&&d<60?'Snow melts in the warm air above, then freezes when it lands on the cold ground.':'Warm air slides up slowly over a wide area, so '+(W?'snow':'rain')+' can last for hours.',d<60?'bad':''];
+      else if(d>-90)r=['Warming','Low cloud, breaking','Ending','Levels off','Shifts to southwest','The warm front has passed','It gets warmer and more humid.','warm'];
+      else r=['Warm, humid','Some cloud','None','Steady','Southwest','Behind the front','Warm, humid air now covers the area.','warm'];
+      r.push(temp);}
+    else if(tab==='stat'){const d=(house==null?HOUSE:house)-p.xw,temp=T(W?1:11,W?-6:4,(d+30)/60);
+      if(d>215)r=['Cold','Altostratus','None','Steady','East','North of the front','Cloud can sit over you for days because the front is not moving.',''];
+      else if(d>0)r=['Cold','Nimbostratus',W?'Light snow':'Light rain','Steady','East','North of the front','Cloudy and damp for days. Neither air mass can push the other away.',''];
+      else r=['Warm','Some cloud','None','Steady','West','South of the front','The winds blow along the front in opposite directions, so it does not move.','warm'];
+      r.push(temp);}
+    else{const occ=p.xc>=p.xw,d=HOUSE-(occ?p.xc:p.xw),c=deckAt(HOUSE-p.xw),temp=occ?T(W?-10:2,W?-4:6,(d+60)/90):W?-4:6;
+      if(!occ)r=c==='Nimbostratus'?['Cool',c,W?'Steady snow':'Steady rain','Falling','Southeast','The warm front is coming','The cold front is moving faster and is catching up to it.','']
+        :['Cool',c||'Cirrus','None yet','Falling','Southeast','Two fronts are coming','A slow warm front, with a faster cold front behind it.',''];
+      else if(d>30)r=['Cool','Nimbostratus',W?'Steady snow':'Steady rain','Falling','Southeast','The fronts have joined','The cold front caught the warm front and lifted the warm air off the ground.',''];
+      else if(d>-50)r=['Turning colder','Nimbostratus',W?'Snow':'Rain','Lowest','Shifts to northwest','The occluded front is here','Cloud and '+(W?'snow':'rain')+' continue while the storm weakens.','bad'];
+      else r=['Cold','Clearing','Ending','Rising','Northwest','Behind the front','The warm air is high above you. With no warm air feeding it at the ground, the storm dies out.',''];
+      r.push(temp);}
+    const[air,sky,fall,press,wind,head,body,cls,temp]=r;return{air,sky,fall,press,wind,head,body,cls,temp};
+  }
+  const stage=t=>{const p=pos('occl',t),g=p.xw-p.xc;return g>130?1:g>0?2:3;};
+  return{HT,HOUSE,cf,wf,wInv,meet,pos,DECK,TOWER,deckAt,hours,read,stage};
+})();
+</script>
+<script>
+/* Drawing kit for the rebuilt weather sims (copied into Weather Fronts and El Niño: fix a bug in both).
+   These pages draw in their own real-sky colours, so tw-canvas is off. */
+const Paint=(()=>{
+  const FONT='"Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,sans-serif';
+  const rng=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+  const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1)).toString(16).padStart(2,'0')).join('');};
+  const ramp=(stops,v)=>{let i=0;while(i<stops.length-2&&v>stops[i+1][0])i++;const a=stops[i],b=stops[i+1];return mix(a[1],b[1],(v-a[0])/(b[0]-a[0]));};
+  /* light text with a dark edge: readable on sky, cloud, land and water */
+  const lab=(g,str,x,y,o)=>{o=o||{};const size=o.size||14,L=String(str).split('\n');g.save();g.globalAlpha=o.alpha==null?1:o.alpha;
+    g.font=`700 ${size}px ${FONT}`;g.textAlign=o.align||'center';g.textBaseline='alphabetic';g.lineJoin='round';
+    L.forEach((s,i)=>{const yy=y+i*size*1.18;g.lineWidth=4.5;g.strokeStyle='rgba(22,13,43,.85)';g.strokeText(s,x,yy);g.fillStyle=o.color||'#ffffff';g.fillText(s,x,yy);});g.restore();};
+  const pill=(g,str,x,y,o)=>{o=o||{};const size=o.size||13;g.save();g.globalAlpha=o.alpha==null?1:o.alpha;g.font=`700 ${size}px ${FONT}`;
+    const L=String(str).split('\n'),w=Math.max(...L.map(s=>g.measureText(s).width))+16,hh=L.length*size*1.2+8;x=clamp(x,w/2+4,(o.W||800)-w/2-4);
+    rr(g,x-w/2,y-hh/2,w,hh,6);g.fillStyle=o.bg||'#160d2b';g.fill();g.lineWidth=2;g.strokeStyle=o.rim||'#000';g.stroke();
+    g.fillStyle=o.fg||'#f6efff';g.textAlign='center';g.textBaseline='alphabetic';L.forEach((s,i)=>g.fillText(s,x,y-hh/2+4+size*(.95+i*1.2)));g.restore();return[x-w/2,y-hh/2,w,hh];};
+  /* clouds are painted once into a small picture, then stamped: cheap enough for a Chromebook */
+  const sprite=(w,hh,fn)=>{const c=document.createElement('canvas');c.width=w*2;c.height=hh*2;const q=c.getContext('2d');q.scale(2,2);fn(q,w,hh);return{c,w,h:hh};};
+  const stamp=(g,s,x,y,k,a)=>{k=k||1;g.save();g.globalAlpha=a==null?1:a;g.drawImage(s.c,x-s.w*k/2,y-s.h*k,s.w*k,s.h*k);g.restore();}; /* x = middle, y = base */
+  const puff=(q,x,y,r,col,hi)=>{const gr=q.createRadialGradient(x-r*.35,y-r*.45,r*.08,x,y,r);gr.addColorStop(0,hi);gr.addColorStop(.86,col);gr.addColorStop(1,col+'00');q.fillStyle=gr;q.beginPath();q.arc(x,y,r,0,TAU);q.fill();};
+  /* cumulonimbus: flat dark base, white tower, optional anvil blown downwind (right) */
+  const tower=(w,hh,anvil)=>sprite(w,hh,(q)=>{const R=rng(7),cx=anvil?w*.4:w*.5,half=w*(anvil?.21:.34);
+    if(anvil){for(let i=0;i<46;i++){const u=i/45,x=w*.06+u*w*.88;puff(q,x,hh*.1+R()*hh*.05+u*hh*.015,hh*(.075-.035*u),mix('#dfe7ef','#eef3f8',R()),'#ffffff');}}
+    const rows=Math.round(hh/15);for(let pass=0;pass<2;pass++)for(let i=0;i<rows;i++){const v=i/(rows-1),y=hh-half*.42-v*(hh*(anvil?.84:.8)-half*.42),wd=half*(1.06-.35*Math.sin(v*2.6)+(v>.8?(v-.8)*1.1:0)),n=5;
+      const col=ramp([[0,'#4d5663'],[.22,'#77828f'],[.5,'#b4bfca'],[.8,'#e3eaf1'],[1,'#f4f8fb']],v),hi=ramp([[0,'#687380'],[.22,'#98a3af'],[.5,'#dbe3ea'],[.8,'#ffffff'],[1,'#ffffff']],v);
+      for(let k=0;k<n;k++){const x=cx+(k/(n-1)-.5)*2*wd*(pass?.72:1)+(R()-.5)*8;puff(q,x,y+(R()-.5)*8,half*(pass?.42:.4)*(.85+R()*.35),col,hi);}}
+    q.globalCompositeOperation='destination-out';q.fillRect(0,hh-3,w,3);});
+  /* a wide rain cloud with a domed, lumpy top and a flat dark base */
+  const heap=(w,hh)=>sprite(w,hh,(q)=>{const R=rng(11),L=[];for(let i=0;i<46;i++){const u=i/45,dome=Math.pow(Math.sin(Math.PI*(.06+u*.88)),.6)*(.8+.2*Math.sin(u*17+1));for(let k=0;k<4;k++){const v=k/3;L.push([w*.11+u*w*.78+(R()-.5)*6,hh*.84-v*dome*hh*.62+(R()-.5)*5,hh*(.15+.03*R()),v*dome]);}}
+    L.sort((a,b)=>a[3]-b[3]);for(const [x,y,r,v] of L)puff(q,x,y,r,ramp([[0,'#4f5966'],[.3,'#8b96a3'],[.6,'#cfd8e0'],[1,'#eef3f7']],v),ramp([[0,'#6b7683'],[.3,'#aeb8c2'],[.6,'#f2f6f9'],[1,'#ffffff']],v));
+    q.globalCompositeOperation='destination-out';q.fillRect(0,hh-4,w,4);});
+  /* fair-weather cumulus */
+  const cumulus=()=>sprite(70,36,(q)=>{const R=rng(3);[[14,24,11],[28,18,15],[44,17,14],[57,25,10],[35,25,13],[22,26,11],[49,26,11]].forEach(([x,y,r])=>puff(q,x,y,r,'#dfe8f0','#ffffff'));q.globalCompositeOperation='destination-out';q.fillRect(0,33,70,3);});
+  return{FONT,rng,mix,ramp,lab,pill,sprite,stamp,puff,tower,heap,cumulus};
+})();
 
 Sim({
   title:'Weather Fronts',
   tag:'Section 1.2 · Figure 1.18',
   lead:'A front is the boundary between two air masses.',
-  source:'Based on Science 1206, Chapter 1, page 31 (fronts, Figure 1.18). Front slopes are exaggerated (real cold fronts slope about 1 : 50 and warm fronts about 1 : 200) so that they are visible.',
-  alt:'Cross-section of the atmosphere showing cold air, warm air, cloud and precipitation for a cold front, warm front, stationary front and occluded front, with an observer on the ground.',
+  source:'Based on Science 1206, Chapter 1, page 31 (fronts, Figure 1.18). Front slopes are drawn much steeper than real ones so you can see them: a real cold front rises about 1 km for every 50 km, and a warm front about 1 km for every 200 km.',
+  alt:'Side view of a front with clouds, rain or snow and a house on the ground, and the same front on a weather map below it, moving together.',
   tabs:[['cold','Cold front'],['warm','Warm front'],['stat','Stationary front'],['occl','Occluded front']],
   notice:[
-    '<b>Cold front:</b> dense cold air wedges under warm air and lifts it <i>steeply</i>. Tall cumulonimbus, short heavy showers, then clearing and colder.',
-    '<b>Warm front:</b> warm air slides up a <i>gentle</i> slope over cold air. Cloud thickens slowly and steady rain or snow can last for hours.',
-    '<b>Stationary front:</b> neither air mass wins, so cloudy, drizzly weather can sit over you for days.',
-    '<b>Occluded front:</b> a fast cold front catches a slower warm front and lifts the warm air right off the ground.',
-    'Drag <b>Time</b> to move the front past the observer and watch temperature, pressure and wind change. Tick <b>Winter</b> for snow.'],
+    '<b>Cold front:</b> cold, dense air wedges under warm air and lifts it <i>steeply</i>. Tall cumulonimbus clouds, a short burst of heavy rain, then clearing and colder.',
+    '<b>Warm front:</b> warm air slides up a <i>gentle</i> slope over cold air. Cloud thickens slowly, and steady rain or snow can last for hours. Then it is warmer and more humid.',
+    '<b>Stationary front:</b> neither air mass moves the other, so it can stay cloudy and damp for days.',
+    '<b>Occluded front:</b> a fast cold front catches a warm front and lifts the warm air right off the ground.',
+    'On a map, the symbols sit on the side the front is moving <b>toward</b>.'],
   terms:[
-    ['Front','The boundary between two air masses of different temperature and moisture.'],
-    ['Cold front','Cold air replaces warm air. Marked by blue triangles on a weather map. Cold fronts move faster than warm fronts.'],
-    ['Warm front','Warm air replaces cold air. Marked by red semicircles.'],
-    ['Stationary front','A boundary that is not moving. Marked by blue triangles and red semicircles on opposite sides.'],
-    ['Occluded front','Formed when a cold front overtakes a warm front. Marked by purple triangles and semicircles on the same side.']],
+    ['Front','The boundary between two air masses with different temperature and humidity.'],
+    ['Cold front','Cold air replaces warm air. Blue line with triangles.'],
+    ['Warm front','Warm air replaces cold air. Red line with semicircles.'],
+    ['Stationary front','A front that is not moving. Blue triangles and red semicircles on opposite sides.'],
+    ['Occluded front','Forms when a cold front overtakes a warm front. Purple triangles and semicircles on the same side.']],
   questions:[
-    ['Why does a cold front usually cause a short burst of heavy precipitation, while a warm front causes long periods of steady precipitation?','A cold front is steep, so the warm air is lifted quickly and forms towering clouds over a narrow zone. A warm front has a gentle slope, so the warm air rises slowly over a wide area and produces layered clouds and a wide band of steady precipitation.'],
-    ['What happens to the temperature and air pressure after a cold front passes?','The temperature drops and the air pressure rises. The wind also shifts, usually from the southwest to the northwest.'],
+    ['Why does a cold front bring a short burst of heavy rain, but a warm front brings long, steady rain?','A cold front is steep, so warm air is lifted quickly in a narrow band and makes tall clouds. A warm front has a gentle slope, so warm air rises slowly over a wide area and makes layers of cloud.'],
+    ['What happens to the temperature and air pressure after a cold front passes?','The temperature drops and the air pressure rises.'],
+    ['You see thin cirrus, then a white sheet of cloud, then thick grey cloud. Which front is coming?','A warm front. Its gentle slope puts the highest, thinnest cloud over you first.'],
     ['Which front forms when a cold front catches up to a warm front?','An occluded front. The warm air is lifted completely off the ground.']],
   init(ctx){
-    const C=ctx.canvas(800,500),g=C.g;
-    /* meteorological wind-direction symbols, drawn (not font glyphs) */
-    const windSym=(x,y,into,col)=>{const r=12;
-      g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();
-      g.strokeStyle=col;g.lineWidth=2.6;g.lineCap='round';g.stroke();
-      if(into){const d=r*.58;g.beginPath();g.moveTo(x-d,y-d);g.lineTo(x+d,y+d);g.moveTo(x+d,y-d);g.lineTo(x-d,y+d);g.stroke();}
-      else{g.fillStyle=col;g.beginPath();g.arc(x,y,3.6,0,TAU);g.fill();}};
-    const G=420,H=330,TOP=G-H,OBS=560,SC=.35,SW=3.0,SS=4.2;
-    const COLD='#9ec5f0',COOL='#cfe3f8',WARM='#f8c8a2';
-    const S=t=>smooth(t);
-    let t01={cold:.22,warm:.4,occl:.3,stat:0},winter=false,arrows=true,clock=0;
-    const tabDur={cold:14,warm:20,occl:18};
-    const tim=Slider({label:'Time',min:0,max:1,step:.005,value:.22,fmt:v=>v<.02?'start':v>.98?'end':Math.round(v*100)+' %',hint:'Drag to move the front past the observer',onInput:v=>{if(ctx.tab!=='stat')t01[ctx.tab]=v;}});
-    const chW=Check({label:'Winter (snow, not rain)',value:false,onChange:v=>{winter=v;}});
-    const chA=Check({label:'Show air movement',value:true,onChange:v=>{arrows=v;}});
-    const pT=ctx.panel(['cold','warm','occl']);pT.append(tim);
-    const pS=ctx.panel(['stat']);pS.append(h('p',{class:'hint'},'A stationary front barely moves, so there is no time control. Air on either side flows parallel to the front in opposite directions.'));
-    const pA=ctx.panel('*');pA.append(chW,chA);
-    const rows=Readout([['a','Air mass'],['b','Sky'],['c','Precipitation'],['d','Temperature'],['e','Air pressure'],['f','Wind']]),note=Callout();
-    const symBox=h('div',{class:'callout'});
-    ctx.info.append(rows,note,symBox);
-    /* --- geometry --- */
-    const cfn=(xc)=>hh=>xc-SC*hh, wfn=(xw,k)=>hh=>xw+k*hh;
-    let X={xc:0,xw:0};
-    function model(tab){
-      const tt=t01[tab];
-      if(tab==='cold'){X.xc=lerp(-80,760,tt);return{c:cfn(X.xc),w:null,ahead:'WARM AIR',mode:'cold'};}
-      if(tab==='warm'){X.xw=lerp(-420,720,tt);return{c:null,w:wfn(X.xw,SW),ahead:'COLD AIR',mode:'warm'};}
-      if(tab==='stat'){X.xw=400+16*Math.sin(clock*.5);return{c:null,w:wfn(X.xw,SS),ahead:'COLD AIR',mode:'stat'};}
-      X.xc=lerp(60,700,tt);X.xw=lerp(380,440,tt);return{c:cfn(X.xc),w:wfn(X.xw,SW),ahead:'COOL AIR',mode:'occl'};
-    }
-    let M=model('cold');
-    const cAt=hh=>M.c?M.c(hh):-1e4, wAt=hh=>M.w?M.w(hh):1e4;
-    const region=(x,hh)=>x<cAt(hh)?'cold':x<wAt(hh)?'warm':'ahead';
-    const baseH=(x)=>{for(let hh=0;hh<=H;hh+=3)if(region(x,hh)==='warm')return hh;return null;};
-    const cl=v=>clamp(v,-30,830);
-    const HS=[];for(let hh=0;hh<=H;hh+=6)HS.push(hh);
-    const bandPath=(la,ra)=>{g.beginPath();HS.forEach(hh=>{const x=cl(ra(hh));g.lineTo(x,G-hh);});for(let i=HS.length-1;i>=0;i--){g.lineTo(cl(la(HS[i])),G-HS[i]);}g.closePath();};
-    /* --- particles --- */
-    const NP=260,drops=[];for(let i=0;i<NP;i++)drops.push({z:Math.random(),u:Math.random(),f:Math.random(),j:rand(-4,4)});
-    const flow=[];for(let i=0;i<46;i++)flow.push({u:Math.random(),hh:rand(0,H),off:rand(10,55),k:Math.random()});
-    function zones(){
-      const z=[];const m=M.mode;
-      if(m==='cold'||(m==='occl'&&X.xc<X.xw))z.push({x0:X.xc-110,x1:X.xc+30,top:()=>G-90,w:1});
-      if(m==='warm')z.push({x0:X.xw,x1:X.xw+300,top:x=>G-(x-X.xw)/SW,w:1});
-      if(m==='stat')z.push({x0:X.xw-10,x1:X.xw+300,top:x=>G-(x-X.xw)/SS,w:.55});
-      if(m==='occl'){if(X.xc<X.xw)z.push({x0:X.xw,x1:X.xw+300,top:x=>G-(x-X.xw)/SW,w:1});
-        else z.push({x0:X.xc-100,x1:X.xc+300,top:x=>{const b=baseH(x);return b==null?G+1:G-b;},w:1});}
-      return z;
-    }
-    /* --- observer readings --- */
-    const T=(a,b,k)=>Math.round(lerp(a,b,k));
-    function reading(){
-      const m=M.mode,W=winter,ppt=W?'snow':'rain',Ppt=W?'Snow':'Rain';
-      let air,sky,pr,temp,pres,wind,head,body,cls='';
-      if(m==='cold'){const d=OBS-X.xc,Tw=W?4:17,Tc=W?-9:6;temp=T(Tc,Tw,S((d+50)/130));
-        if(d>260){air='Warm, humid';sky='Clear or a few small cumulus';pr='None';pres='Falling slowly';wind='Southwest, light';head='Before the front: warm sector';body='Warm, moist air. The cold front is still far away.';cls='warm';}
-        else if(d>60){air='Warm, humid';sky='Towering cumulus building and darkening';pr=ppt==='rain'?'Showers may begin':'Flurries may begin';pres='Falling';wind='Southwest, getting gusty';head='The front is approaching';body='Warm air is being pushed up ahead of the cold wedge.';cls='warm';}
-        else if(d>-60){air='Right at the front';sky='Cumulonimbus overhead, dark, thunder possible';pr=W?'Heavy snow squall, short-lived':'Heavy rain or hail, short-lived';pres='Lowest, then rising fast';wind='Shifts from southwest to northwest, strong gusts';head='The cold front is passing';body='A steep front lifts the air quickly. Heavy precipitation falls in a narrow band.';cls='bad';}
-        else if(d>-260){air='Cold';sky='Clearing, some cumulus';pr='Showers ending';pres='Rising';wind='Northwest, gusty';head='Just after the front';body='The temperature has dropped sharply. Skies clear.';cls='';}
-        else{air='Cold, dry';sky='Clear, deep blue';pr='None';pres='High and steady';wind='Northwest, steady';head='Cold air mass';body='Cold, dry air behind the front. The pressure is high.';cls='';}}
-      else if(m==='warm'){const e=OBS-X.xw,Tc=W?-5:5,Tw=W?3:14;temp=T(Tc,Tw,S((-e+30)/320));
-        if(e>560){air='Cold';sky='Thin, wispy cirrus high up';pr='None';pres='Falling slowly';wind='East to southeast, light';head='Front is far away';body='Cirrus clouds are the first sign. The warm air is almost 10 km up over you.';cls='';}
-        else if(e>330){air='Cold';sky='Cirrostratus, then altostratus: the sun dims';pr='None yet';pres='Falling';wind='Southeast, increasing';head='The front is approaching';body='The sky thickens gradually. The warm air is lifted along a gentle slope.';cls='';}
-        else if(e>110){air='Cold';sky='Thick gray nimbostratus';pr=ppt==='rain'?'Steady rain, light to moderate':'Steady snow, light to moderate';pres='Falling steadily';wind='East to southeast, moderate';head='Steady precipitation';body='Warm air is over you, only a few kilometres up. Precipitation can last many hours.';cls='';}
-        else if(e>0){air='Cold, but the front is almost here';sky='Low, dark cloud, poor visibility';pr=W?'Heavy snow or freezing rain':'Steady, heavier rain';pres='Lowest';wind='Strong, backing to south';head='The warm front is arriving';body='Cloud is at its lowest and thickest.';cls='bad';}
-        else if(e>-150){air='Warm, humid';sky='Low stratus, breaking';pr=W?'Flurries ending':'Drizzle ending';pres='Levelling off';wind='South to southwest';head='Just after the front';body='The temperature has risen. The wind has shifted to the south or southwest.';cls='warm';}
-        else{air='Warm, humid';sky='Broken stratus, hazy';pr='None';pres='Steady';wind='Southwest';head='Warm sector';body='Warm, humid air fills the area.';cls='warm';}}
-      else if(m==='stat'){const e=OBS-X.xw,Tc=W?-6:4,Tw=W?1:11;temp=T(Tc,Tw,S(-e/80));
-        if(e>0){air='Cold';sky='Overcast, gray';pr=W?'Light snow or freezing drizzle':'Light steady rain or drizzle';pres='Steady';wind='East, light (parallel to the front)';}
-        else{air='Milder';sky='Cloudy';pr='Mostly dry, some drizzle';pres='Steady';wind='West, light (parallel to the front)';}
-        head='A front that stays put';body='Winds blow along the front in opposite directions, so neither air mass advances. The weather can stay cloudy and wet for days.';cls='';}
-      else{const xf=X.xc>=X.xw?X.xc:X.xw,e=OBS-xf,Tcool=W?-4:6,Tcold=W?-10:2;temp=T(Tcool,Tcold,S((-e+30)/150));
-        const occ=X.xc>=X.xw;
-        if(e>330){air='Cool';sky='Cirrus, then altostratus';pr='None yet';pres='Falling';wind='Southeast, increasing';head='Front is approaching';body=occ?'The warm air is already lifted well off the ground.':'The warm front arrives first.';cls='';}
-        else if(e>0){air='Cool';sky='Thick nimbostratus, low';pr=Ppt+', steady';pres='Falling';wind='Southeast, moderate';head=occ?'Occluded front is approaching':'Warm front is approaching';body='Steady precipitation comes from lifted warm air overhead.';cls='';}
-        else if(e>-120){air='At the occluded front';sky='Thick cloud, then breaks';pr=ppt==='rain'?'Steady rain changing to showers':'Steady snow changing to flurries';pres='Lowest, then rising';wind='Shifting to west or northwest';head='The occluded front is passing';body='Weather is a mix of warm-front and cold-front weather.';cls='bad';}
-        else{air='Cold';sky='Clearing, some cumulus';pr='Showers ending';pres='Rising';wind='Northwest, gusty';head='After the front';body='Cold air behind the front has arrived and the warm air is now far above.';cls='';}
-        if(!occ&&e<=0){air='Cool';sky='Thick nimbostratus, low';pr=Ppt+', steady';pres='Falling';wind='Southeast, moderate';head='Warm front has passed the area';body='Warm air has just been lifted up.';}}
-      rows.set('a',air);rows.set('b',sky);rows.set('c',pr);rows.set('d',temp+' °C');rows.set('e',pres);rows.set('f',wind);
-      if(note._h!==head+body){note._h=head+body;note.say(head,body,cls);}
-    }
-    /* --- weather-map symbol card --- */
-    /* Drawn horizontally, the way a front appears in a map legend.
-       Cold: triangles. Warm: semicircles. Stationary: triangles one side,
-       semicircles the other. Occluded: both on the SAME side. */
-    function symbols(){
-      const m=ctx.tab,BLUE='#1d4fd0',RED='#d62d2d',PURPLE='#7b2fb5';
-      const W=228,H=42,Y=26,X0=8,X1=W-8,SLOTS=[32,71,110,149,188];
-      const sv=s('svg',{viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'xMinYMid meet','aria-hidden':'true',
-        style:{display:'block',width:'100%',maxWidth:W+'px',height:'auto',marginTop:'6px'}});
-      const seg=(a,b,c)=>sv.append(s('line',{x1:a,y1:Y,x2:b,y2:Y,stroke:c,'stroke-width':3.5,'stroke-linecap':'butt'}));
-      const tri=(x,up,c)=>sv.append(s('path',{d:`M${x-9} ${Y} L${x} ${Y+(up?-16:16)} L${x+9} ${Y} Z`,fill:c}));
-      const semi=(x,up,c)=>sv.append(s('path',{d:`M${x-10} ${Y} A10 10 0 0 ${up?1:0} ${x+10} ${Y} Z`,fill:c}));
-      if(m==='cold'){seg(X0,X1,BLUE);SLOTS.forEach(x=>tri(x,true,BLUE));}
-      else if(m==='warm'){seg(X0,X1,RED);SLOTS.forEach(x=>semi(x,true,RED));}
-      else if(m==='stat'){
-        SLOTS.forEach((x,i)=>{const c=i%2?RED:BLUE;
-          seg(i?x-19:X0, i===SLOTS.length-1?X1:x+19, c);
-          if(i%2)semi(x,false,RED);else tri(x,true,BLUE);});}
-      else{seg(X0,X1,PURPLE);
-        SLOTS.forEach((x,i)=>{if(i%2)semi(x,true,PURPLE);else tri(x,true,PURPLE);});}
-      const name={cold:'Cold front',warm:'Warm front',stat:'Stationary front',occl:'Occluded front'}[m];
-      const dsc={cold:'Blue line with triangles. They point the way the front is moving.',
-        warm:'Red line with semicircles. They bulge the way the front is moving.',
-        stat:'Blue triangles on one side, red semicircles on the other. It is not moving.',
-        occl:'Purple line with triangles and semicircles together on the same side.'}[m];
-      symBox.replaceChildren(h('div',null,
-        h('b',null,'On a weather map: '+name),
-        h('div',{style:{fontSize:'.9rem',marginTop:'2px'}},dsc),
-        sv));
-    }
-    symbols();
-    ctx.onTab=(id)=>{symbols();note._h='';ctx.setCaption(id==='stat'?'<b>Side view of a stationary front.</b> There is no time control because the front barely moves. Compare the weather with the cold and warm fronts.':'<b>Side view of a front.</b> The house is an observer on the ground. Drag <b>Time</b> to move the front across and read the weather changes below.');};
-    ctx.onReset=()=>{t01={cold:.22,warm:.4,occl:.3,stat:0};tim.set(t01[ctx.tab]||0,true);winter=false;chW.set(false,true);arrows=true;chA.set(true,true);};
-    /* --- drawing helpers --- */
-    const drawCloudBlob=(x,y,sc,c)=>cloud(g,x-28*sc,y,sc,c);
-    function towerCloud(xc,strong){
-      for(let k=0;k<6;k++){const hh=35+k*50,x=xc-SC*hh+24,sc=(.95-k*.04)*(strong?1:.7),c=k<2?'#66717f':k<4?'#98a3b1':'#e6ebf1';drawCloudBlob(x,G-hh-8,sc,c);}
-      g.fillStyle='#eef2f7';g.beginPath();g.ellipse(xc-SC*300+80,G-306,140,15,0,0,TAU);g.fill();
-      drawCloudBlob(xc-SC*300+10,G-316,.9,'#f6f8fb');
-    }
-    function deck(xfn,thk){
-      const gr=g.createLinearGradient(xfn(0),0,xfn(H),0);gr.addColorStop(0,'rgba(78,88,102,.95)');gr.addColorStop(.3,'rgba(120,130,144,.9)');gr.addColorStop(.65,'rgba(176,186,198,.85)');gr.addColorStop(1,'rgba(224,231,240,.8)');
-      g.beginPath();for(let hh=0;hh<=H;hh+=6)g.lineTo(xfn(hh),G-hh);for(let hh=H;hh>=0;hh-=6)g.lineTo(xfn(hh),G-hh-thk);g.closePath();g.fillStyle=gr;g.fill();
-    }
-    function cirrus(xfn){g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2;g.lineCap='round';for(let i=0;i<7;i++){const hh=285+i*6,x=xfn(hh)+i*34;g.beginPath();g.moveTo(x,G-hh-i*3);g.quadraticCurveTo(x+22,G-hh-i*3-12,x+50,G-hh-i*3-3);g.stroke();}}
-    /* --- main loop --- */
-    ctx.loop((dt)=>{
-      if(dt>0){clock+=dt;const tab=ctx.tab;
-        if(tab!=='stat'){t01[tab]+=dt/tabDur[tab];if(t01[tab]>1.06)t01[tab]=0;t01[tab]=Math.min(t01[tab],1);tim.set(t01[tab],true);}
-      }
-      const tab=ctx.tab;M=model(tab);
-      C.begin();
-      const sk=g.createLinearGradient(0,0,0,G);sk.addColorStop(0,'#dcd8ef');sk.addColorStop(.2,'#e7e9f6');sk.addColorStop(1,'#f4f8fd');g.fillStyle=sk;g.fillRect(0,0,800,500);
-      /* strat */
-      g.fillStyle='#e6e2f3';g.fillRect(0,0,800,TOP);
-      /* air masses */
-      const cA=hh=>cAt(hh),mA=hh=>Math.max(cAt(hh),wAt(hh));
-      const fillR=(la,ra,col)=>{bandPath(la,ra);g.fillStyle=col;g.fill();};
-      fillR(()=>-30,cA,COLD);fillR(cA,mA,WARM);fillR(mA,()=>830,M.mode==='occl'?COOL:COLD);
-      /* height ticks */
-      g.strokeStyle='rgba(60,70,90,.25)';g.lineWidth=1;g.setLineDash([3,5]);
-      for(let km=3;km<12;km+=3){const y=G-km*H/12;g.beginPath();g.moveTo(34,y);g.lineTo(800,y);g.stroke();}g.setLineDash([]);
-      g.strokeStyle='#6b7a8c';g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(0,TOP);g.lineTo(800,TOP);g.stroke();g.setLineDash([]);
-      txt(g,'Top of the troposphere (about 12 km)',790,TOP-8,{size:12,align:'right',color:'#4a4f78',weight:700,halo:false});
-      for(let km=0;km<=12;km+=3){const y=G-km*H/12;txt(g,km+' km',6,y-4,{size:11,color:'#465569',weight:600});}
+    const W=800,H=470,C=ctx.canvas(W,H),g=C.g,{lab,pill,stamp,sprite,puff,mix,ramp}=Paint,{HT,cf,wf,wInv}=FR;
+    const G=285,M0=318,MY=394,BLUE='#1d5fd1',RED='#d7263d',PURPLE='#8e44ad';
+    const T0={cold:.3,warm:.12,occl:0,stat:0},DUR={cold:16,warm:24,occl:22};
+    let t={...T0},winter=false,names=true,clock=0,house=FR.HOUSE,p=FR.pos('cold',t.cold);
+    /* ---- controls and readings, all beside the picture ---- */
+    const sT=Slider({label:'Time',min:0,max:1,step:.005,value:t.cold,fmt:v=>ctx.tab==='occl'?'Stage '+FR.stage(v)+' of 3':ctx.tab==='stat'?'':FR.hours(ctx.tab,v),onInput:v=>{if(ctx.tab!=='stat')t[ctx.tab]=v;}});
+    const sH=Slider({label:'Move the house',min:250,max:640,step:5,value:FR.HOUSE,fmt:v=>v<380?'South side':'North side',onInput:v=>{house=v;}});
+    const cW=Check({label:'Winter',value:false,onChange:v=>{winter=v;}}),cN=Check({label:'Name the clouds',value:true,onChange:v=>{names=v;}});
+    ctx.panel(['cold','warm','occl']).append(sT);ctx.panel(['stat']).append(sH);
+    const both=h('div',{style:{display:'flex',gap:'0 18px',flexWrap:'wrap'}},cW,cN);ctx.panel('*').append(both);
+    const ro=Readout([['a','Air'],['b','Sky'],['c','Precipitation'],['d','Temperature'],['e','Air pressure'],['f','Wind from']]),note=Callout();
+    ro.style.gridTemplateColumns='auto 1fr';note.style.margin='8px 0 0';ctx.controls.append(ro,note);
+    const CAP={cold:'<b>Blue triangles</b> point the way the cold front is moving.',warm:'<b>Red semicircles</b> bulge the way the warm front is moving.',stat:'<b>Symbols on opposite sides</b> mean the front is not moving.',occl:'<b>Purple triangles and semicircles on the same side</b> mark an occluded front.'};
+    const cap=()=>ctx.setCaption(CAP[ctx.tab]+' Top: side view. Bottom: the same front on a weather map.');
+    let said='';
+    const upd=()=>{const r=FR.read(ctx.tab,t[ctx.tab],winter,house);ro.set('a',r.air);ro.set('b',r.sky);ro.set('c',r.fall);ro.set('d',r.temp+' °C');ro.set('e',r.press);ro.set('f',r.wind);if(said!==r.head+r.body){said=r.head+r.body;note.say(r.head,r.body,r.cls);}};
+    ctx.onTab=id=>{said='';if(id!=='stat')sT.set(t[id],true);cap();upd();};
+    ctx.onReset=()=>{t={...T0};house=FR.HOUSE;sH.set(house,true);if(ctx.tab!=='stat')sT.set(t[ctx.tab],true);winter=false;cW.set(false,true);names=true;cN.set(true,true);said='';};
+    cap();
+    /* ---- clouds: painted once ---- */
+    const TW=Paint.tower(250,205,true),CU=Paint.cumulus(),DX=50;
+    const flat=(q,x,y,rx,ry,col,hi,a)=>{q.save();q.globalAlpha=a;q.translate(x,y);q.scale(1,ry/rx);puff(q,0,0,rx,col,hi);q.restore();};
+    const layer=(only)=>sprite(660,250,q=>{const R=Paint.rng(5),Y=hh=>250-hh;
+      if(only!=='low'){q.strokeStyle='#ffffff';q.lineCap='round';for(let i=0;i<13;i++){const dx=488+i*9,hh=wInv(dx)+2+R()*12;q.globalAlpha=.95;q.lineWidth=1.5+R()*1.3;q.beginPath();q.moveTo(DX+dx-26,Y(hh-3));q.quadraticCurveTo(DX+dx-4,Y(hh),DX+dx+10,Y(hh+4));q.quadraticCurveTo(DX+dx+19,Y(hh+10),DX+dx+10,Y(hh+12));q.stroke();}
+        for(let dx=372;dx<508;dx+=5)flat(q,DX+dx,Y(wInv(dx)+8+R()*5),24,8,'#edf3f8','#ffffff',.55);
+        for(let dx=205;dx<395;dx+=6)for(let k=0;k<3;k++){const th=lerp(40,20,(dx-205)/190);flat(q,DX+dx,Y(wInv(dx)+7+th*k/2+R()*3),21,10,mix('#8593a2','#c9d3dc',k/2),mix('#a5b1be','#eef3f7',k/2),.8);}}
+      for(let k=0;k<6;k++)for(let dx=-22;dx<222;dx+=10){const b=Math.max(20,wInv(dx)+4),th=lerp(84,52,clamp(dx/220,0,1))*(dx<10?.72:1),v=k/5;puff(q,DX+dx+(R()-.5)*8,Y(b+12+(th-12)*v+(R()-.5)*5),17+R()*6,ramp([[0,'#4c5764'],[.4,'#737f8d'],[1,'#b9c4ce']],v),ramp([[0,'#5d6976'],[.4,'#8c98a5'],[1,'#e6ecf1']],v));}});
+    const DECK=layer(),LOW=sprite(300,90,q=>{const R=Paint.rng(9);for(let k=0;k<5;k++)for(let x=34;x<268;x+=10){const v=k/4,e=Math.sin(Math.PI*(x-20)/262);puff(q,x+(R()-.5)*8,76-14-v*46*Math.pow(e,.5),16+R()*6,ramp([[0,'#4c5764'],[.4,'#737f8d'],[1,'#c3cdd6']],v),ramp([[0,'#5d6976'],[.4,'#8c98a5'],[1,'#eef3f7']],v));}});
+    const deck=(xw,a)=>{g.save();g.globalAlpha=a==null?1:a;g.drawImage(DECK.c,xw-DX,G-250,660,250);g.restore();};
+    /* ---- side view ---- */
+    const cAt=hh=>p.xc==null?-999:p.xc+cf(hh),wAt=hh=>p.xw==null?1999:p.xw+wf(hh);
+    const shape=(l,r)=>{g.beginPath();for(let hh=0;hh<=HT+45;hh+=5)g.lineTo(clamp(r(hh),-5,W+5),G-hh);for(let hh=HT+45;hh>=0;hh-=5)g.lineTo(clamp(Math.min(l(hh),r(hh)),-5,W+5),G-hh);g.closePath();};
+    const grad=(a,b)=>{const q=g.createLinearGradient(0,20,0,G);q.addColorStop(0,a);q.addColorStop(1,b);return q;};
+    const COLD=()=>grad('#4f8fdf','#a9cdf5'),WARM=()=>grad('#f0a765','#ffdcae'),COOL=()=>grad('#7fb0e4','#cfe3f6');
+    const edge=(fn,h0,h1,col,alt)=>{for(const [c,w] of [['rgba(255,255,255,.9)',8],[col,4.5]]){g.beginPath();for(let hh=h0;hh<=h1;hh+=3)g.lineTo(fn(hh),G-hh);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke();}
+      if(alt){g.beginPath();for(let hh=h0;hh<=h1;hh+=3)g.lineTo(fn(hh),G-hh);g.strokeStyle=alt;g.lineWidth=4.5;g.lineCap='butt';g.setLineDash([20,20]);g.stroke();g.setLineDash([]);}};
+    const RN=(r=>Array.from({length:200},r))(Paint.rng(21));
+    /* rain streaks or snowflakes, from the cloud base to the ground */
+    function falls(x0,x1,top,n,kind){const snow=kind==='snow',v=snow?34:260;g.lineCap='round';
+      for(let i=0;i<n;i++){const x=x0+(x1-x0)*((i*.6180339)%1);if(x<0||x>W)continue;const tp=top(x),len=G-tp;if(len<8)continue;const y=tp+((clock*v*(.85+.3*RN[(i+50)%200])/len+RN[i%200])%1)*len;
+        if(snow){g.fillStyle='#ffffff';g.strokeStyle='rgba(50,80,120,.55)';g.lineWidth=.8;g.beginPath();g.arc(x+Math.sin(clock*1.6+i)*4,y,2.5,0,TAU);g.fill();g.stroke();}
+        else{g.strokeStyle='#1559c0';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x-2,Math.min(y+12,G));g.stroke();}}}
+    /* warm air sliding up a front */
+    function rising(fn,side,h0,h1,sp,n){for(let i=0;i<n;i++){const f=(clock*sp/(h1-h0)+i/n)%1,hh=h0+f*(h1-h0),q=(k)=>[fn(k)+(side>0?24+16*((i*.618)%1):-4),G-k-(side>0?0:16+14*((i*.618)%1))],a=q(hh),b=q(hh+5),an=Math.atan2(b[1]-a[1],b[0]-a[0]),al=Math.min(1,f*6,(1-f)*6);
+        const x=a[0],y=a[1],L=17;if(x<-20||x>W+20)continue;for(const [c,w,hd] of [['#ffffff',8,17],['#c2410c',4,12]])arrow(g,x-Math.cos(an)*L,y-Math.sin(an)*L,x+Math.cos(an)*L,y+Math.sin(an)*L,{color:c,w,head:hd,alpha:al});}}
+    const push=(x,y,dir,col,len)=>{for(const [c,w,hd] of [['#ffffff',11,24],[col,6,18]])arrow(g,x,y,x+dir*(len||46),y,{color:c,w,head:hd});};
+    const tag=(s,x,y)=>{if(names&&x>34&&x<W-34)pill(g,s,x,y,{size:12.5,bg:'rgba(255,255,255,.94)',fg:'#14202e',rim:'#33445a'});};
+    function houseAt(x){g.fillStyle='#fff8ea';g.strokeStyle='#14202e';g.lineWidth=2;g.beginPath();g.rect(x-15,G-19,30,20);g.fill();g.stroke();g.fillStyle='#b23a2e';g.beginPath();g.moveTo(x-20,G-18);g.lineTo(x,G-35);g.lineTo(x+20,G-18);g.closePath();g.fill();g.stroke();g.fillStyle='#14202e';g.fillRect(x-4,G-11,8,12);g.fillStyle='#ffd76a';g.fillRect(x-12,G-14,6,6);g.fillRect(x+6,G-14,6,6);}
+    const bxLab=()=>p.xc+cf(FR.meet(p.xc-p.xw));
+    function sideView(){
+      const m=ctx.tab,occ=m==='occl'&&p.xc>=p.xw,hs=occ?FR.meet(p.xc-p.xw):0,rain=winter?'snow':'rain';
+      const mid=hh=>Math.max(cAt(hh),wAt(hh));
+      shape(()=>-5,cAt);g.fillStyle=COLD();g.fill();shape(cAt,mid);g.fillStyle=WARM();g.fill();shape(mid,()=>W+5);g.fillStyle=m==='occl'?COOL():COLD();g.fill();
+      g.strokeStyle='rgba(20,32,46,.22)';g.lineWidth=1;g.setLineDash([3,6]);for(let km=3;km<=9;km+=3){g.beginPath();g.moveTo(38,G-km*20);g.lineTo(W,G-km*20);g.stroke();}g.setLineDash([]);
       /* ground */
-      g.fillStyle='#8a6a48';g.fillRect(0,G,800,36);g.fillStyle='#6f9a4c';g.fillRect(0,G,800,7);
-      const m=M.mode;
-      const BN={cold:['Cold front','Cold, dense air wedges under warm air and forces it up steeply.'],warm:['Warm front','Warm air slides up and over the cold air along a gentle slope.'],stat:['Stationary front','Neither air mass is winning, so the boundary stays in place.'],occl:['','']}[m];
-      let b0=BN[0],b1=BN[1];
-      if(m==='occl'){const gap=X.xw-X.xc;if(gap>150){b0='Occluded front, stage 1';b1='A fast cold front is chasing a slower warm front.';}else if(gap>0){b0='Occluded front, stage 2';b1='The cold front is almost catching up. The warm sector is being squeezed.';}else{b0='Occluded front, stage 3';b1='The cold front has caught up. Warm air is lifted completely off the ground.';}}
-      txt(g,b0,180,30,{size:17,color:'#2a2f5c',weight:800,halo:false});txt(g,b1,180,52,{size:13,color:'#3a4068',weight:500,halo:false});
-      /* clouds */
-      if(m==='cold'){for(let k=0;k<4;k++){const x=X.xc+110+k*100;if(x<860)drawCloudBlob(x,G-70-k*4,.55-k*.06,'#fff');}towerCloud(X.xc,true);}
-      if(m==='warm'){deck(hh=>X.xw+SW*hh,38);cirrus(hh=>X.xw+SW*hh);}
-      if(m==='stat'){deck(hh=>X.xw+SS*hh,30);}
-      if(m==='occl'){
-        if(X.xc<X.xw){towerCloud(X.xc,false);deck(hh=>X.xw+SW*hh,38);cirrus(hh=>X.xw+SW*hh);}
-        else{g.save();bandPath(cA,mA);g.clip();const gr=g.createLinearGradient(0,TOP,0,G);gr.addColorStop(0,'rgba(232,238,245,.85)');gr.addColorStop(1,'rgba(92,102,116,.9)');g.fillStyle=gr;g.fillRect(0,TOP,800,H);g.restore();
-          const hs=(X.xc-X.xw)/(SC+SW);for(let hh=hs+20;hh<H-20;hh+=44){const x=(cA(hh)+wAt(hh))/2;if(x>-30&&x<830)drawCloudBlob(x,G-hh,.8,hh<150?'#8a95a3':'#d5dce6');}}}
-      /* boundaries */
-      const ln=(fn,col,from,to,dash)=>{g.beginPath();let st=false;for(let hh=from;hh<=to;hh+=3){const x=fn(hh);if(!st){g.moveTo(x,G-hh);st=true;}else g.lineTo(x,G-hh);}g.strokeStyle=col;g.lineWidth=4;g.lineCap='round';g.setLineDash(dash||[]);g.stroke();g.setLineDash([]);};
-      if(m==='cold')ln(cAt,'#1d4fd0',0,H);
-      else if(m==='warm')ln(wAt,'#d62d2d',0,H);
-      else if(m==='stat'){ln(wAt,'#d62d2d',0,H);ln(wAt,'#1d4fd0',0,H,[14,14]);}
-      else{
-        if(X.xc<X.xw){ln(cAt,'#1d4fd0',0,H);ln(wAt,'#d62d2d',0,H);}
-        else{const hs=(X.xc-X.xw)/(SC+SW);ln(cAt,'#7b2fb5',0,hs);ln(cAt,'#1d4fd0',hs,H);ln(wAt,'#d62d2d',hs,H);}}
-      /* precipitation */
-      const zs=zones();
-      if(zs.length){
-        g.lineCap='round';
-        for(const d of drops){
-          const z=zs[Math.floor(d.z*zs.length)%zs.length],x=z.x0+d.u*(z.x1-z.x0)+d.j;if(x<0||x>800)continue;
-          if(d.u>z.w+.0001&&z.w<1)continue;
-          const top=z.top(x);if(top>G-6)continue;
-          if(dt>0)d.f+=dt*(winter?.25:1.3)*260/Math.max(60,G-top);if(d.f>1)d.f-=1;
-          const y=top+d.f*(G-top);
-          if(winter){const sw=Math.sin(clock*2+d.j*3)*4;g.fillStyle='rgba(255,255,255,.98)';g.strokeStyle='rgba(80,100,130,.55)';g.lineWidth=.8;g.beginPath();g.arc(x+sw,y,2.2,0,TAU);g.fill();g.stroke();}
-          else{g.strokeStyle='rgba(28,88,184,.85)';g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,Math.min(G,y+11));g.stroke();}
-        }}
-      /* air movement */
-      if(arrows){
-        const lines=[];
-        if(m==='cold')lines.push({f:cAt,side:1,sp:110});
-        else if(m==='warm')lines.push({f:wAt,side:-1,sp:70});
-        else if(m==='stat')lines.push({f:wAt,side:-1,sp:22});
-        else{if(X.xc<X.xw)lines.push({f:cAt,side:1,sp:100},{f:wAt,side:-1,sp:70});else{const hs=(X.xc-X.xw)/(SC+SW);lines.push({f:cAt,side:1,sp:100,h0:hs},{f:wAt,side:-1,sp:70,h0:hs});}}
-        for(const p of flow){const L=lines[Math.floor(p.k*lines.length)%lines.length],h0=L.h0||0;
-          if(dt>0){p.hh+=L.sp*dt;if(p.hh>H){p.hh=h0;p.off=rand(10,55);}}
-          if(p.hh<h0)p.hh=h0+p.hh%40;
-          const x=L.f(p.hh)+L.side*p.off,y=G-p.hh;if(x<0||x>800)continue;
-          const x2=L.f(p.hh+9)+L.side*p.off;
-          arrow(g,L.f(p.hh-14)+L.side*p.off,G-p.hh+14,x2,G-p.hh-9,{color:'rgba(150,55,10,.8)',w:2,head:8});}
-        if(m==='stat'){/* opposite winds parallel to front */
-          const wx=(dx)=>clamp(X.xw+dx,130,670);
-          windSym(wx(-155),128,false,'#9a3c0c');
-          txt(g,'Wind blows toward you',wx(-155),154,{size:11,align:'center',color:'#9a3c0c',weight:700,haloColor:'rgba(255,255,255,.85)',haloW:5});
-          windSym(wx(155),128,true,'#1a3f80');
-          txt(g,'Wind blows away from you',wx(155),154,{size:11,align:'center',color:'#1a3f80',weight:700,haloColor:'rgba(255,255,255,.85)',haloW:5});}
+      const gg=g.createLinearGradient(0,G,0,M0);gg.addColorStop(0,'#8a6a48');gg.addColorStop(1,'#5f4630');g.fillStyle=gg;g.fillRect(0,G,W,M0-G);g.fillStyle=winter?'#f4f8fc':'#5f9a45';g.fillRect(0,G-2,W,8);
+      if(m==='cold'){
+        for(let k=0;k<5;k++){const x=p.xc+215+k*105;stamp(g,CU,x,G-44-k%2*8,1.05-k*.09);}
+        for(let k=0;k<3;k++){const x=p.xc-165-k*120;stamp(g,CU,x,G-50-k%2*10,.7-k*.1);}
+        falls(p.xc+FR.TOWER[0],p.xc+FR.TOWER[1],()=>G-42,74,rain);stamp(g,TW,p.xc+47,G-38,1);
+        if(!winter&&clock%3.4<.16){g.strokeStyle='#fff6b0';g.lineWidth=3;g.lineJoin='miter';g.beginPath();const x=p.xc+30;g.moveTo(x,G-46);g.lineTo(x-8,G-28);g.lineTo(x+3,G-27);g.lineTo(x-6,G-2);g.stroke();}
+        edge(cAt,0,HT+45,BLUE);rising(cAt,1,26,HT-10,70,6);if(p.xc>90)push(p.xc-84,G-20,1,BLUE);
+        tag('Cumulonimbus',p.xc+62,G-128);
       }
-      /* labels of air masses */
-      const lab=(type,name,color)=>{let best=null;for(const hh of [30,100,190,270]){let run=null,bw=0,s0=null;for(let x=0;x<=800;x+=8){const r=region(x,hh)===type;if(r&&s0==null)s0=x;if((!r||x>=800)&&s0!=null){const w=x-s0;if(w>bw){bw=w;run=[s0,x,hh];}s0=null;}}
-        if(run&&(!best||(run[1]-run[0])>(best[1]-best[0])))best=run;}
-        if(best&&best[1]-best[0]>110){txt(g,name,(best[0]+best[1])/2,G-best[2]+6,{size:15,align:'center',color,weight:800,haloColor:'rgba(255,255,255,.6)'});}};
-      lab('cold',m==='occl'?'COLD AIR':'COLD AIR','#1a3f80');lab('warm','WARM AIR','#9a3c0c');lab('ahead',M.ahead,m==='cold'?'#9a3c0c':'#1a3f80');
-      /* surface front markers */
-      const pin=(x,name,col)=>{if(x<-10||x>810)return;g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(x,G+2);g.lineTo(x-9,G+20);g.lineTo(x+9,G+20);g.closePath();g.fill();g.stroke();
-        txt(g,name,clamp(x,60,740),G+37,{size:12,align:'center',color:col,weight:800,haloW:5,haloColor:'rgba(255,255,255,.95)'});};
-      g.fillStyle='#8a6a48';
-      if(m==='cold')pin(X.xc,'Cold front','#1d4fd0');
-      if(m==='warm')pin(X.xw,'Warm front','#d62d2d');
-      if(m==='stat')pin(X.xw,'Stationary front','#6b5bd6');
-      if(m==='occl'){if(X.xc<X.xw){pin(X.xc,'Cold front','#1d4fd0');pin(X.xw,'Warm front','#d62d2d');}else pin(X.xc,'Occluded front','#7b2fb5');}
-      /* ground labels */
-      txt(g,'West',10,486,{size:12,color:'#465569',weight:700,halo:false});txt(g,'East',790,486,{size:12,align:'right',color:'#465569',weight:700,halo:false});
-      if(m!=='stat'){arrow(g,300,480,360,480,{color:'#465569',w:3,head:11});txt(g,'Front moves east',370,485,{size:12,color:'#465569',weight:700,halo:false});}
-      txt(g,'Vertical scale exaggerated',790,TOP+16,{size:11,align:'right',color:'#4a4f78',weight:500,halo:false});
-      /* observer */
-      g.strokeStyle='rgba(20,32,46,.35)';g.lineWidth=1.5;g.setLineDash([3,4]);g.beginPath();g.moveTo(OBS,G);g.lineTo(OBS,TOP+30);g.stroke();g.setLineDash([]);
-      g.fillStyle='#fff';g.strokeStyle='#14202e';g.lineWidth=2;g.beginPath();g.moveTo(OBS-16,G);g.lineTo(OBS-16,G-16);g.lineTo(OBS,G-30);g.lineTo(OBS+16,G-16);g.lineTo(OBS+16,G);g.closePath();g.fill();g.stroke();
-      g.fillStyle='#14202e';g.fillRect(OBS-4,G-14,8,14);
-      txt(g,'Observer',OBS,G-38,{size:12,align:'center',color:'#14202e',weight:800});
-      reading();
+      if(m==='warm'||m==='stat'){const soft=m==='stat';
+        const x0=p.xw+6,x1=p.xw+214,top=x=>G-Math.max(20,wInv(x-p.xw)+6);
+        if(winter&&!soft){falls(x0,p.xw+60,top,26,'rain');falls(p.xw+60,x1,top,64,'snow');}else falls(x0,x1,top,soft?40:96,rain);
+        for(let k=0;k<(soft?1:3);k++)stamp(g,CU,p.xw-(soft?110:130)-k*125,G-58-k%2*12,.85-k*.08);
+        deck(p.xw,soft?.88:1);edge(wAt,0,HT+45,RED,soft?BLUE:null);rising(wAt,-1,10,soft?120:HT-14,soft?9:26,soft?4:7);
+        if(!soft&&p.xw>110)push(p.xw-106,G-20,1,RED);
+        FR.DECK.forEach(([a,b,n],i)=>{if(soft&&i>1)return;const dx=(a+b)/2;tag(n,p.xw+dx+[-8,-34,-36,34][i],G-wInv(dx)-[46,46,38,-24][i]);});
+        if(soft){const wy=G-112;wind3(150,wy,false);lab(g,'West wind\n(toward you)',150,wy+30,{size:13});wind3(725,G-66,true);lab(g,'East wind\n(away from you)',725,G-36,{size:13});}
+      }
+      if(m==='occl'){
+        if(!occ){const x1=Math.min(p.xw+214,W),top=x=>G-Math.max(20,wInv(x-p.xw)+6);
+          falls(p.xw+6,x1,top,90,rain);falls(p.xc+FR.TOWER[0],p.xc+FR.TOWER[1],()=>G-42,60,rain);deck(p.xw);stamp(g,TW,p.xc+47,G-38,.94);edge(cAt,0,HT+45,BLUE);edge(wAt,0,HT+45,RED);
+          rising(cAt,1,26,HT-20,70,5);rising(wAt,-1,10,HT-14,26,6);if(p.xc>90)push(p.xc-84,G-20,1,BLUE,54);if(p.xw-p.xc>190)push(p.xw-70,G-20,1,RED,30);
+          tag('Cumulonimbus',p.xc+62,G-128);tag('Nimbostratus',p.xw+100,G-78);tag('Altostratus',p.xw+266,G-150);
+        }else{const old=clamp((p.xc-p.xw)/180,0,1),bx=p.xc+cf(hs),bh=Math.max(hs,30);
+          falls(p.xc-46,Math.max(bx+205,p.xw+214),x=>G-(x<bx+205?bh:Math.max(20,wInv(x-p.xw)+6)),Math.round(lerp(100,46,old)),rain);
+          stamp(g,TW,bx+56,G-bh-28,lerp(.78,.4,old));
+          g.save();shape(cAt,mid);g.clip();deck(p.xw);g.restore();stamp(g,LOW,bx+88,G-bh+6,lerp(1,.86,old));
+          edge(cAt,hs,HT+45,BLUE);edge(wAt,hs,HT+45,RED);edge(cAt,0,hs,PURPLE);
+          if(p.xc>90)push(p.xc-84,G-20,1,BLUE,46);tag('Nimbostratus',bx+96,G-bh-30);}
+      }
+      /* air masses */
+      if(m==='cold'){if(p.xc>210)lab(g,'COLD AIR',Math.min(p.xc/2,300)-20,G-92,{size:17});if(p.xc<430)lab(g,'WARM AIR',Math.max(660,p.xc+260)<745?Math.max(660,p.xc+260):700,G-130,{size:17});}
+      if(m==='warm'){if(p.xw>200)lab(g,'WARM AIR',(p.xw-20)/2,G-110,{size:17});else if(p.xw>-60)lab(g,'WARM AIR',Math.max(100,p.xw+120),G-205,{size:17});if(p.xw<400)lab(g,'COLD AIR',706,G-22,{size:17});}
+      if(m==='stat'){lab(g,'WARM AIR',150,G-148,{size:17});lab(g,'COLD AIR',725,G-92,{size:17});}
+      if(m==='occl'){if(p.xc>190)lab(g,'COLD AIR',p.xc/2-20,G-90,{size:17});lab(g,'COOL AIR',722,G-22,{size:17});
+        if(!occ&&p.xw-p.xc>240)lab(g,'WARM AIR',p.xw-62,G-112,{size:17});else if(occ)lab(g,'WARM AIR',Math.min(bxLab()+190,W-56),G-HT+34,{size:17});}
+      houseAt(m==='stat'?house:FR.HOUSE);
+      for(let km=3;km<=9;km+=3)lab(g,km+' km',20,G-km*20+4,{size:11});
+      const s=m==='stat';lab(g,s?'South':'West',8,G+22,{size:13,align:'left'});lab(g,s?'North':'East',W-8,G+22,{size:13,align:'right'});
+      const pin=(x,n,c,at)=>{if(x<4||x>W-4)return;g.fillStyle=c;g.beginPath();g.moveTo(x,G+1);g.lineTo(x-7,G+11);g.lineTo(x+7,G+11);g.closePath();g.fill();const X=clamp(at==null?x:at,100,W-100);pill(g,n,X,G+19,{size:12.5,bg:c,fg:'#ffffff',rim:'#ffffff'});};
+      if(m==='cold')pin(p.xc,'Cold front',BLUE);if(m==='warm')pin(p.xw,'Warm front',RED);if(s)pin(p.xw,'Stationary front','#4b3f9e');
+      if(m==='occl'){if(occ)pin(p.xc,'Occluded front',PURPLE);else{const c=(p.xc+p.xw)/2;pin(p.xc,'Cold front',BLUE,Math.min(p.xc,c-46));pin(p.xw,'Warm front',RED,Math.max(p.xw,c+46));}}
+      const day=1+Math.floor(clock/4)%5,hd={cold:'Steep slope: warm air is forced up fast',warm:'Gentle slope: warm air slides up slowly',stat:'Day '+day+': the front is still here',occl:['','Stage 1: the faster cold front is catching up','Stage 2: the warm air is being squeezed','Stage 3: the warm air is lifted off the ground'][FR.stage(t.occl)]}[m];
+      pill(g,hd,W/2,17,{size:15,bg:'#160d2b',fg:'#ffd23f',rim:'#8a6fd0'});
+    }
+    /* wind blowing toward you (dot) or away from you (cross) */
+    function wind3(x,y,away){g.fillStyle='#ffffff';g.strokeStyle='#14202e';g.lineWidth=3;g.beginPath();g.arc(x,y,13,0,TAU);g.fill();g.stroke();if(away){g.beginPath();g.moveTo(x-6,y-6);g.lineTo(x+6,y+6);g.moveTo(x+6,y-6);g.lineTo(x-6,y+6);g.stroke();}else{g.fillStyle='#14202e';g.beginPath();g.arc(x,y,4.5,0,TAU);g.fill();}}
+    /* ---- the same front on a weather map ---- */
+    function front(pts,kind){ /* symbols go on the right-hand side of the line as drawn */
+      const L=PolyPath(pts),gap=30,n=Math.max(1,Math.floor(L.len/gap)),off=(L.len-n*gap)/2,col={cold:BLUE,warm:RED,occl:PURPLE};
+      const line=(a,b,c)=>{g.beginPath();for(let d=a;d<b;d+=4){const q=L.at(d,false);g.lineTo(q[0],q[1]);}const q=L.at(b,false);g.lineTo(q[0],q[1]);g.strokeStyle=c;g.lineWidth=4;g.lineCap='butt';g.lineJoin='round';g.stroke();};
+      if(kind!=='stat')line(0,L.len,col[kind]);
+      for(let i=0;i<n;i++){const d=off+(i+.5)*gap,a=L.at(d-9,false),b=L.at(d+9,false),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],an=Math.atan2(b[1]-a[1],b[0]-a[0]),tri=kind==='cold'||(kind!=='warm'&&i%2===0),c=kind==='stat'?(tri?BLUE:RED):col[kind],s=kind==='stat'&&!tri?-1:1;
+        if(kind==='stat')line(i?off+i*gap:0,i===n-1?L.len:off+(i+1)*gap,c);
+        g.save();g.translate(m[0],m[1]);g.rotate(an);g.scale(1,s);g.fillStyle=c;g.beginPath();if(tri){g.moveTo(-9,0);g.lineTo(9,0);g.lineTo(0,15);g.closePath();}else g.arc(0,0,9.5,0,Math.PI);g.fill();g.restore();}}
+    const KC=.35,KW=.5,ycl=y=>clamp(y,M0-6,H+6);
+    function map(){
+      const m=ctx.tab;g.save();g.beginPath();g.rect(0,M0,W,H-M0);g.clip();
+      const occl=m==='occl',kc=occl?.8:KC,kw=occl?.9:KW,cx=y=>p.xc==null?-999:p.xc+kc*(MY-y),wx=y=>p.xw==null?1999:p.xw+kw*(y-MY);
+      const area=(l,r,c)=>{g.beginPath();g.moveTo(clamp(l(M0),-9,W+9),M0);for(let y=M0;y<=H;y+=4)g.lineTo(clamp(Math.max(l(y),r(y)),-9,W+9),y);for(let y=H;y>=M0;y-=4)g.lineTo(clamp(l(y),-9,W+9),y);g.closePath();g.fillStyle=c;g.fill();};
+      const COLDM='#cfe1f7',WARMM='#fbe3c8',COOLM='#e3eef9',where=(x,y)=>m==='stat'?(y<MY?'E':'W'):x<cx(y)?'NW':x<wx(y)?'SW':'SE';
+      if(m==='stat'){g.fillStyle=COLDM;g.fillRect(0,M0,W,MY-M0);g.fillStyle=WARMM;g.fillRect(0,MY,W,H-MY);}
+      else{g.fillStyle=occl?COOLM:COLDM;g.fillRect(0,M0,W,H-M0);area(()=>-9,y=>m==='warm'?wx(y):Math.max(cx(y),wx(y)>900?W+9:wx(y)),WARMM);if(m!=='warm')area(()=>-9,cx,COLDM);}
+      /* wind arrows */
+      const DIR={NW:[.77,.64],SW:[.77,-.64],SE:[-.77,-.64],E:[-1,0],W:[1,0]},hx=m==='stat'?400:FR.HOUSE,hy=m==='stat'?MY-(house-p.xw)*.3:MY;
+      for(let i=0;i<9;i++)for(let j=0;j<3;j++){const f=(clock*.45+i*.37+j*.21)%1,x0=45+i*90+(j%2)*30,y0=M0+28+j*48,w=where(x0,y0),[ux,uy]=DIR[w],x=x0+ux*(f-.5)*34,y=y0+uy*(f-.5)*34;
+        const near=m==='stat'?Math.abs(y0-MY)<26:Math.min(Math.abs(x0-cx(y0)),Math.abs(x0-wx(y0)))<34;if(near||Math.hypot(x0-hx,y0-hy)<44||(y0<M0+40&&(x0<240||x0>W-70)))continue;
+        arrow(g,x-ux*13,y-uy*13,x+ux*13,y+uy*13,{color:'#43536a',w:2.4,head:9,alpha:Math.sin(Math.PI*f)*.9});}
+      /* where the side view is cut */
+      g.strokeStyle='rgba(20,32,46,.4)';g.lineWidth=1.5;g.setLineDash([4,5]);g.beginPath();if(m==='stat'){g.moveTo(hx,M0);g.lineTo(hx,H);}else{g.moveTo(0,MY);g.lineTo(W,MY);}g.stroke();g.setLineDash([]);
+      const path=(fn,a,b)=>{const L=[];for(let y=a;y>=b;y-=6)L.push([fn(y),y]);L.push([fn(b),b]);return L;};
+      if(m==='cold')front(path(cx,H+8,M0-8),'cold');
+      if(m==='warm')front(path(wx,H+8,M0-8),'warm');
+      if(m==='stat')front([[W+9,MY],[-9,MY]].reverse(),'stat');
+      if(occl){const yt=clamp(MY-(p.xw-p.xc)/(kc+kw),M0-8,H+8); /* where the cold front has caught the warm front */
+        if(yt<H+8){front(path(cx,H+8,yt),'cold');front(path(wx,H+8,yt),'warm');}if(yt>M0-8)front(path(cx,yt,M0-8),'occl');}
+      /* the house */
+      g.fillStyle='#14202e';g.strokeStyle='#ffffff';g.lineWidth=2.5;g.beginPath();g.arc(hx,hy,7,0,TAU);g.fill();g.stroke();lab(g,'House',hx+12,hy+(m==='stat'?5:-8),{size:13,align:'left'});
+      pill(g,'Weather map: arrows show wind',112,M0+17,{size:13});
+      g.restore();
+      const nx=W-24;g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(nx,M0+26,18,0,TAU);g.fill();arrow(g,nx,M0+42,nx,M0+24,{color:'#14202e',w:3,head:10});g.fillStyle='#14202e';g.font='700 13px '+Paint.FONT;g.textAlign='center';g.fillText('N',nx,M0+21);
+      g.fillStyle='#000';g.fillRect(0,M0-2,W,4);
+    }
+    ctx.loop(dt=>{
+      if(dt>0){clock+=dt;const m=ctx.tab;if(m!=='stat'){t[m]+=dt/DUR[m];if(t[m]>1.05)t[m]=0;sT.set(Math.min(t[m],1),true);}}
+      p=FR.pos(ctx.tab,Math.min(t[ctx.tab],1));upd();C.begin();sideView();map();
     });
-    ctx.setCaption('<b>Side view of a front.</b> The house is an observer on the ground. Drag <b>Time</b> to move the front across and read the weather changes below.');
   }
 });
 </script>
