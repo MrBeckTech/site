@@ -773,7 +773,7 @@ const M = MEAS;
 const V = s => `<span class="vec">${s}</span>`, SC = s => `<span class="sc">${s}</span>`;
 const A = V('a'), V1 = V('v') + '<sub>1</sub>', V2 = V('v') + '<sub>2</sub>', DT = 'Δ' + SC('t');
 
-/* ---------- key words: the terms the slides' booklet-note pages define ---------- */
+/* ---------- key words: the terms the slides' booklet-note pages define, plus the new terms on Booklet #2's Test 2 list ---------- */
 const VOCAB = [
   ['acceleration', 'The rate at which an object\'s velocity changes: how much the velocity changes each second. Unit: m/s².'],
   ['uniform motion', 'Motion at a constant velocity: the same speed in the same direction. Equal displacements in equal time intervals, and zero acceleration.'],
@@ -783,7 +783,11 @@ const VOCAB = [
   ['interpolation', 'Estimating a value between your data points (reading inside the graph).'],
   ['extrapolation', 'Estimating a value beyond your data by extending the line.'],
   ['best-fit line', 'A line drawn close to all the data points to show the trend. It does not just connect the dots.'],
-  ['slope', 'Rise ÷ run. On a position-time graph it gives the velocity; on a velocity-time graph, the acceleration.']
+  ['slope', 'Rise ÷ run. On a position-time graph it gives the velocity; on a velocity-time graph, the acceleration.'],
+  ['rest', 'Not moving: the position stays the same and the velocity is 0. A horizontal line on a position-time graph; a line on the t-axis of a velocity-time graph.'],
+  ['position-time graph', 'A graph of position (y-axis) against time (x-axis). Its slope is the velocity.'],
+  ['velocity-time graph', 'A graph of velocity (y-axis) against time (x-axis). Its slope is the acceleration; the area under it is the displacement.'],
+  ['tangent', 'A straight line that just touches a curve at one point. On a position-time graph, its slope is the instantaneous velocity.']
 ];
 
 /* ---------- graphs ---------- */

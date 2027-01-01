@@ -977,7 +977,7 @@ function partB(r) {
     const [p, ng] = r.pick(DIRS), v1 = f1(r.pick([1, 1.5, 2, 2.5, 3, 4, 5])), a = r.pick(['0.50', '0.80', '1.2', '1.5', '2.0', '2.5']), t = r.pick(['3.0', '4.0', '5.0', '6.0']);
     const pr = M.mulDiv(`${a} × ${t}`); if (!plainOK(pr) || !pr.best.includes('.')) continue;
     const res = M.addSub(`${v1} + ${pr.best}`);
-    const who = r.pick(['A skateboarder', 'A cyclist', 'A sled', 'An elevator']);
+    const who = r.pick(['A skateboarder', 'A cyclist', 'A sled', 'A scooter']);
     num('re', `${who} moving at ${v1} m/s [${p}] accelerates at ${a} m/s² [${p}] for ${t} s. What is its final velocity?`, VEL(res, p, ng),
       `${V2} = ${V1} + ${A}${DT} = ${v1} + (${a})(${t}) = ${v1} + ${pr.best} = ${show(vecAns(res, 'm/s', p, ng))}.`,
       [{ v: pr.best, msg: `That is only the change (${A}${DT}). Add it to ${V1}.` }]);
